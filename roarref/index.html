@@ -2876,12 +2876,13 @@ function fullLong(){ const R = rects(lay(), S.gap, pad()); let k = 0;
   return Math.min(12000, Math.round(Math.max(BW, BH)*k)); }
 const sizesNow = () => { const f = fullLong(); return f > 0 ? SIZES.concat([['Full', f]]) : SIZES; };
 function exportPng(){
-  const ex = Object.assign({fmt:'png', size:'4K'}, S.export||{});
+  // JPEG first and chosen (Alex, 30 Nov); a PNG picked before this is moved to JPEG once (v 2)
+  const ex = Object.assign({fmt:'jpg', size:'4K'}, S.export||{}); if(ex.v !== 2){ ex.fmt = 'jpg'; ex.v = 2; }
   const dims = long => BW >= BH ? [long, Math.round(long*BH/BW)] : [Math.round(long*BW/BH), long];
   const m = document.createElement('div'); m.className='modal';
   const draw = () => {
     m.innerHTML = `<div class="card" style="max-width:720px"><h2>Export the sheet</h2>
-      <p>Format</p><div class="row">${['png','jpg'].map(f=>`<button type="button" class="pill" data-f="${f}" aria-pressed="${ex.fmt===f}">${f==='png'?'PNG · lossless':'JPEG · best quality'}</button>`).join('')}</div>
+      <p>Format</p><div class="row">${['jpg','png'].map(f=>`<button type="button" class="pill" data-f="${f}" aria-pressed="${ex.fmt===f}">${f==='png'?'PNG · lossless':'JPEG · best quality'}</button>`).join('')}</div>
       <p>Size</p><div class="row">${sizesNow().map(([n,l])=>{const [w,h]=dims(l);return `<button type="button" class="pill" data-s="${n}" aria-pressed="${ex.size===n}">${n} <span style="opacity:.6">${w} × ${h}</span></button>`}).join('')}</div>
       ${hasNotes() ? `<p>Character notes</p><div class="row"><button type="button" class="pill" data-n="1" aria-pressed="${!!ex.notes}">Under the sheet</button><button type="button" class="pill" data-n="0" aria-pressed="${!ex.notes}">Leave out</button></div>` : ''}
       <div class="row"><span class="spacer" style="flex:1"></span><button type="button" class="pill" id="xNo">Cancel</button><button type="button" class="pill main" id="xGo"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Export</button></div></div>`;
@@ -2905,7 +2906,7 @@ async function runExport(W, fmt){
     photos.forEach(q => { if(q && q.view && q.path && q.blob !== q.view){ if(q._gt && q._gtBlob === q.blob){ G.gl.deleteTexture(q._gt); q._gt = null; } q.blob = null; } }); // the whole photos are let go again; they wait in this browser's own store
     // the file takes the project's name (Alex, 14 Nov); without one, the old name with the date
     const pn = ((curSheet() || {}).name || '').replace(/[\/\\:*?"<>|\x00-\x1f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 100);
-    const name = `${pn || 'character-sheet-' + new Date().toISOString().slice(0,10)}.${fmt}`;
+    const name = `CS-${pn || 'character-sheet-' + new Date().toISOString().slice(0,10)}.${fmt}`; // CS- before every sheet's name (Alex, 30 Nov)
     const file = new File([blob], name, {type});
     if(matchMedia('(pointer:coarse)').matches && navigator.canShare?.({files:[file]})){
       try{ await navigator.share({files:[file]}); return; }catch(e){ if(e.name==='AbortError') return; }
@@ -2983,9 +2984,10 @@ async function exportFolder(fid){
     for(let i = 0; i < list.length; i++){
       toast(`Making ${i + 1} of ${list.length}…`);
       await openSheet(list[i].id);
-      let blob = await drawSheet(3840, 'image/png'); if((S.export || {}).notes && hasNotes()) blob = await withNotes(blob, 'image/png'); freeFull();
-      let nm = safeName(list[i].name) || 'character', k = 2; while(used.has(nm.toLowerCase())) nm = safeName(list[i].name) + ' ' + k++; used.add(nm.toLowerCase());
-      files.push({name:nm + '.png', u8:new Uint8Array(await blob.arrayBuffer())});
+      const jp = ((S.export || {}).fmt || 'jpg') === 'jpg' || (S.export || {}).v !== 2, ty = jp ? 'image/jpeg' : 'image/png';
+      let blob = await drawSheet(3840, ty); if((S.export || {}).notes && hasNotes()) blob = await withNotes(blob, ty); freeFull();
+      let nm = 'CS-' + (safeName(list[i].name) || 'character'), k = 2; while(used.has(nm.toLowerCase())) nm = 'CS-' + safeName(list[i].name) + ' ' + k++; used.add(nm.toLowerCase());
+      files.push({name:nm + (jp ? '.jpg' : '.png'), u8:new Uint8Array(await blob.arrayBuffer())});
     }
   }catch{ toast('The folder could not be made. Try again with fewer photos open.'); }
   if(back && sheets.list.some(x => x.id === back)) await openSheet(back);
