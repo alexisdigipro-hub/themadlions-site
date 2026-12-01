@@ -1,7 +1,8 @@
-# Search engines and AI assistants are welcome everywhere except the admin (Studio)
+# Search engines and AI assistants are welcome everywhere except the admin (Studio) and the Roar Account pages
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /account/
 
 # AI search and assistants, named so none of them guesses: they may read and cite the site
 User-agent: GPTBot
@@ -21,7 +22,10 @@ User-agent: DuckAssistBot
 User-agent: MistralAI-User
 User-agent: CCBot
 User-agent: meta-externalagent
+User-agent: Amazonbot
 Allow: /
 Disallow: /admin/
+Disallow: /account/
 
 Sitemap: https://themadlions.com/sitemap.xml
+# A plain-text summary for language models: https://themadlions.com/llms.txt (full list: /llms-full.txt)
