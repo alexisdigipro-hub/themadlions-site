@@ -69,12 +69,90 @@ h1 { position: relative; margin: 22px 0 0; font-size: clamp(48px, 9vw, 128px); f
 h1 b { font-weight: 800; }
 .sub { position: relative; margin: 26px 0 0; max-width: 640px; font-size: clamp(17px, 1.7vw, 20px); font-weight: 300; line-height: 1.55; color: color-mix(in srgb, var(--text) 75%, transparent); }
 
-.pl-intro { margin: -6px 0 22px; max-width: 640px; font-size: clamp(16px, 1.5vw, 18px); font-weight: 300; line-height: 1.55; color: color-mix(in srgb, var(--text) 72%, transparent); }
-.pl-jump { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; height: 40px; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 500; letter-spacing: .06em; border: 1px solid var(--glass-edge); background: var(--glass); }
-.pl-jump svg { width: 16px; height: 16px; }
-.pl-jump:hover { background: color-mix(in srgb, var(--hi) 12%, transparent); }
-#plugins { scroll-margin-top: 90px; }
+.pl-intro { max-width: 640px; font-size: clamp(16px, 1.5vw, 18px); font-weight: 300; line-height: 1.55; color: color-mix(in srgb, var(--text) 72%, transparent); }
+/* the Lab as a wall of small cards (Alex, 12 Dec: "every section half the size at least, centred, room for many more"):
+   two tabs in the middle, a card for each app or plugin, and the whole story in a sheet when a card is pressed */
+.hero { text-align: center; padding-bottom: clamp(34px, 4.5vw, 60px); }
+.hero::before { inset: -30% auto auto 50%; transform: translateX(-50%); }
+.hero h1 { font-size: clamp(44px, 7.4vw, 108px); }
+.hero .sub { margin-left: auto; margin-right: auto; }
+.lab-tabs { position: sticky; top: calc(74px + env(safe-area-inset-top)); z-index: 20; display: flex; gap: 6px; width: max-content; max-width: calc(100% - 2 * var(--pad)); margin: 0 auto clamp(30px, 4vw, 46px); padding: 5px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 78%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); border: 1px solid var(--glass-edge); box-shadow: 0 12px 34px rgba(0,0,0,.35); }
+.lab-tabs a { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 500; letter-spacing: .03em; white-space: nowrap; color: color-mix(in srgb, var(--text) 72%, transparent); transition: background .25s, color .25s, box-shadow .25s; }
+.lab-tabs a:hover { color: var(--text); background: color-mix(in srgb, var(--hi) 8%, transparent); }
+.lab-tabs a i { font-style: normal; font-size: 12px; font-variant-numeric: tabular-nums; min-width: 24px; height: 24px; padding: 0 7px; display: grid; place-items: center; border-radius: 999px; background: var(--glass); border: 1px solid var(--glass-edge); }
+.lab-tabs a.on { background: var(--accent); color: var(--on-accent); box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 30%, transparent); }
+.lab-tabs a.on i { background: rgba(0,0,0,.2); border-color: transparent; }
+@media (max-width: 560px) { .lab-tabs { width: auto; margin-left: var(--pad); margin-right: var(--pad); } .lab-tabs a { flex: 1; justify-content: center; gap: 7px; height: 42px; padding: 0 10px; font-size: 13.5px; letter-spacing: 0; } }
+.lab-js .lab-panel[hidden] { display: none; }
+.lab-js .exp-list { display: none; }
+.apps-sec { padding-bottom: clamp(56px, 7vw, 96px); }
+.apps-sec .label, .pl-intro { text-align: center; margin-left: auto; margin-right: auto; }
+.pl-intro { margin-top: -4px; margin-bottom: 26px; }
+#plugins, #apps { scroll-margin-top: 150px; }
 .pill.soon { cursor: default; opacity: .85; } .pill.soon:hover { transform: none; filter: none; }
+
+.lcs { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; max-width: 1320px; margin: 0 auto; }
+.lc { --n: 4; flex: 0 1 calc((100% - (var(--n) - 1) * 16px) / var(--n)); min-width: 0; position: relative; display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; color: var(--text); text-decoration: none; background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 14px 34px rgba(0,0,0,.28); transition: transform .45s cubic-bezier(.2,.7,.2,1), border-color .3s, box-shadow .45s; }
+.lc:hover, .lc:focus-visible { transform: translateY(-4px); border-color: color-mix(in srgb, var(--c) 55%, transparent); box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 26px 54px rgba(0,0,0,.5), 0 0 40px color-mix(in srgb, var(--c) 14%, transparent); }
+.lc-m { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--g, #15171a); }
+.lc-m img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.lc:hover .lc-m img { transform: scale(1.05); }
+.lc-m::after { content: ''; position: absolute; inset: auto 0 0 0; height: 46%; background: linear-gradient(transparent, rgba(16,17,20,.88)); pointer-events: none; }
+.lc-s { position: absolute; z-index: 1; top: 12px; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: 999px; font-style: normal; font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; color: #fff; background: rgba(10,10,12,.62); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.14); }
+.lc-s::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #2fd36b; box-shadow: 0 0 7px rgba(47,211,107,.8); }
+.lc-b { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 18px; }
+.lc-i { width: 48px; height: 48px; margin-top: -24px; border-radius: 22.5%; box-shadow: 0 10px 24px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.12); transition: transform .45s cubic-bezier(.16,1,.3,1); }
+.lc:hover .lc-i { transform: scale(1.06); }
+.lc-t { display: flex; flex-direction: column; align-items: center; min-width: 0; max-width: 100%; margin-top: 12px; }
+.lc-w { max-width: 100%; font-size: 16px; font-weight: 600; line-height: 1.15; letter-spacing: .06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lc-w span { font-weight: 200; }
+.lc-d { margin-top: 6px; height: 2.8em; font-size: 13px; line-height: 1.4; color: color-mix(in srgb, var(--text) 66%, transparent); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lc-f { display: flex; align-items: center; justify-content: center; margin-top: auto; padding: 12px 16px 16px; font-size: 11.5px; letter-spacing: .06em; color: var(--muted); }
+.lc-p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lc-n { display: none; }
+@media (max-width: 1180px) { .lc { --n: 3; } }
+@media (max-width: 780px) {
+  .lcs { gap: 10px; } .lc { --n: 2; flex-basis: calc((100% - 10px) / 2); border-radius: 16px; }
+  .lc-b { padding: 0 10px; }
+  .lc-i { width: 38px; height: 38px; margin-top: -19px; }
+  .lc-t { margin-top: 9px; }
+  .lc-w { font-size: 13.5px; letter-spacing: .04em; } .lc-d { margin-top: 4px; font-size: 12px; }
+  .lc-f { padding: 8px 10px 12px; font-size: 10.5px; letter-spacing: .03em; }
+  .lc-s { top: 8px; height: 20px; padding: 0 7px; font-size: 9px; letter-spacing: .1em; }
+}
+@media (prefers-reduced-motion: reduce) { .lc, .lc:hover, .lc-m img, .lc-i { transition: none; transform: none !important; } }
+
+/* the sheet: one app's whole story over the page, with the one before and after */
+.sheet { width: min(1180px, calc(100vw - 32px)); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; background: transparent; color: var(--text); overflow: visible; }
+.sheet::backdrop { background: rgba(6,6,8,.74); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.sheet[open] { animation: sh-in .45s cubic-bezier(.2,.8,.2,1); }
+@keyframes sh-in { from { opacity: 0; transform: translateY(24px) scale(.985); } }
+.sheet-in { position: relative; max-height: calc(100dvh - 40px); overflow: auto; overscroll-behavior: contain; border-radius: 28px; background: var(--bg-2); border: 1px solid var(--line); box-shadow: 0 40px 120px rgba(0,0,0,.65); }
+.sheet-bar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 8px; padding: 14px 16px; background: linear-gradient(var(--bg-2) 62%, transparent); }
+.sheet-bar .mid { flex: 1; display: flex; justify-content: center; }
+.sheet-bar .x { width: auto !important; height: 42px; padding: 0 16px 0 14px; display: inline-flex !important; align-items: center; gap: 10px; border-radius: 999px !important; font: inherit; font-size: 12px; letter-spacing: .2em; color: var(--muted) !important; }
+.sheet-bar .x:hover { color: var(--text) !important; }
+.sheet-bar .x svg { width: 16px; height: 16px; }
+.sheet-bar .sp { text-align: center; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sheet-bar button { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--glass-edge); background: var(--glass); color: var(--text); cursor: pointer; transition: background .2s; }
+.sheet-bar button:hover { background: color-mix(in srgb, var(--hi) 14%, transparent); }
+.sheet-bar svg { width: 18px; height: 18px; }
+.sheet .exp, .sheet .exp.flip { margin: 0 !important; border: 0; border-radius: 0; background: none; opacity: 1; transform: none; padding: 0 clamp(20px, 3.4vw, 48px) clamp(26px, 3.4vw, 48px); }
+@media (min-width: 901px) {
+  .sheet .exp h2 { font-size: clamp(44px, 5vw, 72px); }
+  .sheet .exp h2.long { font-size: clamp(36px, 4.2vw, 60px); }
+  .sheet .exp .shot, .sheet .exp .stage { max-width: 900px; }
+}
+@media (max-width: 720px) {
+  .sheet { width: 100vw; margin: auto 0 0; }
+  .sheet-in { max-height: 92dvh; border-radius: 24px 24px 0 0; border-bottom: 0; }
+  .sheet[open] { animation-name: sh-up; }
+  @keyframes sh-up { from { transform: translateY(40px); opacity: 0; } }
+}
+html.sheet-open { overflow: hidden; }
+.sheet .exp .usp { align-items: stretch; max-width: 640px; margin-left: auto; margin-right: auto; }
+@media (max-width: 620px) { .sheet .exp .acts { flex-direction: column; align-items: stretch; } .sheet .exp .acts .pill { flex: none; width: 100%; } }
+.idea-sec .card { max-width: 760px; margin: 0 auto; text-align: center; }
 section { padding: 0 var(--pad) clamp(80px, 10vw, 130px); }
 .label { font-size: 12.5px; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
 
@@ -296,13 +374,20 @@ footer .wordmark { width: 130px; opacity: .6; }
   </div>
 
   <!-- every app at a glance first (Alex, 25 Oct), then each one as you scroll -->
+  <!-- the Lab in two shelves (Alex, 12 Dec: "the page has grown too long, group it"): the apps, and our DaVinci Resolve
+       plugins and scripts. One shelf at a time, and one app at a time under its tiles. Without JavaScript everything shows. -->
+  <nav class="lab-tabs" role="tablist" aria-label="The Lab">
+    <a role="tab" href="#apps" data-tab="apps" aria-selected="true" class="on"><span data-t="tab.apps">Apps</span><i class="n-apps">15</i></a>
+    <a role="tab" href="#plugins" data-tab="plugins" aria-selected="false"><span data-t="tab.plugins">Resolve plugins &amp; scripts</span><i class="n-plugins">2</i></a>
+  </nav>
+
+  <div class="lab-panel" id="apps" data-panel="apps">
   <section class="apps-sec">
     <p class="label reveal" data-t="apps.label">Fifteen apps, one family</p>
-    <div class="apps"><a class="app reveal" href="#roarme" style="--c:#ff5a4f;--g:radial-gradient(120% 90% at 20% 0%, #4a4d55, #151619)"><img class="app-i" src="icons/roarme.png" alt="" width="56" height="56" loading="lazy"><span class="app-n">01</span><b class="app-w"><span>ROAR</span>ME</b><span class="app-d" data-t="rm.one">The messenger for crews.</span><span class="app-p">Web · Mac · Windows · Phone</span><span class="app-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a><a class="app reveal" href="#roardino" style="--c:#ffb224;--g:radial-gradient(120% 90% at 80% 0%, #5a3a12, #140c04)"><img class="app-i" src="icons/roardino.png" alt="" width="56" height="56" loading="lazy"><span class="app-n">02</span><b class="app-w long rts"><span>ROAR</span>DINO<span> APP</span></b><span class="app-d" data-t="rd.one">The call sheet, in one link.</span><span class="app-p">Web · Phone</span><span class="app-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a><a class="app reveal" href="#roarmail" style="--c:#3b82f6;--g:radial-gradient(120% 90% at 20% 0%, #1d2c52, #080b14)"><img class="app-i" src="icons/roarmail.png" alt="" width="56" height="56" loading="lazy"><span class="app-n">03</span><b class="app-w"><span>ROAR</span>MAIL</b><span class="app-d" data-t="ml.one">Every mailbox, one private inbox.</span><span class="app-p">Mac · Windows</span><span class="app-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a><a class="app reveal" href="#roarlist" style="--c:#2fd36b;--g:radial-gradient(120% 90% at 80% 0%, #1d4a35, #06110c)"><img class="app-i" src="icons/roarlist.png" alt="" width="56" height="56" loading="lazy"><span class="app-n">04</span><b class="app-w"><span>ROAR</span>LIST</b><span class="app-d" data-t="rl.one">The shot list, frame by frame.</span><span class="app-p">Web · Mac · Windows</span><span class="app-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a><a class="app reveal" href="#roartransfer" style="--c:#7c5cff;--g:radial-gradient(120% 90% at 20% 0%, #2c2357, #0b0916)"><img class="app-i" src="icons/roartransfer.png" alt="" width="56" height="56" loading="lazy"><span class="app-n">05</span><b class="app-w long"><span>ROAR</span>TRANSFER</b><span class="app-d" data-t="rt.one">Big files, one short link, free.</span><span class="app-p">Web</span><span class="app-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a><a class="app reveal" href="#roarwriter" style="--c:#ff6b2c;--g:radial-gradient(120% 90% at 80% 0%, #6a2a0a, #140803)"><img class="app-i" src="icons/roarwriter.png" alt="" width="56" height="56" loading="lazy"><span class="app-n">06</span><b class="app-w long"><span>ROAR</span>WRITER</b><span class="app-d" data-t="rw.one">Screenwriting, from page to shoot.</span><span class="app-p">Web · Mac · Windows · Phone</span><span class="app-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a><a class="app reveal" href="#roartwin" style="--c:#ff453a;--g:radial-gradient(120% 90% at 20% 0%, #3a1416, #15171a)"><img class="app-i" src="icons/roarkit.png" alt="" width="56" height="56" loading="lazy"><span class="app-n">07</span><b class="app-w"><span>ROAR</span>KIT</b><span class="app-d" data-t="tw.one">Eighteen tools for the computer and the shoot.</span><span class="app-p">Mac · Windows</span><span class="app-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a><a class="app reveal" href="#roarverter" style="--c:#ff453a;--g:radial-gradient(120% 90% at 20% 0%, #2b1a12, #15171a)"><img class="app-i" src="icons/roarmorph.png" alt="" width="56" height="56" loading="lazy"><span class="app-n">08</span><b class="app-w"><span>ROAR</span>MORPH</b><span class="app-d" data-t="rv.one">Every format, a smaller file: pictures, videos and sound.</span><span class="app-p">Mac · Windows</span><span class="app-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a><a class="app reveal" href="#roarplay" style="--c:#ff3b30;--g:radial-gradient(120% 90% at 80% 0%, #3a1010, #15171a)"><img class="app-i" src="icons/roarplay.png" alt="" width="56" height="56" loading="lazy"><span class="app-n">09</span><b class="app-w"><span>ROAR</span>PLAY</b><span class="app-d" data-t="rp.one">Plays every video and every sound file.</span><span class="app-p">Mac · Windows</span><span class="app-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a><a class="app reveal" href="#roarref" style="--c:#d40000;--g:radial-gradient(120% 90% at 20% 0%, #3a1416, #15171a)"><img class="app-i" src="roarref/icon.png" alt="" width="56" height="56" loading="lazy"><span class="app-n">10</span><b class="app-w"><span>ROAR</span>REF</b><span class="app-d" data-t="rf.one">Character sheets for AI.</span><span class="app-p">Web</span><span class="app-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a><a class="app reveal" href="#roarstudio" style="--c:#8b5cf6;--g:radial-gradient(120% 90% at 80% 0%, #3b1d6e, #0c0815)"><img class="app-i" src="icons/roarstudio.png" alt="" width="56" height="56" loading="lazy"><span class="app-n">11</span><b class="app-w long rts"><span>ROAR</span>TRANSFER<span> STUDIO</span></b><span class="app-d" data-t="rs.one">Review and delivery for music, video and pictures.</span><span class="app-p">Web</span><span class="app-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a><a class="app reveal" href="#roarmask" style="--c:#3aa7e8;--g:radial-gradient(120% 90% at 20% 0%, #163247, #08101a)"><img class="app-i" src="roarmask/icon.png" alt="" width="56" height="56" loading="lazy"><span class="app-n">12</span><b class="app-w"><span>ROAR</span>MASK</b><span class="app-d" data-t="mk.one">Pixel-exact masks for LED screens.</span><span class="app-p">Web · Computer</span><span class="app-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a><a class="app reveal" href="#roar3d" style="--c:#f2a93b;--g:radial-gradient(120% 90% at 20% 0%, #3d2e14, #120d05)"><img class="app-i" src="icons/roar3d.png" alt="" width="56" height="56" loading="lazy"><span class="app-n">13</span><b class="app-w"><span>ROAR</span>3D</b><span class="app-d" data-t="r3.one">Camera previz for AI video.</span><span class="app-p">Web · Phone</span><span class="app-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a><a class="app reveal" href="#roarphotos" style="--c:#ff5a4f;--g:radial-gradient(120% 90% at 20% 0%, #3a1616, #120606)"><img class="app-i" src="icons/roarphotos.png" alt="" width="56" height="56" loading="lazy"><span class="app-n">14</span><b class="app-w"><span>ROAR</span>PHOTOS</b><span class="app-d" data-t="ph.one">Your photo library, offline on the Mac.</span><span class="app-p">Mac</span><span class="app-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a><a class="app reveal" href="#roarloop" style="--c:#c6ff3d;--g:radial-gradient(120% 90% at 80% 0%, #2c3a10, #0b0f04)"><img class="app-i" src="icons/roarloop.png" alt="" width="56" height="56" loading="lazy"><span class="app-n">15</span><b class="app-w"><span>ROAR</span>LOOP</b><span class="app-d" data-t="lp.one">A picture in, a seamless loop out.</span><span class="app-p">Web</span><span class="app-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></div>
-    <a class="pl-jump reveal" href="#plugins"><span data-t="pl.jump">Plugins for DaVinci Resolve</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    <div class="lcs"><a class="lc reveal" href="#roarme" style="--c:#ff5a4f;--g:radial-gradient(120% 90% at 20% 0%, #4a4d55, #151619)"><span class="lc-m"><img src="cards/roarme.webp" alt="" width="800" height="500" loading="lazy"><i class="lc-s" data-t="exp.live">Live · beta</i></span><span class="lc-b"><img class="lc-i" src="icons/roarme.png" alt="" width="44" height="44" loading="lazy"><span class="lc-t"><b class="lc-w"><span>ROAR</span>ME</b><span class="lc-d" data-t="rm.one">The messenger for crews.</span></span></span><span class="lc-f"><span class="lc-p">Web · Mac · Windows · Phone</span><span class="lc-n">01</span></span></a><a class="lc reveal" href="#roardino" style="--c:#ffb224;--g:radial-gradient(120% 90% at 80% 0%, #5a3a12, #140c04)"><span class="lc-m"><img src="cards/roardino.webp" alt="" width="800" height="500" loading="lazy"><i class="lc-s" data-t="exp.live">Live · beta</i></span><span class="lc-b"><img class="lc-i" src="icons/roardino.png" alt="" width="44" height="44" loading="lazy"><span class="lc-t"><b class="lc-w long rts"><span>ROAR</span>DINO<span> APP</span></b><span class="lc-d" data-t="rd.one">The call sheet, in one link.</span></span></span><span class="lc-f"><span class="lc-p">Web · Phone</span><span class="lc-n">02</span></span></a><a class="lc reveal" href="#roarmail" style="--c:#3b82f6;--g:radial-gradient(120% 90% at 20% 0%, #1d2c52, #080b14)"><span class="lc-m"><img src="cards/roarmail.webp" alt="" width="800" height="500" loading="lazy"><i class="lc-s" data-t="exp.live">Live · beta</i></span><span class="lc-b"><img class="lc-i" src="icons/roarmail.png" alt="" width="44" height="44" loading="lazy"><span class="lc-t"><b class="lc-w"><span>ROAR</span>MAIL</b><span class="lc-d" data-t="ml.one">Every mailbox, one private inbox.</span></span></span><span class="lc-f"><span class="lc-p">Mac · Windows</span><span class="lc-n">03</span></span></a><a class="lc reveal" href="#roarlist" style="--c:#2fd36b;--g:radial-gradient(120% 90% at 80% 0%, #1d4a35, #06110c)"><span class="lc-m"><img src="cards/roarlist.webp" alt="" width="800" height="500" loading="lazy"><i class="lc-s" data-t="exp.live">Live · beta</i></span><span class="lc-b"><img class="lc-i" src="icons/roarlist.png" alt="" width="44" height="44" loading="lazy"><span class="lc-t"><b class="lc-w"><span>ROAR</span>LIST</b><span class="lc-d" data-t="rl.one">The shot list, frame by frame.</span></span></span><span class="lc-f"><span class="lc-p">Web · Mac · Windows</span><span class="lc-n">04</span></span></a><a class="lc reveal" href="#roartransfer" style="--c:#7c5cff;--g:radial-gradient(120% 90% at 20% 0%, #2c2357, #0b0916)"><span class="lc-m"><img src="cards/roartransfer.webp" alt="" width="800" height="500" loading="lazy"><i class="lc-s" data-t="exp.on">Live</i></span><span class="lc-b"><img class="lc-i" src="icons/roartransfer.png" alt="" width="44" height="44" loading="lazy"><span class="lc-t"><b class="lc-w long"><span>ROAR</span>TRANSFER</b><span class="lc-d" data-t="rt.one">Big files, one short link, free.</span></span></span><span class="lc-f"><span class="lc-p">Web</span><span class="lc-n">05</span></span></a><a class="lc reveal" href="#roarwriter" style="--c:#ff6b2c;--g:radial-gradient(120% 90% at 80% 0%, #6a2a0a, #140803)"><span class="lc-m"><img src="cards/roarwriter.webp" alt="" width="800" height="500" loading="lazy"><i class="lc-s" data-t="exp.live">Live · beta</i></span><span class="lc-b"><img class="lc-i" src="icons/roarwriter.png" alt="" width="44" height="44" loading="lazy"><span class="lc-t"><b class="lc-w long"><span>ROAR</span>WRITER</b><span class="lc-d" data-t="rw.one">Screenwriting, from page to shoot.</span></span></span><span class="lc-f"><span class="lc-p">Web · Mac · Windows · Phone</span><span class="lc-n">06</span></span></a><a class="lc reveal" href="#roartwin" style="--c:#ff453a;--g:radial-gradient(120% 90% at 20% 0%, #3a1416, #15171a)"><span class="lc-m"><img src="cards/roartwin.webp" alt="" width="800" height="500" loading="lazy"><i class="lc-s" data-t="exp.new">New · beta</i></span><span class="lc-b"><img class="lc-i" src="icons/roarkit.png" alt="" width="44" height="44" loading="lazy"><span class="lc-t"><b class="lc-w"><span>ROAR</span>KIT</b><span class="lc-d" data-t="tw.one">Eighteen tools for the computer and the shoot.</span></span></span><span class="lc-f"><span class="lc-p">Mac · Windows</span><span class="lc-n">07</span></span></a><a class="lc reveal" href="#roarverter" style="--c:#ff453a;--g:radial-gradient(120% 90% at 20% 0%, #2b1a12, #15171a)"><span class="lc-m"><img src="cards/roarverter.webp" alt="" width="800" height="500" loading="lazy"><i class="lc-s" data-t="exp.new">New · beta</i></span><span class="lc-b"><img class="lc-i" src="icons/roarmorph.png" alt="" width="44" height="44" loading="lazy"><span class="lc-t"><b class="lc-w"><span>ROAR</span>MORPH</b><span class="lc-d" data-t="rv.one">Every format, a smaller file: pictures, videos and sound.</span></span></span><span class="lc-f"><span class="lc-p">Mac · Windows</span><span class="lc-n">08</span></span></a><a class="lc reveal" href="#roarplay" style="--c:#ff3b30;--g:radial-gradient(120% 90% at 80% 0%, #3a1010, #15171a)"><span class="lc-m"><img src="cards/roarplay.webp" alt="" width="800" height="500" loading="lazy"><i class="lc-s" data-t="exp.new">New · beta</i></span><span class="lc-b"><img class="lc-i" src="icons/roarplay.png" alt="" width="44" height="44" loading="lazy"><span class="lc-t"><b class="lc-w"><span>ROAR</span>PLAY</b><span class="lc-d" data-t="rp.one">Plays every video and every sound file.</span></span></span><span class="lc-f"><span class="lc-p">Mac · Windows</span><span class="lc-n">09</span></span></a><a class="lc reveal" href="#roarref" style="--c:#d40000;--g:radial-gradient(120% 90% at 20% 0%, #3a1416, #15171a)"><span class="lc-m"><img src="cards/roarref.webp" alt="" width="800" height="500" loading="lazy"><i class="lc-s" data-t="exp.new">New · beta</i></span><span class="lc-b"><img class="lc-i" src="roarref/icon.png" alt="" width="44" height="44" loading="lazy"><span class="lc-t"><b class="lc-w"><span>ROAR</span>REF</b><span class="lc-d" data-t="rf.one">Character sheets for AI.</span></span></span><span class="lc-f"><span class="lc-p">Web</span><span class="lc-n">10</span></span></a><a class="lc reveal" href="#roarstudio" style="--c:#8b5cf6;--g:radial-gradient(120% 90% at 80% 0%, #3b1d6e, #0c0815)"><span class="lc-m"><img src="cards/roarstudio.webp" alt="" width="800" height="500" loading="lazy"><i class="lc-s" data-t="exp.new">New · beta</i></span><span class="lc-b"><img class="lc-i" src="icons/roarstudio.png" alt="" width="44" height="44" loading="lazy"><span class="lc-t"><b class="lc-w long rts"><span>ROAR</span>TRANSFER<span> STUDIO</span></b><span class="lc-d" data-t="rs.one">Review and delivery for music, video and pictures.</span></span></span><span class="lc-f"><span class="lc-p">Web</span><span class="lc-n">11</span></span></a><a class="lc reveal" href="#roarmask" style="--c:#3aa7e8;--g:radial-gradient(120% 90% at 20% 0%, #163247, #08101a)"><span class="lc-m"><img src="cards/roarmask.webp" alt="" width="800" height="500" loading="lazy"><i class="lc-s" data-t="exp.new">New · beta</i></span><span class="lc-b"><img class="lc-i" src="roarmask/icon.png" alt="" width="44" height="44" loading="lazy"><span class="lc-t"><b class="lc-w"><span>ROAR</span>MASK</b><span class="lc-d" data-t="mk.one">Pixel-exact masks for LED screens.</span></span></span><span class="lc-f"><span class="lc-p">Web · Computer</span><span class="lc-n">12</span></span></a><a class="lc reveal" href="#roar3d" style="--c:#f2a93b;--g:radial-gradient(120% 90% at 20% 0%, #3d2e14, #120d05)"><span class="lc-m"><img src="cards/roar3d.webp" alt="" width="800" height="500" loading="lazy"><i class="lc-s" data-t="exp.new">New · beta</i></span><span class="lc-b"><img class="lc-i" src="icons/roar3d.png" alt="" width="44" height="44" loading="lazy"><span class="lc-t"><b class="lc-w"><span>ROAR</span>3D</b><span class="lc-d" data-t="r3.one">Camera previz for AI video.</span></span></span><span class="lc-f"><span class="lc-p">Web · Phone</span><span class="lc-n">13</span></span></a><a class="lc reveal" href="#roarphotos" style="--c:#ff5a4f;--g:radial-gradient(120% 90% at 20% 0%, #3a1616, #120606)"><span class="lc-m"><img src="cards/roarphotos.webp" alt="" width="800" height="500" loading="lazy"><i class="lc-s" data-t="exp.new">New · beta</i></span><span class="lc-b"><img class="lc-i" src="icons/roarphotos.png" alt="" width="44" height="44" loading="lazy"><span class="lc-t"><b class="lc-w"><span>ROAR</span>PHOTOS</b><span class="lc-d" data-t="ph.one">Your photo library, offline on the Mac.</span></span></span><span class="lc-f"><span class="lc-p">Mac</span><span class="lc-n">14</span></span></a><a class="lc reveal" href="#roarloop" style="--c:#c6ff3d;--g:radial-gradient(120% 90% at 80% 0%, #2c3a10, #0b0f04)"><span class="lc-m"><img src="cards/roarloop.webp" alt="" width="800" height="500" loading="lazy"><i class="lc-s" data-t="exp.new">New · beta</i></span><span class="lc-b"><img class="lc-i" src="icons/roarloop.png" alt="" width="44" height="44" loading="lazy"><span class="lc-t"><b class="lc-w"><span>ROAR</span>LOOP</b><span class="lc-d" data-t="lp.one">A picture in, a seamless loop out.</span></span></span><span class="lc-f"><span class="lc-p">Web</span><span class="lc-n">15</span></span></a></div>
   </section>
 
-  <section>
+  <section class="exp-list">
     <p class="label reveal" data-t="exp.label">Experiments</p>
     <article id="roarme" class="exp reveal">
       <div>
@@ -574,13 +659,19 @@ footer .wordmark { width: 130px; opacity: .6; }
       </div>
       <a class="shot" href="roarloop/" aria-label="RoarLoop"><img src="roarloop.jpg" alt="RoarLoop: a sunset picture nested inside itself by the Infinite effect, with the stack of three effects, the twenty-three families and the effect's settings at the side" loading="lazy" width="1600" height="1000"></a>
     </article>
-
   </section>
+  </div>
 
   <!-- Plugins: our DaVinci Resolve tools, branded RoarFx (Alex, 12 Dec) -->
-  <section id="plugins" class="plugins-sec">
-    <p class="label reveal" data-t="pl.label">Plugins for DaVinci Resolve</p>
-    <p class="pl-intro reveal" data-t="pl.intro">Tools we wrote for our own edits, now for yours. Every one lives in the Edit page under the name RoarFx.</p>
+  <div class="lab-panel" id="plugins" data-panel="plugins">
+  <section class="apps-sec">
+    <p class="label reveal" data-t="pl.label">Plugins and scripts for DaVinci Resolve</p>
+    <p class="pl-intro reveal" data-t="pl.intro">Tools we wrote for our own edits, now for yours. They live in Resolve's Edit page under the name RoarFx.</p>
+    <div class="lcs"><a class="lc reveal" href="#roarfx-zoom" style="--c:#ff4a3a"><span class="lc-m"><img src="cards/roarfx-zoom.webp" alt="" width="800" height="500" loading="lazy"><i class="lc-s" data-t="exp.new">New · beta</i></span><span class="lc-b"><img class="lc-i" src="icons/roarfx-zoom.png" alt="" width="44" height="44" loading="lazy"><span class="lc-t"><b class="lc-w"><span>ROARFX </span>ZOOM</b><span class="lc-d" data-t="fz.one">The zoom of an old camera, on any shot.</span></span></span><span class="lc-f"><span class="lc-p">OpenFX · Mac</span><span class="lc-n">01</span></span></a><a class="lc reveal" href="#roarmask-resolve" style="--c:#3aa7e8"><span class="lc-m"><img src="cards/roarmask-resolve.webp" alt="" width="800" height="500" loading="lazy"><i class="lc-s" data-t="exp.live">Live · beta</i></span><span class="lc-b"><img class="lc-i" src="roarmask/icon.png" alt="" width="44" height="44" loading="lazy"><span class="lc-t"><b class="lc-w"><span>ROAR</span>MASK</b><span class="lc-d" data-t="mr.one">Your LED masks, filled with video in the Edit page.</span></span></span><span class="lc-f"><span class="lc-p">Script · Mac · Windows</span><span class="lc-n">02</span></span></a></div>
+  </section>
+
+  <section class="exp-list">
+    <p class="label reveal" data-t="pl.list">Plugins and scripts</p>
     <article id="roarfx-zoom" class="exp reveal">
       <div>
         <span class="exp-n">Plugin 01 <i data-t="exp.new">New · beta</i></span>
@@ -599,6 +690,28 @@ footer .wordmark { width: 130px; opacity: .6; }
       <div class="shot"><img src="roarfx-zoom.webp" alt="RoarFx Zoom on a night shot of an empty island quay: a green START frame around the whole picture and a red END frame on the ticket booth" loading="lazy" width="1280" height="800"></div>
     </article>
 
+    <article id="roarmask-resolve" class="exp flip reveal" style="margin-top:10px">
+      <div>
+        <span class="exp-n">Script 02 <i data-t="exp.live">Live · beta</i></span>
+        <h2><span class="a">ROAR</span><span class="b">MASK</span> <span class="a">FOR RESOLVE</span></h2>
+        <p class="what" data-t="mr.what">The free RoarMask script and effects for DaVinci Resolve. It reads the masks you drew in RoarMask from your Roar Account and fills every box with video, in the Edit page.</p>
+        <ul class="usp">
+          <li><span><b data-t="mr.u1">A video in every box.</b> <span data-t="mr.u1s">Your LED wall's mask, each slot filled from the timeline.</span></span></li>
+          <li><span><b data-t="mr.u2">Crop, zoom and mirror.</b> <span data-t="mr.u2s">The opposite screen mirrored with one switch.</span></span></li>
+          <li><span><b data-t="mr.u3">Flashes on the beat.</b> <span data-t="mr.u3s">Colour flashes on the beats of the song, set by Beat Sync.</span></span></li>
+        </ul>
+        <div class="acts">
+          <a class="pill main" href="roarmask/resolve/RoarMask_Resolve.zip" download><span data-t="mk.dl">DaVinci Resolve plugin</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5 12 15l5-4.5M5 19h14"/></svg></a>
+          <a class="pill" href="roarmask/resolve/Odigies.png" target="_blank" rel="noopener" data-t="mk.guide">How it works</a>
+          <a class="pill" href="roarmask/" data-t="mr.open">Open RoarMask</a>
+        </div>
+      </div>
+      <a class="shot" href="roarmask/" aria-label="RoarMask"><img src="roarmask.jpg" alt="RoarMask: a 3840 by 1080 LED wall mask over its named cabinets" loading="lazy" width="1600" height="1000"></a>
+    </article>
+  </section>
+  </div>
+
+  <section class="idea-sec">
     <div class="next one">
       <div class="card reveal">
         <span class="exp-n" data-t="idea.n">Your idea</span>
@@ -608,6 +721,17 @@ footer .wordmark { width: 130px; opacity: .6; }
       </div>
     </div>
   </section>
+
+  <dialog class="sheet" id="sheet" aria-label="The Lab">
+    <div class="sheet-in">
+      <div class="sheet-bar">
+        <button type="button" data-step="-1" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <span class="mid"><button type="button" class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sp"></span></button></span>
+        <button type="button" data-step="1" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="sheet-body"></div>
+    </div>
+  </dialog>
 </main>
 
 <footer>
@@ -622,7 +746,13 @@ footer .wordmark { width: 130px; opacity: .6; }
     'nav.work': 'Δουλειά', 'nav.services': 'Υπηρεσίες', 'nav.process': 'Διαδικασία', 'nav.clients': 'Πελάτες', 'nav.about': 'Εμείς', 'nav.contact': 'Επαφή',
     'hero.title': 'Όσα <b>φτιάχνουμε</b><br>ανάμεσα στις ταινίες.',
     'hero.sub': 'Φτιάχνουμε ταινίες, και τα εργαλεία που θα θέλαμε να έχουμε όσο τις φτιάχνουμε. Εφαρμογές για ομάδες, συνεργεία και όποιον δουλεύει γρήγορα. Κάποιες είναι έτοιμες, κάποιες παίρνουν ακόμα μορφή. Όλες είναι ανοιχτές να τις δοκιμάσεις.',
-    'pl.label': 'Plugins για DaVinci Resolve', 'pl.jump': 'Plugins για DaVinci Resolve', 'pl.intro': 'Εργαλεία που γράψαμε για τα δικά μας μοντάζ, τώρα και για τα δικά σου. Όλα ζουν στο Edit page με το όνομα RoarFx.',
+    'tab.apps': 'Εφαρμογές', 'tab.plugins': 'Plugins & scripts για Resolve', 'pg.all': 'Όλες οι εφαρμογές', 'pg.allp': 'Όλα τα plugins',
+    'pl.label': 'Plugins και scripts για DaVinci Resolve', 'pl.list': 'Plugins και scripts', 'pl.intro': 'Εργαλεία που γράψαμε για τα δικά μας μοντάζ, τώρα και για τα δικά σου. Ζουν στο Edit page του Resolve με το όνομα RoarFx.',
+    'fz.one': 'Το zoom μιας παλιάς κάμερας, σε κάθε πλάνο.', 'mr.one': 'Οι μάσκες LED σου, γεμάτες βίντεο στο Edit page.',
+    'mr.what': 'Το δωρεάν script και τα εφέ του RoarMask για το DaVinci Resolve. Διαβάζει τις μάσκες που σχεδίασες στο RoarMask από τον Roar Account σου και γεμίζει κάθε κουτί με βίντεο, στο Edit page.',
+    'mr.u1': 'Ένα βίντεο σε κάθε κουτί.', 'mr.u1s': 'Η μάσκα του τοίχου LED σου, κάθε θέση γεμάτη από το timeline.',
+    'mr.u2': 'Crop, zoom και mirror.', 'mr.u2s': 'Η απέναντι οθόνη σε καθρέφτη με έναν διακόπτη.',
+    'mr.u3': 'Flash στο beat.', 'mr.u3s': 'Χρωματιστά flash στα beats του τραγουδιού, από το Beat Sync.', 'mr.open': 'Άνοιξε το RoarMask',
     'fz.what': 'Το zoom μιας παλιάς κάμερας, σε κάθε πλάνο στο Edit page. Ζωγραφίζεις πού ξεκινά και πού τελειώνει πάνω στην εικόνα, διαλέγεις κάμερα, και κινείται σαν δαχτυλίδι φακού που το γυρνά το χέρι, σαν servo καμκόρντερ ή σαν crash zoom στις ειδήσεις.',
     'fz.u1': 'Δεκατρείς κάμερες του παρελθόντος.', 'fz.u1s': '70s Manual και Crash, 80s Camcorder Servo, 90s Handycam Digital, News ENG Slow Push, Documentary Hunt, Rocker Steps, Zoom Punch, Slow Creep Telephoto και άλλες.',
     'fz.u2': 'Πλαίσια START και END, πάνω στην εικόνα.', 'fz.u2s': 'Τα σέρνεις και τα μεγαλώνεις στον viewer όπως στο Dynamic Zoom, τα αλλάζεις μεταξύ τους με ένα κλικ· η κίνηση πιάνει όλο το clip, ή ένα Adjustment Clip πάνω από πολλά.',
@@ -708,13 +838,13 @@ footer .wordmark { width: 130px; opacity: .6; }
   function orderApps(order) {
     if (!Array.isArray(order) || !order.length) return
     var ids = order.filter(function (id) { return APPS.indexOf(id) >= 0 }).concat(APPS.filter(function (id) { return order.indexOf(id) < 0 }))
-    var grid = document.querySelector('.apps'), arts = ids.map(function (id) { return document.getElementById(id) }).filter(Boolean)
+    var grid = document.querySelector('.lcs'), arts = ids.map(function (id) { return document.getElementById(id) }).filter(Boolean)
     if (arts.length) {
       var parent = arts[0].parentNode, all = [].slice.call(parent.children).filter(function (e) { return APPS.indexOf(e.id) >= 0 })
       var anchor = all[all.length - 1].nextSibling
       arts.forEach(function (a, i) { parent.insertBefore(a, anchor); a.classList.toggle('flip', i % 2 === 1); a.style.marginTop = i ? '10px' : '' })
     }
-    ids.forEach(function (id, i) { var t = grid && grid.querySelector('.app[href="#' + id + '"]'); if (t) { grid.appendChild(t); var n = t.querySelector('.app-n'); if (n) n.textContent = (i < 9 ? '0' : '') + (i + 1) } })
+    ids.forEach(function (id, i) { var t = grid && grid.querySelector('.lc[href="#' + id + '"]'); if (t) { grid.appendChild(t); var n = t.querySelector('.lc-n'); if (n) n.textContent = (i < 9 ? '0' : '') + (i + 1) } })
     labOrder = order
   }
   try { orderApps(JSON.parse(localStorage.getItem('tml_site_lab') || 'null')) } catch (e) {}
@@ -725,6 +855,54 @@ footer .wordmark { width: 130px; opacity: .6; }
       if (!Array.isArray(o) || JSON.stringify(o) === JSON.stringify(labOrder)) return
       orderApps(o); try { localStorage.setItem('tml_site_lab', JSON.stringify(o)) } catch (e) {}
     }).catch(function () {})
+
+
+  // the Lab as a wall of cards (Alex, 12 Dec): a tab for the apps and one for the Resolve plugins and scripts; a card
+  // opens the app's whole story in a sheet, with the one before and after. The address keeps the app (#roarloop).
+  ;(function () {
+    var tabs = [].slice.call(document.querySelectorAll('.lab-tabs [data-tab]')), panels = {}, sheet = document.getElementById('sheet')
+    ;[].forEach.call(document.querySelectorAll('.lab-panel'), function (p) { panels[p.getAttribute('data-panel')] = p })
+    if (!tabs.length || !sheet || typeof sheet.showModal !== 'function') return
+    document.documentElement.classList.add('lab-js')
+    var body = sheet.querySelector('.sheet-body'), sp = sheet.querySelector('.sp'), cur = null, home = null
+    var cards = function (p) { return [].slice.call(p.querySelectorAll('.lcs .lc')) }
+    tabs.forEach(function (t) { var n = t.querySelector('i'), p = panels[t.getAttribute('data-tab')]; if (n && p) n.textContent = cards(p).length })
+    var tabOf = function (name) { tabs.forEach(function (t) { var on = t.getAttribute('data-tab') === name; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false') }); for (var k in panels) panels[k].hidden = k !== name }
+    var panelOf = function (el) { if (el && el.nodeType !== 1) el = el.parentNode; return el && (el.classList.contains('lab-panel') ? el : el.closest('.lab-panel')) }
+    function park() { if (cur && home) { home.parentNode.insertBefore(cur, home); home.parentNode.removeChild(home) } cur = home = null }
+    function open(art) {
+      if (cur === art) return
+      park()
+      home = document.createComment('lab'); art.parentNode.insertBefore(home, art)
+      body.appendChild(art); cur = art; art.classList.add('in')
+      ;[].forEach.call(art.querySelectorAll('.reveal'), function (e) { e.classList.add('in') })
+      var list = cards(panelOf(home)), i = list.map(function (c) { return c.getAttribute('href').slice(1) }).indexOf(art.id)
+      sp.textContent = (i + 1) + ' / ' + list.length
+      sheet.querySelector('.sheet-in').scrollTop = 0
+      if (!sheet.open) { sheet.showModal(); document.documentElement.classList.add('sheet-open') }
+    }
+    function close() { if (sheet.open) sheet.close(); else done() }
+    function done() { park(); document.documentElement.classList.remove('sheet-open'); var p = document.querySelector('.lab-panel:not([hidden])'); try { history.replaceState(null, '', '#' + (p ? p.id : 'apps')) } catch (e) {} }
+    sheet.addEventListener('close', done)
+    sheet.addEventListener('click', function (e) {
+      if (e.target === sheet) return close()
+      var b = e.target.closest('.sheet-bar button'); if (!b) return
+      if (b.hasAttribute('data-close')) return close()
+      var list = cards(panelOf(home)).map(function (c) { return c.getAttribute('href').slice(1) }), i = list.indexOf(cur.id)
+      go(list[(i + (+b.getAttribute('data-step')) + list.length) % list.length])
+    })
+    document.addEventListener('keydown', function (e) { if (!sheet.open || !cur) return; if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var b = sheet.querySelector('[data-step="' + (e.key === 'ArrowRight' ? 1 : -1) + '"]'); b.click() } })
+    function route(hash) {
+      var id = (hash || '').replace(/^#/, ''), el = id && document.getElementById(id)
+      if (el && el.tagName === 'ARTICLE') { var p = panelOf(home && el === cur ? home : el); if (p) tabOf(p.getAttribute('data-panel')); open(el); return }
+      var p = panelOf(el) || panels.apps; tabOf(p.getAttribute('data-panel')); if (sheet.open) close()
+    }
+    var go = function (id) { try { history.replaceState(null, '', '#' + id) } catch (e) {} route('#' + id) }
+    tabs.forEach(function (t) { t.addEventListener('click', function (e) { e.preventDefault(); var name = t.getAttribute('data-tab'), bar = document.querySelector('.lab-tabs'); go(name); if (bar.getBoundingClientRect().top < 100) panels[name].scrollIntoView({ block: 'start' }) }) })
+    ;[].forEach.call(document.querySelectorAll('.lcs .lc'), function (c) { c.addEventListener('click', function (e) { e.preventDefault(); go(c.getAttribute('href').slice(1)) }) })
+    window.addEventListener('hashchange', function () { route(location.hash) })
+    route(location.hash)
+  })()
 
   // the RoarMail demo window keeps its desktop size, scaled to the stage
   ;[].slice.call(document.querySelectorAll('.desk')).forEach(function (d) {
