@@ -1,6 +1,6 @@
 {
-  "version": "1.4",
-  "url": "https://themadlions.com/lab/plugins/roarfx-editing/RoarFxEditing-1.4.zip",
-  "sha256": "57bc1e0f93068d5f06c02fe3f41471a2b880ec0b3d356a73a9a0e1d0b47f9fb4",
-  "notes": "Clean up: only clips that really reuse the same frames count as duplicate frames."
+  "version": "1.5",
+  "url": "https://themadlions.com/lab/plugins/roarfx-editing/RoarFxEditing-1.5.zip",
+  "sha256": "e7e0cd3bcc4842e84f626c729dc593f77144aa572372d46dd1b7618a8f8c28ea",
+  "notes": "Clear undo in Settings."
 }
