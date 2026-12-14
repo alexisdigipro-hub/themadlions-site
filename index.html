@@ -839,6 +839,7 @@ body:has(.player.open) .totop, body:has(.btsall.open) .totop { opacity: 0; point
     <a href="#clients" data-t="nav.clients">Clients</a>
     <a href="#shop" data-t="nav.shop" id="navShop" hidden>Shop</a>
     <a href="lab/" data-sec="lab">Lab</a>
+    <a href="store/" data-sec="store">Store</a>
     <a href="#contact" data-t="nav.contact">Contact</a>
   </nav>
   <a class="lab-m" href="lab/">Lab</a>
@@ -955,6 +956,38 @@ body:has(.player.open) .totop, body:has(.btsall.open) .totop { opacity: 0; point
     <div class="more"><a class="pill" href="lab/" data-t="lab.go">Visit the Lab</a></div>
   </section>
 
+  <!--store:start-->
+<style>
+.stx { border-top: 1px solid var(--line); text-align: center; }
+.stx > .label, .stx > h2 { text-align: center; }
+.stx-sub { margin: 18px auto 0; max-width: 760px; font-size: clamp(17px, 1.8vw, 21px); font-weight: 300; color: color-mix(in srgb, var(--text) 72%, transparent); }
+.stx-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 1180px; margin: clamp(36px, 5vw, 56px) auto 0; text-align: center; }
+.stx-cards .pc { display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; text-decoration: none; color: inherit; border: 1px solid rgba(242,240,236,.12); background: linear-gradient(170deg, rgba(242,240,236,.07), rgba(242,240,236,.02)); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 24px 60px -30px rgba(0,0,0,.8); transition: transform .25s, border-color .25s; }
+.stx-cards .pc:hover { transform: translateY(-3px); border-color: rgba(242,240,236,.22); }
+.stx-cards .th { display: block; aspect-ratio: 16/10; background: #0d0e10; }
+.stx-cards .th img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.stx-cards .bd { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 22px 22px 24px; }
+.stx-cards .eb { font-size: 11px; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); }
+.stx-cards h3 { margin: 10px 0 8px; font-size: 24px; font-weight: 800; letter-spacing: .04em; }
+.stx-cards h3 span { font-weight: 250; }
+.stx-cards .one { flex: 1; margin: 0 0 18px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+.stx-cards .meta { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 0 0 18px; }
+.stx-cards .price { font-size: 26px; font-weight: 800; }
+.stx-cards .tag { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; border: 1px solid rgba(242,240,236,.12); color: var(--muted); }
+.stx-cards .tag.free { color: #7be39a; border-color: rgba(123,227,154,.35); }
+.stx-cards .go { display: inline-flex; align-items: center; justify-content: center; height: 42px; width: 100%; max-width: 240px; border-radius: 999px; border: 1px solid rgba(242,240,236,.12); background: rgba(255,255,255,.055); font-size: 14px; font-weight: 500; letter-spacing: .04em; }
+.stx .more { margin-top: 34px; display: flex; justify-content: center; }
+@media (max-width: 900px) { .stx-cards { grid-template-columns: 1fr; max-width: 460px; } }
+</style>
+  <section id="store" class="stx">
+    <p class="label reveal">Store</p>
+    <h2 class="reveal">Latest from <b>the Store.</b></h2>
+    <p class="stx-sub reveal">Plugins and tools we build for our own films, for DaVinci Resolve on Mac.</p>
+    <div class="stx-cards reveal"><a class="pc" href="store/roarfx-editing/"><span class="th"><img src="store/img/roarfx-editing-card.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></span><span class="bd"><span class="eb">Resolve panel · Mac</span><h3 class="wm"><span>ROARFX </span>EDITING</h3><span class="one">Sync to the master audio, multicams, B-roll selects, grade matching, clean up and exports, in one panel inside DaVinci Resolve.</span><span class="meta"><span class="price">€119</span><span class="tag">Coming soon</span></span><span class="go">View product</span></span></a><a class="pc" href="store/roarfx-zoom/"><span class="th"><img src="store/../lab/cards/roarfx-zoom.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></span><span class="bd"><span class="eb">OpenFX plugin · Mac</span><h3 class="wm"><span>ROARFX </span>ZOOM</h3><span class="one">The zoom of an old camera on any shot, drawn right on the picture in the Edit page of DaVinci Resolve.</span><span class="meta"><span class="price">Free</span><span class="tag free">Free download</span></span><span class="go">View product</span></span></a><a class="pc" href="store/roarmask/"><span class="th"><img src="store/../lab/cards/roarmask.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></span><span class="bd"><span class="eb">LED masks · web and Resolve</span><h3 class="wm"><span>ROAR</span>MASK</h3><span class="one">Masks for LED screens drawn to the pixel in your browser, then filled with video in DaVinci Resolve.</span><span class="meta"><span class="price">TBA</span><span class="tag">Coming soon</span></span><span class="go">View product</span></span></a></div>
+    <div class="more"><a class="pill" href="store/">Open the Store</a></div>
+  </section>
+<!--store:end-->
+
   <section id="shop" class="shop" hidden>
     <p class="label reveal" data-t="shop.label">Shop</p>
     <h2 class="reveal" data-t="shop.title" data-html>Mad <b>merch.</b></h2>
@@ -1000,7 +1033,7 @@ body:has(.player.open) .totop, body:has(.btsall.open) .totop { opacity: 0; point
   <img class="wordmark" src="wordmark.png" alt="The Mad Lions">
   <a href="legal/site/" data-t="ft.legal">Privacy &amp; Terms</a>
   <span data-t="footer">© 2026 The Mad Lions · Film production house</span>
-  <div class="ft-co"><nav><a href="pricing/">Pricing</a><a href="terms/">Terms</a><a href="refunds/">Refunds</a><a href="privacy/">Privacy</a></nav><span>MAD LIONS LTD · 22 Vasil Mechkuevski Street, 2700 Blagoevgrad, Bulgaria · <a href="mailto:info@themadlions.com">info@themadlions.com</a></span></div>
+  <div class="ft-co"><nav><a href="store/">Store</a><a href="pricing/">Pricing</a><a href="terms/">Terms</a><a href="refunds/">Refunds</a><a href="privacy/">Privacy</a></nav><span>MAD LIONS LTD · 22 Vasil Mechkuevski Street, 2700 Blagoevgrad, Bulgaria · <a href="mailto:info@themadlions.com">info@themadlions.com</a></span></div>
 </footer>
 
 <div class="btsall" id="btsView" role="dialog" aria-modal="true" aria-label="Behind the scenes">
@@ -1370,6 +1403,9 @@ function orderSections(order) {
   ids.forEach((id) => { const el = document.getElementById(id); if (el && el.tagName === 'SECTION' && el.parentElement === main) main.appendChild(el) })
   if (nav) ids.forEach((id) => { const a = nav.querySelector(`a[href="#${id}"], a[data-sec="${id}"]`); if (a) nav.appendChild(a) })
   sectionOrder = order
+  /* the Store stays right after the Lab, in the page and in the menu (store_build.py) */
+  const st = document.getElementById('store'), lb = document.getElementById('lab'); if (st && lb && st.parentElement === lb.parentElement) lb.after(st)
+  const sa = nav && nav.querySelector('a[data-sec="store"]'), la = nav && nav.querySelector('a[data-sec="lab"]'); if (sa && la) la.after(sa)
 }
 try { orderSections(JSON.parse(localStorage.getItem('tml_site_order') || 'null')) } catch (e) {}
 let svcMedia = {}
