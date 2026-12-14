@@ -1575,7 +1575,7 @@ function showResolve() {
       <li>In Resolve: <b>Workspace › Scripts › RoarMask</b>, sign in with this same Roar Account. Your masks are all there.</li>
       <li>Pick <b>${esc(d.name)}</b> (${d.w} × ${d.h}, ${n} screen${n === 1 ? '' : 's'}) and press <b>«Φτιάξε τα effects»</b>. Set the timeline to ${d.w} × ${d.h}.</li></ol>
     <p class="hint">Screen names, <b>Mirror of</b> and folders (flash groups) are read from here, so name your screens first.</p>
-    <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px"><a class="pill main" href="resolve/RoarMask_Resolve.zip" download>Get the plugin (.zip)</a>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px"><span class="pill main" style="cursor:default">Plugin coming soon</span>
       <a class="pill" href="resolve/Egkatastasi.png" target="_blank" rel="noopener">How to install</a><a class="pill" href="resolve/Odigies.png" target="_blank" rel="noopener">How to use</a></div>
     <p class="hint" style="margin-top:10px">DaVinci Resolve 18 or newer, Mac or Windows. Not signed in? Save the Project file (.json) and use «Από αρχείο» in the plugin.</p>`);
 }

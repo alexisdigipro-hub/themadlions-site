@@ -299,6 +299,9 @@ form.chatform .form-msg:empty { display: none; }
 @media (max-width: 640px) { .cf-who { grid-template-columns: 1fr; } .cf-bub { max-width: 92%; } }
 
 footer { padding: 28px var(--pad) calc(28px + env(safe-area-inset-bottom)); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+footer .ft-co { flex-basis:100%; display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; font-size:12.5px; opacity:.8; padding-top:14px; border-top:1px solid var(--line); }
+footer .ft-co nav { display:flex; justify-content:center; flex-wrap:wrap; gap:4px 20px; }
+footer .ft-co a { color:inherit; text-decoration:none; }
 footer .wordmark { width: 130px; opacity: .6; }
 
 /* the film, full screen */
@@ -997,6 +1000,7 @@ body:has(.player.open) .totop, body:has(.btsall.open) .totop { opacity: 0; point
   <img class="wordmark" src="../wordmark.png" alt="The Mad Lions">
   <a href="../legal/site/" data-t="ft.legal">Απόρρητο &amp; Όροι</a>
   <span data-t="footer">© 2026 The Mad Lions · Εταιρεία κινηματογραφικής παραγωγής</span>
+  <div class="ft-co"><nav><a href="../pricing/">Pricing</a><a href="../terms/">Terms</a><a href="../refunds/">Refunds</a><a href="../privacy/">Privacy</a></nav><span>MAD LIONS LTD · 22 Vasil Mechkuevski Street, 2700 Blagoevgrad, Bulgaria · <a href="mailto:info@themadlions.com">info@themadlions.com</a></span></div>
 </footer>
 
 <div class="btsall" id="btsView" role="dialog" aria-modal="true" aria-label="Behind the scenes">

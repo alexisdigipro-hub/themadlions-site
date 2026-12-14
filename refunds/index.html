@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Store pages for Paddle (14 Dec 2026). Built by store_pages.py; English is the binding text. -->
+<title>Refund Policy · The Mad Lions</title>
+<link rel="canonical" href="https://themadlions.com/refunds/">
+<meta name="description" content="Refund policy of MAD LIONS LTD: 14 days, no questions asked.">
+<meta name="theme-color" content="#16181c">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@250;300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#16181c; --line:rgba(255,255,255,.09); --text:#eef0f3; --muted:rgba(214,220,228,.66); --dim:rgba(214,220,228,.4);
+  --red:#d40000; --red-hi:#ff3b2f; --glass:rgba(255,255,255,.055); --edge:rgba(255,255,255,.12); --pad:clamp(16px,4.5vw,72px);
+  --sans:Jost,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',sans-serif; --mono:ui-monospace,'SF Mono',Menlo,monospace; color-scheme:dark; }
+* { box-sizing:border-box; }
+html { background:var(--bg); scroll-behavior:smooth; }
+body { margin:0; color:var(--text); font-family:var(--sans); -webkit-font-smoothing:antialiased; background:var(--bg); }
+body::before { content:''; position:fixed; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(1100px 620px at 50% -10%,#3c424c 0%,transparent 62%),radial-gradient(800px 600px at 100% 100%,rgba(212,0,0,.10),transparent 70%),linear-gradient(180deg,#23272e 0%,#17191d 50%,#121417 100%); }
+a { color:inherit; }
+:focus-visible { outline:2px solid var(--red-hi); outline-offset:3px; border-radius:8px; }
+.bar { position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:center; gap:14px; padding:calc(12px + env(safe-area-inset-top)) var(--pad) 12px; background:rgba(22,24,28,.72); -webkit-backdrop-filter:blur(18px) saturate(140%); backdrop-filter:blur(18px) saturate(140%); border-bottom:1px solid var(--line); }
+.bar .home img { width:118px; height:auto; filter:invert(1); display:block; }
+main { max-width:1120px; margin:0 auto; padding:clamp(40px,7vw,90px) var(--pad) 40px; }
+.head { text-align:center; }
+.kicker { margin:0; font-family:var(--mono); font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+h1 { margin:14px 0 10px; font-size:clamp(38px,7vw,72px); line-height:1; font-weight:800; letter-spacing:-.01em; }
+.date { color:var(--dim); font-size:14px; margin:0 0 26px; }
+.seg { display:inline-flex; flex-wrap:wrap; justify-content:center; padding:3px; border-radius:999px; background:var(--glass); border:1px solid var(--edge); margin:0 0 40px; }
+.seg a { padding:8px 16px; border-radius:999px; font-family:var(--mono); font-size:12px; letter-spacing:.08em; color:var(--muted); text-decoration:none; text-transform:uppercase; min-width:96px; text-align:center; }
+.seg a.on { background:rgba(255,255,255,.14); color:var(--text); }
+.grid { display:grid; gap:12px; max-width:920px; margin:0 auto; }
+.tile { padding:20px 22px; border-radius:22px; background:var(--glass); border:1px solid var(--edge); }
+.tile h3 { margin:0 0 8px; font-size:17px; }
+.tile p, .tile li { margin:0 0 9px; color:var(--muted); font-size:15.5px; line-height:1.6; }
+.tile ul { margin:0 0 9px; padding-left:20px; }
+.tile p:last-child, .tile ul:last-child { margin-bottom:0; }
+.tile a { color:var(--text); }
+.tile b { color:var(--text); font-weight:600; }
+/* pricing */
+.plans { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; align-items:stretch; }
+.plan { display:flex; flex-direction:column; align-items:center; text-align:center; padding:28px 24px 24px; border-radius:24px; border:1px solid rgba(242,240,236,.12); background:linear-gradient(170deg,rgba(242,240,236,.07),rgba(242,240,236,.02)); box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 60px -30px rgba(0,0,0,.8); }
+.plan .eb { font-family:var(--mono); font-size:11.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin:0 0 10px; }
+.plan h2 { margin:0 0 6px; font-size:24px; font-weight:800; letter-spacing:.04em; }
+.plan h2 span { font-weight:250; }
+.plan .one { color:var(--muted); font-size:15px; line-height:1.5; margin:0 0 18px; min-height:3em; }
+.plan .price { font-size:44px; font-weight:800; line-height:1; margin:0 0 4px; }
+.plan .per { color:var(--dim); font-size:13.5px; margin:0 0 18px; min-height:1.4em; }
+.plan ul { list-style:none; padding:0; margin:0 0 22px; color:var(--muted); font-size:14.5px; line-height:1.9; flex:1; }
+.pill { display:inline-flex; align-items:center; justify-content:center; height:42px; min-width:190px; padding:0 20px; border-radius:999px; font-size:14px; font-weight:600; text-decoration:none; border:1px solid var(--edge); background:var(--glass); color:var(--muted); }
+.note { text-align:center; color:var(--dim); font-size:13.5px; line-height:1.6; margin:26px auto 0; max-width:640px; }
+.note a { color:var(--muted); }
+footer { max-width:920px; margin:0 auto; padding:30px var(--pad) calc(40px + env(safe-area-inset-bottom)); color:var(--dim); font-size:13px; text-align:center; line-height:1.9; border-top:1px solid var(--line); }
+footer nav { display:flex; justify-content:center; flex-wrap:wrap; gap:6px 22px; margin-bottom:6px; }
+footer a { color:var(--muted); text-decoration:none; }
+@media (max-width:900px) { .plans { grid-template-columns:1fr; max-width:460px; margin:0 auto; } }
+@media (max-width:640px) { .seg a { min-width:0; padding:8px 12px; } }
+</style>
+</head>
+<body>
+<header class="bar"><a class="home" href="../"><img src="../wordmark.png" alt="The Mad Lions"></a></header>
+<main>
+  <div class="head">
+    <p class="kicker">The Mad Lions · Store</p>
+    <h1>Refund Policy</h1>
+    <p class="date">Updated 14 December 2026</p>
+    <nav class="seg"><a href="../pricing/">Pricing</a><a href="../terms/">Terms</a><a href="../refunds/" class=on>Refunds</a><a href="../privacy/">Privacy</a></nav>
+  </div>
+  <div class="grid">
+    <div class="tile"><h3>14 days, no questions asked</h3><p>If you are not happy with a purchase, ask for a full refund within <b>14 days</b> of the order. This applies to plugins, panels, apps and the first payment of a subscription. You do not need to give a reason.</p></div>
+    <div class="tile"><h3>How to ask</h3><p>Our orders are processed by Paddle.com, our reseller and Merchant of Record, so refunds are paid by Paddle. Find your order at <a href="https://paddle.net">paddle.net</a> or use the link in your receipt email, or write to us at <a href="mailto:info@themadlions.com">info@themadlions.com</a> with your order number and we arrange it with Paddle.</p></div>
+    <div class="tile"><h3>When the money arrives</h3><p>Paddle returns the money to the card or account you paid with. It usually appears within 5 to 10 working days, depending on your bank.</p></div>
+    <div class="tile"><h3>Subscriptions</h3><p>You can cancel a subscription any time; it stays active until the end of the period you paid and is not renewed. Renewal payments can be refunded within 14 days of the renewal if you have not used the service since it renewed.</p></div>
+    <div class="tile"><h3>After a refund</h3><p>The licence key of a refunded product stops working, and you should uninstall the software. For a refunded subscription, the files in your storage are deleted after the plan ends.</p></div>
+    <div class="tile"><h3>Problems with a product</h3><p>If something does not work, write to us first; we usually fix it fast. A refund after 14 days is still possible when a product does not work as described and we cannot fix it. This policy does not limit your rights as a consumer under the law.</p></div>
+    <div class="tile"><h3>Contact</h3><p>MAD LIONS LTD · 22 Vasil Mechkuevski Street, 2700 Blagoevgrad, Bulgaria · <a href="mailto:info@themadlions.com">info@themadlions.com</a></p></div>
+  </div>
+</main>
+<footer><nav><a href="../pricing/">Pricing</a><a href="../terms/">Terms</a><a href="../refunds/">Refunds</a><a href="../privacy/">Privacy</a><a href="../legal/">All apps</a></nav><div>© 2026 MAD LIONS LTD (МАД ЛАЙЪНС ЕООД) · 22 Vasil Mechkuevski Street, 2700 Blagoevgrad, Bulgaria</div><div>EIK 203955731 · <a href="mailto:info@themadlions.com">info@themadlions.com</a></div><div>Orders are processed by Paddle.com, our reseller and Merchant of Record.</div></footer>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Store pages for Paddle (14 Dec 2026). Built by store_pages.py; English is the binding text. -->
+<title>Terms of Service · The Mad Lions</title>
+<link rel="canonical" href="https://themadlions.com/terms/">
+<meta name="description" content="Terms of Service for software and services sold by MAD LIONS LTD.">
+<meta name="theme-color" content="#16181c">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@250;300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#16181c; --line:rgba(255,255,255,.09); --text:#eef0f3; --muted:rgba(214,220,228,.66); --dim:rgba(214,220,228,.4);
+  --red:#d40000; --red-hi:#ff3b2f; --glass:rgba(255,255,255,.055); --edge:rgba(255,255,255,.12); --pad:clamp(16px,4.5vw,72px);
+  --sans:Jost,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',sans-serif; --mono:ui-monospace,'SF Mono',Menlo,monospace; color-scheme:dark; }
+* { box-sizing:border-box; }
+html { background:var(--bg); scroll-behavior:smooth; }
+body { margin:0; color:var(--text); font-family:var(--sans); -webkit-font-smoothing:antialiased; background:var(--bg); }
+body::before { content:''; position:fixed; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(1100px 620px at 50% -10%,#3c424c 0%,transparent 62%),radial-gradient(800px 600px at 100% 100%,rgba(212,0,0,.10),transparent 70%),linear-gradient(180deg,#23272e 0%,#17191d 50%,#121417 100%); }
+a { color:inherit; }
+:focus-visible { outline:2px solid var(--red-hi); outline-offset:3px; border-radius:8px; }
+.bar { position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:center; gap:14px; padding:calc(12px + env(safe-area-inset-top)) var(--pad) 12px; background:rgba(22,24,28,.72); -webkit-backdrop-filter:blur(18px) saturate(140%); backdrop-filter:blur(18px) saturate(140%); border-bottom:1px solid var(--line); }
+.bar .home img { width:118px; height:auto; filter:invert(1); display:block; }
+main { max-width:1120px; margin:0 auto; padding:clamp(40px,7vw,90px) var(--pad) 40px; }
+.head { text-align:center; }
+.kicker { margin:0; font-family:var(--mono); font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+h1 { margin:14px 0 10px; font-size:clamp(38px,7vw,72px); line-height:1; font-weight:800; letter-spacing:-.01em; }
+.date { color:var(--dim); font-size:14px; margin:0 0 26px; }
+.seg { display:inline-flex; flex-wrap:wrap; justify-content:center; padding:3px; border-radius:999px; background:var(--glass); border:1px solid var(--edge); margin:0 0 40px; }
+.seg a { padding:8px 16px; border-radius:999px; font-family:var(--mono); font-size:12px; letter-spacing:.08em; color:var(--muted); text-decoration:none; text-transform:uppercase; min-width:96px; text-align:center; }
+.seg a.on { background:rgba(255,255,255,.14); color:var(--text); }
+.grid { display:grid; gap:12px; max-width:920px; margin:0 auto; }
+.tile { padding:20px 22px; border-radius:22px; background:var(--glass); border:1px solid var(--edge); }
+.tile h3 { margin:0 0 8px; font-size:17px; }
+.tile p, .tile li { margin:0 0 9px; color:var(--muted); font-size:15.5px; line-height:1.6; }
+.tile ul { margin:0 0 9px; padding-left:20px; }
+.tile p:last-child, .tile ul:last-child { margin-bottom:0; }
+.tile a { color:var(--text); }
+.tile b { color:var(--text); font-weight:600; }
+/* pricing */
+.plans { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; align-items:stretch; }
+.plan { display:flex; flex-direction:column; align-items:center; text-align:center; padding:28px 24px 24px; border-radius:24px; border:1px solid rgba(242,240,236,.12); background:linear-gradient(170deg,rgba(242,240,236,.07),rgba(242,240,236,.02)); box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 60px -30px rgba(0,0,0,.8); }
+.plan .eb { font-family:var(--mono); font-size:11.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin:0 0 10px; }
+.plan h2 { margin:0 0 6px; font-size:24px; font-weight:800; letter-spacing:.04em; }
+.plan h2 span { font-weight:250; }
+.plan .one { color:var(--muted); font-size:15px; line-height:1.5; margin:0 0 18px; min-height:3em; }
+.plan .price { font-size:44px; font-weight:800; line-height:1; margin:0 0 4px; }
+.plan .per { color:var(--dim); font-size:13.5px; margin:0 0 18px; min-height:1.4em; }
+.plan ul { list-style:none; padding:0; margin:0 0 22px; color:var(--muted); font-size:14.5px; line-height:1.9; flex:1; }
+.pill { display:inline-flex; align-items:center; justify-content:center; height:42px; min-width:190px; padding:0 20px; border-radius:999px; font-size:14px; font-weight:600; text-decoration:none; border:1px solid var(--edge); background:var(--glass); color:var(--muted); }
+.note { text-align:center; color:var(--dim); font-size:13.5px; line-height:1.6; margin:26px auto 0; max-width:640px; }
+.note a { color:var(--muted); }
+footer { max-width:920px; margin:0 auto; padding:30px var(--pad) calc(40px + env(safe-area-inset-bottom)); color:var(--dim); font-size:13px; text-align:center; line-height:1.9; border-top:1px solid var(--line); }
+footer nav { display:flex; justify-content:center; flex-wrap:wrap; gap:6px 22px; margin-bottom:6px; }
+footer a { color:var(--muted); text-decoration:none; }
+@media (max-width:900px) { .plans { grid-template-columns:1fr; max-width:460px; margin:0 auto; } }
+@media (max-width:640px) { .seg a { min-width:0; padding:8px 12px; } }
+</style>
+</head>
+<body>
+<header class="bar"><a class="home" href="../"><img src="../wordmark.png" alt="The Mad Lions"></a></header>
+<main>
+  <div class="head">
+    <p class="kicker">The Mad Lions · Store</p>
+    <h1>Terms of Service</h1>
+    <p class="date">Updated 14 December 2026</p>
+    <nav class="seg"><a href="../pricing/">Pricing</a><a href="../terms/" class=on>Terms</a><a href="../refunds/">Refunds</a><a href="../privacy/">Privacy</a></nav>
+  </div>
+  <div class="grid">
+    <div class="tile"><h3>Who we are</h3><p>These terms are a contract between you and <b>MAD LIONS LTD</b> (МАД ЛАЙЪНС ЕООД), a company registered in Bulgaria under EIK 203955731, with its registered office at 22 Vasil Mechkuevski Street, 2700 Blagoevgrad, Bulgaria (“The Mad Lions”, “we”, “us”). The Mad Lions, RoarFx and ROAR are our brands.</p><p>Contact: <a href="mailto:info@themadlions.com">info@themadlions.com</a>.</p></div>
+    <div class="tile"><h3>Accepting these terms</h3><p>By buying, downloading, installing or using our software or services you agree to these terms. If you do not agree, do not use them.</p></div>
+    <div class="tile"><h3>Orders and Paddle</h3><p>Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.</p><p>When you buy from us, Paddle sells the product to you on our behalf, takes the payment, charges any VAT or sales tax and sends you the receipt. Paddle's own <a href="https://www.paddle.com/legal/buyer-terms">buyer terms</a> apply to the payment itself.</p></div>
+    <div class="tile"><h3>Prices and payment</h3><p>Prices are shown on our <a href="../pricing/">Pricing</a> page and at checkout, in euro unless stated otherwise. Taxes are added at checkout where they apply. A one-time purchase is paid once. A subscription is paid in advance, every month or every year, until you cancel it.</p></div>
+    <div class="tile"><h3>Subscriptions</h3><p>A subscription renews automatically at the end of each period at the price shown at the time, unless you cancel before the renewal date. You can cancel any time from the link in your Paddle receipt or by writing to us; the plan stays active until the end of the period you already paid. If we change a subscription price, we tell you by email at least 30 days before it applies, and you can cancel before then.</p></div>
+    <div class="tile"><h3>Software licence</h3><p>When you buy a plugin, panel or app we give you a personal, non-exclusive, non-transferable licence to install and use it on up to <b>two computers</b> that you use yourself, for your own and your clients' work, including commercial work. The licence covers the version you bought and its free updates. You may not resell, rent, share, sublicense or redistribute the software or your licence key, remove its licence checks, or decompile it except where the law allows.</p></div>
+    <div class="tile"><h3>Cloud services</h3><p>For ROAR Transfer you are responsible for the files you upload and send and for having the right to share them. Files are kept for the time shown in the service and are deleted after it. Keep your own copy of anything you upload; the service is a way to send files, not a backup.</p></div>
+    <div class="tile"><h3>Acceptable use</h3><p>You may not use our software or services:</p><ul><li>for anything unlawful, or to help others break the law</li><li>for fraud, spam or phishing</li><li>to upload or share content that infringes anyone's copyright, trademark or privacy</li><li>to spread malware, probe, scan or test the security of our systems, or scrape or overload them</li><li>to get around limits, licence checks or payment</li></ul></div>
+    <div class="tile"><h3>Your content</h3><p>What you edit or send with our tools stays yours. We claim no rights in it. If someone tells us that content shared through our services infringes their rights, write to <a href="mailto:info@themadlions.com">info@themadlions.com</a>; we may remove it, and we close the accounts of repeat infringers.</p></div>
+    <div class="tile"><h3>Our rights</h3><p>The software, its code, design, names and logos belong to The Mad Lions. Buying a licence gives you the right to use the software, not ownership of it.</p></div>
+    <div class="tile"><h3>No guarantee</h3><p>We build our tools carefully and use them on our own work, but we provide them “as is”. We do not promise they will run without interruption or errors, or that they fit every version of third-party software such as DaVinci Resolve. Keep backups of your projects. This does not limit any right you have as a consumer under the law.</p></div>
+    <div class="tile"><h3>Liability</h3><p>To the extent the law allows, we are not liable for indirect or consequential loss, such as lost profit, lost data or lost projects, and our total liability is limited to the amount you paid us in the 12 months before the claim. Nothing here limits liability for death or injury caused by negligence, for fraud, or anything else the law does not let us limit.</p></div>
+    <div class="tile"><h3>Suspension and termination</h3><p>We may suspend or end your licence or account if you seriously or repeatedly break these terms, do not pay, or put the security of our systems or other users at risk, or if we suspect fraud. You can stop using our products at any time.</p></div>
+    <div class="tile"><h3>Refunds</h3><p>See our <a href="../refunds/">Refund Policy</a>: 14 days, no questions asked.</p></div>
+    <div class="tile"><h3>Changes</h3><p>We may update these terms. The date at the top shows the latest version. Important changes are announced by email or in the product before they apply. The terms in force when you bought apply to that purchase.</p></div>
+    <div class="tile"><h3>Law</h3><p>These terms follow the law of Bulgaria, and the courts of Blagoevgrad decide any dispute, unless the law where you live as a consumer gives you the right to go to your own courts or to rely on its rules. EU consumers can also use the EU's online dispute resolution platform.</p></div>
+    <div class="tile"><h3>Contact</h3><p>MAD LIONS LTD · 22 Vasil Mechkuevski Street, 2700 Blagoevgrad, Bulgaria · <a href="mailto:info@themadlions.com">info@themadlions.com</a></p></div>
+  </div>
+</main>
+<footer><nav><a href="../pricing/">Pricing</a><a href="../terms/">Terms</a><a href="../refunds/">Refunds</a><a href="../privacy/">Privacy</a><a href="../legal/">All apps</a></nav><div>© 2026 MAD LIONS LTD (МАД ЛАЙЪНС ЕООД) · 22 Vasil Mechkuevski Street, 2700 Blagoevgrad, Bulgaria</div><div>EIK 203955731 · <a href="mailto:info@themadlions.com">info@themadlions.com</a></div><div>Orders are processed by Paddle.com, our reseller and Merchant of Record.</div></footer>
+</body>
+</html>
