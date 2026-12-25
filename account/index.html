@@ -827,13 +827,13 @@ footer a { color:var(--dim); }
   }
   document.querySelectorAll('#setNav button').forEach((b) => b.onclick = () => showGroup(b.dataset.g))
   showGroup('profile')
-  $('signout').onclick = async () => { await sb.auth.signOut(); enter() }
+  $('signout').onclick = async () => { await sb.auth.signOut({ scope: 'local' }); enter() }
   $('del').onclick = async () => {
     const t = T()
     if (prompt(t.delAsk) !== 'DELETE') return
     const { error } = await sb.rpc('roar_delete_me')
     if (error) return alert(error.message)
-    await sb.auth.signOut(); enter()
+    await sb.auth.signOut({ scope: 'local' }); enter()
   }
 
 

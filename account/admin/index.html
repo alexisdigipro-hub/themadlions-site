@@ -214,7 +214,7 @@ html.embed main { max-width:none; padding:4px 4px 30px; }
     if (error) { $('hErr').textContent = error.message; show($('hErr'), true); return }
     hubLoad()
   }
-  $('hubOut').onclick = async () => { await hub.auth.signOut(); hubLoad() }
+  $('hubOut').onclick = async () => { await hub.auth.signOut({ scope: 'local' }); hubLoad() }
   start()
 })()
 </script>

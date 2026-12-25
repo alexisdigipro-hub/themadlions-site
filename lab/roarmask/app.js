@@ -1700,7 +1700,7 @@ function openHome() {
       if (Object.keys(dirtyRead()).length) { toast('Some changes are not in your account yet. Check the connection, then sign out.'); return; }
       const id = me.id, lib = libRead(); Object.keys(lib).forEach(k => lsDel(refKey(k)));
       libClear('roarmask-lib-' + id); lsDel('roarmask-cur-' + id); lsDel('roarmask-dirty-' + id);
-      closeModal(); await sb.auth.signOut();
+      closeModal(); await sb.auth.signOut({ scope: 'local' });
     });
   });
   if (me) cloudSync().then(() => { if (m.isConnected) paint(); });
