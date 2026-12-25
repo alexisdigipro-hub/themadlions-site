@@ -4233,7 +4233,7 @@ async function openSheets(first){
     if(t.id === 'shView') return openView(t);
     if(t.id === 'shTrash') return openTrash();
     if(t.dataset.ac){ const k = t.dataset.ac; shutMenu();
-      if(k === 'out'){ close(); await save(); await sb.auth.signOut(); return; }
+      if(k === 'out'){ close(); await save(); await sb.auth.signOut({ scope: 'local' }); return; }
       if(k === 'admin') return openAdmin(() => paint());
       if(k === 'trash') return openTrash(); return; }
     if(t.dataset.vw){ const [k, v] = t.dataset.vw.split(':'); shutMenu(); pv[k] = v; keep(); m.querySelectorAll(`[data-pv^="${k}:"]`).forEach(x => x.setAttribute('aria-pressed', x.dataset.pv === k + ':' + v)); paintList(); return; }

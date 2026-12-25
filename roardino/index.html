@@ -1197,7 +1197,7 @@ function openAccount(){
       } }, 'Αποθήκευση'),
       h('div', { class: 'linkbox' },
         h('button', { class: 'btn', style: 'flex:1', onclick: () => { close(); openPassword(false); } }, 'Αλλαγή κωδικού'),
-        h('button', { class: 'btn danger', style: 'flex:1', onclick: async () => { close(); await sb.auth.signOut(); } }, 'Αποσύνδεση')),
+        h('button', { class: 'btn danger', style: 'flex:1', onclick: async () => { close(); await sb.auth.signOut({ scope: 'local' }); } }, 'Αποσύνδεση')),
       h('p', { class: 'hint' }, h('a', { href: '../legal/roardino/?lang=el#privacy', target: '_blank', rel: 'noopener' }, 'Πολιτική απορρήτου'), ' · ', h('a', { href: '../legal/roardino/?lang=el#terms', target: '_blank', rel: 'noopener' }, 'Όροι χρήσης'),
         ' · Για διαγραφή λογαριασμού: RoarMe > Settings > Privacy and Security > Delete My Account, ή γράψε στο lab@themadlions.com.'),
       h('button', { class: 'btn ghost', onclick: close }, 'Κλείσιμο')));

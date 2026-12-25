@@ -1140,7 +1140,7 @@ function topBar(on) {
     ...mine.filter((x) => x !== m).map((x) => h('a', { href: `#/p/${x.id}` }, avatar(x, 'sm'), x.name)),
     h('hr'),
     h('small', {}, session.user.email),
-    h('button', { type: 'button', onclick: async () => { if (await ask(t('Sign out of Roardino?'), t('Sign out'), false)) sb.auth.signOut(); } }, icon('out'), t('Log out')));
+    h('button', { type: 'button', onclick: async () => { if (await ask(t('Sign out of Roardino?'), t('Sign out'), false)) sb.auth.signOut({ scope: 'local' }); } }, icon('out'), t('Log out')));
   const toggle = (e) => { e.stopPropagation(); closeBarPops(menu); fill(); menu.classList.toggle('hidden'); if (!menu.classList.contains('hidden')) setTimeout(() => document.addEventListener('click', () => menu.classList.add('hidden'), { once: true })); };
   const find = h('input', { type: 'search', placeholder: t('Search cast, crew & creatives'), 'aria-label': t('Search cast, crew & creatives'), value: on === 'people' ? peopleQ : '', oninput: (e) => { if (location.hash === '#/people') { peopleQ = e.target.value; peopleRedraw?.(); } }, onkeydown: (e) => { if (e.key === 'Enter') { peopleQ = e.target.value; if (location.hash === '#/people') peopleRedraw?.(); else location.hash = '#/people'; } } });
   return h('header', { class: 'bar' + (on === 'feed' ? ' bar-feed' : '') }, h('div', { class: 'bar-in' },
@@ -1755,7 +1755,7 @@ function meTiles() {
     tile('#/settings', 'gear', t('Settings')),
     ...(JOBS ? [phoneTile('#/calls', 'calls', t('Calls')), phoneTile('#/seminars', 'cal', t('Seminars'))] : []),
     tile('#/me', JOBS ? 'star' : 'people', JOBS ? t('Applied') : t('Profiles')),
-    h('button', { type: 'button', class: 'btn main mt out', 'aria-label': t('Sign out'), onclick: () => sb.auth.signOut() }, ...inner('out', t('Sign out'))));
+    h('button', { type: 'button', class: 'btn main mt out', 'aria-label': t('Sign out'), onclick: () => sb.auth.signOut({ scope: 'local' }) }, ...inner('out', t('Sign out'))));
 }
 
 // the week, with dots for seminars and calls that close, and what comes next
@@ -3982,7 +3982,7 @@ async function viewMe() {
     sb.from('roardino_seats').select('*, sem:roardino_seminars(id,title,starts_at)').eq('user_id', session.user.id)]);
   const state = { new: 'Sent', shortlist: 'On the shortlist', no: 'Not this time' };
   frame('me', h('div', { class: 'head' }, h('h1', {}, t('Me')), h('span', { class: 'hint' }, session.user.email), h('span', { class: 'grow' }),
-    h('button', { type: 'button', class: 'btn', onclick: () => sb.auth.signOut() }, icon('out'), t('Sign out'))),
+    h('button', { type: 'button', class: 'btn', onclick: () => sb.auth.signOut({ scope: 'local' }) }, icon('out'), t('Sign out'))),
   h('div', { class: 'block' }, h('h2', {}, t('My profiles'))),
   h('div', { class: 'faces' }, mine.map(faceTile),
     h('a', { class: 'add-pic', href: '#/edit/new' }, h('span', { class: 'add-ic', html: ICON.plus }), t('New profile'))),
@@ -4739,7 +4739,7 @@ function viewSettings() {
       row(t('Signed in as'), session.user.email, null),
       row(t('Password'), t('We email you a link to set a new one.'), h('button', { type: 'button', class: 'btn sm', onclick: async () => { const { error } = await sb.auth.resetPasswordForEmail(session.user.email, { redirectTo: location.origin + location.pathname }); msg.textContent = error ? errText(error) : t('Check your email for the link.'); msg.className = 'msg ' + (error ? 'err' : 'ok'); } }, t('Change password'))),
       row(t('Other devices'), t('Sign out everywhere else; this device stays signed in.'), h('button', { type: 'button', class: 'btn sm', onclick: async () => { const { error } = await sb.auth.signOut({ scope: 'others' }); toast(error ? errText(error) : t('Signed out on other devices')); } }, t('Sign out others'))),
-      row(t('This device'), null, h('button', { type: 'button', class: 'btn sm red', onclick: () => sb.auth.signOut() }, icon('out'), t('Sign out'))),
+      row(t('This device'), null, h('button', { type: 'button', class: 'btn sm red', onclick: () => sb.auth.signOut({ scope: 'local' }) }, icon('out'), t('Sign out'))),
       msg)));
 }
 
