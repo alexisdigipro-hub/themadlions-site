@@ -17,7 +17,7 @@
     s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
   document.querySelectorAll('[data-buy]').forEach((b) => b.addEventListener('click', async () => {
     const msg = b.closest('.head, .end, main').querySelector('.msg');
-    if (!PADDLE || !PADDLE.prices[b.dataset.buy]) { if (msg) msg.textContent = 'Checkout opens in a few days. To order now, write to support@roarstars.com.'; return; }
+    if (!PADDLE || !PADDLE.prices[b.dataset.buy]) { if (msg) msg.textContent = 'Checkout is not open yet. Online orders through Paddle are coming soon.'; return; }
     try { await load(); if (!ready) { Paddle.Initialize({ token: PADDLE.token }); ready = true; }
       Paddle.Checkout.open({ items: [{ priceId: PADDLE.prices[b.dataset.buy], quantity: 1 }], customData: { app: b.dataset.buy },
         settings: { successUrl: location.origin + '/thanks/' } });
