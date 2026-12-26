@@ -529,11 +529,16 @@ function blankOrdino(){
     notes: '', tagline: '',
   };
 }
+const PICTURE = /^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/;
 function normalize(o){
   const b = blankOrdino();
   const out = Object.assign(b, o || {});
   for (const k of ['look','project','day','details','loc']) out[k] = Object.assign(clone(blankOrdino()[k]), (o || {})[k] || {});
   out.project.coverPos = Object.assign({ x: 50, y: 40, z: 1, o: 0.25 }, out.project.coverPos || {});
+  // an ordino comes from a link anyone can make: its pictures may only be pictures and its numbers only numbers, so nothing
+  // in them can run on this page (security check, 26 Dec 2026)
+  for (const k of ['logo', 'cover']) out.project[k] = PICTURE.test(out.project[k]) ? out.project[k] : '';
+  for (const [k, d] of Object.entries({ x: 50, y: 40, z: 1, o: 0.25 })){ const v = Number(out.project.coverPos[k]); out.project.coverPos[k] = Number.isFinite(v) ? v : d; }
   const known = new Set((out.blocks || []).map(x => x.key));
   out.blocks = (out.blocks || []).filter(x => BLOCK_DEFS[x.key]);
   for (const key of Object.keys(BLOCK_DEFS)) if (!known.has(key)) out.blocks.push({ key, on: false, title: '' });
