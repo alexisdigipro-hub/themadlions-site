@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 28 // raise it when site.css or site.js changes
+const V = 29 // raise it when site.css or site.js changes
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
 
@@ -46,6 +46,7 @@ const LAB = 'https://themadlions.com/lab/'
 const BETA = [
   ['Write and plan', [['writer', 'WRITER', 'Screenwriting, from page to shoot.', LAB + 'roarwriter/'], ['list', 'LIST', 'The shot list, frame by frame.', LAB + 'roarlist/'], ['ordino', 'DINO APP', 'The call sheet, in one link.', LAB + 'roardino/'], ['3d', '3D', 'Camera previz for AI video.', LAB + '#roar3d']]],
   ['Make and organise', [['loop', 'LOOP', 'A picture in, a seamless loop out.', LAB + 'roarloop/'], ['morph', 'MORPH', 'Every format, a smaller file.', LAB + 'roarmorph/'], ['kit', 'KIT', 'Eighteen tools for computer and shoot.', LAB + 'roarkit/'], ['photos', 'PHOTOS', 'Your photo library, offline.', LAB + '#roarphotos']]],
+  ['People, sound and picture', [['social', 'DINO', 'The social place for film, theatre and dance.', 'https://roardino.com/'], ['cast', 'CAST', 'Jingles and a show planner, in the browser.', LAB + 'roarcast/'], ['airemover', 'REMOVER', 'AI video that feels filmed. Not out yet.', LAB + '#airemover', 'AI ']]],
 ]
 for (const [k, p] of Object.entries(PRODUCTS)) { p.k = k; p.img ||= k; p.href = `/products/${p.slug}/`; p.title ||= (p.pre === 'ROAR' ? 'Roar' : 'RoarFx ') + p.name.split(' ').map((w) => w[0] + w.slice(1).toLowerCase()).join(' ') }
 
@@ -60,7 +61,7 @@ const sm = (href, pre, name, say) => `<a href="${href}"><span class="w"><i>${pre
 const inMenu = (ks) => ks.map((k) => PRODUCTS[k]).map((p) => sm(p.href, p.pre, p.name, p.act ? p.price + (p.k === 'pro' || p.k === 'edit' ? ' a month' : '') : p.price === 'Soon' ? 'Coming soon' : p.price + (p.k === 'mask' ? ' a month' : '') + ', coming soon'))
 const NAV = [
   ['/#apps', 'Apps', inMenu(APPS)], ['/#service', 'Online', inMenu(ONLINE)], ['/#plugins', 'RoarFx', inMenu(PLUGINS)],
-  ['/#beta', 'Beta', BETA.flatMap(([, xs]) => xs.map(([, n, , h]) => sm(h, 'ROAR', n)))], ['/pricing/', 'Pricing'], ['/support/', 'Support'],
+  ['/#beta', 'Beta', BETA.flatMap(([, xs]) => xs.map(([, n, , h, pre = 'ROAR']) => sm(h, pre, n)))], ['/pricing/', 'Pricing'], ['/support/', 'Support'],
 ]
 const nl = ([h, t, xs]) => `<div class="mi"><a href="${h}">${t}</a>${xs ? `<div class="dd${xs.length > 4 ? ' two' : ''}"><div>${xs.join('')}</div></div>` : ''}</div>`
 const LOGO = `<a class="logo" href="/" aria-label="RoarStars home">${STAR}<span class="w"><i>ROAR</i>STARS</span></a>`
@@ -115,7 +116,7 @@ ${pick(ONLINE)}
 ${pick(PLUGINS)}
 </div></section>
 <section id="beta"><h2><b>Beta</b></h2><p>Free to try while we finish them.</p>
-${BETA.map(([g, xs]) => `<h3 class="s">${g}</h3><div class="gr g4 gg">${xs.map(([k, n, d, h]) => `<a class="b" href="${h}"><span class="im"><img src="/img/p/p-${k}.webp" alt="" loading="lazy" decoding="async"></span><span class="w"><i>ROAR</i>${n}</span><span class="d">${d}</span></a>`).join('')}</div>`).join('\n')}
+${BETA.map(([g, xs]) => `<h3 class="s">${g}</h3><div class="gr g4 gg">${xs.map(([k, n, d, h, pre = 'ROAR']) => `<a class="b" href="${h}"><span class="im"><img src="/img/p/p-${k}.webp" alt="" loading="lazy" decoding="async"></span><span class="w"><i>${pre}</i>${n}</span><span class="d">${d}</span></a>`).join('')}</div>`).join('\n')}
 </section>
 ${TRUST}`, { home: 1, ld: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'RoarStars', url: URL_ + '/', publisher: { '@type': 'Organization', name: 'MAD LIONS LTD' } } })
 
