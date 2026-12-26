@@ -1,26 +1,30 @@
 /* The Mad Lions family on every site (Alex, 26 Dec 2026): the line at the top, the four doors of the home page, the list above
    the footer, the menu of a phone. The markup is written by scripts/family.mjs; roarstars.com has a copy (assets/family.css). */
-:root { --fam-h: calc(38px + env(safe-area-inset-top)); }
-.fam { position: fixed; z-index: 21; top: 0; left: 0; right: 0; box-sizing: border-box; height: var(--fam-h); padding: env(safe-area-inset-top) 8px 0; display: flex; align-items: center; justify-content: center; gap: clamp(6px, 2.6vw, 40px); background: #0b0c0e; border-bottom: 1px solid rgba(255, 255, 255, .1); font-family: Jost, system-ui, sans-serif; }
-.fam a { box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; height: 37px; padding: 0 4px; border-block: 2px solid transparent; color: #aaa69d; text-decoration: none; font-size: 13px; font-weight: 300; line-height: 1; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; transition: color .2s; }
+:root { --fam-h: calc(80px + env(safe-area-inset-top)); }
+.fam { position: fixed; z-index: 21; top: 0; left: 0; right: 0; box-sizing: border-box; height: var(--fam-h); padding: env(safe-area-inset-top) 12px 0; display: flex; align-items: stretch; justify-content: center; gap: clamp(14px, 3vw, 56px); background: #0b0c0e; border-bottom: 1px solid rgba(255, 255, 255, .1); font-family: Jost, system-ui, sans-serif; }
+.fam a { box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px; padding: 0 6px; border-block: 3px solid transparent; color: #aaa69d; text-decoration: none; font-size: clamp(18px, 1.6vw, 24px); font-weight: 300; line-height: 1; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; transition: color .2s; }
 .fam b { font-weight: 700; } .fam i { font-style: normal; white-space: pre; }
 .fam a:hover, .fam a.on { color: #f7f4ee; }
 .fam a.on { border-bottom-color: #d40000; } .fam a.on.gold { border-bottom-color: #e1ae58; }
-.fam a:focus-visible { outline: 2px solid #e1ae58; outline-offset: -3px; }
-.fam svg { width: 12px; height: 12px; flex: none; fill: #e1ae58; }
-@media (max-width: 700px) {
-  .fam { justify-content: space-between; gap: 2px; padding-inline: 10px; }
-  .fam a { font-size: 11.5px; letter-spacing: 0; gap: 3px; padding: 0 2px; }
-  .fam i { display: none; } .fam svg { width: 10px; height: 10px; }
+.fam a:focus-visible { outline: 2px solid #e1ae58; outline-offset: -4px; }
+.fam svg { width: 1em; height: 1em; flex: none; fill: #e1ae58; }
+/* narrower: every name on two rows (its second word, or its icon, on a row of its own), so the letters stay big */
+@media (max-width: 1100px) {
+  .fam { gap: clamp(2px, 3.4vw, 44px); }
+  .fam a { flex-direction: column; justify-content: center; gap: 6px; font-size: 20px; text-align: center; }
+  .fam i { display: block; margin-top: 6px; white-space: normal; } .fam svg { width: 22px; height: 22px; margin-top: -4px; }
 }
-@media (max-width: 374px) { .fam { padding-inline: 5px; } .fam a { font-size: 10.5px; padding: 0 1px; } }
+@media (max-width: 700px) {
+  .fam { justify-content: space-between; gap: 0; padding-inline: 8px; }
+  .fam a { padding: 0 2px; font-size: clamp(12px, 3.75vw, 20px); letter-spacing: 0; }
+}
 
 /* the page's own bar goes under the line; an announcement (Studio > Look) stays above both */
 .fam ~ #bar { top: var(--fam-h); padding-top: 14px; }
 html.has-notice .fam { top: var(--notice-h, 38px); }
 html.has-notice .fam ~ #bar { top: calc(var(--notice-h, 38px) + var(--fam-h)); }
-html:has(.fam) { scroll-padding-top: 90px; }
-.fam ~ .f-apps { top: calc(104px + env(safe-area-inset-top)); max-height: calc(100dvh - 128px); }
+html:has(.fam) { scroll-padding-top: calc(52px + var(--fam-h)); }
+.fam ~ .f-apps { top: calc(66px + var(--fam-h)); max-height: calc(100dvh - 90px - var(--fam-h)); }
 
 /* the four doors */
 .doors { padding: clamp(64px, 7vw, 100px) var(--pad) 0; text-align: center; }
@@ -69,7 +73,7 @@ html[lang="el"] .door .d { min-height: 4.05em; }
 @media (max-width: 900px) {
   .fam-mb { display: grid; } #bar .fam-mb ~ .lang { margin-left: 0; }
   html.fam-open #bar { background: #0b0c0e; -webkit-backdrop-filter: none; backdrop-filter: none; --text: #f2f0ec; --hi: #fff; --glass: rgba(255, 255, 255, .1); --glass-edge: rgba(255, 255, 255, .2); --wm: invert(1); color: #f2f0ec; }
-  html.fam-open #bar nav { position: absolute; top: 100%; left: 0; right: 0; margin: 0; padding: 6px 18px 22px; display: grid; gap: 4px; max-height: calc(100dvh - 110px); overflow: auto; background: #0b0c0e; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+  html.fam-open #bar nav { position: absolute; top: 100%; left: 0; right: 0; margin: 0; padding: 6px 18px 22px; display: grid; gap: 4px; max-height: calc(100dvh - 72px - var(--fam-h)); overflow: auto; background: #0b0c0e; border-bottom: 1px solid rgba(255, 255, 255, .12); }
   html.fam-open #bar nav a:not([hidden]) { display: block; padding: 14px; text-align: center; font-size: 19px; letter-spacing: .04em; color: #f2f0ec; }
   html.fam-open .fam-mb .o { display: none; } html.fam-open .fam-mb .x { display: block; }
 }
