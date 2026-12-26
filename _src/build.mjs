@@ -12,7 +12,7 @@ const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); 
 const MAIL = 'https://github.com/alexisdigipro-hub/roarmail/releases/latest/download/RoarMail-', PLAY = 'https://github.com/alexisdigipro-hub/roarplay/releases/latest/download/RoarPlay-'
 // price: what the big figure says; per: the small line under it; offer: the badge in the collection on top
 const PRODUCTS = {
-  pro: { slug: 'roartransfer-pro', pre: 'ROAR', name: 'TRANSFER PRO', img: 'transfer', one: 'Big files and Studio, under your brand.', where: 'Online service, in the browser', price: '€18', per: 'a month, or €180 a year', offer: '2 months free by the year',
+  pro: { slug: 'roartransfer-pro', pre: 'ROAR', name: 'TRANSFER PRO', img: 'transfer', one: 'Big files, and Studio for your deliveries.', where: 'Online service, in the browser', price: '€18', per: 'a month, or €180 a year', offer: '2 months free by the year',
     act: ['Reserve your spot', 'https://roartransfer.com/pricing/'], cat: 'WebApplication',
     say: 'Not open yet. Leave your email on roartransfer.com and you hear from us when it opens. Nothing is charged until then. VAT is added at checkout where it applies.',
     u: [['Up to 50 GB a transfer', 'Links for up to 30 days, and no daily limit.'], ['Your brand', 'Your logo and backgrounds on the download page.'], ['Studio inside', 'Versions, notes on the exact second and approvals.']] },
