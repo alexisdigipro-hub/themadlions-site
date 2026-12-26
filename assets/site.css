@@ -101,3 +101,6 @@ footer { max-width:none; margin-top:clamp(70px,8vw,130px); padding:26px var(--pa
   .ft article { flex-basis:100%; } .tabs { position:static; } .tabs button,.seg a { padding:0 13px; } .text { padding-top:110px; } .get .acts { flex-direction:column; } .end .w { font-size:8.9vw; }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
+
+/* under the family's line (family.css, a copy of themadlions-projects/public/site/family/family.css) */
+.fam ~ .bar { top:38px; } .fam ~ main { padding-top:38px; } .fam ~ main .tabs { top:50px; }

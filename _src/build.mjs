@@ -4,8 +4,9 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import * as family from './family.mjs'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 29 // raise it when site.css or site.js changes
+const V = 30 // raise it when site.css or site.js changes
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
 
@@ -70,7 +71,9 @@ const bar = (home) => `<header class="bar${home ? ' c' : ''}"><nav aria-label="S
 <dialog class="mp" id="menu" aria-label="Menu"><div class="mt">${LOGO}<button class="mb" type="button" aria-label="Close the menu">${X}</button></div>${NAV.map(([h, t, xs]) => xs ? `<section><a class="mh" href="${h}">${t}</a><div class="ml">${xs.join('')}</div></section>` : '').join('')}<div class="acts">${NAV.filter((n) => !n[2]).map(([h, t]) => link(h, t)).join('')}</div></dialog>`
 const FOOT = `<footer><nav aria-label="Legal"><a href="/pricing/">Pricing</a><a href="/support/">Support</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a><a href="/privacy/">Privacy</a></nav><div>RoarStars is a store of MAD LIONS LTD (МАД ЛАЙЪНС ЕООД), 22 Vasil Mechkuevski Street, 2700 Blagoevgrad, Bulgaria</div><div>EIK 203955731, VAT BG203955731, <a href="mailto:support@roarstars.com">support@roarstars.com</a></div><div>Orders are processed by Paddle.com, our reseller and Merchant of Record.</div><div>© 2026 MAD LIONS LTD</div></footer>`
 const TRUST = `<section class="trust"><div class="tr"><div><b>Secure checkout</b>Payments by Paddle</div><div><b>14-day refund</b>The full amount back</div><div><b>Two Macs</b>One licence for both</div><div><b>Real support</b>Answered by the makers</div></div><p class="note">Prices are in euro. VAT or sales tax is added at checkout where it applies. Orders are processed by Paddle.com, our reseller and Merchant of Record.</p></section>`
-const doc = (path, title, desc, body, { home, ld, noindex } = {}) => out(path === '/404.html' ? '404.html' : path.slice(1) + 'index.html', `<!doctype html>
+// The Mad Lions family (Alex, 26 Dec 2026): its line on top and its list above the footer, on every page but the checkout
+const TML = 'https://themadlions.com/'
+const doc = (path, title, desc, body, { home, ld, noindex, fam = true } = {}) => out(path === '/404.html' ? '404.html' : path.slice(1) + 'index.html', `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -86,14 +89,15 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta name="theme-color" content="#0f0f0f">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=${V}">
+<link rel="stylesheet" href="/assets/site.css?v=${V}">${fam ? `
+<link rel="stylesheet" href="/assets/family.css?v=${V}">` : ''}
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n` : ''}</head>
 <body>
-${bar(home)}
+${fam ? family.top('roarstars', TML, TML) + '\n' : ''}${bar(home)}
 <main>
 ${body}
 </main>
-${FOOT}
+${fam ? family.foot('roarstars', TML, TML) + '\n' : ''}${FOOT}
 <script src="/assets/site.js?v=${V}" defer></script>
 </body>
 </html>
@@ -138,7 +142,7 @@ ${pick(others)}
 
 for (const n of ['pricing', 'privacy', 'support', 'terms', 'refunds', 'thanks', 'checkout', '404']) {
   const t = page(n), title = t.match(/<!--title (.*?)-->/)[1], desc = t.match(/<!--desc (.*?)-->/)[1]
-  doc(n === '404' ? '/404.html' : `/${n}/`, title, desc, `<div class="text">${t.replace(/<!--(title|desc) .*?-->\n/g, '')}</div>`, { noindex: n === '404' || n === 'thanks' || n === 'checkout' })
+  doc(n === '404' ? '/404.html' : `/${n}/`, title, desc, `<div class="text">${t.replace(/<!--(title|desc) .*?-->\n/g, '')}</div>`, { noindex: n === '404' || n === 'thanks' || n === 'checkout', fam: n !== 'checkout' })
 }
 // The free RoarTransfer is not in the store (Alex, 26 Dec): its old address goes to Pro.
 out('products/roartransfer/index.html', '<!doctype html><meta charset="utf-8"><title>RoarTransfer Pro</title><meta name="robots" content="noindex"><link rel="canonical" href="' + URL_ + P.pro.href + '"><meta http-equiv="refresh" content="0;url=' + P.pro.href + '"><a href="' + P.pro.href + '">RoarTransfer Pro</a>\n')
