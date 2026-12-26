@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 22 // raise it when site.css or site.js changes
+const V = 23 // raise it when site.css or site.js changes
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
 
@@ -22,7 +22,7 @@ const PRODUCTS = {
     buy: [['month', '€15 a month', '15', 'MONTH'], ['year', '€150 a year', '150', 'YEAR'], ['lifetime', '€399 lifetime', '399']],
     say: 'VAT is added at checkout where it applies. 14 days refund, no questions asked.',
     u: [['Set up and sync', 'A new job the same way every time, takes on the master audio.'], ['One graded shot per setup', 'The rest of the shots follow.'], ['Every delivery', 'Queued with the right settings.']] },
-  mask: { slug: 'roarfx-mask', pre: 'ROARFX ', name: 'MASK', one: 'LED masks, filled with video in Resolve.', where: 'For the browser and DaVinci Resolve', price: '€202', per: 'one payment, no subscription', offer: 'Coming soon',
+  mask: { slug: 'roarfx-mask', pre: 'ROARFX ', name: 'MASK', one: 'LED masks, filled with video in Resolve.', where: 'For the browser and DaVinci Resolve', price: '€15', per: 'a month, €150 a year or €399 lifetime', offer: 'Coming soon',
     act: null, cat: 'MultimediaApplication', say: 'Not on sale yet. VAT is added at checkout where it applies.',
     u: [['To the pixel', 'Draw the LED screen in your browser.'], ['Filled with video', 'Every mask takes its own clip in Resolve.'], ['Mac and Windows', 'A script inside the Edit page.']] },
   mail: { slug: 'roarmail', pre: 'ROAR', name: 'MAIL', one: 'Every mailbox, one private inbox.', where: 'Mac and Windows', price: 'Free', per: 'no payment', act: ['Download', '/products/roarmail/#get'], cat: 'CommunicationApplication',
@@ -57,7 +57,7 @@ const card = (p, top) => `<article class="pc${top ? ' big' : ''}${top && p.k ===
 
 // The menu: three each side of the mark, made from PRODUCTS and BETA, so a new product shows in it by itself.
 const sm = (href, pre, name, say) => `<a href="${href}"><span class="w"><i>${pre}</i>${name}</span>${say ? `<small>${say}</small>` : ''}</a>`
-const inMenu = (ks) => ks.map((k) => PRODUCTS[k]).map((p) => sm(p.href, p.pre, p.name, p.act ? p.price + (p.k === 'pro' || p.k === 'edit' ? ' a month' : '') : p.price === 'Soon' ? 'Coming soon' : p.price + ', coming soon'))
+const inMenu = (ks) => ks.map((k) => PRODUCTS[k]).map((p) => sm(p.href, p.pre, p.name, p.act ? p.price + (p.k === 'pro' || p.k === 'edit' ? ' a month' : '') : p.price === 'Soon' ? 'Coming soon' : p.price + (p.k === 'mask' ? ' a month' : '') + ', coming soon'))
 const NAV = [
   ['/#apps', 'Apps', inMenu(APPS)], ['/#service', 'Online', inMenu(ONLINE)], ['/#plugins', 'RoarFx', inMenu(PLUGINS)],
   ['/#beta', 'Beta', BETA.flatMap(([, xs]) => xs.map(([, n, , h]) => sm(h, 'ROAR', n)))], ['/pricing/', 'Pricing'], ['/support/', 'Support'],
