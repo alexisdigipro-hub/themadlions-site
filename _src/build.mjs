@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import * as family from './family.mjs'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 35 // raise it when site.css or site.js changes
+const V = 36 // raise it when site.css or site.js changes
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
 
@@ -55,7 +55,7 @@ const STAR = '<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="
 const wm = (p, t = 'div') => `<${t} class="w"><i>${p.pre}</i>${p.name}</${t}>`
 const link = (href, word, cls = '') => `<a class="pill ${cls}" href="${href}"${/\.pkg$/.test(href) ? ' download' : ''}>${word}</a>`
 const act = (p) => p.act ? link(p.k === 'edit' ? p.href : p.act[1], p.act[0], 'g') : '<span class="pill off">Coming soon</span>'
-const card = (p, top) => `<article class="pc${top ? ' big' : ''}${top && p.k === 'edit' ? ' top' : ''}">${top ? `<span class="of">${p.offer}</span>` : ''}<a class="sh" href="${p.href}" aria-label="${p.title}"><img src="/img/p/p-${p.img}.webp" alt="" width="1280" height="640"><img src="/img/p/u-${p.img}.webp" alt="${p.title} on the screen" width="1600" height="1000"></a><div class="bd">${wm(p, 'h3')}<p>${p.one}</p><span class="pr">${p.price}<small>${p.per}</small></span>${act(p)}<small class="on">${p.where}</small></div></article>`
+const card = (p, top) => `<article class="pc${top ? ' big' : ''}${top && p.k === 'edit' ? ' top' : ''}">${top ? `<span class="of">${p.offer}</span>` : ''}<a class="sh" href="${p.href}" aria-label="${p.title}"><img src="/img/p/p-${p.img}.webp?v=${V}" alt="" width="1280" height="640"><img src="/img/p/u-${p.img}.webp" alt="${p.title} on the screen" width="1600" height="1000"></a><div class="bd">${wm(p, 'h3')}<p>${p.one}</p><span class="pr">${p.price}<small>${p.per}</small></span>${act(p)}<small class="on">${p.where}</small></div></article>`
 
 // The menu: three each side of the mark, made from PRODUCTS and BETA, so a new product shows in it by itself.
 const sm = (href, pre, name, say) => `<a href="${href}"><span class="w"><i>${pre}</i>${name}</span>${say ? `<small>${say}</small>` : ''}</a>`
@@ -120,7 +120,7 @@ ${pick(ONLINE)}
 ${pick(PLUGINS)}
 </div></section>
 <section id="beta"><h2><b>Beta</b></h2><p>Free to try while we finish them.</p>
-${BETA.map(([g, xs]) => `<h3 class="s">${g}</h3><div class="gr g4 gg">${xs.map(([k, n, d, h, pre = 'ROAR']) => `<a class="b" href="${h}"><span class="im"><img src="/img/p/p-${k}.webp" alt="" loading="lazy" decoding="async"></span><span class="w"><i>${pre}</i>${n}</span><span class="d">${d}</span></a>`).join('')}</div>`).join('\n')}
+${BETA.map(([g, xs]) => `<h3 class="s">${g}</h3><div class="gr g4 gg">${xs.map(([k, n, d, h, pre = 'ROAR']) => `<a class="b" href="${h}"><span class="im"><img src="/img/p/p-${k}.webp?v=${V}" alt="" loading="lazy" decoding="async"></span><span class="w"><i>${pre}</i>${n}</span><span class="d">${d}</span></a>`).join('')}</div>`).join('\n')}
 </section>
 ${TRUST}`, { home: 1, ld: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'RoarStars', url: URL_ + '/', publisher: { '@type': 'Organization', name: 'MAD LIONS LTD' } } })
 
@@ -129,7 +129,7 @@ for (const p of Object.values(PRODUCTS)) {
   const buy = (end) => p.buy ? p.buy.map(([k, t], i) => `<button class="pill${i ? '' : ' g'}" type="button" data-buy="${p.slug}-${k}" data-app="roarfx-editing">${t}</button>`).join('') : p.get ? (end ? '' : link('#get', 'Download', 'g')) : act(p)
   const others = Object.keys(PRODUCTS).filter((k) => k !== p.k && ['pro', 'edit', 'mail', 'me'].includes(k)).slice(0, 3)
   doc(p.href, `${p.title}, on RoarStars`, `${p.title}: ${p.one} ${p.where}. ${p.price === 'Soon' ? 'Coming soon' : p.price + ', ' + p.per + (p.act ? '' : '. Coming soon')}.`, `
-<div class="hero prod"><img src="/img/p/p-${p.img}.webp" alt="" width="1280" height="640" fetchpriority="high">${wm(p, 'h1')}<p>${p.one}</p><span class="pr">${p.price}<small>${p.per}</small></span><div class="acts">${buy()}${own ? link('#features', p.k === 'me' ? 'Free and Pro' : 'All features') : ''}</div><p class="msg" aria-live="polite"></p>${p.say ? `<p class="say">${p.say}</p>` : ''}</div>
+<div class="hero prod"><img src="/img/p/p-${p.img}.webp?v=${V}" alt="" width="1280" height="640" fetchpriority="high">${wm(p, 'h1')}<p>${p.one}</p><span class="pr">${p.price}<small>${p.per}</small></span><div class="acts">${buy()}${own ? link('#features', p.k === 'me' ? 'Free and Pro' : 'All features') : ''}</div><p class="msg" aria-live="polite"></p>${p.say ? `<p class="say">${p.say}</p>` : ''}</div>
 <div class="body"><div class="win"><img src="/img/p/u-${p.img}.webp${p.img === 'me' ? '?v=2' : ''}" alt="${p.title} on the screen" width="1600" height="${p.img === 'mail' ? 782 : 1000}"></div>
 <div class="u3">${p.u.map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('')}</div>
 <p class="wh">${p.where}</p>
