@@ -5,14 +5,14 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 13 // raise it when site.css or site.js changes
+const V = 15 // raise it when site.css or site.js changes
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
 
 const MAIL = 'https://github.com/alexisdigipro-hub/roarmail/releases/latest/download/RoarMail-', PLAY = 'https://github.com/alexisdigipro-hub/roarplay/releases/latest/download/RoarPlay-'
 // price: what the big figure says; per: the small line under it; offer: the badge in the collection on top
 const PRODUCTS = {
-  pro: { slug: 'roartransfer-pro', pre: 'ROAR', name: 'TRANSFER PRO', img: 'transfer', one: 'Big files and Studio, under your brand.', where: 'Online service, in the browser', price: '€23', per: 'a month, or €230 a year', offer: '2 months free by the year',
+  pro: { slug: 'roartransfer-pro', pre: 'ROAR', name: 'TRANSFER PRO', img: 'transfer', one: 'Big files and Studio, under your brand.', where: 'Online service, in the browser', price: '€25', per: 'a month, or €250 a year', offer: '2 months free by the year',
     act: ['Reserve your spot', 'https://roartransfer.com/pricing/'], cat: 'WebApplication',
     say: 'Not open yet. Leave your email on roartransfer.com and you hear from us when it opens. Nothing is charged until then. VAT is added at checkout where it applies.',
     u: [['Up to 50 GB a transfer', 'Links for up to 30 days, and no daily limit.'], ['Your brand', 'Your logo and backgrounds on the download page.'], ['Studio inside', 'Versions, notes on the exact second and approvals.']] },
@@ -20,7 +20,7 @@ const PRODUCTS = {
     act: ['Buy'], buy: 'Buy now for €119', cat: 'MultimediaApplication', amount: '119',
     say: 'VAT is added at checkout where it applies. 14 days refund, no questions asked.',
     u: [['Set up and sync', 'A new job the same way every time, takes on the master audio.'], ['One graded shot per setup', 'The rest of the shots follow.'], ['Every delivery', 'Queued with the right settings.']] },
-  mask: { slug: 'roarmask', pre: 'ROAR', name: 'MASK', one: 'LED masks, filled with video in Resolve.', where: 'For the browser and DaVinci Resolve', price: '€189', per: 'one payment, no subscription', offer: 'Coming soon',
+  mask: { slug: 'roarmask', pre: 'ROAR', name: 'MASK', one: 'LED masks, filled with video in Resolve.', where: 'For the browser and DaVinci Resolve', price: '€202', per: 'one payment, no subscription', offer: 'Coming soon',
     act: null, cat: 'MultimediaApplication', say: 'Not on sale yet. VAT is added at checkout where it applies.',
     u: [['To the pixel', 'Draw the LED screen in your browser.'], ['Filled with video', 'Every mask takes its own clip in Resolve.'], ['Mac and Windows', 'A script inside the Edit page.']] },
   mail: { slug: 'roarmail', pre: 'ROAR', name: 'MAIL', one: 'Every mailbox, one private inbox.', where: 'Mac and Windows', price: 'Free', per: 'no payment', act: ['Download', '/products/roarmail/#get'], cat: 'CommunicationApplication',
@@ -37,9 +37,11 @@ const PRODUCTS = {
     u: [['Every side, one sheet', 'Front, side, back, face and expressions, in nine layouts.'], ['A photo editor inside', 'Light, colour, curves and retouch that keeps the skin.'], ['Your characters in order', 'Folders, search and Recently deleted.']] },
   zoom: { slug: 'roarfx-zoom', pre: 'ROARFX ', name: 'ZOOM', one: 'The zoom of an old camera, on any shot.', where: 'For DaVinci Resolve Studio on Mac', price: 'Free', per: 'no payment, no account', act: ['Download', '/downloads/RoarFx-Zoom-1.4.pkg'], cat: 'MultimediaApplication',
     u: [['Thirteen cameras of the past', 'From a 70s crash zoom to a news push.'], ['Drawn on the picture', 'Drag the start and end frames in the viewer.'], ['Real motion', 'Hunt, shake and motion blur that follow the zoom.']] },
+  lens: { slug: 'roarlens', pre: 'ROAR', name: 'LENS', one: 'Old lenses and film looks, on any shot.', where: 'For DaVinci Resolve Studio on Mac', price: 'Soon', per: 'price to be announced', act: null, cat: 'MultimediaApplication',
+    u: [['Fourteen lenses', 'Soviet swirl, 70s glow, gold anamorphic and more.'], ['Eleven film looks', 'Cinema print, night negative, 16mm, black and white.'], ['Twelve recipes', 'Lens, look, grain and glow together, in one pick.']] },
 }
 // What stands in each group, on the first page and in the menu.
-const APPS = ['mail', 'me', 'play', 'ref'], ONLINE = ['transfer', 'pro'], PLUGINS = ['zoom', 'edit', 'mask']
+const APPS = ['mail', 'me', 'play', 'ref'], ONLINE = ['transfer', 'pro'], PLUGINS = ['zoom', 'lens', 'edit', 'mask']
 const LAB = 'https://themadlions.com/lab/'
 const BETA = [
   ['Write and plan', [['writer', 'WRITER', 'Screenwriting, from page to shoot.', LAB + 'roarwriter/'], ['list', 'LIST', 'The shot list, frame by frame.', LAB + 'roarlist/'], ['ordino', 'DINO APP', 'The call sheet, in one link.', LAB + 'roardino/'], ['3d', '3D', 'Camera previz for AI video.', LAB + '#roar3d']]],
@@ -55,7 +57,7 @@ const card = (p, top) => `<article class="pc${top ? ' big' : ''}${top && p.k ===
 
 // The menu: three each side of the mark, made from PRODUCTS and BETA, so a new product shows in it by itself.
 const sm = (href, pre, name, say) => `<a href="${href}"><span class="w"><i>${pre}</i>${name}</span>${say ? `<small>${say}</small>` : ''}</a>`
-const inMenu = (ks) => ks.map((k) => PRODUCTS[k]).map((p) => sm(p.href, p.pre, p.name, p.act ? p.price + (p.k === 'pro' ? ' a month' : '') : p.price + ', coming soon'))
+const inMenu = (ks) => ks.map((k) => PRODUCTS[k]).map((p) => sm(p.href, p.pre, p.name, p.act ? p.price + (p.k === 'pro' ? ' a month' : '') : p.price === 'Soon' ? 'Coming soon' : p.price + ', coming soon'))
 const NAV = [
   ['/#apps', 'Apps', inMenu(APPS)], ['/#service', 'Online', inMenu(ONLINE)], ['/#plugins', 'Plugins', inMenu(PLUGINS)],
   ['/#beta', 'Beta', BETA.flatMap(([, xs]) => xs.map(([, n, , h]) => sm(h, 'ROAR', n)))], ['/pricing/', 'Pricing'], ['/support/', 'Support'],
@@ -102,14 +104,14 @@ doc('/', 'RoarStars, tools for people who make films', 'Apps for the crew, plugi
 <section class="s1"><div class="gr g3 row1">
 ${pick(['pro', 'edit', 'mask'], 1)}
 </div>
-<div class="gr g2 ofs"><a class="ob gd" href="${P.pro.href}"><b>€230</b><span>A whole year of RoarTransfer Pro.<br>Two months are on us.</span></a><a class="ob wt" href="#apps"><b>€0</b><span>Six more tools for your films.<br>All of them free.</span></a></div></section>
+<div class="gr g2 ofs"><a class="ob gd" href="${P.pro.href}"><b>€250</b><span>A whole year of RoarTransfer Pro.<br>Two months are on us.</span></a><a class="ob wt" href="#apps"><b>€0</b><span>Six more tools for your films.<br>All of them free.</span></a></div></section>
 <section id="apps"><h2><b>Apps</b></h2><p>For the crew and for the desk.</p><div class="gr g4 mini">
 ${pick(APPS)}
 </div></section>
 <section id="service"><h2><b>Online service</b></h2><p>Nothing to install. Your files travel from the browser.</p><div class="gr g2 mini duo2">
 ${pick(ONLINE)}
 </div></section>
-<section id="plugins"><h2><b>Plugins</b></h2><p>Inside DaVinci Resolve.</p><div class="gr g3 mini">
+<section id="plugins"><h2><b>Plugins</b></h2><p>Inside DaVinci Resolve.</p><div class="gr g4 mini">
 ${pick(PLUGINS)}
 </div></section>
 <section id="beta"><h2><b>Beta</b></h2><p>Free to try while we finish them.</p>
@@ -118,10 +120,10 @@ ${BETA.map(([g, xs]) => `<h3 class="s">${g}</h3><div class="gr g4 gg">${xs.map((
 ${TRUST}`, { home: 1, ld: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'RoarStars', url: URL_ + '/', publisher: { '@type': 'Organization', name: 'MAD LIONS LTD' } } })
 
 for (const p of Object.values(PRODUCTS)) {
-  const own = ['edit', 'zoom', 'mask'].includes(p.k) ? page('product-' + p.k) : ''
+  const own = ['edit', 'zoom', 'mask', 'lens'].includes(p.k) ? page('product-' + p.k) : ''
   const buy = (end) => p.k === 'edit' ? `<button class="pill g" type="button" data-buy="roarfx-editing">${p.buy}</button>` : p.get ? (end ? '' : link('#get', 'Download', 'g')) : act(p)
   const others = Object.keys(PRODUCTS).filter((k) => k !== p.k && ['pro', 'edit', 'mail', 'me'].includes(k)).slice(0, 3)
-  doc(p.href, `${p.title}, on RoarStars`, `${p.title}: ${p.one} ${p.where}. ${p.price + ', ' + p.per}${p.act ? '' : '. Coming soon'}.`, `
+  doc(p.href, `${p.title}, on RoarStars`, `${p.title}: ${p.one} ${p.where}. ${p.price === 'Soon' ? 'Coming soon' : p.price + ', ' + p.per + (p.act ? '' : '. Coming soon')}.`, `
 <div class="hero prod"><img src="/img/p/p-${p.img}.webp" alt="" width="1280" height="640" fetchpriority="high">${wm(p, 'h1')}<p>${p.one}</p><span class="pr">${p.price}<small>${p.per}</small></span><div class="acts">${buy()}${own ? link('#features', 'All features') : ''}</div><p class="msg" aria-live="polite"></p>${p.say ? `<p class="say">${p.say}</p>` : ''}</div>
 <div class="body"><div class="win"><img src="/img/p/u-${p.img}.webp" alt="${p.title} on the screen" width="1600" height="${p.img === 'mail' ? 782 : 1000}"></div>
 <div class="u3">${p.u.map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('')}</div>
