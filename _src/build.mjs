@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 10 // raise it when site.css or site.js changes
+const V = 11 // raise it when site.css or site.js changes
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
 
@@ -98,7 +98,7 @@ ${FOOT}
 
 const P = PRODUCTS, pick = (ks, top) => ks.map((k) => card(P[k], top)).join('\n')
 doc('/', 'RoarStars, tools for people who make films', 'Apps for the crew, plugins for DaVinci Resolve and an online service for big files, made by people who shoot and cut films. RoarFx Editing, RoarTransfer, RoarMail, RoarMe, RoarPlay, RoarRef and more.', `
-<div class="hero home"><img src="/img/p/h-lion.webp" alt="A lion in black and white under a crown of melting gold" width="2501" height="1400" fetchpriority="high"><h1 class="w">${STAR}<span><i>ROAR</i>STARS</span></h1><p>Apps, plugins and services for people who make films.</p></div>
+<div class="hero home"><img src="/img/p/h-lion2.webp" alt="A lion in profile, black and white, under a crown of melting gold" width="2400" height="1343" fetchpriority="high"><h1 class="w">${STAR}<span><i>ROAR</i>STARS</span></h1><p>Apps, plugins and services for people who make films.</p></div>
 <section class="s1"><div class="gr g3 row1">
 ${pick(['pro', 'edit', 'mask'], 1)}
 </div>
