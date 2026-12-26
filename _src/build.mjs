@@ -130,7 +130,7 @@ for (const p of Object.values(PRODUCTS)) {
   const others = Object.keys(PRODUCTS).filter((k) => k !== p.k && ['pro', 'edit', 'mail', 'me'].includes(k)).slice(0, 3)
   doc(p.href, `${p.title}, on RoarStars`, `${p.title}: ${p.one} ${p.where}. ${p.price === 'Soon' ? 'Coming soon' : p.price + ', ' + p.per + (p.act ? '' : '. Coming soon')}.`, `
 <div class="hero prod"><img src="/img/p/p-${p.img}.webp" alt="" width="1280" height="640" fetchpriority="high">${wm(p, 'h1')}<p>${p.one}</p><span class="pr">${p.price}<small>${p.per}</small></span><div class="acts">${buy()}${own ? link('#features', p.k === 'me' ? 'Free and Pro' : 'All features') : ''}</div><p class="msg" aria-live="polite"></p>${p.say ? `<p class="say">${p.say}</p>` : ''}</div>
-<div class="body"><div class="win"><img src="/img/p/u-${p.img}.webp" alt="${p.title} on the screen" width="1600" height="${p.img === 'mail' ? 782 : 1000}"></div>
+<div class="body"><div class="win"><img src="/img/p/u-${p.img}.webp${p.img === 'me' ? '?v=2' : ''}" alt="${p.title} on the screen" width="1600" height="${p.img === 'mail' ? 782 : 1000}"></div>
 <div class="u3">${p.u.map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('')}</div>
 <p class="wh">${p.where}</p>
 ${p.get ? `<section class="get" id="get"><h2><b>Download</b></h2><div class="acts">${p.get.map(([a, h]) => link(h, a, 'g')).join('')}</div></section>` : ''}${p.more ? `<div class="acts">${link(p.more, 'Everything it does')}</div>` : ''}
