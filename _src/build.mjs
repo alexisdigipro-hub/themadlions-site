@@ -5,34 +5,34 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 6 // raise it when site.css or site.js changes
+const V = 7 // raise it when site.css or site.js changes
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
 
 const MAIL = 'https://github.com/alexisdigipro-hub/roarmail/releases/latest/download/RoarMail-'
 // price: what the big figure says; per: the small line under it; offer: the badge in the collection on top
 const PRODUCTS = {
-  pro: { slug: 'roartransfer-pro', pre: 'ROAR', name: 'TRANSFER PRO', c: '#d3122f', img: 'transfer', one: 'Bigger files, longer links, your brand on them.', where: 'Online service, in the browser', price: '€7', per: 'a month, or €70 a year', offer: '2 months free by the year',
+  pro: { slug: 'roartransfer-pro', pre: 'ROAR', name: 'TRANSFER PRO', img: 'transfer', one: 'Bigger files, longer links, your brand on them.', where: 'Online service, in the browser', price: '€7', per: 'a month, or €70 a year', offer: '2 months free by the year',
     act: ['Reserve your spot', 'https://roartransfer.com/pricing/'], cat: 'WebApplication',
     say: 'Not open yet. Leave your email on roartransfer.com and you hear from us when it opens. Nothing is charged until then. VAT is included in the price.',
     u: [['Up to 50 GB a transfer', 'Links for up to 30 days, and no daily limit.'], ['Your brand', 'Your logo and backgrounds on the download page.'], ['Studio inside', 'Versions, notes on the exact second and approvals.']] },
-  edit: { slug: 'roarfx-editing', pre: 'ROARFX ', name: 'EDITING', c: '#ffb31f', one: 'Your whole edit in one panel.', where: 'For DaVinci Resolve Studio on Mac', price: '€119', per: 'one payment, no subscription', offer: 'Yours with one payment',
+  edit: { slug: 'roarfx-editing', pre: 'ROARFX ', name: 'EDITING', one: 'Your whole edit in one panel.', where: 'For DaVinci Resolve Studio on Mac', price: '€119', per: 'one payment, no subscription', offer: 'Yours with one payment',
     act: ['Buy'], buy: 'Buy now for €119', cat: 'MultimediaApplication', amount: '119',
     say: 'VAT is added at checkout where it applies. 14 days refund, no questions asked.',
     u: [['Set up and sync', 'A new job the same way every time, takes on the master audio.'], ['One graded shot per setup', 'The rest of the shots follow.'], ['Every delivery', 'Queued with the right settings.']] },
-  mask: { slug: 'roarmask', pre: 'ROAR', name: 'MASK', c: '#7a55f2', one: 'LED masks, filled with video in Resolve.', where: 'For the browser and DaVinci Resolve', price: 'Soon', per: 'price to be announced', offer: 'Coming soon',
+  mask: { slug: 'roarmask', pre: 'ROAR', name: 'MASK', one: 'LED masks, filled with video in Resolve.', where: 'For the browser and DaVinci Resolve', price: 'Soon', per: 'price to be announced', offer: 'Coming soon',
     act: null, cat: 'MultimediaApplication',
     u: [['To the pixel', 'Draw the LED screen in your browser.'], ['Filled with video', 'Every mask takes its own clip in Resolve.'], ['Mac and Windows', 'A script inside the Edit page.']] },
-  mail: { slug: 'roarmail', pre: 'ROAR', name: 'MAIL', c: '#2a62ff', one: 'Every mailbox, one private inbox.', where: 'Mac and Windows', price: 'Free', per: 'no payment', act: ['Download', '/products/roarmail/#get'], cat: 'CommunicationApplication',
+  mail: { slug: 'roarmail', pre: 'ROAR', name: 'MAIL', one: 'Every mailbox, one private inbox.', where: 'Mac and Windows', price: 'Free', per: 'no payment', act: ['Download', '/products/roarmail/#get'], cat: 'CommunicationApplication',
     get: [['Mac, Apple silicon', MAIL + 'Mac-arm64.dmg'], ['Mac, Intel', MAIL + 'Mac-x64.dmg'], ['Windows', MAIL + 'Windows-Setup.exe']], more: 'https://themadlions.com/lab/roarmail/',
     u: [['All your mail, one inbox', 'Gmail, Outlook, iCloud or your own domain, side by side.'], ['Private by design', 'Tracking pixels blocked, links checked, passwords in your computer’s keychain.'], ['One Roar account', 'Your setup follows you between computers, never your mail.']] },
-  me: { slug: 'roarme', pre: 'ROAR', name: 'ME', c: '#12a5dc', one: 'The messenger for crews.', where: 'Web, Mac and Windows', price: 'Free', per: 'no payment', act: ['Get RoarMe', 'https://roarme.app/'], cat: 'CommunicationApplication',
+  me: { slug: 'roarme', pre: 'ROAR', name: 'ME', one: 'The messenger for crews.', where: 'Web, Mac and Windows', price: 'Free', per: 'no payment', act: ['Get RoarMe', 'https://roarme.app/'], cat: 'CommunicationApplication',
     u: [['No phone number', 'Just your @username.'], ['PROjects', 'Three chats a project, with tasks, locations and files beside them.'], ['On every screen', 'One account on Mac, Windows and any browser.']] },
-  transfer: { slug: 'roartransfer', pre: 'ROAR', name: 'TRANSFER', c: '#d3122f', one: 'Big files, one short link.', where: 'Online service, in the browser', price: 'Free', per: 'up to 5 GB a transfer', act: ['Send files', 'https://roartransfer.com/'], cat: 'WebApplication', more: 'https://roartransfer.com/about/',
+  transfer: { slug: 'roartransfer', pre: 'ROAR', name: 'TRANSFER', one: 'Big files, one short link.', where: 'Online service, in the browser', price: 'Free', per: 'up to 5 GB a transfer', act: ['Send files', 'https://roartransfer.com/'], cat: 'WebApplication', more: 'https://roartransfer.com/about/',
     u: [['5 GB, as it is', 'Original quality, real names, many files in one link.'], ['Picks up where it stopped', 'If the connection drops, it carries on.'], ['Gone by itself', 'After 1 or 3 days the files are erased.']] },
-  ref: { slug: 'roarref', pre: 'ROAR', name: 'REF', c: '#ef6a2c', one: 'Character sheets for AI.', where: 'In the browser', price: 'Free', per: 'for up to 10 characters', act: ['Open RoarRef', 'https://themadlions.com/roarref/'], cat: 'DesignApplication', more: 'https://themadlions.com/lab/roarref/',
+  ref: { slug: 'roarref', pre: 'ROAR', name: 'REF', one: 'Character sheets for AI.', where: 'In the browser', price: 'Free', per: 'for up to 10 characters', act: ['Open RoarRef', 'https://themadlions.com/roarref/'], cat: 'DesignApplication', more: 'https://themadlions.com/lab/roarref/',
     u: [['Every side, one sheet', 'Front, side, back, face and expressions, in nine layouts.'], ['A photo editor inside', 'Light, colour, curves and retouch that keeps the skin.'], ['Your characters in order', 'Folders, search and Recently deleted.']] },
-  zoom: { slug: 'roarfx-zoom', pre: 'ROARFX ', name: 'ZOOM', c: '#12a06a', one: 'The zoom of an old camera, on any shot.', where: 'For DaVinci Resolve Studio on Mac', price: 'Free', per: 'no payment, no account', act: ['Download', '/downloads/RoarFx-Zoom-1.4.pkg'], cat: 'MultimediaApplication',
+  zoom: { slug: 'roarfx-zoom', pre: 'ROARFX ', name: 'ZOOM', one: 'The zoom of an old camera, on any shot.', where: 'For DaVinci Resolve Studio on Mac', price: 'Free', per: 'no payment, no account', act: ['Download', '/downloads/RoarFx-Zoom-1.4.pkg'], cat: 'MultimediaApplication',
     u: [['Thirteen cameras of the past', 'From a 70s crash zoom to a news push.'], ['Drawn on the picture', 'Drag the start and end frames in the viewer.'], ['Real motion', 'Hunt, shake and motion blur that follow the zoom.']] },
 }
 const LAB = 'https://themadlions.com/lab/'
@@ -47,7 +47,7 @@ const STAR = '<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="
 const wm = (p, t = 'div') => `<${t} class="w"><i>${p.pre}</i>${p.name}</${t}>`
 const link = (href, word, cls = '') => `<a class="pill ${cls}" href="${href}"${/\.pkg$/.test(href) ? ' download' : ''}>${word}</a>`
 const act = (p) => p.act ? link(p.k === 'edit' ? p.href : p.act[1], p.act[0], 'g') : '<span class="pill off">Coming soon</span>'
-const card = (p, top) => `<article class="pc${top ? ' big' : ''}${top && p.k === 'edit' ? ' top' : ''}" style="--c:${p.c}">${top ? `<span class="of">${p.offer}</span>` : ''}<a class="sh" href="${p.href}" aria-label="${p.title}"><img src="/img/p/p-${p.img}.webp" alt="" width="1280" height="640"><img src="/img/p/u-${p.img}.webp" alt="${p.title} on the screen" width="1600" height="1000"></a><div class="bd">${wm(p, 'h3')}<p>${p.one}</p><span class="pr">${p.price}<small>${p.per}</small></span>${act(p)}<small class="on">${p.where}</small></div></article>`
+const card = (p, top) => `<article class="pc${top ? ' big' : ''}${top && p.k === 'edit' ? ' top' : ''}">${top ? `<span class="of">${p.offer}</span>` : ''}<a class="sh" href="${p.href}" aria-label="${p.title}"><img src="/img/p/p-${p.img}.webp" alt="" width="1280" height="640"><img src="/img/p/u-${p.img}.webp" alt="${p.title} on the screen" width="1600" height="1000"></a><div class="bd">${wm(p, 'h3')}<p>${p.one}</p><span class="pr">${p.price}<small>${p.per}</small></span>${act(p)}<small class="on">${p.where}</small></div></article>`
 
 const NAV = [['/#apps', 'Apps'], ['/#plugins', 'Plugins'], ['/#beta', 'Beta'], ['/pricing/', 'Pricing']] // two each side of the mark
 const nl = ([h, t], c = '') => `<a href="${h}"${c}>${t}</a>`
