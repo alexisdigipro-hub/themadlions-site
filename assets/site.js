@@ -33,10 +33,12 @@
         settings: { successUrl: location.origin + '/thanks/' } });
     } catch (e) { if (msg) msg.textContent = 'The checkout could not open. Please try again, or write to support@roarstars.com.'; }
   }));
-  // /checkout/?_ptxn=txn_...: an order made elsewhere (RoarTransfer Pro, for the signed-in account). Paddle.js opens it by itself.
+  // /checkout/?_ptxn=txn_...: an order made elsewhere (RoarTransfer Pro and, with &for=mask, RoarFx Mask, for the signed-in account). Paddle.js opens it by itself.
   const co = document.getElementById('co');
   if (co) (async () => {
     const say = (h, t, done) => { co.querySelector('h1').textContent = h; co.querySelector('.date').textContent = t; if (done) co.querySelector('.go').hidden = false; };
+    const mask = new URLSearchParams(location.search).get('for') === 'mask', from = mask ? 'RoarFx Mask' : 'RoarTransfer';
+    if (mask) { const a = co.querySelector('.go a'); a.href = 'https://themadlions.com/lab/roarmask/'; a.textContent = 'Open RoarFx Mask'; }
     const no = () => say('Checkout', 'There is no order to pay here.', true);
     if (!/^txn_/.test(new URLSearchParams(location.search).get('_ptxn') || '')) return no();
     if (!PADDLE) return say('Not open yet', 'Online orders through Paddle are coming soon.', true);
@@ -44,8 +46,8 @@
       await load(); let paid = false;
       Paddle.Initialize({ token: PADDLE.token, checkout: { settings: { displayMode: 'overlay', theme: 'dark', allowLogout: false } }, eventCallback: (e) => {
         if (e.name === 'checkout.loaded') say('Your order', 'The checkout is open.');
-        if (e.name === 'checkout.completed') { paid = true; say('Thank you', 'Your payment went through. Pro opens on your account within a minute, and Paddle sends your receipt.', true); }
-        if (e.name === 'checkout.closed' && !paid) say('Nothing was charged', 'You closed the checkout. You can start again from RoarTransfer whenever you like.', true);
+        if (e.name === 'checkout.completed') { paid = true; say('Thank you', `Your payment went through. ${mask ? from : 'Pro'} opens on your account within a minute, and Paddle sends your receipt.`, true); }
+        if (e.name === 'checkout.closed' && !paid) say('Nothing was charged', `You closed the checkout. You can start again from ${from} whenever you like.`, true);
       } });
     } catch (e) { say('The checkout could not open', 'Please try again, or write to support@roarstars.com.', true); }
   })();
