@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 26 // raise it when site.css or site.js changes
+const V = 27 // raise it when site.css or site.js changes
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
 
@@ -28,7 +28,7 @@ const PRODUCTS = {
   mail: { slug: 'roarmail', pre: 'ROAR', name: 'MAIL', one: 'Every mailbox, one private inbox.', where: 'Mac and Windows', price: 'Free', per: 'no payment', act: ['Download', '/products/roarmail/#get'], cat: 'CommunicationApplication',
     get: [['Mac, Apple silicon', MAIL + 'Mac-arm64.dmg'], ['Mac, Intel', MAIL + 'Mac-x64.dmg'], ['Windows', MAIL + 'Windows-Setup.exe']], more: 'https://themadlions.com/lab/roarmail/',
     u: [['All your mail, one inbox', 'Gmail, Outlook, iCloud or your own domain, side by side.'], ['Private by design', 'Tracking pixels blocked, links checked, passwords in your computer’s keychain.'], ['One Roar account', 'Your setup follows you between computers, never your mail.']] },
-  me: { slug: 'roarme', pre: 'ROAR', name: 'ME', one: 'The messenger for crews.', where: 'Web, Mac and Windows', price: 'Free', per: 'RoarMe Pro is coming soon', act: ['Get RoarMe', 'https://roarme.app/'], cat: 'CommunicationApplication',
+  me: { slug: 'roarme', pre: 'ROAR', name: 'ME', one: 'The messenger for crews.', where: 'Web, Mac and Windows', price: 'Free', per: 'Pro €4.99 a month', act: ['Get RoarMe', 'https://roarme.app/'], cat: 'CommunicationApplication',
     u: [['No phone number', 'Just your @username.'], ['PROjects', 'Three chats a project, with tasks, locations and files beside them.'], ['On every screen', 'One account on Mac, Windows and any browser.']] },
   play: { slug: 'roarplay', pre: 'ROAR', name: 'PLAY', one: 'Plays every video and sound file.', where: 'Mac and Windows', price: 'Free', per: 'no payment', act: ['Download', '/products/roarplay/#get'], cat: 'MultimediaApplication',
     get: [['Mac, Apple silicon', PLAY + 'Mac-arm64.dmg'], ['Mac, Intel', PLAY + 'Mac-x64.dmg'], ['Windows', PLAY + 'Windows-Setup.exe']], more: 'https://themadlions.com/lab/roarplay/',
