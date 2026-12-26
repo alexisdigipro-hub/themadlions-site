@@ -944,8 +944,8 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
     <div class="f"><span>Categories</span><div class="chips" id="wCats"></div><input id="wNewCat" placeholder="Another category, then Enter" style="height:38px;font-size:14px"></div>
     <label class="f" id="wPlaceRow"><span>Place on the site</span><input name="place" inputmode="numeric" maxlength="3" style="max-width:120px"><span class="hint" id="wPlaceHint">1 is first. The first 30 are on the home page, the rest come with Show all.</span></label>
     <label class="switch"><input type="checkbox" name="visible" checked> Show on the site</label>
-    <label class="switch"><input type="checkbox" name="aibsent"> Made by Aibsent Studios <span class="hint">(post-production &amp; AI: the film gets the Aibsent Studios mark and shows in its section)</span></label>
-    <div class="f" id="wAibRow" hidden><span>Aibsent Studios · what kind of work</span><div class="chips" id="wAib"></div><span class="hint">The filters on the Aibsent Studios page. Pick one or more.</span></div>
+    <label class="switch"><input type="checkbox" name="aibsent"> Made by AiBSENT Studios <span class="hint">(post-production &amp; AI: the film gets the AiBSENT Studios mark and shows in its section)</span></label>
+    <div class="f" id="wAibRow" hidden><span>AiBSENT Studios · what kind of work</span><div class="chips" id="wAib"></div><span class="hint">The filters on the AiBSENT Studios page. Pick one or more.</span></div>
   </div>
   <div class="df"><button class="btn danger" type="button" id="wDelete">Delete</button><span class="grow"></span><button class="btn" type="button" data-close>Cancel</button><button class="btn red" type="submit" id="wSave">Save</button></div>
 </form>
@@ -1227,9 +1227,9 @@ async function loadCats() {
   try { const r = await rest('site_settings?key=eq.categories&select=value'); catList = Array.isArray(r?.[0]?.value) ? r[0].value : null } catch (e) { catList = null }
   if (catList) { BASE_CATS.splice(0, BASE_CATS.length, ...catList.map((c) => c.en)) }
 }
-const AIB = 'Aibsent Studios'
-/* what kind of Aibsent Studios work a film is (Alex, 18 Oct): all CGI, or added CGI shots in a shot film, animation,
-   motion graphics, visuals. Kept in site_settings.aib_kinds as { film id: [keys] }; the Aibsent Studios page filters by them */
+const AIB = 'AiBSENT Studios'
+/* what kind of AiBSENT Studios work a film is (Alex, 18 Oct): all CGI, or added CGI shots in a shot film, animation,
+   motion graphics, visuals. Kept in site_settings.aib_kinds as { film id: [keys] }; the AiBSENT Studios page filters by them */
 const AIB_KINDS = [['full', 'CGI - 100%'], ['shots', 'CGI - Shots'], ['anim', 'Animation'], ['motion', 'Motion Graphics'], ['visuals', 'Visuals']]
 let aibKinds = {}
 function renderAibKinds() {
@@ -1359,7 +1359,7 @@ function renderWorks() {
   const fold = canDrag && vis.length > HOME ? vis[HOME - 1].id : null
   $('works').innerHTML = shown.length ? shown.map((w) => `
     <div class="w glass ${w.visible ? '' : 'off'}" data-id="${esc(w.id)}" draggable="${canDrag}">
-      <div class="ph">${framedImg(w)}${w.visible ? `<span class="no">${vis.indexOf(w) + 1}</span>` : ''}${canDrag ? `<span class="ord"><button type="button" data-mv="top" title="Move to the top" ${works.indexOf(w) ? '' : 'disabled'}><svg class="i"><use href="#i-top"/></svg></button><button type="button" data-mv="up" title="Move up" ${works.indexOf(w) ? '' : 'disabled'}><svg class="i"><use href="#i-up"/></svg></button><button type="button" data-mv="down" title="Move down" ${works.indexOf(w) < last ? '' : 'disabled'}><svg class="i"><use href="#i-down"/></svg></button></span>` : ''}${w.aibsent ? '<span class="aibm">Aibsent Studios</span>' : ''}<button class="eye" type="button" data-eye title="${w.visible ? 'Hide from the site' : 'Show on the site'}"><svg class="i"><use href="#${w.visible ? 'i-eye' : 'i-eyeoff'}"/></svg></button><button class="eye fr" type="button" data-frame title="Adjust &amp; scale the picture"><svg class="i"><use href="#i-crop"/></svg></button><button class="eye fr sh" type="button" data-share title="Story &amp; reel for Instagram and TikTok"><svg class="i"><use href="#i-share"/></svg></button></div>
+      <div class="ph">${framedImg(w)}${w.visible ? `<span class="no">${vis.indexOf(w) + 1}</span>` : ''}${canDrag ? `<span class="ord"><button type="button" data-mv="top" title="Move to the top" ${works.indexOf(w) ? '' : 'disabled'}><svg class="i"><use href="#i-top"/></svg></button><button type="button" data-mv="up" title="Move up" ${works.indexOf(w) ? '' : 'disabled'}><svg class="i"><use href="#i-up"/></svg></button><button type="button" data-mv="down" title="Move down" ${works.indexOf(w) < last ? '' : 'disabled'}><svg class="i"><use href="#i-down"/></svg></button></span>` : ''}${w.aibsent ? '<span class="aibm">AiBSENT Studios</span>' : ''}<button class="eye" type="button" data-eye title="${w.visible ? 'Hide from the site' : 'Show on the site'}"><svg class="i"><use href="#${w.visible ? 'i-eye' : 'i-eyeoff'}"/></svg></button><button class="eye fr" type="button" data-frame title="Adjust &amp; scale the picture"><svg class="i"><use href="#i-crop"/></svg></button><button class="eye fr sh" type="button" data-share title="Story &amp; reel for Instagram and TikTok"><svg class="i"><use href="#i-share"/></svg></button></div>
       <div class="in"><strong>${esc(w.title)}</strong><small>${esc([w.client, w.year, (w.categories || []).join(', ')].filter(Boolean).join(' · ') || 'No category')}</small></div>
     </div>${w.id === fold ? `<div class="fold"><span><b>Above: the home page</b> · below: after Show all</span></div>` : ''}`).join('') : '<div class="empty">No film matches.</div>'
 }
@@ -1580,7 +1580,7 @@ $('workDrawer').onsubmit = async (e) => {
     else await rest('site_works', { method: 'POST', body: JSON.stringify({ ...row, position: -1 }), headers: { Prefer: 'return=minimal' } })
     works = await rest('site_works?select=*&order=position.asc,created_at.desc')
     const me = editingWork.id ? works.find((x) => x.id === editingWork.id) : works[0]
-    // its kind of Aibsent Studios work, when that changed
+    // its kind of AiBSENT Studios work, when that changed
     if (me) {
       const want = row.aibsent ? AIB_KINDS.map(([k]) => k).filter((k) => editingWork.aibKinds.includes(k)) : []
       if (JSON.stringify(want) !== JSON.stringify(aibKinds[me.id] || [])) {
@@ -1670,7 +1670,7 @@ function shPlay(ctx, x, y, r, a) {
 function shDraw(ctx, t, still) {
   const W = SH_W, H = SH_H, w = shWork, z = still ? 1.02 : 1 + 0.12 * (t / SH_LEN)
   const title = $('shTitle').value.trim(), meta = $('shMeta').value.trim()
-  const kind = ((w.categories || [])[0] || (w.aibsent ? 'Aibsent Studios' : 'Film')).toUpperCase()
+  const kind = ((w.categories || [])[0] || (w.aibsent ? 'AiBSENT Studios' : 'Film')).toUpperCase().replace('AIBSENT', 'AiBSENT')
   ctx.save(); ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#121417'; ctx.fillRect(0, 0, W, H); ctx.textBaseline = 'alphabetic'
   if (shLook === 'frame') {
     if (shBlur) { ctx.imageSmoothingQuality = 'high'; ctx.globalAlpha = 1; ctx.drawImage(shBlur, -60, -60, W + 120, H + 120) }
@@ -1692,8 +1692,8 @@ function shDraw(ctx, t, still) {
     ctx.globalAlpha = ta; ctx.fillStyle = '#f2f0ec'; ctx.textAlign = 'center'
     tl.lines.forEach((l) => { ctx.font = `${l.wt} ${tl.size}px Jost, "Helvetica Neue", Arial, sans-serif`; ctx.fillText(l.text, W / 2, y); y += lh })
     ctx.globalAlpha = shIn(t, 1.1, .8)
-    if (meta) { ctx.font = '500 28px Jost, "Helvetica Neue", Arial, sans-serif'; ctx.fillStyle = 'rgba(242,240,236,.62)'; shTracked(ctx, meta.toUpperCase(), W / 2, y + 22, 5) }
-    if (w.aibsent) { ctx.font = '600 24px Jost, "Helvetica Neue", Arial, sans-serif'; ctx.fillStyle = '#ff3b2f'; shTracked(ctx, 'POST-PRODUCTION · AIBSENT STUDIOS', W / 2, y + (meta ? 80 : 30), 5) }
+    if (meta) { ctx.font = '500 28px Jost, "Helvetica Neue", Arial, sans-serif'; ctx.fillStyle = 'rgba(242,240,236,.62)'; shTracked(ctx, meta.toUpperCase().replace('AIBSENT', 'AiBSENT'), W / 2, y + 22, 5) }
+    if (w.aibsent) { ctx.font = '600 24px Jost, "Helvetica Neue", Arial, sans-serif'; ctx.fillStyle = '#ff3b2f'; shTracked(ctx, 'POST-PRODUCTION · AiBSENT STUDIOS', W / 2, y + (meta ? 80 : 30), 5) }
     // the way to it
     ctx.globalAlpha = shIn(t, 1.6, .8)
     ctx.font = '600 28px Jost, "Helvetica Neue", Arial, sans-serif'
@@ -1717,10 +1717,10 @@ function shDraw(ctx, t, still) {
     ctx.globalAlpha = ta; ctx.fillStyle = '#f2f0ec'; ctx.textAlign = 'left'
     tl.lines.forEach((l, i) => { ctx.font = `${l.wt} ${tl.size}px Jost, "Helvetica Neue", Arial, sans-serif`; ctx.fillText(l.text, x, firstY + i * lh + rise) })
     ctx.globalAlpha = shIn(t, 1.1, .8)
-    if (meta) { ctx.font = '500 30px Jost, "Helvetica Neue", Arial, sans-serif'; ctx.fillStyle = 'rgba(242,240,236,.66)'; shTracked(ctx, meta.toUpperCase(), x, metaY, 5, 'left') }
+    if (meta) { ctx.font = '500 30px Jost, "Helvetica Neue", Arial, sans-serif'; ctx.fillStyle = 'rgba(242,240,236,.66)'; shTracked(ctx, meta.toUpperCase().replace('AIBSENT', 'AiBSENT'), x, metaY, 5, 'left') }
     ctx.globalAlpha = shIn(t, 1.6, .8)
     ctx.font = '600 28px Jost, "Helvetica Neue", Arial, sans-serif'; ctx.fillStyle = '#f2f0ec'
-    const fw = shTracked(ctx, w.aibsent ? 'THEMADLIONS.COM · AIBSENT STUDIOS' : 'WATCH ON THEMADLIONS.COM', x, footY, 6, 'left')
+    const fw = shTracked(ctx, w.aibsent ? 'THEMADLIONS.COM · AiBSENT STUDIOS' : 'WATCH ON THEMADLIONS.COM', x, footY, 6, 'left')
     ctx.fillStyle = '#ff3b2f'; ctx.font = '600 34px Jost, "Helvetica Neue", Arial, sans-serif'; ctx.fillText('→', x + fw + 18, footY + 2)
   }
   // a reel ends on the name
@@ -1976,7 +1976,7 @@ async function loadLook() {
    Watch button plays. Kept in site_settings.services { "<English name>": { img, film } }; film '' = the site's default, '-' = none */
 /* Look > Page order (Alex, 18 Oct): the home page's sections dragged into order, kept in site_settings.section_order;
    the site moves the sections and its menu to match. Ids are the sections' ids on the home page */
-const SECTIONS = [['work', 'Work'], ['services', 'Services', 'with How we work'], ['aibsent', 'Aibsent Studios'], ['about', 'About', 'with the team'], ['clients', 'Clients'], ['bts', 'Behind the scenes', 'shows when it has photos or videos'], ['lab', 'Lab'], ['shop', 'Shop', 'shows when it is on'], ['faq', 'Questions'], ['contact', 'Contact']]
+const SECTIONS = [['work', 'Work'], ['services', 'Services', 'with How we work'], ['aibsent', 'AiBSENT Studios'], ['about', 'About', 'with the team'], ['clients', 'Clients'], ['bts', 'Behind the scenes', 'shows when it has photos or videos'], ['lab', 'Lab'], ['shop', 'Shop', 'shows when it is on'], ['faq', 'Questions'], ['contact', 'Contact']]
 let secOrder = []
 const ordList = () => { const known = SECTIONS.map((x) => x[0]); return [...secOrder.filter((id) => known.includes(id)), ...known.filter((id) => !secOrder.includes(id))] }
 function renderOrd() {
@@ -2583,7 +2583,7 @@ async function renderWebApps() {
 // Overview: the pages people read, every app at a glance, and every place with its own admin
 // every page themadlions.com has, by name; a page whose visits are not counted says so
 const PAGES = [
-  ['Home', '/'], ['Home, in Greek', '/el/'], ['Aibsent Studios', '/aibsent/'], ['The Lab', '/lab/'],
+  ['Home', '/'], ['Home, in Greek', '/el/'], ['AiBSENT Studios', '/aibsent/'], ['The Lab', '/lab/'],
   ['RoarMe (old address, to roarme.app)', '/roarme/'], ['Lab · Roardino App', '/lab/roardino/'], ['Lab · RoarMail', '/lab/roarmail/'], ['Lab · RoarList', '/lab/roarlist/'], ['Lab · RoarWriter', '/lab/roarwriter/'],
   ['Lab · RoarKit', '/lab/roarkit/'], ['Lab · RoarMorph', '/lab/roarmorph/'], ['Lab · RoarPlay', '/lab/roarplay/'], ['Lab · RoarRef', '/lab/roarref/'], ['Lab · RoarFx Mask', '/lab/roarmask/'], ['Lab · RoarCast', '/lab/roarcast/'],
   ['Roardino (old address, to roardino.com)', '/social/'], ['Roardino App, the ordino maker', '/roardino/'], ['RoarRef, the app', '/lab/roarref/app/'], ['RoarList, the app', '/roarlist/', 'off'], ['Roar Account', '/account/'], ['Policies and terms', '/legal/', 'off'],
