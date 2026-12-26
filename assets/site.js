@@ -18,7 +18,7 @@
     m.addEventListener('keydown', (e) => { if (e.key === 'Escape') m.classList.add('shut'); });
   });
   // Paddle checkout: set PADDLE when the live account is approved.
-  const PADDLE = null; // { token: 'live_...', prices: { 'roarfx-editing': 'pri_...' } }
+  const PADDLE = null; // { token: 'live_...', prices: { 'editpanel-month': 'pri_...', 'editpanel-year': 'pri_...', 'editpanel-lifetime': 'pri_...' } }
   let ready = false;
   const load = () => new Promise((ok, no) => { if (window.Paddle) return ok(); const s = document.createElement('script');
     s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
@@ -26,7 +26,7 @@
     const msg = b.closest('.hero, .end, main').querySelector('.msg');
     if (!PADDLE || !PADDLE.prices[b.dataset.buy]) { if (msg) msg.textContent = 'Checkout is not open yet. Online orders through Paddle are coming soon.'; return; }
     try { await load(); if (!ready) { Paddle.Initialize({ token: PADDLE.token }); ready = true; }
-      Paddle.Checkout.open({ items: [{ priceId: PADDLE.prices[b.dataset.buy], quantity: 1 }], customData: { app: b.dataset.buy },
+      Paddle.Checkout.open({ items: [{ priceId: PADDLE.prices[b.dataset.buy], quantity: 1 }], customData: { app: b.dataset.app || b.dataset.buy },
         settings: { successUrl: location.origin + '/thanks/' } });
     } catch (e) { if (msg) msg.textContent = 'The checkout could not open. Please try again, or write to support@roarstars.com.'; }
   }));

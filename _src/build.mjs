@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 20 // raise it when site.css or site.js changes
+const V = 21 // raise it when site.css or site.js changes
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
 
@@ -16,8 +16,10 @@ const PRODUCTS = {
     act: ['Reserve your spot', 'https://roartransfer.com/pricing/'], cat: 'WebApplication',
     say: 'Not open yet. Leave your email on roartransfer.com and you hear from us when it opens. Nothing is charged until then. VAT is added at checkout where it applies.',
     u: [['Studio', 'Versions, notes on the exact spot and approvals.'], ['500 GB of private cloud', 'Encrypted on the way and where it is kept.'], ['Your name on it', 'Your logo on what the client opens.']] },
-  edit: { slug: 'roarfx-editing', pre: 'ROARFX ', name: 'EDITING', one: 'Your whole edit in one panel.', where: 'For DaVinci Resolve Studio on Mac', price: '€18', per: 'a month, cancel any time', offer: 'By the month',
-    act: ['Subscribe'], buy: 'Subscribe for €18 a month', cat: 'MultimediaApplication', amount: '18',
+  edit: { slug: 'editpanel', pre: 'EDIT', name: 'PANEL', title: 'EditPanel', one: 'Your whole edit in one panel.', where: 'A RoarFx plugin for DaVinci Resolve Studio on Mac', price: '€15', per: 'a month, €150 a year or €399 lifetime', offer: 'Month, year or lifetime',
+    act: ['Choose a plan'], cat: 'MultimediaApplication',
+    // the choices: the word of the price in Paddle (assets/site.js PADDLE.prices), what the button says, the amount, the period
+    buy: [['month', '€15 a month', '15', 'MONTH'], ['year', '€150 a year', '150', 'YEAR'], ['lifetime', '€399 lifetime', '399']],
     say: 'VAT is added at checkout where it applies. 14 days refund, no questions asked.',
     u: [['Set up and sync', 'A new job the same way every time, takes on the master audio.'], ['One graded shot per setup', 'The rest of the shots follow.'], ['Every delivery', 'Queued with the right settings.']] },
   mask: { slug: 'roarmask', pre: 'ROAR', name: 'MASK', one: 'LED masks, filled with video in Resolve.', where: 'For the browser and DaVinci Resolve', price: '€202', per: 'one payment, no subscription', offer: 'Coming soon',
@@ -45,7 +47,7 @@ const BETA = [
   ['Write and plan', [['writer', 'WRITER', 'Screenwriting, from page to shoot.', LAB + 'roarwriter/'], ['list', 'LIST', 'The shot list, frame by frame.', LAB + 'roarlist/'], ['ordino', 'DINO APP', 'The call sheet, in one link.', LAB + 'roardino/'], ['3d', '3D', 'Camera previz for AI video.', LAB + '#roar3d']]],
   ['Make and organise', [['loop', 'LOOP', 'A picture in, a seamless loop out.', LAB + 'roarloop/'], ['morph', 'MORPH', 'Every format, a smaller file.', LAB + 'roarmorph/'], ['kit', 'KIT', 'Eighteen tools for computer and shoot.', LAB + 'roarkit/'], ['photos', 'PHOTOS', 'Your photo library, offline.', LAB + '#roarphotos']]],
 ]
-for (const [k, p] of Object.entries(PRODUCTS)) { p.k = k; p.img ||= k; p.href = `/products/${p.slug}/`; p.title = (p.pre === 'ROAR' ? 'Roar' : 'RoarFx ') + p.name.split(' ').map((w) => w[0] + w.slice(1).toLowerCase()).join(' ') }
+for (const [k, p] of Object.entries(PRODUCTS)) { p.k = k; p.img ||= k; p.href = `/products/${p.slug}/`; p.title ||= (p.pre === 'ROAR' ? 'Roar' : 'RoarFx ') + p.name.split(' ').map((w) => w[0] + w.slice(1).toLowerCase()).join(' ') }
 
 const STAR = '<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z"/></svg>'
 const wm = (p, t = 'div') => `<${t} class="w"><i>${p.pre}</i>${p.name}</${t}>`
@@ -55,7 +57,7 @@ const card = (p, top) => `<article class="pc${top ? ' big' : ''}${top && p.k ===
 
 // The menu: three each side of the mark, made from PRODUCTS and BETA, so a new product shows in it by itself.
 const sm = (href, pre, name, say) => `<a href="${href}"><span class="w"><i>${pre}</i>${name}</span>${say ? `<small>${say}</small>` : ''}</a>`
-const inMenu = (ks) => ks.map((k) => PRODUCTS[k]).map((p) => sm(p.href, p.pre, p.name, p.act ? p.price + (p.k === 'pro' ? ' a month' : '') : p.price === 'Soon' ? 'Coming soon' : p.price + ', coming soon'))
+const inMenu = (ks) => ks.map((k) => PRODUCTS[k]).map((p) => sm(p.href, p.pre, p.name, p.act ? p.price + (p.k === 'pro' || p.k === 'edit' ? ' a month' : '') : p.price === 'Soon' ? 'Coming soon' : p.price + ', coming soon'))
 const NAV = [
   ['/#apps', 'Apps', inMenu(APPS)], ['/#service', 'Online', inMenu(ONLINE)], ['/#plugins', 'Plugins', inMenu(PLUGINS)],
   ['/#beta', 'Beta', BETA.flatMap(([, xs]) => xs.map(([, n, , h]) => sm(h, 'ROAR', n)))], ['/pricing/', 'Pricing'], ['/support/', 'Support'],
@@ -97,7 +99,7 @@ ${FOOT}
 `)
 
 const P = PRODUCTS, pick = (ks, top) => ks.map((k) => card(P[k], top)).join('\n')
-doc('/', 'RoarStars, tools for people who make films', 'Apps for the crew, plugins for DaVinci Resolve and an online service for big files, made by people who shoot and cut films. RoarFx Editing, RoarTransfer, RoarMail, RoarMe, RoarPlay, RoarRef and more.', `
+doc('/', 'RoarStars, tools for people who make films', 'Apps for the crew, plugins for DaVinci Resolve and an online service for big files, made by people who shoot and cut films. EditPanel, RoarTransfer, RoarMail, RoarMe, RoarPlay, RoarRef and more.', `
 <div class="hero home"><img src="/img/p/h-lion2.webp" alt="A lion in profile, black and white, under a crown of melting gold" width="2400" height="1343" fetchpriority="high"><h1 class="w">${STAR}<span><i>ROAR</i>STARS</span></h1><p>Apps, plugins and services for people who make films.</p></div>
 <section class="s1"><div class="gr g3 row1">
 ${pick(['pro', 'edit', 'mask'], 1)}
@@ -119,7 +121,7 @@ ${TRUST}`, { home: 1, ld: { '@context': 'https://schema.org', '@type': 'WebSite'
 
 for (const p of Object.values(PRODUCTS)) {
   const own = ['edit', 'zoom', 'mask', 'lens', 'pro', 'me'].includes(p.k) ? page('product-' + p.k) : ''
-  const buy = (end) => p.k === 'edit' ? `<button class="pill g" type="button" data-buy="roarfx-editing">${p.buy}</button>` : p.get ? (end ? '' : link('#get', 'Download', 'g')) : act(p)
+  const buy = (end) => p.buy ? p.buy.map(([k, t], i) => `<button class="pill${i ? '' : ' g'}" type="button" data-buy="${p.slug}-${k}" data-app="roarfx-editing">${t}</button>`).join('') : p.get ? (end ? '' : link('#get', 'Download', 'g')) : act(p)
   const others = Object.keys(PRODUCTS).filter((k) => k !== p.k && ['pro', 'edit', 'mail', 'me'].includes(k)).slice(0, 3)
   doc(p.href, `${p.title}, on RoarStars`, `${p.title}: ${p.one} ${p.where}. ${p.price === 'Soon' ? 'Coming soon' : p.price + ', ' + p.per + (p.act ? '' : '. Coming soon')}.`, `
 <div class="hero prod"><img src="/img/p/p-${p.img}.webp" alt="" width="1280" height="640" fetchpriority="high">${wm(p, 'h1')}<p>${p.one}</p><span class="pr">${p.price}<small>${p.per}</small></span><div class="acts">${buy()}${own ? link('#features', p.k === 'me' ? 'Free and Pro' : 'All features') : ''}</div><p class="msg" aria-live="polite"></p>${p.say ? `<p class="say">${p.say}</p>` : ''}</div>
@@ -130,7 +132,7 @@ ${p.get ? `<section class="get" id="get"><h2><b>Download</b></h2><div class="act
 ${own}${own ? `<div class="end">${wm(p, 'h2')}<span class="pr">${p.price}<small>${p.per}</small></span><div class="acts">${buy(1)}</div><p class="msg" aria-live="polite"></p></div>` : ''}</div>
 <section class="more"><h2>More on <b>RoarStars</b></h2><div class="gr g3 mini">
 ${pick(others)}
-</div><div class="acts">${link('/', 'All products')}</div></section>`, { ld: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: p.title, description: p.one, applicationCategory: p.cat, operatingSystem: p.where, url: URL_ + p.href, ...(p.price === 'Free' || p.amount ? { offers: { '@type': 'Offer', price: p.amount || '0', priceCurrency: 'EUR', ...(p.amount ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: p.amount, priceCurrency: 'EUR', unitText: 'MONTH' } } : {}) } } : {}) } })
+</div><div class="acts">${link('/', 'All products')}</div></section>`, { ld: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: p.title, description: p.one, applicationCategory: p.cat, operatingSystem: p.where, url: URL_ + p.href, ...(p.price === 'Free' || p.buy ? { offers: (p.buy || [['', '', '0']]).map(([, t, price, unitText]) => ({ '@type': 'Offer', ...(t ? { name: t } : {}), price, priceCurrency: 'EUR', ...(unitText ? { priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'EUR', unitText } } : {}) })) } : {}) } })
 }
 
 for (const n of ['pricing', 'privacy', 'support', 'terms', 'refunds', 'thanks', 'checkout', '404']) {
@@ -139,6 +141,8 @@ for (const n of ['pricing', 'privacy', 'support', 'terms', 'refunds', 'thanks', 
 }
 // The free RoarTransfer is not in the store (Alex, 26 Dec): its old address goes to Pro.
 out('products/roartransfer/index.html', '<!doctype html><meta charset="utf-8"><title>RoarTransfer Pro</title><meta name="robots" content="noindex"><link rel="canonical" href="' + URL_ + P.pro.href + '"><meta http-equiv="refresh" content="0;url=' + P.pro.href + '"><a href="' + P.pro.href + '">RoarTransfer Pro</a>\n')
+// RoarFx Editing is EditPanel since 26 Dec: its old address goes there.
+out('products/roarfx-editing/index.html', '<!doctype html><meta charset="utf-8"><title>EditPanel</title><meta name="robots" content="noindex"><link rel="canonical" href="' + URL_ + P.edit.href + '"><meta http-equiv="refresh" content="0;url=' + P.edit.href + '"><a href="' + P.edit.href + '">EditPanel</a>\n')
 const all = ['/', '/pricing/', '/support/', '/terms/', '/refunds/', '/privacy/', ...Object.values(PRODUCTS).map((p) => p.href)]
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${all.map((u) => `<url><loc>${URL_}${u}</loc></url>`).join('')}</urlset>\n`)
 console.log('built', all.length + 2, 'pages')
