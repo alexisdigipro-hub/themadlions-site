@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import * as family from './family.mjs'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 36 // raise it when site.css or site.js changes
+const V = 37 // raise it when site.css or site.js changes
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
 
@@ -67,7 +67,8 @@ const NAV = [
 const nl = ([h, t, xs]) => `<div class="mi"><a href="${h}">${t}</a>${xs ? `<div class="dd${xs.length > 4 ? ' two' : ''}"><div>${xs.join('')}</div></div>` : ''}</div>`
 const LOGO = `<a class="logo" href="/" aria-label="RoarStars home">${STAR}<span class="w"><i>ROAR</i>STARS</span></a>`
 const X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>', BURGER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>'
-const bar = (home) => `<header class="bar${home ? ' c' : ''}"><nav aria-label="Store">${NAV.slice(0, 3).map(nl).join('')}</nav>${home ? '' : LOGO}<nav aria-label="More">${NAV.slice(3).map(nl).join('')}</nav><button class="mb" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false">${BURGER}</button></header>
+// the pill in the middle on every page, a full width bar once it scrolls (family.css); the checkout keeps the mark and nothing over it
+const bar = (fam) => `<header class="bar${fam ? ' c fam-menu' : ''}"><nav aria-label="Store">${NAV.slice(0, 3).map(nl).join('')}</nav>${fam ? '' : LOGO}<nav aria-label="More">${NAV.slice(3).map(nl).join('')}</nav><button class="mb" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false">${BURGER}</button></header>
 <dialog class="mp" id="menu" aria-label="Menu"><div class="mt">${LOGO}<button class="mb" type="button" aria-label="Close the menu">${X}</button></div>${NAV.map(([h, t, xs]) => xs ? `<section><a class="mh" href="${h}">${t}</a><div class="ml">${xs.join('')}</div></section>` : '').join('')}<div class="acts">${NAV.filter((n) => !n[2]).map(([h, t]) => link(h, t)).join('')}</div></dialog>`
 const FOOT = `<footer><nav aria-label="Legal"><a href="/pricing/">Pricing</a><a href="/support/">Support</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a><a href="/privacy/">Privacy</a></nav><div>RoarStars is a store of MAD LIONS LTD (МАД ЛАЙЪНС ЕООД), 22 Vasil Mechkuevski Street, 2700 Blagoevgrad, Bulgaria</div><div>EIK 203955731, VAT BG203955731, <a href="mailto:support@roarstars.com">support@roarstars.com</a></div><div>Orders are processed by Paddle.com, our reseller and Merchant of Record.</div><div>© 2026 MAD LIONS LTD</div></footer>`
 const TRUST = `<section class="trust"><div class="tr"><div><b>Secure checkout</b>Payments by Paddle</div><div><b>14-day refund</b>The full amount back</div><div><b>Two Macs</b>One licence for both</div><div><b>Real support</b>Answered by the makers</div></div><p class="note">Prices are in euro. VAT or sales tax is added at checkout where it applies. Orders are processed by Paddle.com, our reseller and Merchant of Record.</p></section>`
@@ -93,12 +94,13 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <link rel="stylesheet" href="/assets/family.css?v=${V}">` : ''}
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n` : ''}</head>
 <body>
-${fam ? family.top('roarstars', TML, TML) + '\n' : ''}${bar(home)}
+${fam ? family.top('roarstars', TML, TML) + '\n' : ''}${bar(fam)}
 <main>
 ${body}
 </main>
 ${fam ? family.foot('roarstars', TML, TML) + '\n' : ''}${FOOT}
-<script src="/assets/site.js?v=${V}" defer></script>
+<script src="/assets/site.js?v=${V}" defer></script>${fam ? `
+<script src="/assets/family.js?v=${V}" defer></script>` : ''}
 </body>
 </html>
 `)
