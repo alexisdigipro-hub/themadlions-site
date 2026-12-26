@@ -1,6 +1,6 @@
 {
-  "version": "1.12",
-  "url": "https://themadlions.com/lab/plugins/roarfx-editing/RoarFxEditing-1.12.zip",
-  "sha256": "eaea3f75142b40b4e31e63cb3eb5a6c6f6deb7304c1aa131c38c72dc3984f601",
-  "notes": "Licence button: plan, card, cancel, receipts, key. Bigger help on hover."
+  "version": "1.13",
+  "url": "https://themadlions.com/lab/plugins/roarfx-editing/RoarFxEditing-1.13.zip",
+  "sha256": "194a375f46940c359cd6793a16bc4800d42ef0946f89903b91391604096f1505",
+  "notes": "Cancel: press the running button to stop it and put the project back."
 }
