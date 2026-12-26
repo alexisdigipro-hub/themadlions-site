@@ -160,6 +160,15 @@ footer .wordmark { width: 130px; opacity: .6; }
   .caps, .grid { grid-template-columns: minmax(0, 1fr); }
   .acts .pill { flex: 1 1 auto; }
 }
+/* RoarStars, our e-shop (Alex, 26 Dec 2026): in the menu with its gold star, in a new tab; on a phone the star alone */
+.bar nav .stars { display: inline-flex; align-items: center; gap: 7px; }
+.bar nav .stars b { font-weight: 700; }
+.bar .stars svg, .bar .stars-m svg { width: 14px; height: 14px; fill: #e1ae58; flex: none; }
+.bar .stars-m { display: none; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--glass); border: 1px solid var(--glass-edge); flex: none; }
+@media (max-width: 1240px) { .bar nav a { padding: 8px 8px; font-size: 12.5px; letter-spacing: .05em; } .bar .wordmark { flex: none; } }
+@media (min-width: 901px) and (max-width: 1080px) { .bar nav a { padding: 8px 6px; letter-spacing: .02em; } .bar .wordmark { width: 130px; } .bar { gap: 12px; } }
+@media (max-width: 900px) { .bar { gap: 10px; } .bar .stars-m { display: grid; margin-left: auto; } .bar .stars-m ~ .lab-m, .bar .stars-m ~ .lang { margin-left: 0; } }
+@media (max-width: 380px) { .bar .wordmark { width: 104px; } }
 </style>
 <!--seo:crumbs--><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"The Mad Lions","item":"https://themadlions.com/"},{"@type":"ListItem","position":2,"name":"Aibsent Studios","item":"https://themadlions.com/aibsent/"}]},{"@type":"Organization","@id":"https://themadlions.com/#aibsent","name":"Aibsent Studios","url":"https://themadlions.com/aibsent/","logo":"https://themadlions.com/aibsent.png","description":"Aibsent Studios, the post-production and AI studio of The Mad Lions: editing, color grading, visual effects, motion graphics, compositing and films made with AI, for our films and for yours.","address":{"@type":"PostalAddress","addressLocality":"Athens","addressCountry":"GR"},"parentOrganization":{"@type":"Organization","@id":"https://themadlions.com/#org","name":"The Mad Lions","url":"https://themadlions.com/"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Post-production and AI","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Editing","provider":{"@id":"https://themadlions.com/#aibsent"},"areaServed":[{"@type":"City","name":"Athens"},{"@type":"Country","name":"Greece"},{"@type":"Place","name":"Europe"},{"@type":"Place","name":"Worldwide"}]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Color grading","provider":{"@id":"https://themadlions.com/#aibsent"},"areaServed":[{"@type":"City","name":"Athens"},{"@type":"Country","name":"Greece"},{"@type":"Place","name":"Europe"},{"@type":"Place","name":"Worldwide"}]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Visual effects","provider":{"@id":"https://themadlions.com/#aibsent"},"areaServed":[{"@type":"City","name":"Athens"},{"@type":"Country","name":"Greece"},{"@type":"Place","name":"Europe"},{"@type":"Place","name":"Worldwide"}]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Motion graphics","provider":{"@id":"https://themadlions.com/#aibsent"},"areaServed":[{"@type":"City","name":"Athens"},{"@type":"Country","name":"Greece"},{"@type":"Place","name":"Europe"},{"@type":"Place","name":"Worldwide"}]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Compositing","provider":{"@id":"https://themadlions.com/#aibsent"},"areaServed":[{"@type":"City","name":"Athens"},{"@type":"Country","name":"Greece"},{"@type":"Place","name":"Europe"},{"@type":"Place","name":"Worldwide"}]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI films","provider":{"@id":"https://themadlions.com/#aibsent"},"areaServed":[{"@type":"City","name":"Athens"},{"@type":"Country","name":"Greece"},{"@type":"Place","name":"Europe"},{"@type":"Place","name":"Worldwide"}]}}]}}]}</script><!--/seo:crumbs-->
 </head>
@@ -172,11 +181,13 @@ footer .wordmark { width: 130px; opacity: .6; }
     <a href="../#services" data-sec="services" data-t="nav.services">Services</a>
     <a href="./" data-sec="aibsent" class="on" aria-current="page">Aibsent Studios</a>
     <a href="../lab/" data-sec="lab">Lab</a>
+    <a class="stars" href="https://roarstars.com/" target="_blank" rel="noopener" title="RoarStars, our e-shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z"/></svg><span>Roar<b>Stars</b></span></a>
     <a href="../#about" data-sec="about" data-t="nav.about">About</a>
     <a href="../#clients" data-sec="clients" data-t="nav.clients">Clients</a>
     <a href="../#shop" data-sec="shop" hidden>Shop</a>
     <a href="../#contact" data-sec="contact" data-t="nav.contact">Contact</a>
   </nav>
+  <a class="stars-m" href="https://roarstars.com/" target="_blank" rel="noopener" aria-label="RoarStars, our e-shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z"/></svg></a>
   <div class="lang" role="group" aria-label="Language">
     <button type="button" data-lang="en" class="on">EN</button>
     <button type="button" data-lang="el">GR</button>

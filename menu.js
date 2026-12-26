@@ -9,6 +9,7 @@
     if (!Array.isArray(o) || !o.length) return
     o.filter(function (id) { return IDS.indexOf(id) > -1 }).concat(IDS.filter(function (id) { return o.indexOf(id) < 0 }))
       .forEach(function (id) { var a = link(id); if (a) nav.appendChild(a) })
+    var st = nav.querySelector('.stars'); if (st) link('lab').after(st) // RoarStars stays next to the Lab
   }
   function hide(d) {
     var off = d && Array.isArray(d.hidden) ? d.hidden : []
