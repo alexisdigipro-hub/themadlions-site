@@ -42,8 +42,8 @@ p { color:var(--muted); font-size:16px; line-height:1.6; }
   <p class="kicker">The Mad Lions · Store</p>
 
   <section id="start">
-    <h1><span>ROARFX </span>EDITING</h1>
-    <p>€18 a month, plus VAT where it applies. Cancel any time. One user, up to 2 Macs.</p>
+    <h1><span>EDIT</span>PANEL</h1>
+    <p>€15 a month, plus VAT where it applies. Cancel any time. One user, up to 2 Macs.</p>
     <div class="row"><button class="pill main" id="buy" type="button">Buy now</button><a class="pill" href="../../pricing/">Pricing</a></div>
   </section>
 
@@ -54,7 +54,7 @@ p { color:var(--muted); font-size:16px; line-height:1.6; }
 
   <section id="done" hidden>
     <h1>Thank you</h1>
-    <p>Here is your licence key for <b id="prod">RoarFx Editing</b>. We also sent it to your email.</p>
+    <p>Here is your licence key for <b id="prod">EditPanel</b>. We also sent it to your email.</p>
     <div class="card">
       <div class="key" id="key">RFX-XXXX-XXXX-XXXX-XXXX</div>
       <div class="row"><a class="pill main" id="dl" href="#">Download for Mac</a><button class="pill" id="copy" type="button">Copy key</button></div>
@@ -73,7 +73,7 @@ p { color:var(--muted); font-size:16px; line-height:1.6; }
   var ENV = 'sandbox'                                   // 'production' when live
   var TOKEN = 'test_ed6a784426fb3b434bb57da9f54'        // Paddle client-side token (public by design)
   var PRICES = { 'roarfx-editing': 'pri_01m9tzn8eq8rg2n9trhbtmnzy3' }
-  var NAMES = { 'roarfx-editing': 'RoarFx Editing' }
+  var NAMES = { 'roarfx-editing': 'EditPanel' }
   var API = 'https://naibamqexcqnqhbbqafa.supabase.co/functions/v1/store-license'
   var $ = function (id) { return document.getElementById(id) }
   var show = function (id) { ['start', 'wait', 'done'].forEach(function (s) { $(s).hidden = s !== id }) }
