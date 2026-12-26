@@ -16,8 +16,8 @@ const PRODUCTS = {
     act: ['Reserve your spot', 'https://roartransfer.com/pricing/'], cat: 'WebApplication',
     say: 'Not open yet. Leave your email on roartransfer.com and you hear from us when it opens. Nothing is charged until then. VAT is added at checkout where it applies.',
     u: [['Up to 50 GB a transfer', 'Links for up to 30 days, and no daily limit.'], ['Your brand', 'Your logo and backgrounds on the download page.'], ['Studio inside', 'Versions, notes on the exact second and approvals.']] },
-  edit: { slug: 'roarfx-editing', pre: 'ROARFX ', name: 'EDITING', one: 'Your whole edit in one panel.', where: 'For DaVinci Resolve Studio on Mac', price: '€119', per: 'one payment, no subscription', offer: 'Yours with one payment',
-    act: ['Buy'], buy: 'Buy now for €119', cat: 'MultimediaApplication', amount: '119',
+  edit: { slug: 'roarfx-editing', pre: 'ROARFX ', name: 'EDITING', one: 'Your whole edit in one panel.', where: 'For DaVinci Resolve Studio on Mac', price: '€18', per: 'a month, cancel any time', offer: 'By the month',
+    act: ['Subscribe'], buy: 'Subscribe for €18 a month', cat: 'MultimediaApplication', amount: '18',
     say: 'VAT is added at checkout where it applies. 14 days refund, no questions asked.',
     u: [['Set up and sync', 'A new job the same way every time, takes on the master audio.'], ['One graded shot per setup', 'The rest of the shots follow.'], ['Every delivery', 'Queued with the right settings.']] },
   mask: { slug: 'roarmask', pre: 'ROAR', name: 'MASK', one: 'LED masks, filled with video in Resolve.', where: 'For the browser and DaVinci Resolve', price: '€202', per: 'one payment, no subscription', offer: 'Coming soon',
@@ -132,7 +132,7 @@ ${p.get ? `<section class="get" id="get"><h2><b>Download</b></h2><div class="act
 ${own}${own ? `<div class="end">${wm(p, 'h2')}<span class="pr">${p.price}<small>${p.per}</small></span><div class="acts">${buy(1)}</div><p class="msg" aria-live="polite"></p></div>` : ''}</div>
 <section class="more"><h2>More on <b>RoarStars</b></h2><div class="gr g3 mini">
 ${pick(others)}
-</div><div class="acts">${link('/', 'All products')}</div></section>`, { ld: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: p.title, description: p.one, applicationCategory: p.cat, operatingSystem: p.where, url: URL_ + p.href, ...(p.price === 'Free' || p.amount ? { offers: { '@type': 'Offer', price: p.amount || '0', priceCurrency: 'EUR' } } : {}) } })
+</div><div class="acts">${link('/', 'All products')}</div></section>`, { ld: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: p.title, description: p.one, applicationCategory: p.cat, operatingSystem: p.where, url: URL_ + p.href, ...(p.price === 'Free' || p.amount ? { offers: { '@type': 'Offer', price: p.amount || '0', priceCurrency: 'EUR', ...(p.amount ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: p.amount, priceCurrency: 'EUR', unitText: 'MONTH' } } : {}) } } : {}) } })
 }
 
 for (const n of ['pricing', 'privacy', 'support', 'terms', 'refunds', 'thanks', '404']) {
