@@ -12,9 +12,10 @@ const RS = 'https://roarstars.com/', BV = (l) => `https://boulevart.gr/${l === '
 const addr = (p, home, l) => ({ home, aibsent: `${p}aibsent/`, lab: `${p}lab/`, roarstars: RS, boulevart: BV(l) })
 const away = (k, cur) => (k === 'boulevart' || (k === 'roarstars' && cur !== 'roarstars') ? out : '')
 
+// letters only in the line, no icons (Alex, 26 Dec); the flask and the star stay on the doors and in the list
 export function top(cur, p, home, l = 'en') {
   const a = addr(p, home, l)
-  const N = [['home', '<span>The <b>Mad</b><i> Lions</i></span>'], ['aibsent', '<span><b>Aibsent</b><i> Studios</i></span>'], ['lab', `${FLASK}<b>Lab</b>`], ['roarstars', `${STAR}<span>Roar<b>Stars</b></span>`], ['boulevart', '<span><b>Boulevart</b><i> Studios</i></span>']]
+  const N = [['home', '<span>The <b>Mad</b><i> Lions</i></span>'], ['aibsent', '<span><b>Aibsent</b><i> Studios</i></span>'], ['lab', '<b>Lab</b>'], ['roarstars', '<span>Roar<b class="r2">Stars</b></span>'], ['boulevart', '<span><b>Boulevart</b><i> Studios</i></span>']]
   return `<nav class="fam" aria-label="The Mad Lions family">${N.map(([k, t]) => `<a href="${k === 'roarstars' && cur === k ? '/' : a[k]}"${k === cur ? ` class="on${k === 'roarstars' ? ' gold' : ''}" aria-current="true"` : ''}${away(k, cur)}>${t}</a>`).join('')}</nav>`
 }
 
