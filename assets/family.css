@@ -3,7 +3,7 @@
 :root { --fam-h: calc(58px + env(safe-area-inset-top)); }
 .fam { position: fixed; z-index: 21; top: 0; left: 0; right: 0; box-sizing: border-box; height: var(--fam-h); padding: env(safe-area-inset-top) 12px 0; display: flex; align-items: stretch; justify-content: center; gap: clamp(14px, 3vw, 56px); background: #0b0c0e; border-bottom: 1px solid rgba(255, 255, 255, .1); font-family: Jost, system-ui, sans-serif; }
 .fam a { box-sizing: border-box; display: inline-flex; align-items: center; padding: 0 6px; border-block: 3px solid transparent; color: #aaa69d; text-decoration: none; font-size: clamp(14.5px, 1.235vw, 18.3px); font-weight: 300; line-height: 1; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; transition: color .2s; }
-.fam b { font-weight: 700; } .fam i { font-style: normal; white-space: pre; }
+.fam b { font-weight: 700; } .asis { text-transform: none; } .fam i { font-style: normal; white-space: pre; }
 .fam a:hover, .fam a.on { color: #f7f4ee; }
 .fam a.on { border-bottom-color: #d40000; } .fam a.on.gold { border-bottom-color: #e1ae58; }
 .fam a:focus-visible { outline: 2px solid #e1ae58; outline-offset: -4px; }
