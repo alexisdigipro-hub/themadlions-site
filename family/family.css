@@ -25,13 +25,12 @@ html.has-notice .fam ~ #bar { top: calc(var(--notice-h, 38px) + var(--fam-h)); }
 html:has(.fam) { scroll-padding-top: calc(52px + var(--fam-h)); }
 .fam ~ .f-apps { top: calc(66px + var(--fam-h)); max-height: calc(100dvh - 90px - var(--fam-h)); }
 
-/* the four doors */
+/* the four doors: no title over them (Alex, 27 Dec 2026); the picture stands on the upper part, the words under it */
 .doors { padding: clamp(64px, 7vw, 100px) var(--pad) 0; text-align: center; }
-.doors h2 { margin-bottom: 34px; text-wrap: balance; }
 .door-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.door { position: relative; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; aspect-ratio: 4 / 5; padding: 0 16px 26px; border-radius: 20px; overflow: hidden; color: #f7f4ee; text-decoration: none; text-align: center; border: 1px solid rgba(255, 255, 255, .1); background: #0b0c0e; transition: border-color .2s; }
-.door > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
-.door::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 22%, rgba(8, 9, 11, .8) 56%, rgba(8, 9, 11, .96)); }
+.door { position: relative; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; aspect-ratio: 4 / 5; padding: 0 16px 26px; border-radius: 20px; overflow: hidden; color: #f7f4ee; text-decoration: none; text-align: center; border: 1px solid rgba(255, 255, 255, .1); background: #050506; transition: border-color .2s; }
+.door > img { position: absolute; inset: 0 0 auto; width: 100%; height: 80%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.door::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 24%, rgba(5, 5, 6, .74) 47%, rgba(5, 5, 6, .93) 66%, #050506 80%); }
 .door > :not(img) { position: relative; z-index: 1; }
 .door:hover > img { transform: scale(1.04); }
 .door:hover { border-color: rgba(255, 255, 255, .35); } .door.gold { border-color: #e1ae5880; } .door.gold:hover { border-color: #e1ae58; }
@@ -44,6 +43,7 @@ html:has(.fam) { scroll-padding-top: calc(52px + var(--fam-h)); }
 .door.gold em { background: #e1ae58; border-color: #e1ae58; color: #120e07; }
 @media (max-width: 900px) {
   .door-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .door > img { height: 64%; } .door::after { background: linear-gradient(transparent 24%, rgba(5, 5, 6, .74) 45%, #050506 64%); }
   .door { aspect-ratio: auto; min-height: 340px; padding: 0 8px 18px; } .door em { padding: 0 14px; font-size: 14.5px; }
   .door .d { min-height: 4.05em; font-size: 15px; } .door strong { font-size: clamp(19px, 5.4vw, 36px); gap: 5px; } .door small { font-size: 13px; }
 }
