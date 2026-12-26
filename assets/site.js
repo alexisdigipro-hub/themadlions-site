@@ -1,10 +1,22 @@
-// RoarStars store. Feature tabs, buy buttons.
+// RoarStars store. Menu, feature tabs, buy buttons.
 (() => {
   const tb = document.querySelectorAll('.tabs button'), gs = document.querySelectorAll('.grp');
   tb.forEach((b) => b.addEventListener('click', () => {
     tb.forEach((x) => x.classList.toggle('on', x === b));
     gs.forEach((g) => { g.hidden = b.dataset.g !== 'all' && g.dataset.g !== b.dataset.g });
   }));
+  // The menu: a sheet on a phone; on a computer a group closes once something in it is chosen.
+  const mp = document.getElementById('menu'), mb = document.querySelector('.bar .mb');
+  if (mp && mb) {
+    mb.addEventListener('click', () => { mp.showModal(); mb.setAttribute('aria-expanded', 'true'); });
+    mp.addEventListener('close', () => mb.setAttribute('aria-expanded', 'false'));
+    mp.addEventListener('click', (e) => { if (e.target.closest('a,.mb')) mp.close(); });
+  }
+  document.querySelectorAll('.mi').forEach((m) => {
+    m.addEventListener('click', () => { m.classList.add('shut'); document.activeElement.blur(); });
+    m.addEventListener('mouseleave', () => m.classList.remove('shut')); m.addEventListener('focusin', () => m.classList.remove('shut'));
+    m.addEventListener('keydown', (e) => { if (e.key === 'Escape') m.classList.add('shut'); });
+  });
   // Paddle checkout: set PADDLE when the live account is approved.
   const PADDLE = null; // { token: 'live_...', prices: { 'roarfx-editing': 'pri_...' } }
   let ready = false;

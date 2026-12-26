@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 9 // raise it when site.css or site.js changes
+const V = 10 // raise it when site.css or site.js changes
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
 
@@ -38,6 +38,8 @@ const PRODUCTS = {
   zoom: { slug: 'roarfx-zoom', pre: 'ROARFX ', name: 'ZOOM', one: 'The zoom of an old camera, on any shot.', where: 'For DaVinci Resolve Studio on Mac', price: 'Free', per: 'no payment, no account', act: ['Download', '/downloads/RoarFx-Zoom-1.4.pkg'], cat: 'MultimediaApplication',
     u: [['Thirteen cameras of the past', 'From a 70s crash zoom to a news push.'], ['Drawn on the picture', 'Drag the start and end frames in the viewer.'], ['Real motion', 'Hunt, shake and motion blur that follow the zoom.']] },
 }
+// What stands in each group, on the first page and in the menu.
+const APPS = ['mail', 'me', 'play', 'ref'], ONLINE = ['transfer', 'pro'], PLUGINS = ['zoom', 'edit', 'mask']
 const LAB = 'https://themadlions.com/lab/'
 const BETA = [
   ['Write and plan', [['writer', 'WRITER', 'Screenwriting, from page to shoot.', LAB + 'roarwriter/'], ['list', 'LIST', 'The shot list, frame by frame.', LAB + 'roarlist/'], ['ordino', 'DINO APP', 'The call sheet, in one link.', LAB + 'roardino/'], ['3d', '3D', 'Camera previz for AI video.', LAB + '#roar3d']]],
@@ -51,10 +53,18 @@ const link = (href, word, cls = '') => `<a class="pill ${cls}" href="${href}"${/
 const act = (p) => p.act ? link(p.k === 'edit' ? p.href : p.act[1], p.act[0], 'g') : '<span class="pill off">Coming soon</span>'
 const card = (p, top) => `<article class="pc${top ? ' big' : ''}${top && p.k === 'edit' ? ' top' : ''}">${top ? `<span class="of">${p.offer}</span>` : ''}<a class="sh" href="${p.href}" aria-label="${p.title}"><img src="/img/p/p-${p.img}.webp" alt="" width="1280" height="640"><img src="/img/p/u-${p.img}.webp" alt="${p.title} on the screen" width="1600" height="1000"></a><div class="bd">${wm(p, 'h3')}<p>${p.one}</p><span class="pr">${p.price}<small>${p.per}</small></span>${act(p)}<small class="on">${p.where}</small></div></article>`
 
-const NAV = [['/#apps', 'Apps'], ['/#plugins', 'Plugins'], ['/#beta', 'Beta'], ['/pricing/', 'Pricing']] // two each side of the mark
-const nl = ([h, t], c = '') => `<a href="${h}"${c}>${t}</a>`
-const bar = (home) => home ? `<header class="bar c"><nav aria-label="Store">${NAV.map((n) => nl(n)).join('')}</nav></header>`
-  : `<header class="bar"><nav aria-label="Store">${nl(NAV[0])}${nl(NAV[1], ' class="hm"')}</nav><a class="logo" href="/" aria-label="RoarStars home">${STAR}<span class="w"><i>ROAR</i>STARS</span></a><nav aria-label="More">${nl(NAV[2])}${nl(NAV[3], ' class="hm"')}</nav></header>`
+// The menu: three each side of the mark, made from PRODUCTS and BETA, so a new product shows in it by itself.
+const sm = (href, pre, name, say) => `<a href="${href}"><span class="w"><i>${pre}</i>${name}</span>${say ? `<small>${say}</small>` : ''}</a>`
+const inMenu = (ks) => ks.map((k) => PRODUCTS[k]).map((p) => sm(p.href, p.pre, p.name, p.act ? p.price + (p.k === 'pro' ? ' a month' : '') : p.price + ', coming soon'))
+const NAV = [
+  ['/#apps', 'Apps', inMenu(APPS)], ['/#service', 'Online', inMenu(ONLINE)], ['/#plugins', 'Plugins', inMenu(PLUGINS)],
+  ['/#beta', 'Beta', BETA.flatMap(([, xs]) => xs.map(([, n, , h]) => sm(h, 'ROAR', n)))], ['/pricing/', 'Pricing'], ['/support/', 'Support'],
+]
+const nl = ([h, t, xs]) => `<div class="mi"><a href="${h}">${t}</a>${xs ? `<div class="dd${xs.length > 4 ? ' two' : ''}"><div>${xs.join('')}</div></div>` : ''}</div>`
+const LOGO = `<a class="logo" href="/" aria-label="RoarStars home">${STAR}<span class="w"><i>ROAR</i>STARS</span></a>`
+const X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>', BURGER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>'
+const bar = (home) => `<header class="bar${home ? ' c' : ''}"><nav aria-label="Store">${NAV.slice(0, 3).map(nl).join('')}</nav>${home ? '' : LOGO}<nav aria-label="More">${NAV.slice(3).map(nl).join('')}</nav><button class="mb" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false">${BURGER}</button></header>
+<dialog class="mp" id="menu" aria-label="Menu"><div class="mt">${LOGO}<button class="mb" type="button" aria-label="Close the menu">${X}</button></div>${NAV.map(([h, t, xs]) => xs ? `<section><a class="mh" href="${h}">${t}</a><div class="ml">${xs.join('')}</div></section>` : '').join('')}<div class="acts">${NAV.filter((n) => !n[2]).map(([h, t]) => link(h, t)).join('')}</div></dialog>`
 const FOOT = `<footer><nav aria-label="Legal"><a href="/pricing/">Pricing</a><a href="/support/">Support</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a><a href="/privacy/">Privacy</a></nav><div>RoarStars is a store of MAD LIONS LTD (МАД ЛАЙЪНС ЕООД), 22 Vasil Mechkuevski Street, 2700 Blagoevgrad, Bulgaria</div><div>EIK 203955731, VAT BG203955731, <a href="mailto:support@roarstars.com">support@roarstars.com</a></div><div>Orders are processed by Paddle.com, our reseller and Merchant of Record.</div><div>© 2026 MAD LIONS LTD</div></footer>`
 const TRUST = `<section class="trust"><div class="tr"><div><b>Secure checkout</b>Payments by Paddle</div><div><b>14-day refund</b>The full amount back</div><div><b>Two Macs</b>One licence for both</div><div><b>Real support</b>Answered by the makers</div></div><p class="note">Prices are in euro. VAT or sales tax is added at checkout where it applies. Orders are processed by Paddle.com, our reseller and Merchant of Record.</p></section>`
 const doc = (path, title, desc, body, { home, ld, noindex } = {}) => out(path === '/404.html' ? '404.html' : path.slice(1) + 'index.html', `<!doctype html>
@@ -94,13 +104,13 @@ ${pick(['pro', 'edit', 'mask'], 1)}
 </div>
 <div class="gr g2 ofs"><a class="ob gd" href="${P.pro.href}"><b>€70</b><span>A whole year of RoarTransfer Pro.<br>Two months are on us.</span></a><a class="ob wt" href="#apps"><b>€0</b><span>Six more tools for your films.<br>All of them free.</span></a></div></section>
 <section id="apps"><h2><b>Apps</b></h2><p>For the crew and for the desk.</p><div class="gr g4 mini">
-${pick(['mail', 'me', 'play', 'ref'])}
+${pick(APPS)}
 </div></section>
 <section id="service"><h2><b>Online service</b></h2><p>Nothing to install. Your files travel from the browser.</p><div class="gr g2 mini duo2">
-${pick(['transfer', 'pro'])}
+${pick(ONLINE)}
 </div></section>
 <section id="plugins"><h2><b>Plugins</b></h2><p>Inside DaVinci Resolve.</p><div class="gr g3 mini">
-${pick(['zoom', 'edit', 'mask'])}
+${pick(PLUGINS)}
 </div></section>
 <section id="beta"><h2><b>Beta</b></h2><p>Free to try while we finish them.</p>
 ${BETA.map(([g, xs]) => `<h3 class="s">${g}</h3><div class="gr g4 gg">${xs.map(([k, n, d, h]) => `<a class="b" href="${h}"><span class="im"><img src="/img/p/p-${k}.webp" alt="" loading="lazy" decoding="async"></span><span class="w"><i>ROAR</i>${n}</span><span class="d">${d}</span></a>`).join('')}</div>`).join('\n')}
