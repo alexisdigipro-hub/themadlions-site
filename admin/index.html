@@ -189,6 +189,7 @@ button.chip.on { color: var(--text); background: var(--red-soft); border-color: 
 .leads { display: grid; gap: 12px; }
 .lead { border-radius: var(--r); padding: 18px 20px; display: grid; gap: 12px; }
 .lead.new { border-color: rgba(212,0,0,.45); box-shadow: 0 0 0 1px rgba(212,0,0,.12) inset, 0 10px 40px rgba(212,0,0,.08); }
+.lead.here { border-color: var(--red); box-shadow: 0 0 0 2px var(--red); }
 .lead .top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .av2 { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; background: rgba(255,255,255,.08); flex: none; }
 .lead .who strong { display: block; font-size: 16px; font-weight: 600; }
@@ -1798,11 +1799,56 @@ $('shReel').onclick = async () => {
 
 /* ---------- enquiries ---------- */
 let leads = [], leadFilter = 'all'
-function countNew() { const n = leads.filter((l) => l.status === 'new').length; ['newCount', 'newCount2'].forEach((id) => { $(id).hidden = !n; $(id).textContent = n }) }
+// the red number is what Alex has not seen yet (27 Dec); an enquiry counts as seen (site_leads.seen_at) once this page has shown it
+const firstSeen = new Set() // the ones shown for the first time, marked so until the Studio is opened again
+const LEAD_LINK = /^#enquir(?:y=([0-9a-f-]{36})|ies)$/ // where the "new enquiry" email leads (supabase/functions/enquiry-alert)
+const leadsOpen = () => !$('app').hidden && !document.querySelector('[data-pane="leads"]').hidden && document.visibilityState === 'visible'
+const leadTime = (at) => new Date(at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+function countNew() {
+  const n = leads.filter((l) => !l.seen_at).length
+  ;['newCount', 'newCount2'].forEach((id) => { $(id).hidden = !n; $(id).textContent = n })
+  document.title = `${n ? `(${n}) ` : ''}The Mad Lions · Studio`
+}
+async function markSeen() {
+  const ids = leads.filter((l) => !l.seen_at).map((l) => l.id)
+  if (!ids.length || !leadsOpen()) return
+  ids.forEach((id) => firstSeen.add(id))
+  renderLeads()
+  const at = new Date().toISOString()
+  try {
+    await rest('site_leads?seen_at=is.null&id=in.(' + ids.slice(0, 100).join(',') + ')', { method: 'PATCH', body: JSON.stringify({ seen_at: at }), headers: { Prefer: 'return=minimal' } })
+    leads.forEach((l) => { if (ids.slice(0, 100).includes(l.id)) l.seen_at = at })
+    countNew()
+  } catch (e) {}
+}
+function showLinked() {
+  const id = (location.hash.match(LEAD_LINK) || [])[1]
+  if (!LEAD_LINK.test(location.hash)) return
+  history.replaceState(null, '', location.pathname + location.search)
+  if (!id) return
+  const card = $('leads').querySelector(`[data-id="${id}"]`)
+  if (!card) { toast('This enquiry is no longer here'); return }
+  card.classList.add('here'); card.scrollIntoView({ block: 'center' })
+}
+addEventListener('hashchange', () => { if (LEAD_LINK.test(location.hash) && !$('app').hidden) go('leads') })
+// a new one shows by itself while the Studio is open
+async function checkLeads() {
+  if ($('app').hidden || document.visibilityState !== 'visible') return
+  let rows; try { rows = await rest('site_leads?select=*&order=created_at.desc&limit=500') } catch (e) { return }
+  const fresh = rows.filter((l) => !leads.some((x) => x.id === l.id) && !l.seen_at)
+  if (!fresh.length) return
+  leads = rows
+  if (leadsOpen()) { renderLeads(); markSeen() } else { countNew(); toast(fresh.length === 1 ? `New enquiry from ${fresh[0].name || fresh[0].email}` : `${fresh.length} new enquiries`) }
+}
+setInterval(checkLeads, 60000)
+document.addEventListener('visibilitychange', checkLeads)
 $('leadFilter').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; leadFilter = b.dataset.s; document.querySelectorAll('#leadFilter button').forEach((x) => x.classList.toggle('on', x === b)); renderLeads() }
 async function loadLeads() {
   try { leads = await rest('site_leads?select=*&order=created_at.desc&limit=500') } catch (e) { toast(e.message); return }
+  if (LEAD_LINK.test(location.hash)) { leadFilter = 'all'; document.querySelectorAll('#leadFilter button').forEach((x) => x.classList.toggle('on', x.dataset.s === 'all')) }
   renderLeads()
+  await markSeen()
+  showLinked()
 }
 function renderLeads() {
   countNew()
@@ -1810,8 +1856,8 @@ function renderLeads() {
   if (!shown.length) { $('leads').innerHTML = `<div class="empty">${leads.length ? 'Nothing here.' : 'No enquiries yet. They appear here the moment someone sends the form.'}</div>`; return }
   $('leads').innerHTML = shown.map((l) => `
     <div class="lead glass ${l.status === 'new' ? 'new' : ''}" data-id="${esc(l.id)}">
-      <div class="top"><span class="av2">${esc((l.name || l.email)[0].toUpperCase())}</span><div class="who"><strong>${esc(l.name || l.email)}</strong><small>${esc([l.company, l.email].filter(Boolean).join(' · '))}</small></div><span class="when">${new Date(l.created_at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span></div>
-      <div class="chips">${[l.kind, l.budget, l.needed_by && `By ${l.needed_by}`, l.lang === 'el' ? 'Wrote in Greek' : ''].filter(Boolean).map((c) => `<span class="chip"><i></i>${esc(c)}</span>`).join('')}</div>
+      <div class="top"><span class="av2">${esc((l.name || l.email)[0].toUpperCase())}</span><div class="who"><strong>${esc(l.name || l.email)}</strong><small>${esc([l.company, l.email].filter(Boolean).join(' · '))}</small></div><span class="when">${leadTime(l.created_at)}${l.seen_at && !firstSeen.has(l.id) ? ` · Seen ${leadTime(l.seen_at)}` : ''}</span></div>
+      <div class="chips">${firstSeen.has(l.id) ? '<span class="chip new"><i></i>First time you see this</span>' : ''}${[l.kind, l.budget, l.needed_by && `By ${l.needed_by}`, l.lang === 'el' ? 'Wrote in Greek' : ''].filter(Boolean).map((c) => `<span class="chip"><i></i>${esc(c)}</span>`).join('')}</div>
       ${l.message ? `<div class="text">${esc(l.message)}</div>` : ''}
       <div class="acts">
         <a class="btn red sm" href="mailto:${encodeURIComponent(l.email)}?subject=${encodeURIComponent('The Mad Lions · your project')}"><svg class="i"><use href="#i-mail"/></svg>Reply</a>
@@ -2810,7 +2856,9 @@ async function start() {
   const nm = session.name || (session.email || 'A').split('@')[0]
   $('meName').textContent = nm; $('meMail').textContent = session.email || ''; $('meAv').textContent = nm[0].toUpperCase()
   let t = 'overview'; try { t = sessionStorage.getItem('tml_studio_tab') || t } catch (e) {}
+  if (LEAD_LINK.test(location.hash)) t = 'leads'
   go(document.querySelector(`[data-pane="${t}"]`) ? t : 'overview')
+  if (t !== 'overview' && t !== 'leads') checkLeads()
 }
 start()
 </script>
