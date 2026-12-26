@@ -53,7 +53,7 @@ Brands and labels: Visa, L'Oréal, UNESCO, Aperol, Nescafé, Tresemmé, Axe, Win
 - Αναστασία Π.: Editor
 
 ## Selected work
-- [Νίκος Απέργης  - Ήλιε μου](https://www.youtube.com/watch?v=QokCNU3IWUg) · Music video
+- [Νίκος Απέργης  - Ήλιε μου](https://www.youtube.com/watch?v=QokCNU3IWUg) · Music video
 - [Γιάννης Φακίνος - Ματάρες Μου - Official Music Video](https://www.youtube.com/watch?v=_qkSzzTgJM4) · Music video · Panik Records
 - [Nikos Vertis – Eroteftika Esena | Official Music Video (4K)](https://www.youtube.com/watch?v=0GxDvGdH7S4) · Music video · Heaven Music
 - [Iv - Χριστίνα Μηλιού - Cabaret](https://www.youtube.com/watch?v=CI5pUMbyZb0) · Intro Videos · Cabaret
@@ -66,7 +66,7 @@ Brands and labels: Visa, L'Oréal, UNESCO, Aperol, Nescafé, Tresemmé, Axe, Win
 - [Φωτεινή Δάρρα  - Δύο Σιωπές](https://www.youtube.com/watch?v=7bwjhznNsik) · Music video
 - [Νίκος Οικονομόπουλος - Από Έρωτα...](https://www.youtube.com/watch?v=SilHmCoB1xw) · Music video · Heaven Music
 - [Konikou - Miss Me](https://www.youtube.com/watch?v=OfZczQrBnCc) · Music video · Sony Music
-- [Νίκος Απέργης  - Έτσι Είμαι - Official Music Video](https://www.youtube.com/watch?v=PGnUswzmNHU) · Music video · Panik Records
+- [Νίκος Απέργης  - Έτσι Είμαι - Official Music Video](https://www.youtube.com/watch?v=PGnUswzmNHU) · Music video · Panik Records
 - [Nikos Vertis – S' Agapao](https://www.youtube.com/watch?v=aZ8xdBOUNp8) · Music video · Nikos Vertis
 - [ΔΡΟΜΟΣ 89,8](https://www.youtube.com/watch?v=G9khzCytOKY)
 - [Ανδρομάχη – Καλέ ποιος είναι αυτός](https://www.youtube.com/watch?v=6Gcu4GF8fYc) · Music video
@@ -82,7 +82,7 @@ Brands and labels: Visa, L'Oréal, UNESCO, Aperol, Nescafé, Tresemmé, Axe, Win
 - [Καλλιμάνη – Summer Tour](https://e.pcloud.link/publink/show?code=XZyWGk7Z03jk551iTwh1dlnrvcc20brfOOzk) · Intro Videos
 - [Nikos Vertis - Koita / Νίκος Βέρτης - Κοίτα (Official Videoclip 4K)](https://www.youtube.com/watch?v=i6Pagv3A0Rk) · Music video · Heaven Music
 - [BO ft Angelta – Hey Bo](https://www.youtube.com/watch?v=mkuo9_wOJ0g) · Music video · PANIK RECORDS
-- [Γιώργος Σαμπάνης – Αν δεν έρθεις εσύ](https://www.youtube.com/watch?v=c7-5nWj1-PQ) · Music video
+- [Κατερίνα Λιόλιου - Τελικά Σου  Έστειλα - Official Music Video](https://www.youtube.com/watch?v=1PAf40ob_BI) · Music video · PANIK RECORDS
 
 The full list: https://themadlions.com/llms-full.txt
 
@@ -152,6 +152,7 @@ The Lab is where we build, between films, the apps we use on set: RoarMe, the me
 ## Other pages
 - [Aibsent Studios](https://themadlions.com/aibsent/): the studio's post-production and AI studio, for its films and for others'
 - [The Mad Lions Lab](https://themadlions.com/lab/): the tools and apps the studio builds between films
+- [RoarStars](https://roarstars.com/): the studio's store: the finished apps (RoarMail, RoarMe, RoarRef), the online service RoarTransfer and the plugins for DaVinci Resolve (RoarFx Editing, 119 euro in one payment; RoarFx Zoom, free; RoarMask, coming soon)
 - [RoarMe](https://roarme.app/): the messenger for crews by The Mad Lions, with PROjects (three chats and a Workspace for each production), on the web, Mac and Windows
 - [Roardino](https://roardino.com/): the social network of The Mad Lions, for photos, videos, stories and threads
 - [Roardino App](https://themadlions.com/lab/roardino/): the shoot's call sheet in one link, with directions, weather, sunrise and sunset, calls by department and the day in the crew's calendar
