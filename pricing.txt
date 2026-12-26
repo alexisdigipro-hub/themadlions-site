@@ -1,0 +1,60 @@
+# RoarStars prices, as of 26 December 2026
+Prices in euro. VAT or sales tax is added at checkout, except RoarMe Pro, where VAT is included. 14-day refund.
+
+## RoarTransfer Pro
+- Status: available
+- Price: €25 a month, or €250 a year
+- Includes: 500 GB of cloud, transfers up to 200 GB, the whole Studio
+- Runs on: Any modern web browser (For photo, video and music)
+- Page: https://roarstars.com/products/roartransfer-pro/
+
+## EditPanel
+- Status: available
+- Price: €15 a month, €150 a year or €399 lifetime
+- One user, up to 2 Macs
+- Runs on: macOS (A RoarFx plugin for DaVinci Resolve Studio on Mac)
+- Page: https://roarstars.com/products/editpanel/
+
+## RoarFx Mask
+- Status: coming soon, not on sale yet
+- Price: €15 a month, €150 a year or €399 lifetime
+- One user, up to 2 Macs
+- Runs on: Any modern web browser, macOS (For the browser and DaVinci Resolve)
+- Page: https://roarstars.com/products/roarfx-mask/
+
+## RoarMail
+- Status: available
+- Price: Free
+- Runs on: macOS, Windows (Mac and Windows)
+- Page: https://roarstars.com/products/roarmail/
+
+## RoarMe
+- Status: available
+- Price: Free
+- RoarMe Pro: €4.99 a month or €39.99 a year, VAT included: files up to 2 GB, 50 GB of space, 10 accounts on a device
+- Runs on: Web, macOS, Windows (Web, Mac and Windows)
+- Page: https://roarstars.com/products/roarme/
+
+## RoarPlay
+- Status: available
+- Price: Free
+- Runs on: macOS, Windows (Mac and Windows)
+- Page: https://roarstars.com/products/roarplay/
+
+## RoarRef
+- Status: available
+- Price: Free, for up to 10 characters
+- Runs on: Any modern web browser (In the browser)
+- Page: https://roarstars.com/products/roarref/
+
+## RoarFx Zoom
+- Status: coming soon, not on sale yet
+- Price: €29, one payment, no subscription
+- Runs on: macOS (For DaVinci Resolve Studio on Mac)
+- Page: https://roarstars.com/products/roarfx-zoom/
+
+## RoarFx Lens
+- Status: coming soon, not on sale yet
+- Price: €29, one payment, no subscription
+- Runs on: macOS (For DaVinci Resolve Studio on Mac)
+- Page: https://roarstars.com/products/roarfx-lens/

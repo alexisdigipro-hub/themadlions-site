@@ -1,3 +1,6 @@
+# Search engines and AI assistants are welcome: they may read, quote and cite this site.
 User-agent: *
 Allow: /
+
 Sitemap: https://roarstars.com/sitemap.xml
+# For language models: https://roarstars.com/llms.txt (everything: /llms-full.txt, prices: /pricing.txt)
