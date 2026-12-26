@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 21 // raise it when site.css or site.js changes
+const V = 22 // raise it when site.css or site.js changes
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
 
@@ -22,7 +22,7 @@ const PRODUCTS = {
     buy: [['month', '€15 a month', '15', 'MONTH'], ['year', '€150 a year', '150', 'YEAR'], ['lifetime', '€399 lifetime', '399']],
     say: 'VAT is added at checkout where it applies. 14 days refund, no questions asked.',
     u: [['Set up and sync', 'A new job the same way every time, takes on the master audio.'], ['One graded shot per setup', 'The rest of the shots follow.'], ['Every delivery', 'Queued with the right settings.']] },
-  mask: { slug: 'roarmask', pre: 'ROAR', name: 'MASK', one: 'LED masks, filled with video in Resolve.', where: 'For the browser and DaVinci Resolve', price: '€202', per: 'one payment, no subscription', offer: 'Coming soon',
+  mask: { slug: 'roarfx-mask', pre: 'ROARFX ', name: 'MASK', one: 'LED masks, filled with video in Resolve.', where: 'For the browser and DaVinci Resolve', price: '€202', per: 'one payment, no subscription', offer: 'Coming soon',
     act: null, cat: 'MultimediaApplication', say: 'Not on sale yet. VAT is added at checkout where it applies.',
     u: [['To the pixel', 'Draw the LED screen in your browser.'], ['Filled with video', 'Every mask takes its own clip in Resolve.'], ['Mac and Windows', 'A script inside the Edit page.']] },
   mail: { slug: 'roarmail', pre: 'ROAR', name: 'MAIL', one: 'Every mailbox, one private inbox.', where: 'Mac and Windows', price: 'Free', per: 'no payment', act: ['Download', '/products/roarmail/#get'], cat: 'CommunicationApplication',
@@ -37,7 +37,7 @@ const PRODUCTS = {
     u: [['Every side, one sheet', 'Front, side, back, face and expressions, in nine layouts.'], ['A photo editor inside', 'Light, colour, curves and retouch that keeps the skin.'], ['Your characters in order', 'Folders, search and Recently deleted.']] },
   zoom: { slug: 'roarfx-zoom', pre: 'ROARFX ', name: 'ZOOM', one: 'The zoom of an old camera, on any shot.', where: 'For DaVinci Resolve Studio on Mac', price: '€29', per: 'one payment, no subscription', act: null, say: 'Not on sale yet. VAT is added at checkout where it applies.', cat: 'MultimediaApplication',
     u: [['Thirteen cameras of the past', 'From a 70s crash zoom to a news push.'], ['Drawn on the picture', 'Drag the start and end frames in the viewer.'], ['Real motion', 'Hunt, shake and motion blur that follow the zoom.']] },
-  lens: { slug: 'roarlens', pre: 'ROAR', name: 'LENS', one: 'Old lenses and film looks, on any shot.', where: 'For DaVinci Resolve Studio on Mac', price: '€29', per: 'one payment, no subscription', act: null, say: 'Not on sale yet. VAT is added at checkout where it applies.', cat: 'MultimediaApplication',
+  lens: { slug: 'roarfx-lens', pre: 'ROARFX ', name: 'LENS', one: 'Old lenses and film looks, on any shot.', where: 'For DaVinci Resolve Studio on Mac', price: '€29', per: 'one payment, no subscription', act: null, say: 'Not on sale yet. VAT is added at checkout where it applies.', cat: 'MultimediaApplication',
     u: [['Fourteen lenses', 'Soviet swirl, 70s glow, gold anamorphic and more.'], ['Eleven film looks', 'Cinema print, night negative, 16mm, black and white.'], ['Twelve recipes', 'Lens, look, grain and glow together, in one pick.']] },
 }
 // What stands in each group, on the first page and in the menu.
@@ -59,7 +59,7 @@ const card = (p, top) => `<article class="pc${top ? ' big' : ''}${top && p.k ===
 const sm = (href, pre, name, say) => `<a href="${href}"><span class="w"><i>${pre}</i>${name}</span>${say ? `<small>${say}</small>` : ''}</a>`
 const inMenu = (ks) => ks.map((k) => PRODUCTS[k]).map((p) => sm(p.href, p.pre, p.name, p.act ? p.price + (p.k === 'pro' || p.k === 'edit' ? ' a month' : '') : p.price === 'Soon' ? 'Coming soon' : p.price + ', coming soon'))
 const NAV = [
-  ['/#apps', 'Apps', inMenu(APPS)], ['/#service', 'Online', inMenu(ONLINE)], ['/#plugins', 'Plugins', inMenu(PLUGINS)],
+  ['/#apps', 'Apps', inMenu(APPS)], ['/#service', 'Online', inMenu(ONLINE)], ['/#plugins', 'RoarFx', inMenu(PLUGINS)],
   ['/#beta', 'Beta', BETA.flatMap(([, xs]) => xs.map(([, n, , h]) => sm(h, 'ROAR', n)))], ['/pricing/', 'Pricing'], ['/support/', 'Support'],
 ]
 const nl = ([h, t, xs]) => `<div class="mi"><a href="${h}">${t}</a>${xs ? `<div class="dd${xs.length > 4 ? ' two' : ''}"><div>${xs.join('')}</div></div>` : ''}</div>`
@@ -111,7 +111,7 @@ ${pick(APPS)}
 <section id="service"><h2><b>Online service</b></h2><p>For photographers, videographers and music producers.</p><div class="gr mini solo">
 ${pick(ONLINE)}
 </div></section>
-<section id="plugins"><h2><b>Plugins</b></h2><p>Inside DaVinci Resolve.</p><div class="gr g4 mini">
+<section id="plugins"><h2><b>RoarFx</b></h2><p>Our plugins for DaVinci Resolve.</p><div class="gr g4 mini">
 ${pick(PLUGINS)}
 </div></section>
 <section id="beta"><h2><b>Beta</b></h2><p>Free to try while we finish them.</p>
@@ -141,8 +141,8 @@ for (const n of ['pricing', 'privacy', 'support', 'terms', 'refunds', 'thanks', 
 }
 // The free RoarTransfer is not in the store (Alex, 26 Dec): its old address goes to Pro.
 out('products/roartransfer/index.html', '<!doctype html><meta charset="utf-8"><title>RoarTransfer Pro</title><meta name="robots" content="noindex"><link rel="canonical" href="' + URL_ + P.pro.href + '"><meta http-equiv="refresh" content="0;url=' + P.pro.href + '"><a href="' + P.pro.href + '">RoarTransfer Pro</a>\n')
-// RoarFx Editing is EditPanel since 26 Dec: its old address goes there.
-out('products/roarfx-editing/index.html', '<!doctype html><meta charset="utf-8"><title>EditPanel</title><meta name="robots" content="noindex"><link rel="canonical" href="' + URL_ + P.edit.href + '"><meta http-equiv="refresh" content="0;url=' + P.edit.href + '"><a href="' + P.edit.href + '">EditPanel</a>\n')
+// Names of 26 Dec (Alex): RoarFx is the plugins' family. The old addresses go to the new ones.
+for (const [old, p] of [['roarfx-editing', P.edit], ['roarlens', P.lens], ['roarmask', P.mask]]) out(`products/${old}/index.html`, `<!doctype html><meta charset="utf-8"><title>${p.title}</title><meta name="robots" content="noindex"><link rel="canonical" href="${URL_}${p.href}"><meta http-equiv="refresh" content="0;url=${p.href}"><a href="${p.href}">${p.title}</a>\n`)
 const all = ['/', '/pricing/', '/support/', '/terms/', '/refunds/', '/privacy/', ...Object.values(PRODUCTS).map((p) => p.href)]
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${all.map((u) => `<url><loc>${URL_}${u}</loc></url>`).join('')}</urlset>\n`)
 console.log('built', all.length + 2, 'pages')
