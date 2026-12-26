@@ -5,16 +5,16 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 11 // raise it when site.css or site.js changes
+const V = 12 // raise it when site.css or site.js changes
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
 
 const MAIL = 'https://github.com/alexisdigipro-hub/roarmail/releases/latest/download/RoarMail-', PLAY = 'https://github.com/alexisdigipro-hub/roarplay/releases/latest/download/RoarPlay-'
 // price: what the big figure says; per: the small line under it; offer: the badge in the collection on top
 const PRODUCTS = {
-  pro: { slug: 'roartransfer-pro', pre: 'ROAR', name: 'TRANSFER PRO', img: 'transfer', one: 'Bigger files, longer links, your brand on them.', where: 'Online service, in the browser', price: '€7', per: 'a month, or €70 a year', offer: '2 months free by the year',
+  pro: { slug: 'roartransfer-pro', pre: 'ROAR', name: 'TRANSFER PRO', img: 'transfer', one: 'Big files and Studio, under your brand.', where: 'Online service, in the browser', price: '€23', per: 'a month, or €230 a year', offer: '2 months free by the year',
     act: ['Reserve your spot', 'https://roartransfer.com/pricing/'], cat: 'WebApplication',
-    say: 'Not open yet. Leave your email on roartransfer.com and you hear from us when it opens. Nothing is charged until then. VAT is included in the price.',
+    say: 'Not open yet. Leave your email on roartransfer.com and you hear from us when it opens. Nothing is charged until then. VAT is added at checkout where it applies.',
     u: [['Up to 50 GB a transfer', 'Links for up to 30 days, and no daily limit.'], ['Your brand', 'Your logo and backgrounds on the download page.'], ['Studio inside', 'Versions, notes on the exact second and approvals.']] },
   edit: { slug: 'roarfx-editing', pre: 'ROARFX ', name: 'EDITING', one: 'Your whole edit in one panel.', where: 'For DaVinci Resolve Studio on Mac', price: '€119', per: 'one payment, no subscription', offer: 'Yours with one payment',
     act: ['Buy'], buy: 'Buy now for €119', cat: 'MultimediaApplication', amount: '119',
@@ -102,7 +102,7 @@ doc('/', 'RoarStars, tools for people who make films', 'Apps for the crew, plugi
 <section class="s1"><div class="gr g3 row1">
 ${pick(['pro', 'edit', 'mask'], 1)}
 </div>
-<div class="gr g2 ofs"><a class="ob gd" href="${P.pro.href}"><b>€70</b><span>A whole year of RoarTransfer Pro.<br>Two months are on us.</span></a><a class="ob wt" href="#apps"><b>€0</b><span>Six more tools for your films.<br>All of them free.</span></a></div></section>
+<div class="gr g2 ofs"><a class="ob gd" href="${P.pro.href}"><b>€230</b><span>A whole year of RoarTransfer Pro.<br>Two months are on us.</span></a><a class="ob wt" href="#apps"><b>€0</b><span>Six more tools for your films.<br>All of them free.</span></a></div></section>
 <section id="apps"><h2><b>Apps</b></h2><p>For the crew and for the desk.</p><div class="gr g4 mini">
 ${pick(APPS)}
 </div></section>
