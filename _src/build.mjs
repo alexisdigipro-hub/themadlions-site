@@ -8,7 +8,7 @@ import * as family from './family.mjs'
 import { SEO } from './seo.mjs'
 import { GUIDES } from './guides.mjs'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 37 // raise it when site.css or site.js changes
+const V = 38 // raise it when site.css or site.js changes
 const DAY = '2026-12-26' // the day the words last changed: sitemap, guides, structured data. Change it with them.
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
