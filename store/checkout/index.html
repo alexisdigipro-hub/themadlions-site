@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- The shop is roarstars.com since 26 Dec 2026: this test checkout (Paddle sandbox) opens only with ?test or for a sandbox payment link -->
+<script>if (!/[?&](test|_ptxn)\b/.test(location.search)) location.replace('https://roarstars.com/products/editpanel/')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- RoarFx store checkout (14 Dec 2026). Paddle overlay checkout + licence key on success.
      Paddle's default payment link points here (?_ptxn=...). ?buy=roarfx-editing opens a new checkout.
