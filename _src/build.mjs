@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 25 // raise it when site.css or site.js changes
+const V = 26 // raise it when site.css or site.js changes
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
 
@@ -13,8 +13,8 @@ const MAIL = 'https://github.com/alexisdigipro-hub/roarmail/releases/latest/down
 // price: what the big figure says; per: the small line under it; offer: the badge in the collection on top
 const PRODUCTS = {
   pro: { slug: 'roartransfer-pro', pre: 'ROAR', name: 'TRANSFER PRO', img: 'studio', one: 'Studio and private cloud for your deliveries.', where: 'For photo, video and music', price: '€25', per: 'a month, or €250 a year', offer: '2 months free by the year',
-    act: ['Reserve your spot', 'https://roartransfer.com/pricing/'], cat: 'WebApplication',
-    say: 'Not open yet. Leave your email on roartransfer.com and you hear from us when it opens. Nothing is charged until then. VAT is added at checkout where it applies.',
+    act: ['Get Pro', 'https://roartransfer.com/pricing/'], cat: 'WebApplication',
+    say: 'You sign in at roartransfer.com and pay through Paddle. VAT is added at checkout where it applies. 14 days refund, no questions asked. Cancel any time.',
     u: [['Studio', 'Versions, notes on the exact spot and approvals.'], ['500 GB of private cloud', 'Encrypted on the way and where it is kept.'], ['Your name on it', 'Your logo on what the client opens.']] },
   edit: { slug: 'editpanel', pre: 'EDIT', name: 'PANEL', title: 'EditPanel', one: 'Your whole edit in one panel.', where: 'A RoarFx plugin for DaVinci Resolve Studio on Mac', price: '€15', per: 'a month, €150 a year or €399 lifetime', offer: 'Month, year or lifetime',
     act: ['Choose a plan'], cat: 'MultimediaApplication',
