@@ -25,8 +25,8 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); font-family: Geist, Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; letter-spacing: -.005em; }
-body::before { content: ''; position: fixed; inset: -20%; z-index: -2; pointer-events: none;
-  background: radial-gradient(40% 35% at 12% 8%, rgba(212,0,0,.22), transparent 70%), radial-gradient(35% 40% at 92% 90%, rgba(99,102,241,.16), transparent 70%), radial-gradient(30% 30% at 70% 10%, rgba(244,114,182,.07), transparent 70%); filter: blur(10px); }
+body::before { content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background: radial-gradient(60% 50% at 0% 0%, rgba(212,0,0,.13), transparent 70%), radial-gradient(50% 55% at 100% 100%, rgba(99,102,241,.10), transparent 70%); }
 body::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"); }
 a { color: inherit; text-decoration: none; }
 button, input, textarea, select { font: inherit; color: inherit; letter-spacing: inherit; }
@@ -594,34 +594,118 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
 .pg .v { color: var(--muted); }
 .pg .n { font-weight: 600; }
 .pg.zero .nm b, .pg.zero .n { color: var(--muted); font-weight: 400; }
-.dr { display: grid; grid-template-columns: minmax(220px, 1.4fr) repeat(3, minmax(150px, 1fr)) 110px; gap: 12px; align-items: center; padding: 11px 12px; border-radius: 14px; font-size: 14px; }
-.dr + .dr { border-top: 1px solid var(--edge); }
-.dr:not(.hd):hover { background: rgba(255,255,255,.035); }
-.dr.hd { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); padding-top: 12px; padding-bottom: 10px; }
-.dr.hd span:last-child, .dr .tot { text-align: right; }
-.dr .ap { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.dr .ap img { width: 38px; height: 38px; border-radius: 11px; flex: none; }
-.dr .ap > span { min-width: 0; display: grid; }
-.dr .ap b { font-size: 15px; font-weight: 600; }
-.dr .ap small { color: var(--muted); font-size: 12.5px; display: flex; align-items: center; gap: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.dr .cell { display: flex; align-items: center; gap: 8px; }
-.dr .cell b { min-width: 30px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); }
-.dr .cell.none { color: var(--dim); font-size: 13px; }
-.dr .tot b { display: block; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.dr .tot small { color: var(--dim); font-size: 11.5px; }
+.dlr { display: grid; grid-template-columns: minmax(220px, 1.4fr) repeat(3, minmax(150px, 1fr)) 110px; gap: 12px; align-items: center; padding: 11px 12px; border-radius: 14px; font-size: 14px; }
+.dlr + .dlr { border-top: 1px solid var(--edge); }
+.dlr:not(.hd):hover { background: rgba(255,255,255,.035); }
+.dlr.hd { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); padding-top: 12px; padding-bottom: 10px; }
+.dlr.hd span:last-child, .dlr .tot { text-align: right; }
+.dlr .ap { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.dlr .ap img { width: 38px; height: 38px; border-radius: 11px; flex: none; }
+.dlr .ap > span { min-width: 0; display: grid; }
+.dlr .ap b { font-size: 15px; font-weight: 600; }
+.dlr .ap small { color: var(--muted); font-size: 12.5px; display: flex; align-items: center; gap: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dlr .cell { display: flex; align-items: center; gap: 8px; }
+.dlr .cell b { min-width: 30px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); }
+.dlr .cell.none { color: var(--dim); font-size: 13px; }
+.dlr .tot b { display: block; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dlr .tot small { color: var(--dim); font-size: 11.5px; }
 @media (max-width: 900px) {
-  .dr { grid-template-columns: 1fr auto; }
-  .dr.hd { display: none; }
-  .dr .ap { grid-column: 1; } .dr .tot { grid-column: 2; grid-row: 1; }
-  .dr .cell { grid-column: 1 / -1; justify-content: flex-end; padding: 6px 6px 6px 12px; border-radius: 14px; background: rgba(255,255,255,.035); border: 1px solid var(--edge); }
-  .dr .cell::before { content: attr(data-l); margin-right: auto; font-size: 13.5px; color: var(--text); }
-  .dr .cell.none { justify-content: flex-start; } .dr .cell.none::before { margin-right: 10px; }
+  .dlr { grid-template-columns: 1fr auto; }
+  .dlr.hd { display: none; }
+  .dlr .ap { grid-column: 1; } .dlr .tot { grid-column: 2; grid-row: 1; }
+  .dlr .cell { grid-column: 1 / -1; justify-content: flex-end; padding: 6px 6px 6px 12px; border-radius: 14px; background: rgba(255,255,255,.035); border: 1px solid var(--edge); }
+  .dlr .cell::before { content: attr(data-l); margin-right: auto; font-size: 13.5px; color: var(--text); }
+  .dlr .cell.none { justify-content: flex-start; } .dlr .cell.none::before { margin-right: 10px; }
 }
 @media (max-width: 760px) {
   .nav { overflow-x: auto; scrollbar-width: none; } .nav::-webkit-scrollbar { display: none; }
   .nav button { flex: 0 0 62px; } .nav .sep { display: none; }
   .pg { grid-template-columns: minmax(0, 1fr) 46px 46px 34px; gap: 8px; padding: 9px 6px; }
   .pg .nm { grid-template-columns: 1fr; } .pg .nm small { display: none; }
+}
+
+/* ===== Studio tidied (Alex, 27 Dec 2026: "many mistakes in the layout and the look; group them nicely"): the menu in
+   groups, a second row as one glass strip, the page's controls level with its title, the chosen thing glass and red
+   only for the main action, Look's groups at the left, and Home page with every section to move, switch on or off ===== */
+.studio { color: #ff5b50; }
+.nav button.on::before { box-shadow: 0 0 10px rgba(212,0,0,.6); }
+.btn.ghost { border-color: var(--edge); background: rgba(255,255,255,.03); }
+.head { align-items: center; row-gap: 14px; }
+.head h1 { line-height: 1.15; }
+.head > div:first-child { flex: 1 1 420px; min-width: 0; }
+.head > .grow { display: none; }
+.head p { max-width: 96ch; text-wrap: pretty; }
+.empty { grid-column: 1 / -1; }
+/* a closed drawer threw its shadow over the right edge of every page */
+.drawer:not(.on) { box-shadow: none; visibility: hidden; transition: transform .32s cubic-bezier(.2,.8,.2,1), visibility 0s .32s; }
+/* one setting a line: .full (the Overview's 12 columns) had made twelve narrow columns of them */
+.dz { grid-template-columns: minmax(0, 1fr); }
+.dr.full { grid-column: auto; }
+.lead .chips:empty { display: none; }
+.subnav { display: flex; width: max-content; max-width: 100%; gap: 2px; margin: 0 0 24px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.04); border: 1px solid var(--edge); }
+.subnav button { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: 13.5px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: color .18s, background .18s; }
+.subnav button:hover { color: var(--text); background: rgba(255,255,255,.05); }
+.subnav button.on { color: var(--text); background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.06)); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 4px 14px rgba(0,0,0,.3); }
+.trybar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; padding: 10px 12px 10px 18px; border-radius: 20px; font-size: 14px; }
+.trybar span { flex: 1 1 220px; }
+.theme .nm small { display: block; font-size: 12.5px; }
+.ordrows { max-width: none; }
+.w .aibm { text-transform: none; letter-spacing: .02em; }
+
+.lk-nav button.on { color: var(--text); background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.06)); box-shadow: inset 0 1px 0 rgba(255,255,255,.3); }
+#pv h3 { flex-wrap: wrap; }
+@media (min-width: 1181px) {
+  #lkBox { grid-template-columns: 176px minmax(0, 1fr) 420px; }
+  #lkBox .lk-nav { position: sticky; top: 92px; flex-direction: column; margin: 0; gap: 2px; }
+  #lkBox .lk-nav button { width: 100%; text-align: left; border-color: transparent; background-color: transparent; }
+  #lkBox .lk-nav button:not(.on) { background: transparent; }
+  #hmBox { grid-template-columns: minmax(0, 1fr) minmax(420px, 46%); }
+}
+@media (min-width: 1700px) { #lkBox { grid-template-columns: 200px minmax(0, 1fr) 560px; } }
+
+@media (max-width: 1180px) { #hmBox #pv { order: 1; } }
+@media (min-width: 900px) and (max-width: 1180px) { .nav.few button span { display: inline; } .nav.few button { padding: 0 11px; } }
+
+.hmrows { display: grid; gap: 6px; }
+#hmFixed { margin-bottom: 6px; }
+.hmrow { display: grid; grid-template-columns: 34px minmax(0, 1fr) 72px 58px 44px; align-items: center; gap: 10px; min-height: 60px; padding: 8px 14px 8px 8px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid var(--edge); user-select: none; -webkit-user-select: none; transition: background .18s, border-color .18s; }
+.hmrow:hover { background: rgba(255,255,255,.065); }
+.hmrow .grip { width: 34px; height: 44px; display: grid; place-items: center; color: var(--dim); letter-spacing: -2px; cursor: grab; touch-action: none; }
+.hmrow .grip:hover { color: var(--text); }
+.hmrow .grip.fix { cursor: default; } .hmrow .grip.fix .i { width: 15px; height: 15px; }
+.hmrow .t { min-width: 0; cursor: pointer; }
+.hmrow .t strong { display: block; font-size: 15px; font-weight: 500; }
+.hmrow .t small { display: block; margin-top: 2px; color: var(--dim); font-size: 12.5px; line-height: 1.4; }
+.hmrow .t small b { color: #fbbf24; font-weight: 500; }
+.hmrow .mv { display: flex; gap: 4px; }
+.hmrow .ib:disabled { opacity: .25; pointer-events: none; }
+.hmrow.off .t { opacity: .45; }
+.hmrow.dragging { border-color: var(--red); box-shadow: 0 0 0 1px var(--red), 0 10px 30px rgba(212,0,0,.2); position: relative; z-index: 1; }
+.hmrow .switch input { margin: 0; }
+.mn-g { margin: 6px 0 8px; font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+#menuRows > .hmrows { margin-bottom: 18px; }
+#menuRows .hmrow { min-height: 52px; grid-template-columns: 34px minmax(0, 1fr) 0 0 44px; }
+
+@media (min-width: 1200px) { .places { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1500px) { .places { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+@media (max-width: 760px) {
+  .head { margin-bottom: 18px; }
+  .head > div:first-child { flex-basis: 100%; }
+  .subnav { width: auto; max-width: none; margin: 0 0 18px; padding: 4px; overflow-x: auto; }
+  .subnav button { padding: 0 14px; }
+  .nav button, .nav button:not(.x) { flex: 1 1 0; min-width: 0; font-size: 10px; }
+  .nav button span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mtop .ib { width: 40px; height: 40px; }
+  .toast { bottom: calc(96px + env(safe-area-inset-bottom)); width: max-content; max-width: calc(100vw - 32px); }
+  .w .ph { aspect-ratio: 16 / 11; }
+  .w .aibm { font-size: 0; } .w .aibm::after { content: 'AiBSENT'; font-size: 10px; }
+  #lkBox .lk-nav { margin: 0 0 4px; min-width: 0; }
+  .lk > * { min-width: 0; }
+  .hmrow { grid-template-columns: 26px minmax(0, 1fr) 72px 44px; gap: 8px; padding: 8px 10px 8px 4px; }
+  .hmrow .grip { width: 26px; }
+  .hmrow .ed { display: none; }
+  #menuRows .hmrow { grid-template-columns: 26px minmax(0, 1fr) 0 0 44px; }
 }
 </style>
 </head>
@@ -657,6 +741,10 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
   <symbol id="i-redo" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
   <symbol id="i-mac" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
   <symbol id="i-win" viewBox="0 0 24 24"><path d="M4 5.5 11 4.5v7H4zM13 4.2l7-1v8.3h-7zM4 13h7v6.5l-7-1zM13 13h7v8l-7-1z"/></symbol>
+  <symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
 </svg>
 
@@ -677,35 +765,20 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
     <div class="in glass">
       <img class="wordmark" src="../wordmark.png" alt="The Mad Lions">
       <div class="studio">Studio</div>
-      <nav class="nav" id="nav">
-        <button type="button" data-tab="overview" class="on"><svg class="i"><use href="#i-grid"/></svg><span>Overview</span></button>
-        <i class="sep" aria-hidden="true"></i>
-        <button type="button" data-tab="sites"><svg class="i"><use href="#i-globe"/></svg><span>Sites</span></button>
-        <button type="button" data-tab="apps"><svg class="i"><use href="#i-box"/></svg><span>Apps</span></button>
-        <button type="button" data-tab="downloads"><svg class="i"><use href="#i-dl"/></svg><span>Downloads</span></button>
-        <i class="sep" aria-hidden="true"></i>
-        <button type="button" data-tab="work"><svg class="i"><use href="#i-film"/></svg><span>themadlions<i class="tld">.com</i></span><b class="count" id="newCount2" hidden></b></button>
-        <button type="button" data-tab="alexisk"><svg class="i"><use href="#i-user"/></svg><span>alexisk<i class="tld">.gr</i></span></button>
-        <button type="button" data-tab="accounts"><svg class="i"><use href="#i-key"/></svg><span>Accounts</span></button>
-      </nav>
+      <nav class="nav" id="nav" aria-label="Studio"></nav>
       <div class="foot">
-        <a class="btn ghost sm" href="../" target="_blank" rel="noopener" style="justify-content:flex-start"><svg class="i"><use href="#i-ext"/></svg>Open the site</a>
-        <div class="me"><span class="av" id="meAv">A</span><div><strong id="meName">Admin</strong><small id="meMail"></small></div><button class="btn ghost sm" type="button" id="signout" title="Sign out" style="margin-left:auto;padding:0 8px"><svg class="i"><use href="#i-out"/></svg></button></div>
+        <a class="btn sm" href="../" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>Open the site</a>
+        <button class="ib" type="button" data-menu title="Arrange the menu" aria-label="Arrange the menu"><svg class="i"><use href="#i-set"/></svg></button>
+        <div class="me"><span class="av" id="meAv">A</span><div><strong id="meName">Admin</strong><small id="meMail"></small></div><button class="ib" type="button" id="signout" title="Sign out" aria-label="Sign out"><svg class="i"><use href="#i-out"/></svg></button></div>
       </div>
     </div>
   </aside>
 
   <main>
-    <div class="mtop"><img class="wordmark" src="../wordmark.png" alt=""><span class="grow"></span><a class="btn sm" href="../" target="_blank" rel="noopener">Site</a><button class="btn sm" type="button" id="signout2">Sign out</button></div>
+    <div class="mtop"><img class="wordmark" src="../wordmark.png" alt=""><span class="grow"></span><button class="ib" type="button" data-menu title="Arrange the menu" aria-label="Arrange the menu"><svg class="i"><use href="#i-set"/></svg></button><a class="ib" href="../" target="_blank" rel="noopener" title="Open the site" aria-label="Open the site"><svg class="i"><use href="#i-ext"/></svg></a><button class="ib" type="button" id="signout2" title="Sign out" aria-label="Sign out"><svg class="i"><use href="#i-out"/></svg></button></div>
 
-    <nav class="lk-nav subnav" id="siteNav" aria-label="themadlions.com" hidden>
-      <button type="button" data-tab="work" class="on">Work</button>
-      <button type="button" data-tab="leads">Enquiries<b class="count" id="newCount" hidden></b></button>
-      <button type="button" data-tab="shop">Shop</button>
-      <button type="button" data-tab="bts">BTS</button>
-      <button type="button" data-tab="people">People</button>
-      <button type="button" data-tab="look">Look</button>
-    </nav>
+    <div class="trybar glass" id="tryBar" hidden></div>
+    <nav class="subnav" id="siteNav" hidden></nav>
 
     <section data-pane="overview">
       <div class="head">
@@ -717,16 +790,16 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
         <div class="card glass kpi" id="k1"></div><div class="card glass kpi" id="k2"></div><div class="card glass kpi" id="k3"></div><div class="card glass kpi" id="k4"></div>
         <div class="card glass wide"><h3 id="areaTitle">Visitors per day</h3><div class="area-wrap" id="areaWrap"></div></div>
         <div class="card glass side4"><h3>Where they come from</h3><div id="sources"></div></div>
-        <div class="card glass half"><h3>Most visited pages <span class="grow"></span><button class="btn sm ghost" type="button" data-go="sites">All</button></h3><div class="rows" id="topPages"></div></div>
-        <div class="card glass half"><h3>Apps <span class="grow"></span><button class="btn sm ghost" type="button" data-go="apps">All</button></h3><div class="rows" id="ovApps"></div></div>
+        <div class="card glass half"><h3>Most visited pages <span class="grow"></span><button class="btn sm" type="button" data-go="sites">All</button></h3><div class="rows" id="topPages"></div></div>
+        <div class="card glass half"><h3>Apps <span class="grow"></span><button class="btn sm" type="button" data-go="apps">All</button></h3><div class="rows" id="ovApps"></div></div>
         <div class="card glass half"><h3>Most watched</h3><div class="rows" id="topFilms"></div></div>
-        <div class="card glass half"><h3>Latest enquiries <span class="grow"></span><button class="btn sm ghost" type="button" data-go="leads">All</button></h3><div class="rows" id="latestLeads"></div></div>
+        <div class="card glass half"><h3>Latest enquiries <span class="grow"></span><button class="btn sm" type="button" data-go="leads">All</button></h3><div class="rows" id="latestLeads"></div></div>
       </div>
     </section>
 
     <section data-pane="work" hidden>
       <div class="head">
-        <div><h1>Work</h1><p>The films on the site, in their order. Drag or use the arrows to move one, the eye hides one, a click edits it. The first 30 are on the home page.</p></div>
+        <div><h1>Films</h1><p>Drag a film to move it, the eye hides it, a click edits it. The first 30 are on the home page.</p></div>
         <span class="grow"></span>
         <button class="btn danger" type="button" id="hideAll" hidden>Hide all</button>
         <button class="btn" type="button" id="editCats">Categories</button>
@@ -759,7 +832,7 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
 
     <section data-pane="bts" hidden>
       <div class="head">
-        <div><h1>Behind the scenes</h1><p>Photos from our sets, in their order: drag one to move it (on a phone, hold it for a moment first), write under it if you like, × removes it. The site shows the first 8 with the behind the scenes videos (the films with the Behind the Scenes category in Work), and all of them behind See everything.</p></div>
+        <div><h1>Behind the scenes</h1><p>Drag a photo to move it (on a phone, hold it first), × removes it. The home page shows the first 8, together with the films of the Behind the Scenes category.</p></div>
         <span class="grow"></span>
         <button class="btn red" type="button" id="btsAdd"><svg class="i"><use href="#i-plus"/></svg>Add photos</button>
       </div>
@@ -767,7 +840,7 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
     </section>
 
     <section data-pane="people" hidden>
-      <div class="head"><div><h1>People</h1><p>The team and the clients on the site. A click edits one, the eye hides one; drag one to move it (on a phone, hold it for a moment first).</p></div></div>
+      <div class="head"><div><h1>People</h1><p>The team and the clients on the site. Drag to move, the eye hides, a click edits. On a phone, hold for a moment before you drag.</p></div></div>
       <div class="card glass">
         <h3>Team <span class="grow"></span><button class="btn red sm" type="button" id="addPerson"><svg class="i"><use href="#i-plus"/></svg>Add a person</button></h3>
         <div class="ppl" id="team"></div>
@@ -778,21 +851,36 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
       </div>
     </section>
 
-    <section data-pane="look" hidden>
-      <div class="head"><div><h1>Look</h1><p>Everything about how the site looks, in groups. Each change is saved and on the site at once; the preview on the right shows it as you go.</p></div>
+    <section data-pane="home" hidden>
+      <div class="head"><div><h1>Home page</h1><p>Drag a section or use the arrows to move it, the switch takes it off the site and out of the menu. English and Greek change together, at once.</p></div>
         <span class="grow"></span>
-        <a class="btn sm" href="../" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>Open the site</a>
+        <button class="btn" type="button" id="hmUndo" disabled><svg class="i"><use href="#i-undo"/></svg>Undo</button>
+        <button class="btn" type="button" id="hmReset" disabled>Original order</button>
       </div>
+      <div class="lk hm" id="hmBox">
+        <div class="lk-main">
+          <div class="card glass"><h3>Sections, from top to bottom</h3><div class="hmrows" id="hmFixed"></div><div class="hmrows" id="homeRows" data-ord></div></div>
+          <div class="card glass" id="svcCard">
+            <h3>What we make, the pictures</h3>
+            <p class="hint" style="margin:-4px 0 14px">The picture in each box. Without one of yours the box shows its usual picture. Closed, a box shows only the middle of the picture.</p>
+            <div class="svcrows" id="svcRows"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-pane="look" hidden>
+      <div class="head"><div><h1>Look</h1><p>How the site looks, in groups. Each change is on the site at once.</p></div>
+      </div>
+      <div class="lk" id="lkBox">
       <nav class="lk-nav" id="lkNav" aria-label="Look">
         <button type="button" data-cat="theme" class="on">Theme</button>
         <button type="button" data-cat="colour">Colour &amp; type</button>
         <button type="button" data-cat="opening">Opening</button>
-        <button type="button" data-cat="home">Home page</button>
-        <button type="button" data-cat="work">Work tiles</button>
+        <button type="button" data-cat="work">Film tiles</button>
         <button type="button" data-cat="lab">Lab</button>
         <button type="button" data-cat="notice">Announcement</button>
       </nav>
-      <div class="lk">
         <div class="lk-main">
           <div class="lk-cat" data-cat="theme">
             <div class="themes" id="themes"></div>
@@ -819,34 +907,21 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
         </div>
       </div>
           </div>
-          <div class="lk-cat" data-cat="home" hidden>
-            <div class="card glass dz" data-group="home"></div>
-            <div class="card glass">
-        <h3>Page order</h3>
-        <p class="hint" style="margin:-4px 0 14px">The sections of the home page from top to bottom, under the opening. Drag one by its ⋮⋮ to move it, the eye takes a section off the site (and out of the menu); the menu at the top of the site follows the same order. Saved on the site as you let go.</p>
-        <div class="ordrows" id="ordRows"></div>
-      </div>
-            <div class="card glass">
-        <h3>Services</h3>
-        <p class="hint" style="margin:-4px 0 14px">The picture in each box of What we make. Without one of yours the box shows its usual picture. Closed, a box shows only the middle of the picture. Every change is on the site at once.</p>
-        <div class="svcrows" id="svcRows"></div>
-      </div>
-          </div>
           <div class="lk-cat" data-cat="work" hidden><div class="card glass dz" data-group="work"></div></div>
           <div class="lk-cat" data-cat="lab" hidden>
             <div class="card glass dz" data-group="lab"></div>
             <div class="card glass">
         <h3>Lab order</h3>
-        <p class="hint" style="margin:-4px 0 14px">The apps on the Lab page, from top to bottom: the tiles at the top and each app's section below follow this order. Drag one by its ⋮⋮ to move it. Saved on the site as you let go.</p>
-        <div class="ordrows" id="labRows"></div>
+        <p class="hint" style="margin:-4px 0 14px">The apps still in beta on the Lab page, in their order. Drag one by its ⋮⋮ to move it. Saved as you let go.</p>
+        <div class="ordrows" id="labRows" data-ord></div>
       </div>
           </div>
           <div class="lk-cat" data-cat="notice" hidden><div class="card glass dz" data-group="notice"></div></div>
         </div>
-        <aside class="lk-prev card glass" aria-label="Preview">
-          <h3>Preview <span class="grow"></span><span class="seg sm" id="pvDev"><button type="button" data-d="pc" class="on">Computer</button><button type="button" data-d="phone">Phone</button></span></h3>
+        <aside class="lk-prev card glass" id="pv" aria-label="Preview">
+          <h3>Preview <span class="grow"></span><span class="seg sm" id="pvLang"><button type="button" data-l="en" class="on">English</button><button type="button" data-l="el">Ελληνικά</button></span><span class="seg sm" id="pvDev"><button type="button" data-d="pc" class="on">Computer</button><button type="button" data-d="phone">Phone</button></span></h3>
           <div class="pv-box" id="pvBox"><iframe id="pvFrame" title="The site, as it will look" src="about:blank" loading="lazy"></iframe></div>
-          <p class="hint" style="margin:10px 0 0">The real site, with your changes. Scroll in it; links open inside it.</p>
+          <p class="hint" style="margin:10px 0 0">The real site, with your changes. You can scroll in it.</p>
         </aside>
       </div>
     </section>
@@ -867,7 +942,7 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
 
     <section data-pane="downloads" hidden>
       <div class="head">
-        <div><h1>Downloads</h1><p>The newest installer of every app in one list. Each link always gives the newest version, so it is safe to send to anyone.</p></div>
+        <div><h1>Downloads</h1><p>The newest installer of every app. Each link always gives the newest version, so it is safe to send to anyone.</p></div>
         <span class="grow"></span>
         <button class="btn" type="button" id="dlCopyAll"><svg class="i"><use href="#i-copy"/></svg>Copy every link</button>
         <button class="btn" type="button" id="dlRefresh"><svg class="i"><use href="#i-redo"/></svg>Refresh</button>
@@ -877,7 +952,7 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
 
     <section data-pane="apps" hidden>
       <div class="head">
-        <div><h1>Apps</h1><p>Every app with its newest version, when it came out, how many times it was downloaded and the links to give people. Straight from GitHub.</p></div>
+        <div><h1>Apps</h1><p>Every app with its newest version, its downloads and the links to give people.</p></div>
         <span class="grow"></span>
         <button class="btn" type="button" id="appsRefresh"><svg class="i"><use href="#i-redo"/></svg>Refresh</button>
       </div>
@@ -891,7 +966,7 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
 
     <section data-pane="alexisk" hidden>
       <div class="head">
-        <div><h1>alexisk.gr</h1><p>Drag a film to move it (on a phone, hold it for a moment first). The first 25 are on the home page, the rest open with Show all work; the eye hides one. New films from themadlions.com come in first, marked New. Saved at once.</p></div>
+        <div><h1>alexisk.gr</h1><p>Drag a film to move it, the eye hides it. The first 25 are on the home page. New films from themadlions.com come in first, marked New.</p></div>
         <span class="grow"></span>
         <span class="hint" id="akState"></span>
         <a class="btn sm" href="https://alexisk.gr/" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>Open alexisk.gr</a>
@@ -904,7 +979,7 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
 
     <section data-pane="accounts" hidden>
       <div class="head">
-        <div><h1>Accounts</h1><p>Every Roar Account (RoarMe, RoarMail, RoarWriter, RoarList, Roardino, RoarTransfer share one sign-in), what each app keeps for it, and sign-ups. Roar Accounts have their own sign-in, so the first time it asks for yours.</p></div>
+        <div><h1>Accounts</h1><p>Everyone with a Roar Account, what each app keeps for them, and sign-ups. It has its own sign-in, so the first time it asks for yours.</p></div>
         <span class="grow"></span>
         <button class="btn sm" type="button" id="accReload"><svg class="i"><use href="#i-redo"/></svg>Reload</button>
         <a class="btn sm" href="../account/admin/" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>Own tab</a>
@@ -963,6 +1038,11 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
   <div class="df"><span class="grow"></span><button class="btn" type="button" id="shStory">Story picture</button><button class="btn red" type="button" id="shReel">Reel video</button></div>
 </form>
 
+<form class="drawer glass" id="menuDrawer" onsubmit="return false">
+  <div class="dh"><h2>Arrange the menu</h2><span class="grow"></span><button class="btn ghost sm" type="button" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="db"><p class="hint" style="margin:0">Studio's own tabs. Switch off what you do not use and drag the rest into order. Nothing is deleted, and nothing changes on the site.</p><div id="menuRows"></div></div>
+  <div class="df"><button class="btn" type="button" id="mnReset">Back to how it was</button><span class="grow"></span><button class="btn red" type="button" data-close>Done</button></div>
+</form>
 <form class="drawer glass" id="catDrawer">
   <div class="dh"><h2>Categories</h2><span class="grow"></span><button class="btn ghost sm" type="button" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="db">
@@ -1086,17 +1166,72 @@ $('login').onsubmit = async (e) => {
 $('signout').onclick = $('signout2').onclick = () => { saveSession(null); showDoor() }
 
 /* ---------- navigation and drawers ---------- */
-// the company site's own pages sit under themadlions.com in the bar, as a second row of pills (Alex, 3 Nov: one admin for everything)
-const SITE_TABS = ['work', 'leads', 'shop', 'bts', 'people', 'look']
+/* the menu (Alex, 27 Dec 2026: "group them nicely"; and "close some tabs or move them up and down"). A group is one button
+   of the bar; with more than one page it has a second row. Two ways to group, until Alex keeps the new one; what he keeps,
+   the tabs he switched off and their order are site_settings.studio { menu, off, order } */
+const TABS = {
+  overview: ['Overview', 'i-grid'], sites: ['All sites', 'i-globe'], apps: ['Apps', 'i-box'], downloads: ['Downloads', 'i-dl'], alexisk: ['alexisk.gr', 'i-user'], accounts: ['Accounts', 'i-key'],
+  home: ['Home page', 'i-home'], work: ['Films', 'i-film'], leads: ['Enquiries', 'i-mail'], shop: ['Shop', 'i-bag'], bts: ['Behind the scenes', 'i-cam'], people: ['People', 'i-users'], look: ['Look', 'i-sun'],
+}
+const MENUS = {
+  old: [['overview', 'Overview', ['overview']], '|', ['sites', 'Sites', ['sites']], ['apps', 'Apps', ['apps']], ['downloads', 'Downloads', ['downloads']], '|', ['site', 'themadlions.com', ['home', 'work', 'leads', 'shop', 'bts', 'people', 'look'], 'i-film'], ['alexisk', 'alexisk.gr', ['alexisk']], ['accounts', 'Accounts', ['accounts']]],
+  new: [['overview', 'Overview', ['overview']], ['leads', 'Enquiries', ['leads']], ['site', 'Website', ['home', 'work', 'bts', 'people', 'shop', 'look'], 'i-film'], ['sites', 'Sites', ['sites', 'alexisk'], 'i-globe'], ['apps', 'Apps', ['apps', 'downloads', 'accounts'], 'i-box']],
+}
+let studio = {}, tabNow = 'overview', trying = ''
+try { trying = sessionStorage.getItem('tml_studio_try') || '' } catch (e) {}
+const menuKind = () => trying || (studio.menu === 'new' ? 'new' : 'old')
+const tabOff = (t) => t !== 'overview' && (studio.off || []).includes(t)
+const inOrder = (tabs) => { const o = studio.order || []; return [...tabs].sort((a, b) => (o.indexOf(a) < 0 ? 99 : o.indexOf(a)) - (o.indexOf(b) < 0 ? 99 : o.indexOf(b))) }
+const groups = () => MENUS[menuKind()].map((g) => g === '|' ? g : { id: g[0], name: g[1], all: inOrder(g[2]), icon: g[3] || TABS[g[2][0]][1] })
+function renderMenu() {
+  // a page that is switched off still opens from a link, so its group stays while it is open
+  const list = groups().map((g) => g === '|' ? g : { ...g, tabs: g.all.filter((t) => !tabOff(t) || t === tabNow) }).filter((g) => g === '|' || g.tabs.length)
+  const cur = list.find((g) => g !== '|' && g.tabs.includes(tabNow))
+  $('nav').innerHTML = list.map((g) => g === '|' ? '<i class="sep" aria-hidden="true"></i>' : `<button type="button" data-tab="${g.tabs[0]}" class="${g === cur ? 'on' : ''}"><svg class="i"><use href="#${g.icon}"/></svg><span>${g.name.replace(/(\.\w+)$/, '<i class="tld">$1</i>')}</span>${g.all.includes('leads') ? '<b class="count" data-new hidden></b>' : ''}</button>`).join('')
+  $('nav').classList.toggle('few', list.length < 6)
+  const sub = cur && cur.tabs.length > 1 ? cur : null
+  $('siteNav').hidden = !sub
+  $('siteNav').innerHTML = sub ? sub.tabs.map((t) => `<button type="button" data-tab="${t}" class="${t === tabNow ? 'on' : ''}">${TABS[t][0]}${t === 'leads' ? '<b class="count" data-new hidden></b>' : ''}</button>`).join('') : ''
+  if (sub) { const on = $('siteNav').querySelector('.on'); if (on) $('siteNav').scrollLeft = on.offsetLeft - 60 }
+  countNew()
+  const bar = $('tryBar')
+  bar.hidden = studio.menu === 'new' || studio.menu === 'old'
+  bar.innerHTML = trying === 'new' ? '<span>This is the new menu. Everything is here, in five groups.</span><button class="btn sm" type="button" data-try="old">Back to the old one</button><button class="btn sm red" type="button" data-try="keep">Keep it</button>'
+    : '<span>There is a new menu to try, with the same pages in five groups.</span><button class="btn sm" type="button" data-try="new">Try it</button>'
+}
+async function saveStudio(msg) { try { await setSetting('studio', studio); if (msg) toast(msg) } catch (e) { toast(`Not saved: ${e.message}`) } }
+async function loadMenu() {
+  try { const r = await rest('site_settings?key=eq.studio&select=key,value'); const x = (r || []).find((y) => y.key === 'studio'); studio = x && x.value && typeof x.value === 'object' ? x.value : {} } catch (e) {}
+  if (studio.menu) trying = ''
+}
+$('tryBar').onclick = (e) => {
+  const b = e.target.closest('[data-try]'); if (!b) return
+  if (b.dataset.try === 'keep') { studio.menu = 'new'; trying = ''; saveStudio('The new menu stays') } else trying = b.dataset.try === 'new' ? 'new' : ''
+  try { sessionStorage.setItem('tml_studio_try', trying) } catch (err) {}
+  renderMenu()
+}
+// Arrange the menu: the tabs of each group, to switch off or put in order
+function renderMenuRows() {
+  $('menuRows').innerHTML = groups().filter((g) => g !== '|').map((g) => `${g.all.length > 1 ? `<div class="mn-g">${esc(g.name)}</div>` : ''}<div class="hmrows" ${g.all.length > 1 ? 'data-ord' : ''} data-group="${g.id}" data-now="${g.all.join()}">${g.all.map((t) => `<div class="hmrow${tabOff(t) ? ' off' : ''}" data-id="${t}">${g.all.length > 1 ? '<span class="grip" data-grip title="Drag to move">⋮⋮</span>' : `<span class="grip fix"><svg class="i"><use href="#${TABS[t][1]}"/></svg></span>`}<div class="t"><strong>${TABS[t][0]}</strong></div><span></span><span></span>${t === 'overview' ? '<span></span>' : `<label class="switch"><input type="checkbox" data-tabsw="${t}" ${tabOff(t) ? '' : 'checked'} aria-label="${TABS[t][0]}: show it"></label>`}</div>`).join('')}</div>`).join('')
+}
+function menuOrder(group, list) {
+  studio.order = [...(studio.order || []).filter((t) => !list.includes(t)), ...list]
+  renderMenuRows(); renderMenu(); saveStudio('Saved')
+}
+$('menuRows').onchange = (e) => {
+  const t = e.target.dataset.tabsw; if (!t) return
+  studio.off = (studio.off || []).filter((x) => x !== t); if (!e.target.checked) studio.off.push(t)
+  renderMenuRows(); renderMenu(); saveStudio(e.target.checked ? `${TABS[t][0]} is back in the menu` : `${TABS[t][0]} is out of the menu`)
+}
+$('mnReset').onclick = () => { delete studio.off; delete studio.order; renderMenuRows(); renderMenu(); saveStudio('Every tab is back') }
+document.querySelectorAll('[data-menu]').forEach((b) => { b.onclick = () => { renderMenuRows(); openDrawer($('menuDrawer')) } })
 function go(tab) {
-  const site = SITE_TABS.includes(tab)
-  document.querySelectorAll('#nav button').forEach((x) => x.classList.toggle('on', x.dataset.tab === (site ? 'work' : tab)))
-  document.querySelectorAll('#siteNav button').forEach((x) => x.classList.toggle('on', x.dataset.tab === tab))
-  $('siteNav').hidden = !site
+  tabNow = tab
+  renderMenu()
   document.querySelectorAll('[data-pane]').forEach((p) => { p.hidden = p.dataset.pane !== tab })
   scrollTo({ top: 0 })
   try { sessionStorage.setItem('tml_studio_tab', tab) } catch (e) {}
-  ;({ overview: loadOverview, work: loadWorks, leads: loadLeads, shop: loadProducts, people: loadPeople, bts: loadBts, look: loadLook, apps: loadApps, alexisk: loadAk, accounts: loadAccounts, sites: loadSites, downloads: loadDownloads })[tab]()
+  ;({ overview: loadOverview, home: loadHome, work: loadWorks, leads: loadLeads, shop: loadProducts, people: loadPeople, bts: loadBts, look: loadLook, apps: loadApps, alexisk: loadAk, accounts: loadAccounts, sites: loadSites, downloads: loadDownloads })[tab]()
 }
 $('nav').onclick = (e) => { const b = e.target.closest('button'); if (b) go(b.dataset.tab) }
 $('siteNav').onclick = (e) => { const b = e.target.closest('button'); if (b) go(b.dataset.tab) }
@@ -1806,7 +1941,7 @@ const leadsOpen = () => !$('app').hidden && !document.querySelector('[data-pane=
 const leadTime = (at) => new Date(at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
 function countNew() {
   const n = leads.filter((l) => !l.seen_at).length
-  ;['newCount', 'newCount2'].forEach((id) => { $(id).hidden = !n; $(id).textContent = n })
+  document.querySelectorAll('[data-new]').forEach((b) => { b.hidden = !n; b.textContent = n }) // in the bar and in its second row (renderMenu)
   document.title = `${n ? `(${n}) ` : ''}The Mad Lions · Studio`
 }
 async function markSeen() {
@@ -1995,7 +2130,8 @@ $('hvRm').onclick = async () => {
   try { await setSetting('hero_video', {}); heroVideo = {}; $('hvLink').value = ''; $('hvGray').checked = false; showHeroVideo(); toast('Removed · the site opens on the picture') } catch (err) { toast(err.message) }
 }
 $('heroRm').onclick = async () => { try { await setSetting('hero_image', ''); heroImage = ''; showHero(); toast('Removed') } catch (err) { toast(err.message) } }
-async function loadLook() {
+let lookReady = false // the settings are never written before they were read: a design saved over an unread one would lose it
+async function loadLook(pane) {
   try {
     const r = await rest('site_settings?select=key,value')
     const get = (k) => (r.find((x) => x.key === k) || {}).value
@@ -2003,52 +2139,131 @@ async function loadLook() {
     heroVideo = r.some((x) => x.key === 'hero_video') ? (get('hero_video') || {}) : HERO_VIDEO
     svcMedia = get('services') || {}
     secOrder = Array.isArray(get('section_order')) ? get('section_order') : []
+    pvOrder = ''
     labOrder = Array.isArray(get('lab_order')) ? get('lab_order') : []
     design = get('design') && typeof get('design') === 'object' ? get('design') : {}
-  } catch (e) { toast(e.message) }
-  renderDesign(); pvOpen()
-  renderSvcRows(); renderOrd(); renderLab()
+    btsCount = (Array.isArray(get('bts_photos')) ? get('bts_photos') : []).length
+    lookReady = true
+  } catch (e) { toast(e.message); return }
+  renderDesign(); pvOpen(pane === 'home' ? 'home' : 'look')
+  renderSvcRows(); renderHome(); renderLab()
   showHero()
   $('hvLink').value = heroVideo.url || ''; $('hvGray').checked = !!heroVideo.gray; showHeroVideo()
   $('themes').innerHTML = THEMES.map((t) => `
     <div class="theme glass ${t.key === theme ? 'on' : ''}" data-theme="${t.key}" role="button" tabindex="0">
       <div class="pv" style="background:${t.bg}"><img src="../wordmark.png" alt="" style="filter:${t.wm}"><div class="b"></div><div class="tiles">${`<i style="background:${t.card}"></i>`.repeat(4)}</div></div>
-      <div class="nm"><strong>${t.name}</strong><small>${t.note}</small><span class="grow"></span><a class="btn sm" href="../?theme=${t.key}" target="_blank" rel="noopener" data-preview>Preview</a></div>
+      <div class="nm"><div><strong>${t.name}</strong><small>${t.note}</small></div><span class="grow"></span><a class="btn sm" href="../?theme=${t.key}" target="_blank" rel="noopener" data-preview>Preview</a></div>
       ${t.key === theme ? '<div class="chip" style="margin-top:10px;height:26px"><i style="background:var(--ok)"></i>On the site now</div>' : ''}
     </div>`).join('')
 }
 /* Look > Services (Alex, 18 Oct): the services' pictures are his own now, no longer stills from the films; and the film each
    Watch button plays. Kept in site_settings.services { "<English name>": { img, film } }; film '' = the site's default, '-' = none */
-/* Look > Page order (Alex, 18 Oct): the home page's sections dragged into order, kept in site_settings.section_order;
-   the site moves the sections and its menu to match. Ids are the sections' ids on the home page */
-const SECTIONS = [['work', 'Work'], ['services', 'Services', 'with How we work'], ['aibsent', 'AiBSENT Studios'], ['about', 'About', 'with the team'], ['clients', 'Clients'], ['bts', 'Behind the scenes', 'shows when it has photos or videos'], ['lab', 'Lab'], ['shop', 'Shop', 'shows when it is on'], ['faq', 'Questions'], ['contact', 'Contact']]
-let secOrder = []
-const ordList = () => { const known = SECTIONS.map((x) => x[0]); return [...secOrder.filter((id) => known.includes(id)), ...known.filter((id) => !secOrder.includes(id))] }
-function renderOrd() {
-  const off = Array.isArray(design.hidden) ? design.hidden : []
-  $('ordRows').innerHTML = ordList().map((id, i) => { const x = SECTIONS.find((y) => y[0] === id), h = off.includes(id); return `<div class="ordrow${h ? ' off' : ''}" data-id="${id}"><span class="grip" data-grip title="Drag to move" aria-label="Drag to move">⋮⋮</span><b>${i + 1}</b><span>${esc(x[1])}</span>${x[2] ? `<small>${esc(x[2])}</small>` : ''}<button type="button" class="eye" data-eye-sec="${id}" title="${h ? 'Show it on the site' : 'Take it off the site'}" aria-label="${h ? 'Show it on the site' : 'Take it off the site'}"><svg class="i"><use href="#${h ? 'i-eyeoff' : 'i-eye'}"/></svg></button></div>` }).join('')
+/* Home page (Alex, 27 Dec 2026: "move Selected work lower or higher, or switch it off, About us the same"; it was
+   Look > Page order since 18 Oct): every section of the home page, moved by its grip or the arrows and switched on or off.
+   The order is site_settings.section_order, what is off site_settings.design.hidden; the site moves the sections and its
+   menu to match, in both languages. Ids are the sections' ids on the home page.
+   [id, name, line, where its content is edited: a tab, or look:<group>, or #<card on this page>] */
+const SECTIONS = [
+  ['house', 'The four cards', 'AiBSENT, the Lab, RoarStars, Boulevart'],
+  ['work', 'Selected work', 'The films and their filters', 'work'],
+  ['services', 'What we make', 'The seven services and From idea to screen', '#svcCard'],
+  ['aibsent', 'AiBSENT Studios', 'Our post and AI studio in one line'],
+  ['about', 'About us', 'Who we are, at a glance, and the team', 'people'],
+  ['clients', 'Clients', 'The logos of the brands', 'people'],
+  ['bts', 'Behind the scenes', 'Photos and videos from our sets', 'bts'],
+  ['lab', 'The Lab', 'Finished apps and the ones in beta', 'look:lab'],
+  ['shop', 'Shop', 'The merch', 'shop'],
+  ['faq', 'Questions', 'Good to know'],
+  ['contact', 'Contact', 'The form. Contact buttons across the site lead here'],
+]
+// how the page stood on 27 Dec 2026, for Original order
+const FIRST_ORDER = ['house', 'work', 'services', 'aibsent', 'lab', 'about', 'clients', 'bts', 'shop', 'contact', 'faq']
+let secOrder = [], btsCount = 0, shopCount = null, homeBack = []
+// a section the saved order does not know: the four cards go first, anything else last, as on the site
+const ordList = () => { const known = SECTIONS.map((x) => x[0]), o = secOrder.filter((id) => known.includes(id)); if (!o.includes('house')) o.unshift('house'); return [...o, ...known.filter((id) => !o.includes(id))] }
+const hiddenList = () => Array.isArray(design.hidden) ? design.hidden : []
+const homeNow = () => ({ order: ordList(), hidden: [...hiddenList()], statsOff: design.statsOff === true })
+const homeSame = (a, b) => a.order.join() === b.order.join() && [...a.hidden].sort().join() === [...b.hidden].sort().join() && a.statsOff === b.statsOff
+const FIRST_HOME = { order: FIRST_ORDER, hidden: [], statsOff: false }
+const swt = (on, label, data) => `<label class="switch" title="${on ? 'On the site' : 'Off the site'}"><input type="checkbox" ${data} ${on ? 'checked' : ''} aria-label="${esc(label)}: show it"></label>`
+function renderHome() {
+  const off = hiddenList(), list = ordList()
+  const fix = (key, name, line, edit, sw) => `<div class="hmrow${sw === false ? ' off' : ''}" data-see="top"><span class="grip fix" title="Always first"><svg class="i"><use href="#i-lock"/></svg></span><div class="t"><strong>${name}</strong><small>${line}</small></div><span class="mv"></span><button class="btn sm ed" type="button" data-edit="${edit}">Edit</button>${sw == null ? '<span></span>' : swt(sw, name, `data-sw="${key}"`)}</div>`
+  $('hmFixed').innerHTML = fix('opening', 'Opening', 'The logo over the video or the picture, always first', 'look:opening') + fix('stats', 'The numbers', 'Years, productions, brands', 'look:opening', design.statsOff !== true)
+  $('homeRows').innerHTML = list.map((id, i) => {
+    const [, name, line, edit] = SECTIONS.find((x) => x[0] === id), h = off.includes(id)
+    const bare = (id === 'shop' && shopCount === 0) || (id === 'bts' && btsCount === 0)
+    return `<div class="hmrow${h ? ' off' : ''}" data-id="${id}" data-see="${id}"><span class="grip" data-grip title="Drag to move" aria-hidden="true">⋮⋮</span>
+      <div class="t"><strong>${esc(name)}</strong><small>${h ? 'Off the site' : bare ? `<b>Empty, so it does not show yet</b>` : esc(line)}</small></div>
+      <span class="mv"><button class="ib" type="button" data-mv="-1" ${i ? '' : 'disabled'} title="Up" aria-label="Move ${esc(name)} up"><svg class="i"><use href="#i-up"/></svg></button><button class="ib" type="button" data-mv="1" ${i < list.length - 1 ? '' : 'disabled'} title="Down" aria-label="Move ${esc(name)} down"><svg class="i"><use href="#i-down"/></svg></button></span>
+      ${edit ? `<button class="btn sm ed" type="button" data-edit="${edit}">Edit</button>` : '<span class="ed"></span>'}
+      ${swt(!h, name, `data-sw="${id}"`)}</div>`
+  }).join('')
+  $('hmUndo').disabled = !homeBack.length
+  $('hmReset').disabled = homeSame(homeNow(), FIRST_HOME)
 }
-$('ordRows').addEventListener('click', (e) => {
-  const b = e.target.closest('[data-eye-sec]'); if (!b) return
-  const id = b.dataset.eyeSec, off = new Set(Array.isArray(design.hidden) ? design.hidden : [])
-  if (off.has(id)) off.delete(id); else off.add(id)
-  dset('hidden', off.size ? [...off] : ''); renderOrd()
-  toast(off.has(id) ? 'Off the home page and the menu' : 'Back on the home page')
+// one way in for every change, so each can be taken back
+async function setHome(next, msg, see, undoing) {
+  if (!lookReady) { toast('Not loaded yet, try again in a moment'); return }
+  const was = homeNow()
+  if (homeSame(was, next)) { renderHome(); return }
+  if (!undoing) homeBack.push(was)
+  secOrder = next.order; pvScroll = see || ''
+  if (next.hidden.length) design.hidden = next.hidden; else delete design.hidden
+  if (next.statsOff) design.statsOff = true; else delete design.statsOff
+  renderHome(); pvSend()
+  try {
+    if (was.order.join() !== next.order.join()) await setSetting('section_order', next.order)
+    if ([...was.hidden].sort().join() !== [...next.hidden].sort().join() || was.statsOff !== next.statsOff) await setSetting('design', design)
+    toast(msg)
+  } catch (err) { toast(`Not saved: ${err.message}`); loadLook('home') }
+}
+async function loadHome() {
+  homeBack = []
+  await loadLook('home')
+  try {
+    const [p, w] = await Promise.all([rest('site_products?active=eq.true&select=id&limit=1'), rest('site_works?visible=eq.true&select=categories')])
+    shopCount = p.length; btsCount += w.filter((x) => (x.categories || []).includes('Behind the Scenes')).length
+    renderHome()
+  } catch (e) {}
+}
+document.querySelector('[data-pane="home"]').addEventListener('click', (e) => {
+  const ed = e.target.closest('[data-edit]'), mv = e.target.closest('[data-mv]'), row = e.target.closest('.hmrow')
+  if (ed) {
+    const to = ed.dataset.edit
+    if (to[0] === '#') $(to.slice(1)).scrollIntoView({ behavior: 'smooth', block: 'center' })
+    else if (to.startsWith('look:')) { go('look'); $('lkNav').querySelector(`[data-cat="${to.slice(5)}"]`).click() } else go(to)
+  } else if (mv) {
+    const o = ordList(), i = o.indexOf(row.dataset.id), n = i + Number(mv.dataset.mv)
+    o.splice(n, 0, o.splice(i, 1)[0])
+    const id = row.dataset.id, dir = mv.dataset.mv
+    setHome({ ...homeNow(), order: o }, 'New order on the site', id)
+    const again = $('homeRows').querySelector(`[data-id="${id}"] [data-mv="${dir}"]`); if (again) again.focus()
+  } else if (row && e.target.closest('.t')) { pvScroll = row.dataset.see; pvSend() }
 })
-/* Look > Lab order (Alex, 25 Oct): the Lab page's apps dragged into order, kept in site_settings.lab_order */
-const LAB_APPS = [['roarme', 'RoarMe'], ['roardino', 'Roardino'], ['roarmail', 'RoarMail'], ['roarlist', 'RoarList'], ['roartransfer', 'RoarTransfer'], ['roarwriter', 'RoarWriter'], ['roartwin', 'RoarKit'], ['roarverter', 'RoarMorph'], ['roarplay', 'RoarPlay'], ['roarref', 'RoarRef'], ['roarmask', 'RoarFx Mask'], ['roar3d', 'Roar3D'], ['roarphotos', 'RoarPhotos'], ['roarloop', 'RoarLoop']]
+document.querySelector('[data-pane="home"]').addEventListener('change', (e) => {
+  const k = e.target.dataset.sw; if (!k) return
+  const now = homeNow(), on = e.target.checked, name = k === 'stats' ? 'The numbers' : SECTIONS.find((x) => x[0] === k)[1]
+  const next = k === 'stats' ? { ...now, statsOff: !on } : { ...now, hidden: on ? now.hidden.filter((x) => x !== k) : [...now.hidden, k] }
+  setHome(next, on ? `${name}: back on the site` : `${name}: off the site`, k === 'stats' ? 'top' : on ? k : '')
+})
+$('hmUndo').onclick = () => { const b = homeBack.pop(); if (b) setHome(b, 'Taken back', '', true) }
+$('hmReset').onclick = () => setHome(FIRST_HOME, 'The order of 27 December, everything on')
+
+/* Look > Lab order (Alex, 25 Oct): the Lab page's betas dragged into order, kept in site_settings.lab_order. The finished
+   ones stand in RoarStars' frame and do not follow it. One the saved order does not know comes first, as on the Lab */
+const LAB_APPS = [['roarwriter', 'RoarWriter'], ['roarlist', 'RoarList'], ['roardino', 'Roardino App'], ['roar3d', 'Roar3D'], ['roarloop', 'RoarLoop'], ['roarverter', 'RoarMorph'], ['roartwin', 'RoarKit'], ['roarphotos', 'RoarPhotos'], ['roardino-social', 'Roardino'], ['roarcast', 'RoarCast'], ['airemover', 'AI Remover']]
 let labOrder = []
-const labList = () => { const known = LAB_APPS.map((x) => x[0]); return [...labOrder.filter((id) => known.includes(id)), ...known.filter((id) => !labOrder.includes(id))] }
+const labList = () => { const known = LAB_APPS.map((x) => x[0]); return [...known.filter((id) => !labOrder.includes(id)), ...labOrder.filter((id) => known.includes(id))] }
 function renderLab() {
   $('labRows').innerHTML = labList().map((id, i) => `<div class="ordrow" data-id="${id}"><span class="grip" data-grip title="Drag to move" aria-label="Drag to move">⋮⋮</span><b>${i + 1}</b><span>${esc(LAB_APPS.find((y) => y[0] === id)[1])}</span></div>`).join('')
 }
-// one drag for both lists: the row is carried inside its own list, and saved when it is let go
-const ORD_LISTS = {
-  ordRows: { list: () => ordList(), set: (v) => { secOrder = v; renderOrd() }, key: 'section_order' },
-  labRows: { list: () => labList(), set: (v) => { labOrder = v; renderLab() }, key: 'lab_order' },
-}
+// one drag for every list with data-ord: the row is carried inside its own list, and saved when it is let go
+const ordOf = (box) => box.id === 'homeRows' ? { list: ordList, drop: (v, id) => setHome({ ...homeNow(), order: v }, 'New order on the site', id) }
+  : box.id === 'labRows' ? { list: labList, drop: async (v) => { labOrder = v; renderLab(); try { await setSetting('lab_order', v); toast('New order on the site') } catch (err) { toast(err.message) } } }
+  : { list: () => box.dataset.now.split(','), drop: (v) => menuOrder(box.dataset.group, v) }
 let ordDrag = null
-Object.keys(ORD_LISTS).forEach((id) => $(id).addEventListener('pointerdown', (e) => { const g = e.target.closest('[data-grip]'); if (!g || e.button > 0) return; e.preventDefault(); ordDrag = g.closest('.ordrow'); ordDrag.classList.add('dragging') }))
+document.addEventListener('pointerdown', (e) => { const g = e.target.closest('[data-ord] [data-grip]'); if (!g || e.button > 0) return; e.preventDefault(); ordDrag = g.parentElement; ordDrag.classList.add('dragging') })
 window.addEventListener('pointermove', (e) => {
   if (!ordDrag) return
   const box = ordDrag.parentElement, rows = [...box.children]
@@ -2059,14 +2274,12 @@ window.addEventListener('pointermove', (e) => {
   // the carried row stays put, the others move around it (a finger loses a row that is moved)
   order.forEach((r, n) => { if (r !== ordDrag) n < at ? box.insertBefore(r, ordDrag) : box.appendChild(r) })
 })
-const ordDrop = async () => {
+const ordDrop = () => {
   if (!ordDrag) return
-  const box = ordDrag.parentElement, L = ORD_LISTS[box.id]
-  ordDrag = null
+  const box = ordDrag.parentElement, L = ordOf(box), id = ordDrag.dataset.id
+  ordDrag.classList.remove('dragging'); ordDrag = null
   const next = [...box.children].map((r) => r.dataset.id)
-  const moved = next.join() !== L.list().join()
-  L.set(next)
-  if (moved) { try { await setSetting(L.key, next); toast('New order on the site') } catch (err) { toast(err.message) } }
+  if (next.join() !== L.list().join()) L.drop(next, id)
 }
 window.addEventListener('pointerup', ordDrop)
 window.addEventListener('pointercancel', ordDrop)
@@ -2133,7 +2346,6 @@ const DESIGN = [
   ['opening', 'kicker', 'kicker', 'The line under the logo', 'Empty is "Film production house" in each language.'],
   ['opening', 'cueOff', 'toggle-not', 'Scroll hint', 'The thin line that moves at the foot of the opening.'],
   ['opening', 'stats', 'stats', 'The numbers', 'Years, productions and brands under the opening. Empty counts them by itself.'],
-  ['home', 'hidden-note', 'note', 'Sections on and off', 'In Page order below, the eye takes a whole section off the home page and out of the menu, and brings it back.'],
   ['work', 'cols', 'seg', 'Films in a row', 'On a computer. A phone keeps two, a tablet three.', [['3', '3'], ['', '4'], ['5', '5'], ['6', '6']]],
   ['work', 'shape', 'seg', 'Shape of the tiles', 'Wide is the cinema frame the site has had.', [['', 'Wide'], ['16-9', '16:9'], ['square', 'Square'], ['portrait', 'Portrait']]],
   ['work', 'corners', 'seg', 'Corners', 'Of the tiles and the cards across the site.', [['sharp', 'Sharp'], ['', 'Soft'], ['round', 'Round']]],
@@ -2166,13 +2378,13 @@ function drow(r) {
   if (kind === 'note') return `<div class="dr full">${t}</div>`
   return `<div class="dr">${t}<div class="c">${c}</div></div>`
 }
-const GROUP_TITLES = { colour: 'Colour, type and motion', opening: 'The opening', home: 'Home page', work: 'The work\'s tiles', lab: 'The Lab', notice: 'Announcement' }
+const GROUP_TITLES = { colour: 'Colour, type and motion', opening: 'The opening', work: 'The films\' tiles', lab: 'The Lab', notice: 'Announcement' }
 function renderDesign() {
   document.querySelectorAll('.dz[data-group]').forEach((box) => {
     const g = box.dataset.group, rows = DESIGN.filter((r) => r[0] === g)
-    const keys = rows.map((r) => r[1]).concat(g === 'opening' ? ['kickerOff', 'statsOff'] : [], g === 'home' ? ['hidden'] : [])
+    const keys = rows.map((r) => r[1]).concat(g === 'opening' ? ['kickerOff', 'statsOff'] : [])
     const changed = keys.some((k) => design[k] != null && design[k] !== '' && !(Array.isArray(design[k]) && !design[k].length))
-    box.innerHTML = `<h3>${esc(GROUP_TITLES[g])}</h3>${rows.map(drow).join('')}${g !== 'home' ? `<div class="dz-foot"><button class="btn sm ghost" type="button" data-reset="${g}" ${changed ? '' : 'disabled'}>Back to how it was</button></div>` : ''}`
+    box.innerHTML = `<h3>${esc(GROUP_TITLES[g])}</h3>${rows.map(drow).join('')}<div class="dz-foot"><button class="btn sm" type="button" data-reset="${g}" ${changed ? '' : 'disabled'}>Back to how it was</button></div>`
   })
 }
 // the preview: the site in a frame, scaled to fit, told about every change
@@ -2184,11 +2396,19 @@ function pvFit() {
   pvFrame.style.width = `${fw}px`; pvFrame.style.height = `${fh}px`; pvFrame.style.transform = `scale(${s})`
   pvBox.style.height = `${Math.round(fh * s)}px`
 }
-const SCROLL_TO = { theme: '', colour: '', opening: 'top', home: '', work: 'work', lab: 'lab', notice: 'top' }
+const SCROLL_TO = { theme: '', colour: '', opening: 'top', work: 'work', lab: 'lab', notice: 'top' }
 let pvScroll = ''
-function pvSend() { try { pvFrame.contentWindow?.postMessage({ type: 'tml-studio-preview', design, theme, scroll: pvScroll }, location.origin) } catch (e) {} pvScroll = '' }
-pvFrame.addEventListener('load', () => { pvFit(); setTimeout(pvSend, 300) })
-function pvOpen() { if (pvFrame.src === 'about:blank' || !pvFrame.src.includes('nostats')) pvFrame.src = '../?nostats=1'; pvFit() }
+function pvSend() { try { pvFrame.contentWindow?.postMessage({ type: 'tml-studio-preview', design, theme, order: secOrder.length ? ordList() : null, scroll: pvScroll }, location.origin) } catch (e) {} pvScroll = '' }
+pvFrame.addEventListener('load', () => { if (pvFrame.src === 'about:blank') return; pvFit(); setTimeout(pvSend, 300) })
+// one preview for Look and Home page: it moves to the page that is open (a frame that moves loads again by itself)
+let pvLang = 'en'
+function pvOpen(pane) {
+  const box = $(pane === 'home' ? 'hmBox' : 'lkBox'), src = `../${pvLang === 'el' ? 'el/' : ''}?nostats=1`
+  if ($('pv').parentElement !== box) box.appendChild($('pv'))
+  if (pvFrame.getAttribute('src') !== src) pvFrame.src = src
+  pvFit()
+}
+$('pvLang').onclick = (e) => { const b = e.target.closest('[data-l]'); if (!b) return; pvLang = b.dataset.l; $('pvLang').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); pvOpen($('pv').parentElement.id === 'hmBox' ? 'home' : 'look') }
 $('pvDev').onclick = (e) => { const b = e.target.closest('[data-d]'); if (!b) return; pvDev = b.dataset.d; $('pvDev').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); pvBox.classList.toggle('phone', pvDev === 'phone'); pvFit() }
 addEventListener('resize', pvFit)
 // the groups
@@ -2201,6 +2421,7 @@ $('lkNav').onclick = (e) => {
 // a change: kept, shown in the preview, saved a moment later
 let dzTimer = 0
 function dset(path, value) {
+  if (!lookReady) { toast('Not loaded yet, try again in a moment'); return }
   const [a, b] = path.split('.')
   if (b) { const o = { ...(design[a] || {}) }; if (value === '' || value == null || value === false) delete o[b]; else o[b] = value; if (Object.keys(o).length) design[a] = o; else delete design[a] }
   else if (value === '' || value == null || value === false) delete design[a]; else design[a] = value
@@ -2664,12 +2885,13 @@ let qubi = null
 function renderPlaces(visitors, social) {
   const P = [
     { name: 'themadlions.com', lg: 'TML', n: num(visitors), small: `visitors, last ${sDays} days`, go: 'work', label: 'Admin', open: 'https://themadlions.com/' },
+    { name: 'roarstars.com', lg: 'RS', small: 'The e-shop. Its sales, refunds and payouts are in Paddle', admin: 'https://vendors.paddle.com/', open: 'https://roarstars.com/' },
     { name: 'alexisk.gr', lg: 'AK', small: 'The order of the films on the home page', go: 'alexisk', label: 'Admin', open: 'https://alexisk.gr/' },
     { name: 'qubi.gr', lg: 'Q', n: qubi ? num(qubi.views) : '', small: qubi ? `views on ${num(qubi.n)} videos` : 'Music videos, news, records, TV', admin: 'https://qubi.gr/admin', open: 'https://qubi.gr/' },
     { name: 'boulevart.gr', lg: 'B', small: 'Bookings, props, equipment: its own admin and sign-in', admin: 'https://boulevart.gr/admin/login', open: 'https://boulevart.gr/' },
-    { name: 'roartransfer.com', lg: 'RT', img: '../lab/icons/roartransfer.png', small: 'Transfers, Pro accounts, backgrounds: Admin with your Roar Account', admin: 'https://roartransfer.com/#admin', open: 'https://roartransfer.com/' },
+    { name: 'roartransfer.com', lg: 'RT', img: '../lab/icons/roartransfer.png', small: 'Transfers, Studio, Pro accounts: Admin with your Roar Account', admin: 'https://roartransfer.com/#admin', open: 'https://roartransfer.com/' },
     { name: 'roardino.com', lg: 'RD', img: '../lab/icons/roardino-social.png', n: social ? num(social) : '', small: social ? `opens of the old address, last ${sDays} days · its admin is inside your profile` : 'Roardino, the social place of film people; its admin is inside your profile', open: 'https://roardino.com/' },
-    { name: 'RoarTransfer Studio', lg: 'RS', img: '../lab/icons/roarstudio.png', small: 'Review and delivery: Studio Pro and the waiting list in RoarTransfer’s Admin', admin: 'https://roartransfer.com/#admin', open: 'https://roartransfer.com/studio/' },
+    { name: 'roarme.app', lg: 'RM', img: '../lab/icons/roarme.png', small: 'The messenger and RoarMe Pro', open: 'https://roarme.app/' },
     { name: 'THEMADLIONS Hub', lg: 'HUB', small: 'Projects, calendar, finance, the team', open: 'https://hub.themadlions.com/' },
     { name: 'Roar Accounts', lg: 'R', img: '../lab/icons/roarme.png', small: 'Every account of the Roar apps, sign-ups', go: 'accounts', label: 'Admin' },
   ]
@@ -2689,6 +2911,7 @@ const SERVICES = [
   { lg: 'pC', name: 'pCloud', line: 'Deliveries, logos and the films kept there', url: 'https://my.pcloud.com/' },
   { lg: 'P', name: 'Papaki', line: 'The domains, their DNS and the company email', url: 'https://www.papaki.com/' },
   { lg: 'R', name: 'Resend', line: 'The emails the hub sends (invoices, deliveries)', url: 'https://resend.com/emails' },
+  { lg: 'Pd', name: 'Paddle', line: 'What RoarStars, RoarTransfer Pro and RoarMe Pro sell', url: 'https://vendors.paddle.com/' },
   { lg: 'G', name: 'Search Console', line: 'How Google finds and shows your sites', url: 'https://search.google.com/search-console' },
 ]
 function renderServices() {
@@ -2734,7 +2957,7 @@ async function loadDownloads(fresh) {
   if (appErr) toast(appErr)
   const cols = PLATS.map((p) => p[0])
   const rows = list.slice().sort((a, b) => (b.latest ? Date.parse(b.latest.at) : 0) - (a.latest ? Date.parse(a.latest.at) : 0))
-  $('dlTable').innerHTML = `<div class="dr hd"><span>App</span>${cols.map((c) => `<span>${c}</span>`).join('')}<span>In all</span></div>` + rows.map((x) => `<div class="dr">
+  $('dlTable').innerHTML = `<div class="dlr hd"><span>App</span>${cols.map((c) => `<span>${c}</span>`).join('')}<span>In all</span></div>` + rows.map((x) => `<div class="dlr">
     <span class="ap"><img src="${iconOf(x.app)}" alt=""><span><b>${esc(x.app.name)}</b><small>${fresh7(x) ? '<i class="fresh" title="New this week"></i>' : ''}${verLine(x)}${x.app.note ? ` · ${esc(x.app.note)}` : ''}</small></span></span>
     ${cols.map((c) => { const p = x.plats.find((q) => q.label === c); return p ? `<span class="cell" data-l="${c}"><b title="Downloads of this version">${num(p.count)}</b><button class="ib" type="button" data-copy="${esc(p.link)}" title="Copy the link" aria-label="Copy the ${c} link"><svg class="i"><use href="#i-copy"/></svg></button><a class="ib" href="${esc(p.link)}" title="Download" aria-label="Download for ${c}"><svg class="i"><use href="#i-dl"/></svg></a></span>` : `<span class="cell none" data-l="${c}">${x.failed ? '…' : 'none'}</span>` }).join('')}
     <span class="tot"><b>${num(x.total)}</b><small>downloads</small></span></div>`).join('')
@@ -2856,6 +3079,7 @@ async function start() {
   const nm = session.name || (session.email || 'A').split('@')[0]
   $('meName').textContent = nm; $('meMail').textContent = session.email || ''; $('meAv').textContent = nm[0].toUpperCase()
   let t = 'overview'; try { t = sessionStorage.getItem('tml_studio_tab') || t } catch (e) {}
+  await loadMenu()
   if (LEAD_LINK.test(location.hash)) t = 'leads'
   go(document.querySelector(`[data-pane="${t}"]`) ? t : 'overview')
   if (t !== 'overview' && t !== 'leads') checkLeads()

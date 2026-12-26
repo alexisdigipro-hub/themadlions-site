@@ -1276,12 +1276,13 @@ addEventListener('keydown', (e) => {
 
 document.getElementById('more').onclick = () => { showAll = !showAll; renderGrid(); if (!showAll) document.getElementById('work').scrollIntoView() }
 
-/* the order of the home page's sections, from Studio > Look > Page order (site_settings.section_order, Alex 18 Oct);
+/* the order of the home page's sections, from Studio > Home page (site_settings.section_order, Alex 18 Oct);
    the menu at the top follows the same order. The opening stays first; a section missing from the list keeps its place after the others */
-const SECTION_IDS = ['work', 'services', 'aibsent', 'about', 'clients', 'bts', 'lab', 'shop', 'faq', 'contact']
+const SECTION_IDS = ['house', 'work', 'services', 'aibsent', 'about', 'clients', 'bts', 'lab', 'shop', 'faq', 'contact']
 let sectionOrder = null
 function orderSections(order) {
   if (!Array.isArray(order) || !order.length) return
+  if (!order.includes('house')) order = ['house', ...order] // an order from before the four cards could move
   const main = document.getElementById('top'), nav = document.querySelector('.bar nav')
   const ids = [...order.filter((id) => SECTION_IDS.includes(id)), ...SECTION_IDS.filter((id) => !order.includes(id))]
   ids.forEach((id) => { const el = document.getElementById(id); if (el && el.tagName === 'SECTION' && el.parentElement === main) main.appendChild(el) })
@@ -1650,6 +1651,7 @@ function applyDesign(d, preview) {
 addEventListener('message', (e) => {
   if (e.origin !== location.origin || !e.data || e.data.type !== 'tml-studio-preview') return
   if (e.data.theme) { if (e.data.theme === 'dark') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = e.data.theme }
+  if (e.data.order) orderSections(e.data.order)
   applyDesign(e.data.design || {}, true)
   if (e.data.scroll) document.getElementById(e.data.scroll)?.scrollIntoView({ block: 'start' })
 })
@@ -1672,7 +1674,7 @@ async function loadTheme() {
     const hv = rows.some((r) => r.key === 'hero_video') ? get('hero_video') : HERO_VIDEO
     try { localStorage.setItem('tml_site_hero_video', JSON.stringify(hv || {})) } catch (e) {}
     if (JSON.stringify(hv || {}) !== JSON.stringify(heroVideo || {})) { heroVideo = hv; setHeroVideo(hv) }
-    // the order of the sections from Studio > Look > Page order
+    // the order of the sections from Studio > Home page
     const so = get('section_order')
     if (Array.isArray(so) && JSON.stringify(so) !== JSON.stringify(sectionOrder)) { orderSections(so); try { localStorage.setItem('tml_site_order', JSON.stringify(so)) } catch (e) {} }
     // the services' pictures and films from Studio > Look
