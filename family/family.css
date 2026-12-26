@@ -32,7 +32,7 @@
 html.has-notice .fam { top: var(--notice-h, 38px); }
 html.has-notice .fam ~ #bar { top: calc(var(--notice-h, 38px) + var(--fam-h)); }
 html:has(.fam) { scroll-padding-top: calc(52px + var(--fam-h)); }
-.fam ~ .f-apps { top: calc(58px + var(--fam-h)); max-height: calc(100dvh - 82px - var(--fam-h)); }
+.fam ~ .f-apps { top: calc(66px + var(--fam-h)); right: 0; left: 0; margin: auto; bottom: auto; max-height: calc(100dvh - 80px - var(--fam-h)); } .fam ~ .fam-menu.solid ~ .f-apps { top: calc(50px + var(--fam-h)); }
 
 /* the four doors: no title over them (Alex, 27 Dec 2026); the picture stands on the upper part, the words under it */
 .doors { padding: clamp(64px, 7vw, 100px) var(--pad) 0; text-align: center; }
