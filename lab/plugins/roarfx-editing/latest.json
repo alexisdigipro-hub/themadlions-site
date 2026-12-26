@@ -1,6 +1,6 @@
 {
-  "version": "1.11",
-  "url": "https://themadlions.com/lab/plugins/roarfx-editing/RoarFxEditing-1.11.zip",
-  "sha256": "cd5bf4dd7eca78d375cb7730f86b7e9c5ca69827dbbd7af6cbf348154e8efc48",
-  "notes": "Export: the choices now open with the arrow."
+  "version": "1.12",
+  "url": "https://themadlions.com/lab/plugins/roarfx-editing/RoarFxEditing-1.12.zip",
+  "sha256": "eaea3f75142b40b4e31e63cb3eb5a6c6f6deb7304c1aa131c38c72dc3984f601",
+  "notes": "Licence button: plan, card, cancel, receipts, key. Bigger help on hover."
 }
