@@ -26,7 +26,7 @@ const PRODUCTS = {
   mail: { slug: 'roarmail', pre: 'ROAR', name: 'MAIL', one: 'Every mailbox, one private inbox.', where: 'Mac and Windows', price: 'Free', per: 'no payment', act: ['Download', '/products/roarmail/#get'], cat: 'CommunicationApplication',
     get: [['Mac, Apple silicon', MAIL + 'Mac-arm64.dmg'], ['Mac, Intel', MAIL + 'Mac-x64.dmg'], ['Windows', MAIL + 'Windows-Setup.exe']], more: 'https://themadlions.com/lab/roarmail/',
     u: [['All your mail, one inbox', 'Gmail, Outlook, iCloud or your own domain, side by side.'], ['Private by design', 'Tracking pixels blocked, links checked, passwords in your computer’s keychain.'], ['One Roar account', 'Your setup follows you between computers, never your mail.']] },
-  me: { slug: 'roarme', pre: 'ROAR', name: 'ME', one: 'The messenger for crews.', where: 'Web, Mac and Windows', price: 'Free', per: 'no payment', act: ['Get RoarMe', 'https://roarme.app/'], cat: 'CommunicationApplication',
+  me: { slug: 'roarme', pre: 'ROAR', name: 'ME', one: 'The messenger for crews.', where: 'Web, Mac and Windows', price: 'Free', per: 'RoarMe Pro is coming soon', act: ['Get RoarMe', 'https://roarme.app/'], cat: 'CommunicationApplication',
     u: [['No phone number', 'Just your @username.'], ['PROjects', 'Three chats a project, with tasks, locations and files beside them.'], ['On every screen', 'One account on Mac, Windows and any browser.']] },
   play: { slug: 'roarplay', pre: 'ROAR', name: 'PLAY', one: 'Plays every video and sound file.', where: 'Mac and Windows', price: 'Free', per: 'no payment', act: ['Download', '/products/roarplay/#get'], cat: 'MultimediaApplication',
     get: [['Mac, Apple silicon', PLAY + 'Mac-arm64.dmg'], ['Mac, Intel', PLAY + 'Mac-x64.dmg'], ['Windows', PLAY + 'Windows-Setup.exe']], more: 'https://themadlions.com/lab/roarplay/',
@@ -118,11 +118,11 @@ ${BETA.map(([g, xs]) => `<h3 class="s">${g}</h3><div class="gr g4 gg">${xs.map((
 ${TRUST}`, { home: 1, ld: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'RoarStars', url: URL_ + '/', publisher: { '@type': 'Organization', name: 'MAD LIONS LTD' } } })
 
 for (const p of Object.values(PRODUCTS)) {
-  const own = ['edit', 'zoom', 'mask', 'lens', 'pro'].includes(p.k) ? page('product-' + p.k) : ''
+  const own = ['edit', 'zoom', 'mask', 'lens', 'pro', 'me'].includes(p.k) ? page('product-' + p.k) : ''
   const buy = (end) => p.k === 'edit' ? `<button class="pill g" type="button" data-buy="roarfx-editing">${p.buy}</button>` : p.get ? (end ? '' : link('#get', 'Download', 'g')) : act(p)
   const others = Object.keys(PRODUCTS).filter((k) => k !== p.k && ['pro', 'edit', 'mail', 'me'].includes(k)).slice(0, 3)
   doc(p.href, `${p.title}, on RoarStars`, `${p.title}: ${p.one} ${p.where}. ${p.price === 'Soon' ? 'Coming soon' : p.price + ', ' + p.per + (p.act ? '' : '. Coming soon')}.`, `
-<div class="hero prod"><img src="/img/p/p-${p.img}.webp" alt="" width="1280" height="640" fetchpriority="high">${wm(p, 'h1')}<p>${p.one}</p><span class="pr">${p.price}<small>${p.per}</small></span><div class="acts">${buy()}${own ? link('#features', 'All features') : ''}</div><p class="msg" aria-live="polite"></p>${p.say ? `<p class="say">${p.say}</p>` : ''}</div>
+<div class="hero prod"><img src="/img/p/p-${p.img}.webp" alt="" width="1280" height="640" fetchpriority="high">${wm(p, 'h1')}<p>${p.one}</p><span class="pr">${p.price}<small>${p.per}</small></span><div class="acts">${buy()}${own ? link('#features', p.k === 'me' ? 'Free and Pro' : 'All features') : ''}</div><p class="msg" aria-live="polite"></p>${p.say ? `<p class="say">${p.say}</p>` : ''}</div>
 <div class="body"><div class="win"><img src="/img/p/u-${p.img}.webp" alt="${p.title} on the screen" width="1600" height="${p.img === 'mail' ? 782 : 1000}"></div>
 <div class="u3">${p.u.map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('')}</div>
 <p class="wh">${p.where}</p>
