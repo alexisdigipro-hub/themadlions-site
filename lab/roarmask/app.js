@@ -1566,18 +1566,59 @@ function svgExport() {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${d.w}" height="${d.h}" viewBox="0 0 ${d.w} ${d.h}"${d.hard ? ' shape-rendering="crispEdges"' : ''}><title>${a(d.name)}</title>${defs ? `<defs>${defs}</defs>` : ''}${body}</svg>\n`;
 }
 function exportSvg() { offer(`${safe(S.doc.name)}_${S.doc.w}x${S.doc.h}.svg`, new Blob([svgExport()], { type: 'image/svg+xml' }), 'Export SVG'); }
-function showResolve() {
+/* the order (Alex, 26 Dec 2026): RoarFx Mask is this tool and the plugin for DaVinci Resolve together. Drawing, saving and the
+   project file are free; the exports and the plugin come with it. The server says who has it (function roarfx-mask), and until
+   the day it is on sale it says yes to everybody. */
+let plan = null;
+async function planAsk(body) {
+  try { const { data, error } = await sb.functions.invoke('roarfx-mask', { body }); if (!error) return data; return error.context && error.context.json ? await error.context.json() : null; } catch (e) { return null; }
+}
+async function planLoad() { if (!CLOUD || !me || !sb) return null; const id = me.id, p = await planAsk({ action: 'status' }); if (p && 'may' in p && me && me.id === id) plan = p; return plan; }
+async function ifMember(fn) {
+  if (!CLOUD) return fn();
+  if (!plan || !plan.may) await planLoad();
+  if (plan && plan.sale && !plan.may) return showPlans();
+  fn();
+}
+const BILLING = { month: 'by the month', year: 'by the year', life: 'for life' };
+function showPlans() {
+  const w = openModal(`<h2>Get RoarFx Mask<button class="round sm" data-close title="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h2>
+    <p class="hint plan-say">One order for the mask maker and the plugin for DaVinci Resolve. Drawing and saving stay free, and this mask is safe in your account.</p>
+    <ul class="rsteps"><li>Export as PNG, SVG or a cabinet map</li><li>A video in every screen, on Resolve's Edit page</li><li>Mirrors, and flashes on the beat of the song</li></ul>
+    <div class="plans">${[['month', '€15', 'a month'], ['year', '€150', 'a year'], ['life', '€399', 'once, for life']].map(([k, a, b]) => `<button type="button" class="plan" data-b="${k}"><b>${a}</b><span>${b}</span></button>`).join('')}</div>
+    <p class="hint" id="planMsg" role="status">Plus VAT where it applies. Cancel the month or the year any time. Paddle takes the payment.</p>`);
+  w.querySelectorAll('[data-b]').forEach(b => b.addEventListener('click', async () => {
+    const all = w.querySelectorAll('[data-b]'), say = t => { const m = w.querySelector('#planMsg'); if (m) m.textContent = t; };
+    all.forEach(x => { x.disabled = true; }); say('Opening the checkout.');
+    await cloudFlush();
+    const r = await planAsk({ action: 'checkout', billing: b.dataset.b });
+    if (r && r.url) { location.href = r.url + (r.url.includes('?') ? '&' : '?') + 'for=mask'; return; }
+    all.forEach(x => { x.disabled = false; });
+    if (r && r.error === 'already') { await planLoad(); say('This account already has an order. Open your account to see or change it.'); return; }
+    say((r && r.error) || 'The checkout could not open. Check the connection and try again.');
+  }));
+}
+async function openPortal(b) {
+  b.disabled = true; const r = await planAsk({ action: 'portal' }); b.disabled = false;
+  if (r && r.url) location.href = r.url; else toast((r && r.error) || 'The page could not open. Try again in a minute.');
+}
+// back from the checkout, or from Paddle's page, in this same tab
+window.addEventListener('pageshow', e => { if (e.persisted) { closeModal(); planLoad(); } });
+async function showResolve() {
   S.sel = []; renderAll(); draw();
+  if (!plan || !plan.may) await planLoad();
   const d = S.doc, n = S.shapes.filter(x => ['rect', 'ellipse', 'poly', 'combo'].includes(x.type) && x.vis !== false && x.fill && x.fill.m !== 'none').length;
-  openModal(`<h2>DaVinci Resolve<button class="round sm" data-close title="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h2>
+  const get = !CLOUD || !plan || !(plan.sale || plan.member) ? '<span class="pill main" style="cursor:default">Plugin coming soon</span>'
+    : plan.may ? '<a class="pill main" href="resolve/RoarFx_Mask_Resolve.zip" download>Download the plugin</a>' : '<button type="button" class="pill main" id="rGet">Get RoarFx Mask</button>';
+  const w = openModal(`<h2>DaVinci Resolve<button class="round sm" data-close title="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h2>
     <p class="hint" style="font-size:14px;line-height:1.5">The RoarFx Mask plugin puts a video into each screen of your mask, mirrors it to the other side and flashes the screens on the beat, all in Resolve's Edit page.</p>
-    <ol class="rsteps"><li><b>Get the plugin</b> below, unzip it and double-click <i>Install Mac</i> or <i>Install Windows</i>.</li>
-      <li>In Resolve: <b>Workspace › Scripts › RoarMask</b>, sign in with this same Roar Account. Your masks are all there.</li>
-      <li>Pick <b>${esc(d.name)}</b> (${d.w} × ${d.h}, ${n} screen${n === 1 ? '' : 's'}) and press <b>«Φτιάξε τα effects»</b>. Set the timeline to ${d.w} × ${d.h}.</li></ol>
+    <ol class="rsteps"><li><b>Get the plugin</b> below, unzip it, double-click <i>Install Mac</i> or <i>Install Windows</i> and restart Resolve.</li>
+      <li>In Resolve: <b>Workspace › Scripts › RoarFx Mask</b>, sign in with this same Roar Account. Your masks are all there.</li>
+      <li>Pick <b>${esc(d.name)}</b> (${d.w} × ${d.h}, ${n} screen${n === 1 ? '' : 's'}) and press <b>Make the mask's effects</b>. Set the timeline to ${d.w} × ${d.h}.</li></ol>
     <p class="hint">Screen names, <b>Mirror of</b> and folders (flash groups) are read from here, so name your screens first.</p>
-    <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px"><span class="pill main" style="cursor:default">Plugin coming soon</span>
-      <a class="pill" href="resolve/Egkatastasi.png" target="_blank" rel="noopener">How to install</a><a class="pill" href="resolve/Odigies.png" target="_blank" rel="noopener">How to use</a></div>
-    <p class="hint" style="margin-top:10px">DaVinci Resolve 18 or newer, Mac or Windows. Not signed in? Save the Project file (.json) and use «Από αρχείο» in the plugin.</p>`);
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px">${get}</div>
+    <p class="hint" style="margin-top:10px">DaVinci Resolve 18 or newer, Mac or Windows. The plugin works with the account that has RoarFx Mask.</p>`);
+  const g = w.querySelector('#rGet'); if (g) g.addEventListener('click', showPlans);
 }
 function saveJson() {
   const blob = new Blob([JSON.stringify({ app: 'RoarMask', v: 2, doc: S.doc, shapes: S.shapes, refSrc: S.doc.ref ? REF.src : undefined }, null, 1)], { type: 'application/json' });
@@ -1692,9 +1733,20 @@ function openHome() {
   const back = m.querySelector('#hBack'); if (back) back.addEventListener('click', close);
   const ac = m.querySelector('#hAcct'); if (ac) ac.addEventListener('click', () => {
     const w = openModal(`<h2>Your Roar Account<button class="round sm" data-close title="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h2>
-      <p class="hint" id="acMail"></p><p class="hint">Your masks are kept in this account: sign in anywhere and they are there. Signing out also takes them off this browser.</p>
+      <p class="hint" id="acMail"></p><p class="hint">Your masks are kept in this account: sign in anywhere and they are there. Signing out also takes them off this browser.</p><div id="acPlan"></div>
       <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="pill" data-close>Close</button><button class="pill danger" id="acOut">Sign out</button></div>`);
     w.querySelector('#acMail').textContent = me.email || '';
+    planLoad().then(p => {
+      const box = w.querySelector('#acPlan'); if (!box || !p || !(p.sub || (p.sale && !p.may))) return;
+      const day = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), s = p.sub;
+      const line = !s ? 'Drawing and saving are free. Exports and the DaVinci Resolve plugin come with RoarFx Mask.'
+        : s.billing === 'life' ? 'You have RoarFx Mask for life.'
+        : s.status === 'past_due' ? 'The last payment did not go through. Change the card to keep RoarFx Mask.'
+        : s.status === 'paused' ? 'Your RoarFx Mask order is paused.'
+        : `You have RoarFx Mask ${BILLING[s.billing]}${s.stops ? `, until ${day(s.stops)}` : s.ends ? `. It renews on ${day(s.ends)}` : ''}.`;
+      box.innerHTML = `<p class="hint">${esc(line)}</p><div class="row"><button type="button" class="pill${s ? '' : ' main'}">${s ? (s.billing === 'life' ? 'Invoices' : 'Card, invoices, cancel') : 'Get RoarFx Mask'}</button></div>`;
+      box.querySelector('button').addEventListener('click', e => { if (s) openPortal(e.currentTarget); else showPlans(); });
+    });
     w.querySelector('#acOut').addEventListener('click', async () => {
       await cloudFlush();
       if (Object.keys(dirtyRead()).length) { toast('Some changes are not in your account yet. Check the connection, then sign out.'); return; }
@@ -1883,8 +1935,10 @@ async function afterSignIn2() {
   if (me && me.id === data.user.id) { $('#gate').hidden = true; return; }
   me = data.user; LIB = 'roarmask-lib-' + me.id; CUR = 'roarmask-cur-' + me.id;
   $('#gate').hidden = true; $('#gate').innerHTML = '';
-  await cloudSync();
+  const asked = planLoad(); await cloudSync();
   openStart();
+  // from RoarStars' Buy button: straight to the prices
+  if (/[?&]order=1/.test(location.search)) asked.then(p => { if (p && !p.sub && (p.open ? !p.may || p.member : p.member)) showPlans(); });
 }
 function openStart() {
   let start = null;
@@ -1910,7 +1964,7 @@ $('#exportBtn').addEventListener('click', e => { e.stopPropagation(); xMenu.hidd
 document.addEventListener('click', e => { if (!xMenu.hidden && !e.target.closest('.xwrap')) xMenu.hidden = true; });
 xMenu.addEventListener('click', () => { setTimeout(() => { xMenu.hidden = true; }, 0); });
 $('#openJson').addEventListener('click', () => $('#fileIn').click());
-$('#exportMap').addEventListener('click', exportMap);
+$('#exportMap').addEventListener('click', () => ifMember(exportMap));
 $('#keysBtn').addEventListener('click', showKeys);
 $('#zoomIn').addEventListener('click', () => zoomAt(1.25, W / 2, H / 2));
 $('#zoomOut').addEventListener('click', () => zoomAt(.8, W / 2, H / 2));
@@ -1922,11 +1976,11 @@ $('#sideBtn').addEventListener('click', () => setSide($('.body').classList.conta
 $('#lDup').addEventListener('click', () => duplicateSel());
 $('#lDel').addEventListener('click', deleteSel);
 $('#lGrp').addEventListener('click', groupSel);
-$('#exportSvg').addEventListener('click', exportSvg);
+$('#exportSvg').addEventListener('click', () => ifMember(exportSvg));
 $('#lUp').addEventListener('click', () => order('fwd'));
 $('#lDown').addEventListener('click', () => order('bwd'));
 setPane('l', panes.l); setPane('r', panes.r); if (folds._side) setSide(false);
-$('#exportPng').addEventListener('click', exportPng);
+$('#exportPng').addEventListener('click', () => ifMember(exportPng));
 $('#saveJson').addEventListener('click', saveJson);
 $('#resolveBtn').addEventListener('click', showResolve);
 $('#btnProjects').addEventListener('click', openHome);
@@ -1951,7 +2005,7 @@ function startCloud() {
   if (!sb) { booted(); const g = $('#gate'); g.hidden = false; g.innerHTML = '<div class="gate-card"><div class="brand">ROARFX <b>MASK</b></div><h2>RoarFx Mask could not start</h2><p>The sign-in could not load. Check the connection and reload the page.</p></div>'; return; }
   sb.auth.getSession().then(({ data }) => { if (data && data.session) afterSignIn(); else drawGate(); }).catch(() => drawGate('No connection. Check the internet and try again.', true));
   sb.auth.onAuthStateChange(ev => {
-    if (ev === 'SIGNED_OUT') { me = null; LIB = OLD_LIB; CUR = 'roarmask-cur'; cloudState = ''; const hm = $('.home'); if (hm) hm.remove(); closeModal(); S.ghost = true; loadProject(blank(), true); gateMode = 'in'; drawGate(); }
+    if (ev === 'SIGNED_OUT') { me = null; plan = null; LIB = OLD_LIB; CUR = 'roarmask-cur'; cloudState = ''; const hm = $('.home'); if (hm) hm.remove(); closeModal(); S.ghost = true; loadProject(blank(), true); gateMode = 'in'; drawGate(); }
   });
   setInterval(() => { if (me && document.visibilityState === 'visible') cloudSync(); }, 60000);
 }
