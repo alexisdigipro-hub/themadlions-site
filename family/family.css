@@ -1,29 +1,38 @@
 /* The Mad Lions family on every site (Alex, 26 Dec 2026): the line at the top, the four doors of the home page, the list above
    the footer, the menu of a phone. The markup is written by scripts/family.mjs; roarstars.com has a copy (assets/family.css). */
 :root { --fam-h: calc(58px + env(safe-area-inset-top)); }
-.fam { position: fixed; z-index: 21; top: 0; left: 0; right: 0; box-sizing: border-box; height: var(--fam-h); padding: env(safe-area-inset-top) 12px 0; display: flex; align-items: stretch; justify-content: center; gap: clamp(14px, 3vw, 56px); background: #0b0c0e; border-bottom: 1px solid rgba(255, 255, 255, .1); font-family: Jost, system-ui, sans-serif; }
+.fam { position: fixed; z-index: 21; top: 0; left: 0; right: 0; box-sizing: border-box; height: var(--fam-h); padding: env(safe-area-inset-top) max(12px, calc(50% - 560px)) 0; display: grid; grid-template-columns: 1fr 1fr auto 1fr 1fr; justify-items: center; background: #0b0c0e; border-bottom: 1px solid rgba(255, 255, 255, .1); font-family: Jost, system-ui, sans-serif; }
 .fam a { box-sizing: border-box; display: inline-flex; align-items: center; padding: 0 6px; border-block: 3px solid transparent; color: #aaa69d; text-decoration: none; font-size: clamp(14.5px, 1.235vw, 18.3px); font-weight: 300; line-height: 1; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; transition: color .2s; }
-.fam b { font-weight: 700; } .asis { text-transform: none; } .fam i { font-style: normal; white-space: pre; }
-.fam a:hover, .fam a.on { color: #f7f4ee; }
+.fam b { font-weight: 700; } .asis { text-transform: none; }
+.fam .f-home { padding: 0 clamp(8px, 2vw, 30px); } .fam .f-home i { width: clamp(170px, 16.5vw, 236px); aspect-ratio: 900 / 92; background: url(wordmark.webp) center / contain no-repeat; opacity: .92; transition: opacity .2s; }
+.fam a:hover, .fam a.on { color: #f7f4ee; } .fam .f-home:hover i, .fam .f-home.on i { opacity: 1; }
 .fam a.on { border-bottom-color: #d40000; } .fam a.on.gold { border-bottom-color: #e1ae58; }
 .fam a:focus-visible { outline: 2px solid #e1ae58; outline-offset: -4px; }
-/* narrower: every name on two rows (its second word on a row of its own), so the letters stay big */
-@media (max-width: 900px) {
-  .fam { gap: clamp(2px, 3.4vw, 44px); }
-  .fam a { flex-direction: column; justify-content: center; font-size: 15.4px; text-align: center; }
-  .fam i, .fam .r2 { display: block; margin-top: 5px; white-space: normal; }
-}
+/* a phone: the logo on a row of its own in the middle, the four names under it */
 @media (max-width: 700px) {
-  .fam { justify-content: space-between; gap: 0; padding-inline: 8px; }
-  .fam a { padding: 0 2px; font-size: clamp(11.6px, 3.28vw, 15.4px); letter-spacing: 0; }
+  :root { --fam-h: calc(70px + env(safe-area-inset-top)); }
+  .fam { grid-template: 33px 36px / 1fr 1fr 1.25fr 1.25fr; padding-inline: 8px; }
+  .fam a { padding: 0 3px; border-top: 0; font-size: clamp(12.5px, 3.55vw, 15.4px); letter-spacing: .01em; }
+  .fam .f-home { grid-area: 1 / 1 / 2 / 5; padding: 5px 0 0; border: 0; } .fam .f-home i { width: 168px; }
 }
 
-/* the page's own bar goes under the line; an announcement (Studio > Look) stays above both */
-.fam ~ #bar { top: var(--fam-h); padding-top: 14px; }
+/* the page's own menu, the same on themadlions.com and roarstars.com (Alex, 27 Dec 2026): a pill in the middle under the line;
+   once the page scrolls it stays, thinner, and spreads over the full width, transparent. family.js measures the pill (--pw) */
+.fam ~ .fam-menu { position: fixed; z-index: 20; top: var(--fam-h); left: 0; right: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 0; height: 70px; padding: 0 var(--pad); color: #f2f0ec; border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; transition: height .4s cubic-bezier(.2, .8, .2, 1);
+  --text: #f2f0ec; --hi: #fff; --glass: rgba(255, 255, 255, .1); --glass-edge: rgba(255, 255, 255, .2); }
+.fam ~ .fam-menu::before { content: ''; position: absolute; z-index: -1; inset: 11px calc(50% - var(--pw, 600px) / 2); width: auto; height: auto; translate: none; border-radius: 99px; background: rgba(10, 10, 10, .72); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); transition: inset .4s cubic-bezier(.2, .8, .2, 1), border-radius .4s, background .4s; }
+.fam ~ .fam-menu.solid { height: 46px; } .fam ~ .fam-menu.solid::before { inset: 0; border-radius: 0; background: rgba(15, 16, 18, .66); box-shadow: inset 0 -1px rgba(255, 255, 255, .1); }
+.fam ~ .fam-menu nav { margin: 0; }
+.fam ~ .fam-menu .fam-mb, .fam ~ .fam-menu .mb { margin: 0; background: rgba(10, 10, 10, .72); }
+.fam ~ .fam-menu.solid .fam-mb, .fam ~ .fam-menu.solid .mb { width: 38px; height: 38px; background: none; border-color: transparent; }
+@media (max-width: 900px) { .fam ~ .fam-menu { gap: 8px; } .fam ~ .fam-menu:not(.solid)::before { opacity: 0; } .fam ~ .fam-menu::before { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .fam ~ .fam-menu, .fam ~ .fam-menu::before { transition: none; } }
+
+/* an announcement (Studio > Look) stays above both */
 html.has-notice .fam { top: var(--notice-h, 38px); }
 html.has-notice .fam ~ #bar { top: calc(var(--notice-h, 38px) + var(--fam-h)); }
 html:has(.fam) { scroll-padding-top: calc(52px + var(--fam-h)); }
-.fam ~ .f-apps { top: calc(66px + var(--fam-h)); max-height: calc(100dvh - 90px - var(--fam-h)); }
+.fam ~ .f-apps { top: calc(58px + var(--fam-h)); max-height: calc(100dvh - 82px - var(--fam-h)); }
 
 /* the four doors: no title over them (Alex, 27 Dec 2026); the picture stands on the upper part, the words under it */
 .doors { padding: clamp(64px, 7vw, 100px) var(--pad) 0; text-align: center; }
@@ -66,12 +75,15 @@ html[lang="el"] .door .d { min-height: 4.05em; }
   .famfoot li a { padding: 10px 6px; }
 }
 
+/* English and Greek live in the footer (Alex, 27 Dec 2026) */
+footer .lang { flex: 0 0 auto; order: -1; margin: 0 calc(50% - 52px); } footer .lang button { min-width: 48px; min-height: 36px; font-size: 14px; }
+
 /* the menu of a phone: one round button opens the page's own links */
 .fam-mb { display: none; place-items: center; flex: none; width: 40px; height: 40px; margin-left: auto; padding: 0; border-radius: 50%; border: 1px solid var(--glass-edge); background: var(--glass); color: var(--text); cursor: pointer; }
 .fam-mb svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; } .fam-mb .x { display: none; }
 @media (max-width: 900px) {
-  .fam-mb { display: grid; } #bar .fam-mb ~ .lang { margin-left: 0; }
-  html.fam-open #bar { background: #0b0c0e; -webkit-backdrop-filter: none; backdrop-filter: none; --text: #f2f0ec; --hi: #fff; --glass: rgba(255, 255, 255, .1); --glass-edge: rgba(255, 255, 255, .2); --wm: invert(1); color: #f2f0ec; }
+  .fam-mb { display: grid; }
+  html.fam-open #bar { background: #0b0c0e; } html.fam-open #bar::before { opacity: 0; }
   html.fam-open #bar nav { position: absolute; top: 100%; left: 0; right: 0; margin: 0; padding: 6px 18px 22px; display: grid; gap: 4px; max-height: calc(100dvh - 72px - var(--fam-h)); overflow: auto; background: #0b0c0e; border-bottom: 1px solid rgba(255, 255, 255, .12); }
   html.fam-open #bar nav a:not([hidden]) { display: block; padding: 14px; text-align: center; font-size: 19px; letter-spacing: .04em; color: #f2f0ec; }
   html.fam-open .fam-mb .o { display: none; } html.fam-open .fam-mb .x { display: block; }
