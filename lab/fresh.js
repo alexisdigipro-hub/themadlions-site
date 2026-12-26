@@ -18,7 +18,7 @@
 })()
 
 // The Lab's way around (Alex, 29 Oct: "from an app's page you can't get anywhere: put the other apps and the home page"):
-// a round button in the top bar opens the menu: The Mad Lions, the Lab, and every app with its icon, this one marked.
+// a round button in the top bar opens the menu: The Mad Lions, the Lab, and every app with its icon, this one marked. Phones and tablets only.
 ;(() => {
   const SITE = /themadlions\.com$/.test(location.hostname) || location.hostname === 'roartransfer.com' || location.hostname === 'roarme.app' ? 'https://themadlions.com/' : new URL('../'.repeat(location.pathname.includes('/lab/') ? 2 : 1), location.href).href
   const isEl = () => document.documentElement.lang === 'el' || /\/el\//.test(location.pathname)
@@ -46,7 +46,13 @@
   const draw = () => { const el = isEl(); menu.innerHTML = `<div class="f-apps-top"><a href="${SITE}">${el ? 'Αρχική' : 'Home'} · The Mad Lions</a><a href="${SITE}lab/">The Lab</a></div>` +
     '<div class="f-apps-grid">' + APPS.map(([k, n, p, en, gr]) => `<a href="${href(p)}"${k === here ? ' class="on" aria-current="page"' : ''}><img src="${SITE}lab/icons/${k}.png" alt="" width="40" height="40" loading="lazy"><span><b>${n}</b><small>${el ? gr : en}</small></span></a>`).join('') + '</div>' }
   const end = bar.querySelector('.end') || bar
-  end.insertBefore(btn, end.firstChild)
+  end.insertBefore(btn, bar.querySelector('.end') ? end.firstChild : bar.querySelector(':scope > .pill, :scope > .fam-mb'))
+  // a computer gets one plain button back to the Lab instead (fresh.css), where neither the line on top nor the page has one
+  if (!document.querySelector('.fam') && !bar.querySelector('a.pill[href="../"]')) {
+    const lab = document.createElement('a'); lab.className = 'f-back'; lab.href = SITE + 'lab/'
+    lab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>The Lab'
+    end.insertBefore(lab, btn)
+  }
   document.body.appendChild(menu)
   const set = (open) => { if (open) draw(); menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); btn.classList.toggle('on', open) }
   btn.addEventListener('click', (e) => { e.stopPropagation(); set(menu.hidden) })
