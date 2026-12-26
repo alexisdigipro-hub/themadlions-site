@@ -1,10 +1,5 @@
-// RoarStars store. Category filter, feature tabs, buy buttons.
+// RoarStars store. Feature tabs, buy buttons.
 (() => {
-  const cb = document.querySelectorAll('.cats button'), cards = document.querySelectorAll('.cards .pc[data-cat]');
-  cb.forEach((b) => b.addEventListener('click', () => {
-    cb.forEach((x) => x.classList.toggle('on', x === b));
-    cards.forEach((c) => { c.hidden = b.dataset.c !== 'all' && c.dataset.cat !== b.dataset.c });
-  }));
   const tb = document.querySelectorAll('.tabs button'), gs = document.querySelectorAll('.grp');
   tb.forEach((b) => b.addEventListener('click', () => {
     tb.forEach((x) => x.classList.toggle('on', x === b));
@@ -16,7 +11,7 @@
   const load = () => new Promise((ok, no) => { if (window.Paddle) return ok(); const s = document.createElement('script');
     s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
   document.querySelectorAll('[data-buy]').forEach((b) => b.addEventListener('click', async () => {
-    const msg = b.closest('.head, .end, main').querySelector('.msg');
+    const msg = b.closest('.hero, .end, main').querySelector('.msg');
     if (!PADDLE || !PADDLE.prices[b.dataset.buy]) { if (msg) msg.textContent = 'Checkout is not open yet. Online orders through Paddle are coming soon.'; return; }
     try { await load(); if (!ready) { Paddle.Initialize({ token: PADDLE.token }); ready = true; }
       Paddle.Checkout.open({ items: [{ priceId: PADDLE.prices[b.dataset.buy], quantity: 1 }], customData: { app: b.dataset.buy },
