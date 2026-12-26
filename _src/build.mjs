@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 17 // raise it when site.css or site.js changes
+const V = 18 // raise it when site.css or site.js changes
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
 
@@ -31,8 +31,6 @@ const PRODUCTS = {
   play: { slug: 'roarplay', pre: 'ROAR', name: 'PLAY', one: 'Plays every video and sound file.', where: 'Mac and Windows', price: 'Free', per: 'no payment', act: ['Download', '/products/roarplay/#get'], cat: 'MultimediaApplication',
     get: [['Mac, Apple silicon', PLAY + 'Mac-arm64.dmg'], ['Mac, Intel', PLAY + 'Mac-x64.dmg'], ['Windows', PLAY + 'Windows-Setup.exe']], more: 'https://themadlions.com/lab/roarplay/',
     u: [['Plays everything', 'ProRes, DNxHR, MXF, MKV, WAV, FLAC and the rest. On a Mac, Blackmagic RAW and RED too.'], ['The edit suite’s keys', 'The file’s own timecode, J K L, frame by frame, in and out, loop.'], ['The frame as a PNG', 'Full size, from the original, named by its timecode.']] },
-  transfer: { slug: 'roartransfer', pre: 'ROAR', name: 'TRANSFER', one: 'Big files, one short link.', where: 'Online service, in the browser', price: 'Free', per: 'up to 5 GB a transfer', act: ['Send files', 'https://roartransfer.com/'], cat: 'WebApplication', more: 'https://roartransfer.com/about/',
-    u: [['5 GB, as it is', 'Original quality, real names, many files in one link.'], ['Picks up where it stopped', 'If the connection drops, it carries on.'], ['Gone by itself', 'After 1 or 3 days the files are erased.']] },
   ref: { slug: 'roarref', pre: 'ROAR', name: 'REF', one: 'Character sheets for AI.', where: 'In the browser', price: 'Free', per: 'for up to 10 characters', act: ['Open RoarRef', 'https://themadlions.com/roarref/'], cat: 'DesignApplication', more: 'https://themadlions.com/lab/roarref/',
     u: [['Every side, one sheet', 'Front, side, back, face and expressions, in nine layouts.'], ['A photo editor inside', 'Light, colour, curves and retouch that keeps the skin.'], ['Your characters in order', 'Folders, search and Recently deleted.']] },
   zoom: { slug: 'roarfx-zoom', pre: 'ROARFX ', name: 'ZOOM', one: 'The zoom of an old camera, on any shot.', where: 'For DaVinci Resolve Studio on Mac', price: '€18', per: 'one payment, no subscription', act: null, say: 'Not on sale yet. VAT is added at checkout where it applies.', cat: 'MultimediaApplication',
@@ -41,7 +39,7 @@ const PRODUCTS = {
     u: [['Fourteen lenses', 'Soviet swirl, 70s glow, gold anamorphic and more.'], ['Eleven film looks', 'Cinema print, night negative, 16mm, black and white.'], ['Twelve recipes', 'Lens, look, grain and glow together, in one pick.']] },
 }
 // What stands in each group, on the first page and in the menu.
-const APPS = ['mail', 'me', 'play', 'ref'], ONLINE = ['transfer', 'pro'], PLUGINS = ['zoom', 'lens', 'edit', 'mask']
+const APPS = ['mail', 'me', 'play', 'ref'], ONLINE = ['pro'], PLUGINS = ['zoom', 'lens', 'edit', 'mask']
 const LAB = 'https://themadlions.com/lab/'
 const BETA = [
   ['Write and plan', [['writer', 'WRITER', 'Screenwriting, from page to shoot.', LAB + 'roarwriter/'], ['list', 'LIST', 'The shot list, frame by frame.', LAB + 'roarlist/'], ['ordino', 'DINO APP', 'The call sheet, in one link.', LAB + 'roardino/'], ['3d', '3D', 'Camera previz for AI video.', LAB + '#roar3d']]],
@@ -104,11 +102,11 @@ doc('/', 'RoarStars, tools for people who make films', 'Apps for the crew, plugi
 <section class="s1"><div class="gr g3 row1">
 ${pick(['pro', 'edit', 'mask'], 1)}
 </div>
-<div class="gr g2 ofs"><a class="ob gd" href="${P.pro.href}"><b>€180</b><span>A whole year of RoarTransfer Pro.<br>Two months are on us.</span></a><a class="ob wt" href="#apps"><b>€0</b><span>Five more tools for your films.<br>All of them free.</span></a></div></section>
+<div class="gr g2 ofs"><a class="ob gd" href="${P.pro.href}"><b>€180</b><span>A whole year of RoarTransfer Pro.<br>Two months are on us.</span></a><a class="ob wt" href="#apps"><b>€0</b><span>Four more tools for your films.<br>All of them free.</span></a></div></section>
 <section id="apps"><h2><b>Apps</b></h2><p>For the crew and for the desk.</p><div class="gr g4 mini">
 ${pick(APPS)}
 </div></section>
-<section id="service"><h2><b>Online service</b></h2><p>Nothing to install. Your files travel from the browser.</p><div class="gr g2 mini duo2">
+<section id="service"><h2><b>Online service</b></h2><p>Nothing to install. Your files travel from the browser.</p><div class="gr mini solo">
 ${pick(ONLINE)}
 </div></section>
 <section id="plugins"><h2><b>Plugins</b></h2><p>Inside DaVinci Resolve.</p><div class="gr g4 mini">
@@ -139,6 +137,8 @@ for (const n of ['pricing', 'privacy', 'support', 'terms', 'refunds', 'thanks', 
   const t = page(n), title = t.match(/<!--title (.*?)-->/)[1], desc = t.match(/<!--desc (.*?)-->/)[1]
   doc(n === '404' ? '/404.html' : `/${n}/`, title, desc, `<div class="text">${t.replace(/<!--(title|desc) .*?-->\n/g, '')}</div>`, { noindex: n === '404' || n === 'thanks' })
 }
+// The free RoarTransfer is not in the store (Alex, 26 Dec): its old address goes to Pro.
+out('products/roartransfer/index.html', '<!doctype html><meta charset="utf-8"><title>RoarTransfer Pro</title><meta name="robots" content="noindex"><link rel="canonical" href="' + URL_ + P.pro.href + '"><meta http-equiv="refresh" content="0;url=' + P.pro.href + '"><a href="' + P.pro.href + '">RoarTransfer Pro</a>\n')
 const all = ['/', '/pricing/', '/support/', '/terms/', '/refunds/', '/privacy/', ...Object.values(PRODUCTS).map((p) => p.href)]
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${all.map((u) => `<url><loc>${URL_}${u}</loc></url>`).join('')}</urlset>\n`)
 console.log('built', all.length + 2, 'pages')

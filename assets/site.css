@@ -50,7 +50,7 @@ html:has(.mp[open]) { overflow:hidden; }
 section { max-width:1500px; margin:auto; padding:clamp(64px,7.5vw,124px) var(--pad) 0; }
 section > h2 { font-size:clamp(38px,4.6vw,72px); line-height:1.05; } section > p:not(.note) { max-width:34em; margin:12px auto 0; font-size:20px; color:var(--muted); }
 h3.s { font-size:clamp(25px,2.2vw,34px); margin:52px 0 20px; }
-.gr { display:grid; gap:14px; } .g2 { grid-template-columns:repeat(2,minmax(0,1fr)); } .g3 { grid-template-columns:repeat(3,minmax(0,1fr)); } .g4 { grid-template-columns:repeat(4,minmax(0,1fr)); } .g4 .pc .bd { padding-inline:12px; } section > .gr.mini { margin-top:44px; } .duo2 { max-width:1000px; margin-inline:auto; }
+.gr { display:grid; gap:14px; } .g2 { grid-template-columns:repeat(2,minmax(0,1fr)); } .g3 { grid-template-columns:repeat(3,minmax(0,1fr)); } .g4 { grid-template-columns:repeat(4,minmax(0,1fr)); } .g4 .pc .bd { padding-inline:12px; } section > .gr.mini { margin-top:44px; } .solo { max-width:493px; margin-inline:auto; }
 
 /* a product: black with gold; the one to buy is gold itself */
 .pc { --d:#1b1b1b; position:relative; display:flex; flex-direction:column; border-radius:20px; overflow:hidden; background:linear-gradient(var(--d),#141414); box-shadow:0 24px 60px #0006; }
