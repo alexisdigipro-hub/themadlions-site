@@ -1,4 +1,4 @@
-// The menu of the pages next to the home page (Lab, Aibsent Studios): the same items, in the same order, as the home page.
+// The menu of the pages next to the home page (Lab, AiBSENT Studios): the same items, in the same order, as the home page.
 // The order comes from Studio > Look > Page order (site_settings.section_order), the sections switched off from
 // site_settings.design.hidden, Shop only while a product is on sale (Alex, 26 Dec 2026: "when I go to the Lab, Lab changes place").
 (function () {
