@@ -152,3 +152,4 @@ button{cursor:pointer}
   .btn{padding:7px 10px;font-size:13px}
   .time{min-width:78px}
 }
+@media (max-width:420px){.top{gap:5px;padding-left:10px;padding-right:10px}.brand{font-size:14px}.top .btn{padding:7px 8px;font-size:12px}} /* the header fits a small phone */
