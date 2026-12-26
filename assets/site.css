@@ -103,4 +103,4 @@ footer { max-width:none; margin-top:clamp(70px,8vw,130px); padding:26px var(--pa
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
 
 /* under the family's line (family.css, a copy of themadlions-projects/public/site/family/family.css) */
-.fam ~ .bar { top:38px; } .fam ~ main { padding-top:38px; } .fam ~ main .tabs { top:50px; }
+.fam ~ .bar { top:var(--fam-h); } .fam ~ main { padding-top:var(--fam-h); } .fam ~ main .tabs { top:calc(12px + var(--fam-h)); }
