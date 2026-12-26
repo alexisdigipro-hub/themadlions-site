@@ -1,22 +1,21 @@
 /* The Mad Lions family on every site (Alex, 26 Dec 2026): the line at the top, the four doors of the home page, the list above
    the footer, the menu of a phone. The markup is written by scripts/family.mjs; roarstars.com has a copy (assets/family.css). */
-:root { --fam-h: calc(80px + env(safe-area-inset-top)); }
+:root { --fam-h: calc(64px + env(safe-area-inset-top)); }
 .fam { position: fixed; z-index: 21; top: 0; left: 0; right: 0; box-sizing: border-box; height: var(--fam-h); padding: env(safe-area-inset-top) 12px 0; display: flex; align-items: stretch; justify-content: center; gap: clamp(14px, 3vw, 56px); background: #0b0c0e; border-bottom: 1px solid rgba(255, 255, 255, .1); font-family: Jost, system-ui, sans-serif; }
-.fam a { box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px; padding: 0 6px; border-block: 3px solid transparent; color: #aaa69d; text-decoration: none; font-size: clamp(18px, 1.6vw, 24px); font-weight: 300; line-height: 1; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; transition: color .2s; }
+.fam a { box-sizing: border-box; display: inline-flex; align-items: center; padding: 0 6px; border-block: 3px solid transparent; color: #aaa69d; text-decoration: none; font-size: clamp(15px, 1.28vw, 19px); font-weight: 300; line-height: 1; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; transition: color .2s; }
 .fam b { font-weight: 700; } .fam i { font-style: normal; white-space: pre; }
 .fam a:hover, .fam a.on { color: #f7f4ee; }
 .fam a.on { border-bottom-color: #d40000; } .fam a.on.gold { border-bottom-color: #e1ae58; }
 .fam a:focus-visible { outline: 2px solid #e1ae58; outline-offset: -4px; }
-.fam svg { width: 1em; height: 1em; flex: none; fill: #e1ae58; }
-/* narrower: every name on two rows (its second word, or its icon, on a row of its own), so the letters stay big */
-@media (max-width: 1100px) {
+/* narrower: every name on two rows (its second word on a row of its own), so the letters stay big */
+@media (max-width: 900px) {
   .fam { gap: clamp(2px, 3.4vw, 44px); }
-  .fam a { flex-direction: column; justify-content: center; gap: 6px; font-size: 20px; text-align: center; }
-  .fam i { display: block; margin-top: 6px; white-space: normal; } .fam svg { width: 22px; height: 22px; margin-top: -4px; }
+  .fam a { flex-direction: column; justify-content: center; font-size: 16px; text-align: center; }
+  .fam i, .fam .r2 { display: block; margin-top: 5px; white-space: normal; }
 }
 @media (max-width: 700px) {
   .fam { justify-content: space-between; gap: 0; padding-inline: 8px; }
-  .fam a { padding: 0 2px; font-size: clamp(12px, 3.75vw, 20px); letter-spacing: 0; }
+  .fam a { padding: 0 2px; font-size: clamp(12px, 3.4vw, 16px); letter-spacing: 0; }
 }
 
 /* the page's own bar goes under the line; an announcement (Studio > Look) stays above both */
