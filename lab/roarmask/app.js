@@ -8,7 +8,7 @@ let LIB = 'roarmask-lib', CUR = 'roarmask-cur';
 const OLD_LIB = 'roarmask-lib';
 /* Roar Account (Alex, 24 Nov: "with the cloud, like RoarRef; wherever I sign in, I see my masks"): on themadlions.com the masks
    live in the account (table roarmask_masks, supabase/roarmask.sql) and a copy stays in this browser for speed and offline;
-   anywhere else (a preview, a file on the disk) RoarMask works in this browser alone. */
+   anywhere else (a preview, a file on the disk) RoarFx Mask works in this browser alone. */
 const SB_URL = 'https://bzmjhbnwhdwmncxkqkdl.supabase.co', SB_KEY = 'sb_publishable_7mQ3e0NH5lCmdoIKx2-FUA_EgCoXx9X';
 const CLOUD = /(^|\.)themadlions\.com$/.test(location.hostname) || /[?&]cloud=1/.test(location.search);
 let sb = null;
@@ -1154,7 +1154,7 @@ function renderSel() {
   // 4 Combine
   if (ss.length >= 2) h += sub('combine', 'Combine into one', `<div class="cmb">${[['unite', 'Unite', '<path d="M4 4h10v6h6v10H10v-6H4z"/>'], ['subtract', 'Subtract', '<path d="M4 4h10v6h-4v4H4z"/><path d="M10 10h10v10H10z" stroke-dasharray="2 2"/>'], ['intersect', 'Intersect', '<path d="M4 4h10v10H4z" stroke-dasharray="2 2"/><path d="M10 10h10v10H10z" stroke-dasharray="2 2"/><path d="M10 10h4v4h-4z" fill="currentColor"/>'], ['exclude', 'Exclude', '<path d="M4 4h10v6h-4v4H4zM14 10h6v10H10v-6h4z"/>']].map(([k, t, ic]) => `<button class="pill" data-comb="${k}" title="${t}: the bottom shape ${k === 'subtract' ? 'minus the ones above it' : k === 'intersect' ? 'only where all overlap' : k === 'exclude' ? 'without where they overlap' : 'joined with the others'}"><svg class="i" viewBox="0 0 24 24">${ic}</svg>${t}</button>`).join('')}</div>
     <p class="hint" style="margin-top:8px">They become one shape with the bottom one's colour. Release brings them back.</p>`, 'combine');
-  // DaVinci Resolve: the RoarMask plugin reads names, mirror pairs and folders (flash groups)
+  // DaVinci Resolve: the RoarFx Mask plugin reads names, mirror pairs and folders (flash groups)
   if (one && hasFill && s.type !== 'line' && s.type !== 'arc') {
     const others = S.shapes.filter(x => x.id !== s.id && ['rect', 'ellipse', 'poly', 'combo'].includes(x.type)), gp = grpOf(s);
     h += sub('resolve', 'DaVinci Resolve', `<div class="row"><label class="fld wide"><span>Mirror of</span><select id="sMir" aria-label="Mirror of">
@@ -1570,7 +1570,7 @@ function showResolve() {
   S.sel = []; renderAll(); draw();
   const d = S.doc, n = S.shapes.filter(x => ['rect', 'ellipse', 'poly', 'combo'].includes(x.type) && x.vis !== false && x.fill && x.fill.m !== 'none').length;
   openModal(`<h2>DaVinci Resolve<button class="round sm" data-close title="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h2>
-    <p class="hint" style="font-size:14px;line-height:1.5">The RoarMask plugin puts a video into each screen of your mask, mirrors it to the other side and flashes the screens on the beat, all in Resolve's Edit page.</p>
+    <p class="hint" style="font-size:14px;line-height:1.5">The RoarFx Mask plugin puts a video into each screen of your mask, mirrors it to the other side and flashes the screens on the beat, all in Resolve's Edit page.</p>
     <ol class="rsteps"><li><b>Get the plugin</b> below, unzip it and double-click <i>Install Mac</i> or <i>Install Windows</i>.</li>
       <li>In Resolve: <b>Workspace › Scripts › RoarMask</b>, sign in with this same Roar Account. Your masks are all there.</li>
       <li>Pick <b>${esc(d.name)}</b> (${d.w} × ${d.h}, ${n} screen${n === 1 ? '' : 's'}) and press <b>«Φτιάξε τα effects»</b>. Set the timeline to ${d.w} × ${d.h}.</li></ol>
@@ -1596,7 +1596,7 @@ function loadProject(o, keepId) {
 }
 $('#fileIn').addEventListener('change', e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  f.text().then(t => { try { S.ghost = false; loadProject(JSON.parse(t)); closeModal(); const hm = $('.home'); if (hm) hm.remove(); toast('Opened ' + f.name); } catch (err) { toast('That file is not a RoarMask project.'); } });
+  f.text().then(t => { try { S.ghost = false; loadProject(JSON.parse(t)); closeModal(); const hm = $('.home'); if (hm) hm.remove(); toast('Opened ' + f.name); } catch (err) { toast('That file is not a RoarFx Mask project.'); } });
 });
 
 /* ---------- projects ---------- */
@@ -1621,7 +1621,7 @@ function openHome() {
   const close = () => { m.remove(); draw(); };
   m.innerHTML = `<header class="hhead">
       <div class="hl">${S.ghost ? '' : `<button class="pill" id="hBack" title="Back to the mask you were on"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="w">Back</span></button>`}</div>
-      <a class="brand" href="../" title="The Mad Lions Lab" style="color:inherit;text-decoration:none">ROAR<b>MASK</b></a>
+      <a class="brand" href="../" title="The Mad Lions Lab" style="color:inherit;text-decoration:none">ROARFX <b>MASK</b></a>
       <div class="hr">${me ? `<button class="acct" id="hAcct" title="${esc(me.email || '')}" aria-label="Your Roar Account">${esc((me.email || '?')[0].toUpperCase())}</button>` : ''}<button class="round" id="hOpen" title="Open a project file (.json)"><svg class="i" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg></button></div>
     </header>
     <div class="hwrap">
@@ -1792,7 +1792,7 @@ async function cloudSync() {
 window.addEventListener('online', () => { if (me) cloudSync(); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && me) cloudFlush(); });
 
-/* the door: on themadlions.com RoarMask opens with a Roar Account (the same as RoarMe, RoarRef and every Roar app) */
+/* the door: on themadlions.com RoarFx Mask opens with a Roar Account (the same as RoarMe, RoarRef and every Roar app) */
 let gateMode = 'in', mfaFactor = null;
 /* computer only (Alex, 24 Nov: "from a phone it says, in a fun tone, that it works only on a desktop"):
    a phone or a tablet (no mouse or trackpad, or a small screen) gets a card instead of the editor */
@@ -1817,10 +1817,10 @@ function phoneCard() {
       <path d="M24 112q8-7 16 0" fill="none" stroke="#e9ebef" stroke-width="3" stroke-linecap="round"/>
       <path d="M33 80l-2 5" stroke="#3aa7e8" stroke-width="2.5" stroke-linecap="round" class="pc-drop"/></g>
     </svg>
-    <div class="brand">ROAR<b>MASK</b></div>
+    <div class="brand">ROARFX <b>MASK</b></div>
     <h2>This one needs a big screen</h2>
     <p>LED masks are drawn to the exact pixel, with a mouse, a keyboard, rulers and a lot of room. Your phone is great at many things; this is not one of them. It tried, it really did.</p>
-    <p class="pc-note">Open RoarMask on a computer and everything is waiting for you there, your masks included.</p>
+    <p class="pc-note">Open RoarFx Mask on a computer and everything is waiting for you there, your masks included.</p>
     <div class="pc-link" id="pcLink">${link}</div>
     <button type="button" class="pill main" id="pcCopy">Copy the link</button>
     <a class="pill" href="../" style="text-decoration:none;color:var(--fg)">Back to the Lab</a>
@@ -1835,9 +1835,9 @@ function booted() { document.documentElement.classList.remove('booting'); }
 function drawGate(msg, err) {
   const g = $('#gate'); g.hidden = false; booted();
   const keep = $('#gEmail') ? $('#gEmail').value : '';
-  const T = { in: ['Sign in to RoarMask', 'Use your Roar Account: the same one as RoarMe, RoarRef and every Roar app. Your masks wait for you on any computer.'], up: ['Create your Roar Account', 'Free. One account for RoarMask and every Roar app.'], mfa: ['One more step', 'Type the 6-digit code from your authenticator app.'] }[gateMode];
+  const T = { in: ['Sign in to RoarFx Mask', 'Use your Roar Account: the same one as RoarMe, RoarRef and every Roar app. Your masks wait for you on any computer.'], up: ['Create your Roar Account', 'Free. One account for RoarFx Mask and every Roar app.'], mfa: ['One more step', 'Type the 6-digit code from your authenticator app.'] }[gateMode];
   g.innerHTML = `<form class="gate-card" id="gateForm" novalidate>
-    <div class="brand">ROAR<b>MASK</b></div><h2>${T[0]}</h2><p>${T[1]}</p>
+    <div class="brand">ROARFX <b>MASK</b></div><h2>${T[0]}</h2><p>${T[1]}</p>
     ${gateMode === 'mfa' ? `<input class="field" id="gCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="123 456" aria-label="Code">`
       : `<input class="field" id="gEmail" type="email" autocomplete="email" placeholder="Email" aria-label="Email">
          <input class="field" id="gPass" type="password" autocomplete="${gateMode === 'up' ? 'new-password' : 'current-password'}" placeholder="Password${gateMode === 'up' ? ' (at least 8 characters)' : ''}" aria-label="Password">`}
@@ -1944,11 +1944,11 @@ $('#docName').addEventListener('change', () => commit('Rename mask'));
   if (onPhone()) { phoneCard(); return; }
   if (!CLOUD) { openStart(); return; }
   // never inside someone else's frame (a sign-in page must not be clickjacked)
-  if (window.top !== window.self) { booted(); const g = $('#gate'); g.hidden = false; g.innerHTML = '<div class="gate-card"><div class="brand">ROAR<b>MASK</b></div><h2>Open RoarMask in its own tab</h2><p><a class="pill main" href="https://themadlions.com/lab/roarmask/" target="_blank" rel="noopener" style="text-decoration:none">Open RoarMask</a></p></div>'; return; }
+  if (window.top !== window.self) { booted(); const g = $('#gate'); g.hidden = false; g.innerHTML = '<div class="gate-card"><div class="brand">ROARFX <b>MASK</b></div><h2>Open RoarFx Mask in its own tab</h2><p><a class="pill main" href="https://themadlions.com/lab/roarmask/" target="_blank" rel="noopener" style="text-decoration:none">Open RoarFx Mask</a></p></div>'; return; }
   loadSb().then(startCloud);
 })();
 function startCloud() {
-  if (!sb) { booted(); const g = $('#gate'); g.hidden = false; g.innerHTML = '<div class="gate-card"><div class="brand">ROAR<b>MASK</b></div><h2>RoarMask could not start</h2><p>The sign-in could not load. Check the connection and reload the page.</p></div>'; return; }
+  if (!sb) { booted(); const g = $('#gate'); g.hidden = false; g.innerHTML = '<div class="gate-card"><div class="brand">ROARFX <b>MASK</b></div><h2>RoarFx Mask could not start</h2><p>The sign-in could not load. Check the connection and reload the page.</p></div>'; return; }
   sb.auth.getSession().then(({ data }) => { if (data && data.session) afterSignIn(); else drawGate(); }).catch(() => drawGate('No connection. Check the internet and try again.', true));
   sb.auth.onAuthStateChange(ev => {
     if (ev === 'SIGNED_OUT') { me = null; LIB = OLD_LIB; CUR = 'roarmask-cur'; cloudState = ''; const hm = $('.home'); if (hm) hm.remove(); closeModal(); S.ghost = true; loadProject(blank(), true); gateMode = 'in'; drawGate(); }
