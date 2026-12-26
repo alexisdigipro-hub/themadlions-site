@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 19 // raise it when site.css or site.js changes
+const V = 20 // raise it when site.css or site.js changes
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
 
@@ -133,9 +133,9 @@ ${pick(others)}
 </div><div class="acts">${link('/', 'All products')}</div></section>`, { ld: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: p.title, description: p.one, applicationCategory: p.cat, operatingSystem: p.where, url: URL_ + p.href, ...(p.price === 'Free' || p.amount ? { offers: { '@type': 'Offer', price: p.amount || '0', priceCurrency: 'EUR', ...(p.amount ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: p.amount, priceCurrency: 'EUR', unitText: 'MONTH' } } : {}) } } : {}) } })
 }
 
-for (const n of ['pricing', 'privacy', 'support', 'terms', 'refunds', 'thanks', '404']) {
+for (const n of ['pricing', 'privacy', 'support', 'terms', 'refunds', 'thanks', 'checkout', '404']) {
   const t = page(n), title = t.match(/<!--title (.*?)-->/)[1], desc = t.match(/<!--desc (.*?)-->/)[1]
-  doc(n === '404' ? '/404.html' : `/${n}/`, title, desc, `<div class="text">${t.replace(/<!--(title|desc) .*?-->\n/g, '')}</div>`, { noindex: n === '404' || n === 'thanks' })
+  doc(n === '404' ? '/404.html' : `/${n}/`, title, desc, `<div class="text">${t.replace(/<!--(title|desc) .*?-->\n/g, '')}</div>`, { noindex: n === '404' || n === 'thanks' || n === 'checkout' })
 }
 // The free RoarTransfer is not in the store (Alex, 26 Dec): its old address goes to Pro.
 out('products/roartransfer/index.html', '<!doctype html><meta charset="utf-8"><title>RoarTransfer Pro</title><meta name="robots" content="noindex"><link rel="canonical" href="' + URL_ + P.pro.href + '"><meta http-equiv="refresh" content="0;url=' + P.pro.href + '"><a href="' + P.pro.href + '">RoarTransfer Pro</a>\n')
