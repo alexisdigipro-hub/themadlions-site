@@ -2,14 +2,13 @@
 // The order comes from Studio > Look > Page order (site_settings.section_order), the sections switched off from
 // site_settings.design.hidden, Shop only while a product is on sale (Alex, 26 Dec 2026: "when I go to the Lab, Lab changes place").
 (function () {
-  var IDS = ['work', 'services', 'aibsent', 'about', 'clients', 'bts', 'lab', 'shop', 'faq', 'contact']
+  var IDS = ['work', 'services', 'about', 'clients', 'bts', 'shop', 'faq', 'contact']
   var nav = document.querySelector('.bar nav'); if (!nav) return
   function link(id) { return nav.querySelector('a[data-sec="' + id + '"]') }
   function order(o) {
     if (!Array.isArray(o) || !o.length) return
     o.filter(function (id) { return IDS.indexOf(id) > -1 }).concat(IDS.filter(function (id) { return o.indexOf(id) < 0 }))
       .forEach(function (id) { var a = link(id); if (a) nav.appendChild(a) })
-    var st = nav.querySelector('.stars'); if (st) link('lab').after(st) // RoarStars stays next to the Lab
   }
   function hide(d) {
     var off = d && Array.isArray(d.hidden) ? d.hidden : []

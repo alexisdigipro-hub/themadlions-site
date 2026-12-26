@@ -1,0 +1,75 @@
+/* The Mad Lions family on every site (Alex, 26 Dec 2026): the line at the top, the four doors of the home page, the list above
+   the footer, the menu of a phone. The markup is written by scripts/family.mjs; roarstars.com has a copy (assets/family.css). */
+:root { --fam-h: calc(38px + env(safe-area-inset-top)); }
+.fam { position: fixed; z-index: 21; top: 0; left: 0; right: 0; box-sizing: border-box; height: var(--fam-h); padding: env(safe-area-inset-top) 8px 0; display: flex; align-items: center; justify-content: center; gap: clamp(6px, 2.6vw, 40px); background: #0b0c0e; border-bottom: 1px solid rgba(255, 255, 255, .1); font-family: Jost, system-ui, sans-serif; }
+.fam a { box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; height: 37px; padding: 0 4px; border-block: 2px solid transparent; color: #aaa69d; text-decoration: none; font-size: 13px; font-weight: 300; line-height: 1; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; transition: color .2s; }
+.fam b { font-weight: 700; } .fam i { font-style: normal; white-space: pre; }
+.fam a:hover, .fam a.on { color: #f7f4ee; }
+.fam a.on { border-bottom-color: #d40000; } .fam a.on.gold { border-bottom-color: #e1ae58; }
+.fam a:focus-visible { outline: 2px solid #e1ae58; outline-offset: -3px; }
+.fam svg { width: 12px; height: 12px; flex: none; fill: #e1ae58; }
+@media (max-width: 700px) {
+  .fam { justify-content: space-between; gap: 2px; padding-inline: 10px; }
+  .fam a { font-size: 11.5px; letter-spacing: 0; gap: 3px; padding: 0 2px; }
+  .fam i { display: none; } .fam svg { width: 10px; height: 10px; }
+}
+@media (max-width: 374px) { .fam { padding-inline: 5px; } .fam a { font-size: 10.5px; padding: 0 1px; } }
+
+/* the page's own bar goes under the line; an announcement (Studio > Look) stays above both */
+.fam ~ #bar { top: var(--fam-h); padding-top: 14px; }
+html.has-notice .fam { top: var(--notice-h, 38px); }
+html.has-notice .fam ~ #bar { top: calc(var(--notice-h, 38px) + var(--fam-h)); }
+html:has(.fam) { scroll-padding-top: 90px; }
+.fam ~ .f-apps { top: calc(104px + env(safe-area-inset-top)); max-height: calc(100dvh - 128px); }
+
+/* the four doors */
+.doors { padding: clamp(64px, 7vw, 100px) var(--pad) 0; text-align: center; }
+.doors h2 { margin-bottom: 34px; text-wrap: balance; }
+.door-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.door { position: relative; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; aspect-ratio: 4 / 5; padding: 0 16px 26px; border-radius: 20px; overflow: hidden; color: #f7f4ee; text-decoration: none; text-align: center; border: 1px solid rgba(255, 255, 255, .1); background: #0b0c0e; transition: border-color .2s; }
+.door > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.door::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 22%, rgba(8, 9, 11, .8) 56%, rgba(8, 9, 11, .96)); }
+.door > :not(img) { position: relative; z-index: 1; }
+.door:hover > img { transform: scale(1.04); }
+.door:hover { border-color: rgba(255, 255, 255, .35); } .door.gold { border-color: #e1ae5880; } .door.gold:hover { border-color: #e1ae58; }
+.door:focus-visible { outline: 2px solid #e1ae58; outline-offset: 3px; }
+.door small { font-size: 14px; font-weight: 400; color: #d3cfc6; }
+.door strong { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 6px 0 8px; font-size: clamp(24px, 2.5vw, 40px); font-weight: 300; line-height: 1.05; white-space: nowrap; }
+.door strong b { font-weight: 800; } .door strong svg { width: .62em; height: .62em; flex: none; fill: #e1ae58; }
+.door .d { margin: 0 0 18px; min-height: 2.7em; max-width: 25ch; font-size: 16px; font-weight: 300; line-height: 1.35; color: #e6e2da; }
+.door em { display: inline-flex; align-items: center; height: 42px; padding: 0 20px; border-radius: 99px; font-style: normal; font-size: 15px; font-weight: 500; white-space: nowrap; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .2); }
+.door.gold em { background: #e1ae58; border-color: #e1ae58; color: #120e07; }
+@media (max-width: 900px) {
+  .door-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .door { aspect-ratio: auto; min-height: 340px; padding: 0 8px 18px; } .door em { padding: 0 14px; font-size: 14.5px; }
+  .door .d { min-height: 4.05em; font-size: 15px; } .door strong { font-size: clamp(19px, 5.4vw, 36px); gap: 5px; } .door small { font-size: 13px; }
+}
+html[lang="el"] .door .d { min-height: 4.05em; }
+@media (prefers-reduced-motion: reduce) { .door > img { transition: none; } .door:hover > img { transform: none; } }
+
+/* everything we have, above the footer */
+.famfoot { padding: 56px var(--pad, 24px) 48px; border-top: 1px solid var(--line, rgba(255, 255, 255, .1)); color: var(--text, #f2f0ec); font-family: Jost, system-ui, sans-serif; }
+.famfoot > div { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px 16px; max-width: 1240px; margin: 0 auto; text-align: center; }
+.famfoot h3 { margin: 0 0 4px; font-size: 18px; font-weight: 300; line-height: 1.3; letter-spacing: .02em; text-transform: uppercase; } .famfoot h3 b { font-weight: 700; }
+.famfoot h3 svg { width: 12px; height: 12px; margin-right: 6px; fill: #e1ae58; }
+.famfoot p { margin: 0 0 12px; font-size: 14px; font-weight: 300; line-height: 1.4; color: var(--muted, #a5a199); }
+.famfoot ul { margin: 0; padding: 0; list-style: none; line-height: 1.4; }
+.famfoot a { color: inherit; text-decoration: none; }
+.famfoot li a { display: inline-block; padding: 5px 6px; font-size: 15px; font-weight: 300; opacity: .86; transition: opacity .2s; } .famfoot li a:hover { opacity: 1; }
+.famfoot a:focus-visible { outline: 2px solid #e1ae58; outline-offset: 2px; border-radius: 6px; }
+@media (max-width: 900px) {
+  .famfoot > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .famfoot > div > div:first-child { grid-column: 1 / -1; } .famfoot > div > div:first-child ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 10px; }
+  .famfoot li a { padding: 10px 6px; }
+}
+
+/* the menu of a phone: one round button opens the page's own links */
+.fam-mb { display: none; place-items: center; flex: none; width: 40px; height: 40px; margin-left: auto; padding: 0; border-radius: 50%; border: 1px solid var(--glass-edge); background: var(--glass); color: var(--text); cursor: pointer; }
+.fam-mb svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; } .fam-mb .x { display: none; }
+@media (max-width: 900px) {
+  .fam-mb { display: grid; } #bar .fam-mb ~ .lang { margin-left: 0; }
+  html.fam-open #bar { background: #0b0c0e; -webkit-backdrop-filter: none; backdrop-filter: none; --text: #f2f0ec; --hi: #fff; --glass: rgba(255, 255, 255, .1); --glass-edge: rgba(255, 255, 255, .2); --wm: invert(1); color: #f2f0ec; }
+  html.fam-open #bar nav { position: absolute; top: 100%; left: 0; right: 0; margin: 0; padding: 6px 18px 22px; display: grid; gap: 4px; max-height: calc(100dvh - 110px); overflow: auto; background: #0b0c0e; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+  html.fam-open #bar nav a:not([hidden]) { display: block; padding: 14px; text-align: center; font-size: 19px; letter-spacing: .04em; color: #f2f0ec; }
+  html.fam-open .fam-mb .o { display: none; } html.fam-open .fam-mb .x { display: block; }
+}
