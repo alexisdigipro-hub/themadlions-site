@@ -248,7 +248,7 @@ button.chip.on { color: var(--text); background: var(--red-soft); border-color: 
 .ordrow.dragging { border-color: var(--red); box-shadow: 0 0 0 1px var(--red), 0 10px 30px rgba(212,0,0,.2); position: relative; z-index: 1; }
 /* Look > Services: one row a service, its picture, its film */
 .svcrows { display: grid; gap: 8px; }
-.svcrow { display: grid; grid-template-columns: 112px minmax(0, 1fr) minmax(0, 1.4fr) auto auto; gap: 10px; align-items: center; padding: 8px; border-radius: 16px; background: rgba(255,255,255,.03); border: 1px solid var(--edge); }
+.svcrow { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 8px; border-radius: 16px; background: rgba(255,255,255,.03); border: 1px solid var(--edge); }
 .svcrow .th { aspect-ratio: 16 / 10; border-radius: 10px; background: #202328 center / cover; border: 1px solid var(--edge); display: grid; place-items: center; color: var(--dim); font-size: 11.5px; }
 .svcrow strong { font-weight: 500; font-size: 14.5px; }
 .svcrow select { height: 38px; font-size: 13.5px; }
@@ -827,7 +827,7 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
       </div>
             <div class="card glass">
         <h3>Services</h3>
-        <p class="hint" style="margin:-4px 0 14px">The picture behind each service card on the site, and the film its Watch button plays. With no picture the card stays clean, without a film it has no Watch button. Every change is on the site at once.</p>
+        <p class="hint" style="margin:-4px 0 14px">The picture in each box of What we make. Without one of yours the box shows its usual picture. Closed, a box shows only the middle of the picture. Every change is on the site at once.</p>
         <div class="svcrows" id="svcRows"></div>
       </div>
           </div>
@@ -1961,7 +1961,6 @@ async function loadLook() {
     design = get('design') && typeof get('design') === 'object' ? get('design') : {}
   } catch (e) { toast(e.message) }
   renderDesign(); pvOpen()
-  try { svcFilms = (await rest('site_works?visible=eq.true&select=title&order=position.asc,created_at.desc')).map((w) => w.title) } catch (e) { svcFilms = [] }
   renderSvcRows(); renderOrd(); renderLab()
   showHero()
   $('hvLink').value = heroVideo.url || ''; $('hvGray').checked = !!heroVideo.gray; showHeroVideo()
@@ -2027,16 +2026,13 @@ window.addEventListener('pointerup', ordDrop)
 window.addEventListener('pointercancel', ordDrop)
 document.addEventListener('touchend', ordDrop)
 const SVC_NAMES = ['Commercials', 'Music Videos', 'Feature Films', 'Documentaries', 'Corporate Films', 'Visuals', 'Post-production']
-let svcMedia = {}, svcFilms = [], svcFor = ''
+let svcMedia = {}, svcFor = ''
 function renderSvcRows() {
   $('svcRows').innerHTML = SVC_NAMES.map((n) => {
     const m = svcMedia[n] || {}
-    const opts = [['', 'Watch: the usual film'], ['-', 'No Watch button'], ...svcFilms.map((t) => [t, `Watch: ${t}`])]
-    if (m.film && m.film !== '-' && !svcFilms.includes(m.film)) opts.push([m.film, `Watch: ${m.film} (hidden now)`])
     return `<div class="svcrow" data-n="${esc(n)}">
-      <div class="th" style="${m.img ? `background-image:url('${esc(m.img)}')` : ''}">${m.img ? '' : 'No picture'}</div>
+      <div class="th" style="background-image:url('${esc(m.img || `../services/${n.toLowerCase().replace(/ /g, '-')}.webp`)}')"></div>
       <strong>${esc(n)}</strong>
-      <select data-film>${opts.map(([v, l]) => `<option value="${esc(v)}" ${(m.film || '') === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
       <button class="btn sm" type="button" data-up><svg class="i"><use href="#i-plus"/></svg>${m.img ? 'Change' : 'Picture'}</button>
       <button class="btn sm danger" type="button" data-rm ${m.img ? '' : 'style="visibility:hidden"'}>Remove</button>
     </div>`
@@ -2048,11 +2044,6 @@ $('svcRows').onclick = (e) => {
   const n = row.dataset.n
   if (e.target.closest('[data-up]')) { svcFor = n; $('svcPick').click() }
   if (e.target.closest('[data-rm]')) { svcMedia[n] = { ...(svcMedia[n] || {}), img: '' }; renderSvcRows(); saveSvc(`${n}: picture removed`) }
-}
-$('svcRows').onchange = (e) => {
-  const sel = e.target.closest('[data-film]'); if (!sel) return
-  const n = sel.closest('[data-n]').dataset.n
-  svcMedia[n] = { ...(svcMedia[n] || {}), film: sel.value }; saveSvc(`${n}: saved`)
 }
 $('svcPick').onchange = async (e) => {
   const file = e.target.files[0]; e.target.value = ''
