@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 16 // raise it when site.css or site.js changes
+const V = 17 // raise it when site.css or site.js changes
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
 
@@ -35,9 +35,9 @@ const PRODUCTS = {
     u: [['5 GB, as it is', 'Original quality, real names, many files in one link.'], ['Picks up where it stopped', 'If the connection drops, it carries on.'], ['Gone by itself', 'After 1 or 3 days the files are erased.']] },
   ref: { slug: 'roarref', pre: 'ROAR', name: 'REF', one: 'Character sheets for AI.', where: 'In the browser', price: 'Free', per: 'for up to 10 characters', act: ['Open RoarRef', 'https://themadlions.com/roarref/'], cat: 'DesignApplication', more: 'https://themadlions.com/lab/roarref/',
     u: [['Every side, one sheet', 'Front, side, back, face and expressions, in nine layouts.'], ['A photo editor inside', 'Light, colour, curves and retouch that keeps the skin.'], ['Your characters in order', 'Folders, search and Recently deleted.']] },
-  zoom: { slug: 'roarfx-zoom', pre: 'ROARFX ', name: 'ZOOM', one: 'The zoom of an old camera, on any shot.', where: 'For DaVinci Resolve Studio on Mac', price: 'Free', per: 'no payment, no account', act: ['Download', '/downloads/RoarFx-Zoom-1.4.pkg'], cat: 'MultimediaApplication',
+  zoom: { slug: 'roarfx-zoom', pre: 'ROARFX ', name: 'ZOOM', one: 'The zoom of an old camera, on any shot.', where: 'For DaVinci Resolve Studio on Mac', price: '€18', per: 'one payment, no subscription', act: null, say: 'Not on sale yet. VAT is added at checkout where it applies.', cat: 'MultimediaApplication',
     u: [['Thirteen cameras of the past', 'From a 70s crash zoom to a news push.'], ['Drawn on the picture', 'Drag the start and end frames in the viewer.'], ['Real motion', 'Hunt, shake and motion blur that follow the zoom.']] },
-  lens: { slug: 'roarlens', pre: 'ROAR', name: 'LENS', one: 'Old lenses and film looks, on any shot.', where: 'For DaVinci Resolve Studio on Mac', price: 'Soon', per: 'price to be announced', act: null, cat: 'MultimediaApplication',
+  lens: { slug: 'roarlens', pre: 'ROAR', name: 'LENS', one: 'Old lenses and film looks, on any shot.', where: 'For DaVinci Resolve Studio on Mac', price: '€18', per: 'one payment, no subscription', act: null, say: 'Not on sale yet. VAT is added at checkout where it applies.', cat: 'MultimediaApplication',
     u: [['Fourteen lenses', 'Soviet swirl, 70s glow, gold anamorphic and more.'], ['Eleven film looks', 'Cinema print, night negative, 16mm, black and white.'], ['Twelve recipes', 'Lens, look, grain and glow together, in one pick.']] },
 }
 // What stands in each group, on the first page and in the menu.
@@ -104,7 +104,7 @@ doc('/', 'RoarStars, tools for people who make films', 'Apps for the crew, plugi
 <section class="s1"><div class="gr g3 row1">
 ${pick(['pro', 'edit', 'mask'], 1)}
 </div>
-<div class="gr g2 ofs"><a class="ob gd" href="${P.pro.href}"><b>€180</b><span>A whole year of RoarTransfer Pro.<br>Two months are on us.</span></a><a class="ob wt" href="#apps"><b>€0</b><span>Six more tools for your films.<br>All of them free.</span></a></div></section>
+<div class="gr g2 ofs"><a class="ob gd" href="${P.pro.href}"><b>€180</b><span>A whole year of RoarTransfer Pro.<br>Two months are on us.</span></a><a class="ob wt" href="#apps"><b>€0</b><span>Five more tools for your films.<br>All of them free.</span></a></div></section>
 <section id="apps"><h2><b>Apps</b></h2><p>For the crew and for the desk.</p><div class="gr g4 mini">
 ${pick(APPS)}
 </div></section>
