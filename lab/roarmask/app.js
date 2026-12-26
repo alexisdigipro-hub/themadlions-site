@@ -1604,21 +1604,48 @@ async function openPortal(b) {
 }
 // back from the checkout, or from Paddle's page, in this same tab
 window.addEventListener('pageshow', e => { if (e.persisted) { closeModal(); planLoad(); } });
+// the plugin's key: one on this account, on up to two Macs (function roarfx-mask-key in roarme)
+async function keyAsk(action) {
+  if (!sb || !me) return null;
+  try { const { data, error } = await sb.functions.invoke('roarfx-mask-key', { body: { action } }); return error ? null : data; } catch (e) { return null; }
+}
+function keyBox(box, k) {
+  if (!box || !k || !k.key) return;
+  const macs = k.devices || [];
+  box.innerHTML = `<div class="keybox"><span class="hint">Your licence key</span><code id="rKey">${esc(k.key)}</code>
+    <div class="row"><button type="button" class="pill main" id="kCopy">Copy the key</button><button type="button" class="pill" id="kNew">New key</button></div>
+    <p class="hint" id="kSay" role="status">${macs.length ? `Active on ${macs.map(m => esc(m.name || 'a Mac')).join(' and ')}. ${macs.length} of ${k.max} Macs.` : `For up to ${k.max} Macs. No Mac uses it yet.`}</p></div>`;
+  const say = t => { const m = box.querySelector('#kSay'); if (m) m.textContent = t; };
+  box.querySelector('#kCopy').addEventListener('click', () => {
+    const pick = () => { const r = document.createRange(); r.selectNodeContents(box.querySelector('#rKey')); const g = getSelection(); g.removeAllRanges(); g.addRange(r); say('The key is selected: press Cmd C.'); };
+    try { navigator.clipboard.writeText(k.key).then(() => say('Copied. Paste it in the plugin.'), pick); } catch (e) { pick(); }
+  });
+  // a new key stops the old one everywhere, so it asks once
+  let sure = 0; const n = box.querySelector('#kNew');
+  n.addEventListener('click', async () => {
+    if (Date.now() - sure > 6000) { sure = Date.now(); n.textContent = 'Sure? Click again'; say('The old key stops on every Mac that has it.'); setTimeout(() => { if (n.isConnected && Date.now() - sure >= 6000) n.textContent = 'New key'; }, 6100); return; }
+    n.disabled = true; const f = await keyAsk('fresh');
+    if (f && f.key) { keyBox(box, f); const m = box.querySelector('#kSay'); if (m) m.textContent = 'This is the new key. The old one does not work any more.'; } else { n.disabled = false; n.textContent = 'New key'; say('It did not work. Try again in a minute.'); }
+  });
+}
 async function showResolve() {
   S.sel = []; renderAll(); draw();
   if (!plan || !plan.may) await planLoad();
   const d = S.doc, n = S.shapes.filter(x => ['rect', 'ellipse', 'poly', 'combo'].includes(x.type) && x.vis !== false && x.fill && x.fill.m !== 'none').length;
+  const may = !!(CLOUD && plan && plan.may && (plan.sale || plan.member));
   const get = !CLOUD || !plan || !(plan.sale || plan.member) ? '<span class="pill main" style="cursor:default">Plugin coming soon</span>'
-    : plan.may ? '<a class="pill main" href="resolve/RoarFx_Mask_Resolve.zip" download>Download the plugin</a>' : '<button type="button" class="pill main" id="rGet">Get RoarFx Mask</button>';
+    : may ? '<a class="pill main" href="/lab/plugins/roarfx-mask/RoarFx-Mask.pkg" download>Download the plugin</a>' : '<button type="button" class="pill main" id="rGet">Get RoarFx Mask</button>';
   const w = openModal(`<h2>DaVinci Resolve<button class="round sm" data-close title="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h2>
-    <p class="hint" style="font-size:14px;line-height:1.5">The RoarFx Mask plugin puts a video into each screen of your mask, mirrors it to the other side and flashes the screens on the beat, all in Resolve's Edit page.</p>
-    <ol class="rsteps"><li><b>Get the plugin</b> below, unzip it, double-click <i>Install Mac</i> or <i>Install Windows</i> and restart Resolve.</li>
-      <li>In Resolve: <b>Workspace › Scripts › RoarFx Mask</b>, sign in with this same Roar Account. Your masks are all there.</li>
-      <li>Pick <b>${esc(d.name)}</b> (${d.w} × ${d.h}, ${n} screen${n === 1 ? '' : 's'}) and press <b>Make the mask's effects</b>. Set the timeline to ${d.w} × ${d.h}.</li></ol>
-    <p class="hint">Screen names, <b>Mirror of</b> and folders (flash groups) are read from here, so name your screens first.</p>
+    <p class="hint" style="font-size:14px;line-height:1.5">The RoarFx Mask panel puts a video into each screen of your mask, mirrors it to the other side and flashes the screens on the beat, all in Resolve's Edit page.</p>
+    <ol class="rsteps"><li><b>Get the plugin</b> below, open it and follow the installer. Then close and open DaVinci Resolve.</li>
+      <li>In Resolve: <b>Workspace › Workflow Integrations › RoarFxMask</b>. Paste ${may ? 'this key' : 'your licence key'} once. Your masks are all there.</li>
+      <li>Pick <b>${esc(d.name)}</b> (${d.w} × ${d.h}, ${n} screen${n === 1 ? '' : 's'}), press <b>New timeline</b>, select a clip and click the screen it goes in.</li></ol>
     <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px">${get}</div>
-    <p class="hint" style="margin-top:10px">DaVinci Resolve 18 or newer, Mac or Windows. The plugin works with the account that has RoarFx Mask.</p>`);
+    <div id="rKeyBox"></div>
+    <p class="hint">Screen names, <b>Mirror of</b> and folders (flash groups) are read from here, so name your screens first.</p>
+    <p class="hint" style="margin-top:10px">For DaVinci Resolve Studio on Mac. It updates by itself.</p>`);
   const g = w.querySelector('#rGet'); if (g) g.addEventListener('click', showPlans);
+  if (may) keyAsk('mine').then(k => keyBox(w.querySelector('#rKeyBox'), k));
 }
 function saveJson() {
   const blob = new Blob([JSON.stringify({ app: 'RoarMask', v: 2, doc: S.doc, shapes: S.shapes, refSrc: S.doc.ref ? REF.src : undefined }, null, 1)], { type: 'application/json' });
@@ -1939,6 +1966,9 @@ async function afterSignIn2() {
   openStart();
   // from RoarStars' Buy button: straight to the prices
   if (/[?&]order=1/.test(location.search)) asked.then(p => { if (p && !p.sub && (p.open ? !p.may || p.member : p.member)) showPlans(); });
+  // from the panel in Resolve: its key, or the account
+  if (/[?&]resolve=1/.test(location.search)) asked.then(showResolve);
+  if (/[?&]account=1/.test(location.search)) asked.then(() => { const b = $('#hAcct'); if (b) b.click(); });
 }
 function openStart() {
   let start = null;
