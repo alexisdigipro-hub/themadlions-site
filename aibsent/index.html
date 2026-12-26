@@ -51,7 +51,6 @@ img { display: block; max-width: 100%; }
 /* the top bar, as on the main page; Lab is the page you are on */
 .bar { position: fixed; inset: 0 0 auto 0; z-index: 20; display: flex; align-items: center; gap: 18px; padding: calc(14px + env(safe-area-inset-top)) var(--pad) 14px; transition: background .4s; }
 .bar.solid { background: color-mix(in srgb, var(--bg) 72%, transparent); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); border-bottom: 1px solid var(--line); }
-.bar .wordmark { width: 168px; }
 .bar nav { margin-left: auto; display: flex; gap: 2px; }
 .bar nav a { padding: 8px 13px; border-radius: 999px; font-size: 13.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--text) 80%, transparent); transition: background .2s, color .2s; }
 .bar nav a { white-space: nowrap; } /* one line, AiBSENT Studios too */
@@ -151,25 +150,21 @@ footer .wordmark { width: 130px; opacity: .6; }
 
 @media (max-width: 900px) {
   .bar nav { display: none; }
-  .lang { margin-left: auto; }
   .caps, .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .two { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
-  .bar .wordmark { width: 140px; }
   .caps, .grid { grid-template-columns: minmax(0, 1fr); }
   .acts .pill { flex: 1 1 auto; }
 }
-@media (max-width: 380px) { .bar .wordmark { width: 104px; } }
 </style>
 <!--seo:crumbs--><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"The Mad Lions","item":"https://themadlions.com/"},{"@type":"ListItem","position":2,"name":"AiBSENT Studios","item":"https://themadlions.com/aibsent/"}]},{"@type":"Organization","@id":"https://themadlions.com/#aibsent","name":"AiBSENT Studios","url":"https://themadlions.com/aibsent/","logo":"https://themadlions.com/aibsent.png","description":"AiBSENT Studios, the post-production and AI studio of The Mad Lions: editing, color grading, visual effects, motion graphics, compositing and films made with AI, for our films and for yours.","address":{"@type":"PostalAddress","addressLocality":"Athens","addressCountry":"GR"},"parentOrganization":{"@type":"Organization","@id":"https://themadlions.com/#org","name":"The Mad Lions","url":"https://themadlions.com/"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Post-production and AI","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Editing","provider":{"@id":"https://themadlions.com/#aibsent"},"areaServed":[{"@type":"City","name":"Athens"},{"@type":"Country","name":"Greece"},{"@type":"Place","name":"Europe"},{"@type":"Place","name":"Worldwide"}]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Color grading","provider":{"@id":"https://themadlions.com/#aibsent"},"areaServed":[{"@type":"City","name":"Athens"},{"@type":"Country","name":"Greece"},{"@type":"Place","name":"Europe"},{"@type":"Place","name":"Worldwide"}]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Visual effects","provider":{"@id":"https://themadlions.com/#aibsent"},"areaServed":[{"@type":"City","name":"Athens"},{"@type":"Country","name":"Greece"},{"@type":"Place","name":"Europe"},{"@type":"Place","name":"Worldwide"}]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Motion graphics","provider":{"@id":"https://themadlions.com/#aibsent"},"areaServed":[{"@type":"City","name":"Athens"},{"@type":"Country","name":"Greece"},{"@type":"Place","name":"Europe"},{"@type":"Place","name":"Worldwide"}]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Compositing","provider":{"@id":"https://themadlions.com/#aibsent"},"areaServed":[{"@type":"City","name":"Athens"},{"@type":"Country","name":"Greece"},{"@type":"Place","name":"Europe"},{"@type":"Place","name":"Worldwide"}]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI films","provider":{"@id":"https://themadlions.com/#aibsent"},"areaServed":[{"@type":"City","name":"Athens"},{"@type":"Country","name":"Greece"},{"@type":"Place","name":"Europe"},{"@type":"Place","name":"Worldwide"}]}}]}}]}</script><!--/seo:crumbs-->
-<link rel="stylesheet" href="../family/family.css?v=7">
+<link rel="stylesheet" href="../family/family.css?v=8">
 </head>
 <body>
 
-<!--seo:fam--><nav class="fam" aria-label="The Mad Lions family"><a href="../"><span>The <b>Mad</b><i> Lions</i></span></a><a href="../aibsent/" class="on" aria-current="true"><b class="asis">AiBSENT</b></a><a href="../lab/"><b>Lab</b></a><a href="https://roarstars.com/" target="_blank" rel="noopener"><span>Roar<b class="r2">Stars</b></span></a><a href="https://boulevart.gr/" target="_blank" rel="noopener"><b>Boulevart</b></a></nav><!--/seo:fam-->
-<header class="bar" id="bar">
-  <a href="../" aria-label="The Mad Lions"><img class="wordmark" src="../wordmark.png" alt="The Mad Lions"></a>
+<!--seo:fam--><nav class="fam" aria-label="The Mad Lions family"><a href="../aibsent/" class="f-aibsent on" aria-current="true"><b class="asis">AiBSENT</b></a><a href="../lab/" class="f-lab"><span>The<b>Lab</b></span></a><a href="../" class="f-home" aria-label="The Mad Lions"><i></i></a><a href="https://roarstars.com/" class="f-roarstars" target="_blank" rel="noopener"><span>Roar<b>Stars</b></span></a><a href="https://boulevart.gr/" class="f-boulevart" target="_blank" rel="noopener"><span>Boulev<b>art</b></span></a></nav><!--/seo:fam-->
+<header class="bar fam-menu" id="bar">
   <nav>
     <a href="../#work" data-sec="work" data-t="nav.work">Work</a>
     <a href="../#services" data-sec="services" data-t="nav.services">Services</a>
@@ -179,10 +174,6 @@ footer .wordmark { width: 130px; opacity: .6; }
     <a href="../#contact" data-sec="contact" data-t="nav.contact">Contact</a>
   </nav>
   <button class="fam-mb" type="button" aria-label="Menu" aria-expanded="false"><svg class="o" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <div class="lang" role="group" aria-label="Language">
-    <button type="button" data-lang="en" class="on">EN</button>
-    <button type="button" data-lang="el">GR</button>
-  </div>
 </header>
 <script src="../menu.js"></script>
 
@@ -220,8 +211,12 @@ footer .wordmark { width: 130px; opacity: .6; }
   </section>
 </main>
 
-<!--seo:famfoot--><aside class="famfoot" aria-label="Everything by The Mad Lions"><div><div><h3><a href="../">The <b>Mad</b> Lions</a></h3><p data-en="Film production" data-el="Παραγωγή ταινιών">Film production</p><ul><li><a href="../#work"><span data-en="Work" data-el="Δουλειά">Work</span></a></li><li><a href="../#services"><span data-en="Services" data-el="Υπηρεσίες">Services</span></a></li><li><a href="../#about"><span data-en="About" data-el="Εμείς">About</span></a></li><li><a href="../#contact"><span data-en="Contact" data-el="Επαφή">Contact</span></a></li></ul></div><div><h3><a href="../aibsent/"><b class="asis">AiBSENT</b> Studios</a></h3><p data-en="Post, CGI and AI" data-el="Post, CGI και AI">Post, CGI and AI</p><ul><li><a href="../aibsent/"><span data-en="Editing and color" data-el="Μοντάζ και χρώμα">Editing and color</span></a></li><li><a href="../aibsent/"><span data-en="CGI and VFX" data-el="CGI και VFX">CGI and VFX</span></a></li><li><a href="../aibsent/"><span data-en="Films made with AI" data-el="Ταινίες με AI">Films made with AI</span></a></li></ul></div><div><h3><a href="../lab/">The <b>Lab</b></a></h3><p data-en="Apps in beta" data-el="Εφαρμογές σε beta">Apps in beta</p><ul><li><a href="../lab/roarwriter/">RoarWriter</a></li><li><a href="../lab/roarlist/">RoarList</a></li><li><a href="../lab/roarkit/">RoarKit</a></li><li><a href="../lab/roarloop/">RoarLoop</a></li><li><a href="../lab/"><span data-en="All of the Lab" data-el="Όλο το Lab">All of the Lab</span></a></li></ul></div><div><h3><a href="https://roarstars.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z"/></svg>Roar<b>Stars</b></a></h3><p data-en="Our e-shop" data-el="Το e-shop μας">Our e-shop</p><ul><li><a href="https://roarstars.com/products/roarmail/" target="_blank" rel="noopener">RoarMail</a></li><li><a href="https://roarstars.com/products/roarme/" target="_blank" rel="noopener">RoarMe</a></li><li><a href="https://roarstars.com/products/roartransfer-pro/" target="_blank" rel="noopener">RoarTransfer Pro</a></li><li><a href="https://roarstars.com/products/editpanel/" target="_blank" rel="noopener">EditPanel</a></li><li><a href="https://roarstars.com/" target="_blank" rel="noopener"><span data-en="Everything in the shop" data-el="Όλο το e-shop">Everything in the shop</span></a></li></ul></div><div><h3><a href="https://boulevart.gr/" target="_blank" rel="noopener"><b>Boulevart</b> Studios</a></h3><p data-en="Our partner studio" data-el="Συνεργάτης μας">Our partner studio</p><ul><li><a href="https://boulevart.gr/#stages" target="_blank" rel="noopener"><span data-en="The three stages" data-el="Τα τρία πλατό">The three stages</span></a></li><li><a href="https://boulevart.gr/booking" target="_blank" rel="noopener"><span data-en="Book a stage" data-el="Κράτηση πλατό">Book a stage</span></a></li></ul></div></div></aside><!--/seo:famfoot-->
+<!--seo:famfoot--><aside class="famfoot" aria-label="Everything by The Mad Lions"><div><div><h3><a href="../">The<b>Mad</b>Lions</a></h3><p data-en="Film production" data-el="Παραγωγή ταινιών">Film production</p><ul><li><a href="../#work"><span data-en="Work" data-el="Δουλειά">Work</span></a></li><li><a href="../#services"><span data-en="Services" data-el="Υπηρεσίες">Services</span></a></li><li><a href="../#about"><span data-en="About" data-el="Εμείς">About</span></a></li><li><a href="../#contact"><span data-en="Contact" data-el="Επαφή">Contact</span></a></li></ul></div><div><h3><a href="../aibsent/"><b class="asis">AiBSENT</b> Studios</a></h3><p data-en="Post, CGI and AI" data-el="Post, CGI και AI">Post, CGI and AI</p><ul><li><a href="../aibsent/"><span data-en="Editing and color" data-el="Μοντάζ και χρώμα">Editing and color</span></a></li><li><a href="../aibsent/"><span data-en="CGI and VFX" data-el="CGI και VFX">CGI and VFX</span></a></li><li><a href="../aibsent/"><span data-en="Films made with AI" data-el="Ταινίες με AI">Films made with AI</span></a></li></ul></div><div><h3><a href="../lab/">The<b>Lab</b></a></h3><p data-en="Apps in beta" data-el="Εφαρμογές σε beta">Apps in beta</p><ul><li><a href="../lab/roarwriter/">RoarWriter</a></li><li><a href="../lab/roarlist/">RoarList</a></li><li><a href="../lab/roarkit/">RoarKit</a></li><li><a href="../lab/roarloop/">RoarLoop</a></li><li><a href="../lab/"><span data-en="All of the Lab" data-el="Όλο το Lab">All of the Lab</span></a></li></ul></div><div><h3><a href="https://roarstars.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z"/></svg>Roar<b>Stars</b></a></h3><p data-en="Our e-shop" data-el="Το e-shop μας">Our e-shop</p><ul><li><a href="https://roarstars.com/products/roarmail/" target="_blank" rel="noopener">RoarMail</a></li><li><a href="https://roarstars.com/products/roarme/" target="_blank" rel="noopener">RoarMe</a></li><li><a href="https://roarstars.com/products/roartransfer-pro/" target="_blank" rel="noopener">RoarTransfer Pro</a></li><li><a href="https://roarstars.com/products/editpanel/" target="_blank" rel="noopener">EditPanel</a></li><li><a href="https://roarstars.com/" target="_blank" rel="noopener"><span data-en="Everything in the shop" data-el="Όλο το e-shop">Everything in the shop</span></a></li></ul></div><div><h3><a href="https://boulevart.gr/" target="_blank" rel="noopener">Boulev<b>art</b> Studios</a></h3><p data-en="Our partner studio" data-el="Συνεργάτης μας">Our partner studio</p><ul><li><a href="https://boulevart.gr/#stages" target="_blank" rel="noopener"><span data-en="The three stages" data-el="Τα τρία πλατό">The three stages</span></a></li><li><a href="https://boulevart.gr/booking" target="_blank" rel="noopener"><span data-en="Book a stage" data-el="Κράτηση πλατό">Book a stage</span></a></li></ul></div></div></aside><!--/seo:famfoot-->
 <footer>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" class="on">EN</button>
+    <button type="button" data-lang="el">GR</button>
+  </div>
   <a href="../"><img class="wordmark" src="../wordmark.png" alt="The Mad Lions"></a>
   <a href="../legal/site/" data-t="ft.legal">Privacy &amp; Terms</a>
   <span data-t="footer">© 2026 The Mad Lions · AiBSENT Studios</span>
@@ -359,9 +354,6 @@ footer .wordmark { width: 130px; opacity: .6; }
   var saved = firstLang()
   setLang(saved)
 
-  var bar = document.getElementById('bar')
-  var onScroll = function () { bar.classList.toggle('solid', window.scrollY > 30) }
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll()
 
   var rv = [].slice.call(document.querySelectorAll('.reveal'))
   if (!('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) rv.forEach(function (e) { e.classList.add('in') })
@@ -372,6 +364,6 @@ footer .wordmark { width: 130px; opacity: .6; }
 })()
 </script>
 <script src="../preview.js" defer></script>
-<script src="../family/family.js"></script>
+<script src="../family/family.js?v=2"></script>
 </body>
 </html>

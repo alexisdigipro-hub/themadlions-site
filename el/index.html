@@ -94,8 +94,6 @@ img { display: block; max-width: 100%; }
 /* top bar: wordmark, sections, language */
 .bar { position: fixed; inset: 0 0 auto 0; z-index: 20; display: flex; align-items: center; gap: 18px; padding: calc(14px + env(safe-area-inset-top)) var(--pad) 14px; transition: background .4s; }
 .bar.solid { background: color-mix(in srgb, var(--bg) 72%, transparent); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); border-bottom: 1px solid var(--line); }
-.bar .wordmark { width: 168px; opacity: 0; transform: translateY(-4px); transition: opacity .4s, transform .4s; }
-.bar.solid .wordmark { opacity: 1; transform: none; }
 .bar nav { margin-left: auto; display: flex; gap: 2px; }
 .bar nav a { padding: 8px 13px; border-radius: 999px; font-size: 13.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--text) 80%, transparent); transition: background .2s, color .2s; }
 .bar nav a { white-space: nowrap; } /* one line, AiBSENT Studios too */
@@ -311,10 +309,8 @@ footer .wordmark { width: 130px; opacity: .6; }
   .grid { grid-template-columns: repeat(3, 1fr); }
   .about, .contact { grid-template-columns: 1fr; }
   .bar nav { display: none; }
-  .lang { margin-left: auto; }
 }
 @media (max-width: 620px) {
-  .bar .wordmark { width: 140px; }
   .stats { grid-template-columns: 1fr; margin-top: -24px; }
   .stat { display: flex; align-items: baseline; gap: 14px; padding: 18px 22px; }
   .stat > span { margin: 0; }
@@ -728,15 +724,13 @@ body:has(.player.open) .totop, body:has(.btsall.open) .totop { opacity: 0; point
   .lab-x .ph, .lab-b .im, .lab-b .d, .lab-x .open, .lab-x .tick { display: none !important; }
   .lab-x > .wm, .lab-b .wm { display: block; position: static; align-self: stretch; writing-mode: horizontal-tb; transform: none; opacity: 1 !important; font-size: 11.5px; letter-spacing: 0; text-align: center; white-space: nowrap; }
 }
-@media (max-width: 380px) { .bar .wordmark { width: 104px; } }
 </style>
-<link rel="stylesheet" href="../family/family.css?v=7">
+<link rel="stylesheet" href="../family/family.css?v=8">
 </head>
 <body>
 
-<!--seo:fam--><nav class="fam" aria-label="The Mad Lions family"><a href="./" class="on" aria-current="true"><span>The <b>Mad</b><i> Lions</i></span></a><a href="../aibsent/"><b class="asis">AiBSENT</b></a><a href="../lab/"><b>Lab</b></a><a href="https://roarstars.com/" target="_blank" rel="noopener"><span>Roar<b class="r2">Stars</b></span></a><a href="https://boulevart.gr/el/" target="_blank" rel="noopener"><b>Boulevart</b></a></nav><!--/seo:fam-->
-<header class="bar" id="bar">
-  <a href="#top" aria-label="The Mad Lions"><img class="wordmark" src="../wordmark.png" alt="The Mad Lions"></a>
+<!--seo:fam--><nav class="fam" aria-label="The Mad Lions family"><a href="../aibsent/" class="f-aibsent"><b class="asis">AiBSENT</b></a><a href="../lab/" class="f-lab"><span>The<b>Lab</b></span></a><a href="./" class="f-home on" aria-current="true" aria-label="The Mad Lions"><i></i></a><a href="https://roarstars.com/" class="f-roarstars" target="_blank" rel="noopener"><span>Roar<b>Stars</b></span></a><a href="https://boulevart.gr/el/" class="f-boulevart" target="_blank" rel="noopener"><span>Boulev<b>art</b></span></a></nav><!--/seo:fam-->
+<header class="bar fam-menu" id="bar">
   <nav>
     <a href="#work" data-t="nav.work">Δουλειά</a>
     <a href="#services" data-t="nav.services">Υπηρεσίες</a>
@@ -746,10 +740,6 @@ body:has(.player.open) .totop, body:has(.btsall.open) .totop { opacity: 0; point
     <a href="#contact" data-t="nav.contact">Επαφή</a>
   </nav>
   <button class="fam-mb" type="button" aria-label="Menu" aria-expanded="false"><svg class="o" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <div class="lang" role="group" aria-label="Language">
-    <button type="button" data-lang="en" class="on">EN</button>
-    <button type="button" data-lang="el">GR</button>
-  </div>
 </header>
 
 <main id="top">
@@ -770,9 +760,9 @@ body:has(.player.open) .totop, body:has(.btsall.open) .totop { opacity: 0; point
   <!-- everything we have, right under the opening (Alex, 26 Dec 2026: one hub); written by scripts/family.mjs -->
   <section class="doors reveal" id="house"><!--seo:doors--><div class="door-grid">
       <a class="door" href="../aibsent/"><img src="../family/aibsent.webp?v=2" alt="" style="object-position:50% 50%" loading="lazy" decoding="async"><small data-en="Post and AI studio" data-el="Στούντιο post και AI">Στούντιο post και AI</small><strong><b>AiBSENT</b></strong><span class="d" data-en="Editing, color, CGI and films made with AI." data-el="Μοντάζ, χρώμα, CGI και ταινίες με AI.">Μοντάζ, χρώμα, CGI και ταινίες με AI.</span><em data-en="See the studio" data-el="Δες το στούντιο">Δες το στούντιο</em></a>
-      <a class="door" href="../lab/"><img src="../family/lab.webp?v=2" alt="" style="object-position:50% 50%" loading="lazy" decoding="async"><small data-en="Our own software" data-el="Δικό μας software">Δικό μας software</small><strong><span>THE <b>LAB</b></span></strong><span class="d" data-en="The apps we build between films." data-el="Οι εφαρμογές που φτιάχνουμε ανάμεσα στις ταινίες.">Οι εφαρμογές που φτιάχνουμε ανάμεσα στις ταινίες.</span><em data-en="Visit the Lab" data-el="Μπες στο Lab">Μπες στο Lab</em></a>
+      <a class="door" href="../lab/"><img src="../family/lab.webp?v=2" alt="" style="object-position:50% 50%" loading="lazy" decoding="async"><small data-en="Our own software" data-el="Δικό μας software">Δικό μας software</small><strong><span>THE<b>LAB</b></span></strong><span class="d" data-en="The apps we build between films." data-el="Οι εφαρμογές που φτιάχνουμε ανάμεσα στις ταινίες.">Οι εφαρμογές που φτιάχνουμε ανάμεσα στις ταινίες.</span><em data-en="Visit the Lab" data-el="Μπες στο Lab">Μπες στο Lab</em></a>
       <a class="door gold" href="https://roarstars.com/" target="_blank" rel="noopener"><img src="../roarstars.webp" alt="" style="object-position:30% 50%" loading="lazy" decoding="async"><small data-en="Our e-shop" data-el="Το e-shop μας">Το e-shop μας</small><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z"/></svg><span>ROAR<b>STARS</b></span></strong><span class="d" data-en="Apps, plugins and services for people who make films." data-el="Εφαρμογές, plugins και υπηρεσίες για όσους κάνουν ταινίες.">Εφαρμογές, plugins και υπηρεσίες για όσους κάνουν ταινίες.</span><em data-en="Visit the e-shop" data-el="Μπες στο e-shop">Μπες στο e-shop</em></a>
-      <a class="door" href="https://boulevart.gr/el/" target="_blank" rel="noopener"><img src="../family/boulevart.webp?v=2" alt="" style="object-position:60% 50%" loading="lazy" decoding="async"><small data-en="Our partner studio" data-el="Συνεργάτης μας">Συνεργάτης μας</small><strong><b>BOULEVART</b></strong><span class="d" data-en="Three stages for film, photo, podcasts and events." data-el="Τρία πλατό για γυρίσματα, φωτογράφιση, podcast και events.">Τρία πλατό για γυρίσματα, φωτογράφιση, podcast και events.</span><em data-en="See the stages" data-el="Δες τα πλατό">Δες τα πλατό</em></a>
+      <a class="door" href="https://boulevart.gr/el/" target="_blank" rel="noopener"><img src="../family/boulevart.webp?v=2" alt="" style="object-position:60% 50%" loading="lazy" decoding="async"><small data-en="Our partner studio" data-el="Συνεργάτης μας">Συνεργάτης μας</small><strong><span>BOULEV<b>ART</b></span></strong><span class="d" data-en="Three stages for film, photo, podcasts and events." data-el="Τρία πλατό για γυρίσματα, φωτογράφιση, podcast και events.">Τρία πλατό για γυρίσματα, φωτογράφιση, podcast και events.</span><em data-en="See the stages" data-el="Δες τα πλατό">Δες τα πλατό</em></a>
     </div><!--/seo:doors--></section>
 
   <section id="work">
@@ -913,8 +903,12 @@ body:has(.player.open) .totop, body:has(.btsall.open) .totop { opacity: 0; point
   </section>
 </main>
 
-<!--seo:famfoot--><aside class="famfoot" aria-label="Everything by The Mad Lions"><div><div><h3><a href="./">The <b>Mad</b> Lions</a></h3><p data-en="Film production" data-el="Παραγωγή ταινιών">Παραγωγή ταινιών</p><ul><li><a href="./#work"><span data-en="Work" data-el="Δουλειά">Δουλειά</span></a></li><li><a href="./#services"><span data-en="Services" data-el="Υπηρεσίες">Υπηρεσίες</span></a></li><li><a href="./#about"><span data-en="About" data-el="Εμείς">Εμείς</span></a></li><li><a href="./#contact"><span data-en="Contact" data-el="Επαφή">Επαφή</span></a></li></ul></div><div><h3><a href="../aibsent/"><b class="asis">AiBSENT</b> Studios</a></h3><p data-en="Post, CGI and AI" data-el="Post, CGI και AI">Post, CGI και AI</p><ul><li><a href="../aibsent/"><span data-en="Editing and color" data-el="Μοντάζ και χρώμα">Μοντάζ και χρώμα</span></a></li><li><a href="../aibsent/"><span data-en="CGI and VFX" data-el="CGI και VFX">CGI και VFX</span></a></li><li><a href="../aibsent/"><span data-en="Films made with AI" data-el="Ταινίες με AI">Ταινίες με AI</span></a></li></ul></div><div><h3><a href="../lab/">The <b>Lab</b></a></h3><p data-en="Apps in beta" data-el="Εφαρμογές σε beta">Εφαρμογές σε beta</p><ul><li><a href="../lab/roarwriter/">RoarWriter</a></li><li><a href="../lab/roarlist/">RoarList</a></li><li><a href="../lab/roarkit/">RoarKit</a></li><li><a href="../lab/roarloop/">RoarLoop</a></li><li><a href="../lab/"><span data-en="All of the Lab" data-el="Όλο το Lab">Όλο το Lab</span></a></li></ul></div><div><h3><a href="https://roarstars.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z"/></svg>Roar<b>Stars</b></a></h3><p data-en="Our e-shop" data-el="Το e-shop μας">Το e-shop μας</p><ul><li><a href="https://roarstars.com/products/roarmail/" target="_blank" rel="noopener">RoarMail</a></li><li><a href="https://roarstars.com/products/roarme/" target="_blank" rel="noopener">RoarMe</a></li><li><a href="https://roarstars.com/products/roartransfer-pro/" target="_blank" rel="noopener">RoarTransfer Pro</a></li><li><a href="https://roarstars.com/products/editpanel/" target="_blank" rel="noopener">EditPanel</a></li><li><a href="https://roarstars.com/" target="_blank" rel="noopener"><span data-en="Everything in the shop" data-el="Όλο το e-shop">Όλο το e-shop</span></a></li></ul></div><div><h3><a href="https://boulevart.gr/el/" target="_blank" rel="noopener"><b>Boulevart</b> Studios</a></h3><p data-en="Our partner studio" data-el="Συνεργάτης μας">Συνεργάτης μας</p><ul><li><a href="https://boulevart.gr/el/#stages" target="_blank" rel="noopener"><span data-en="The three stages" data-el="Τα τρία πλατό">Τα τρία πλατό</span></a></li><li><a href="https://boulevart.gr/el/booking" target="_blank" rel="noopener"><span data-en="Book a stage" data-el="Κράτηση πλατό">Κράτηση πλατό</span></a></li></ul></div></div></aside><!--/seo:famfoot-->
+<!--seo:famfoot--><aside class="famfoot" aria-label="Everything by The Mad Lions"><div><div><h3><a href="./">The<b>Mad</b>Lions</a></h3><p data-en="Film production" data-el="Παραγωγή ταινιών">Παραγωγή ταινιών</p><ul><li><a href="./#work"><span data-en="Work" data-el="Δουλειά">Δουλειά</span></a></li><li><a href="./#services"><span data-en="Services" data-el="Υπηρεσίες">Υπηρεσίες</span></a></li><li><a href="./#about"><span data-en="About" data-el="Εμείς">Εμείς</span></a></li><li><a href="./#contact"><span data-en="Contact" data-el="Επαφή">Επαφή</span></a></li></ul></div><div><h3><a href="../aibsent/"><b class="asis">AiBSENT</b> Studios</a></h3><p data-en="Post, CGI and AI" data-el="Post, CGI και AI">Post, CGI και AI</p><ul><li><a href="../aibsent/"><span data-en="Editing and color" data-el="Μοντάζ και χρώμα">Μοντάζ και χρώμα</span></a></li><li><a href="../aibsent/"><span data-en="CGI and VFX" data-el="CGI και VFX">CGI και VFX</span></a></li><li><a href="../aibsent/"><span data-en="Films made with AI" data-el="Ταινίες με AI">Ταινίες με AI</span></a></li></ul></div><div><h3><a href="../lab/">The<b>Lab</b></a></h3><p data-en="Apps in beta" data-el="Εφαρμογές σε beta">Εφαρμογές σε beta</p><ul><li><a href="../lab/roarwriter/">RoarWriter</a></li><li><a href="../lab/roarlist/">RoarList</a></li><li><a href="../lab/roarkit/">RoarKit</a></li><li><a href="../lab/roarloop/">RoarLoop</a></li><li><a href="../lab/"><span data-en="All of the Lab" data-el="Όλο το Lab">Όλο το Lab</span></a></li></ul></div><div><h3><a href="https://roarstars.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z"/></svg>Roar<b>Stars</b></a></h3><p data-en="Our e-shop" data-el="Το e-shop μας">Το e-shop μας</p><ul><li><a href="https://roarstars.com/products/roarmail/" target="_blank" rel="noopener">RoarMail</a></li><li><a href="https://roarstars.com/products/roarme/" target="_blank" rel="noopener">RoarMe</a></li><li><a href="https://roarstars.com/products/roartransfer-pro/" target="_blank" rel="noopener">RoarTransfer Pro</a></li><li><a href="https://roarstars.com/products/editpanel/" target="_blank" rel="noopener">EditPanel</a></li><li><a href="https://roarstars.com/" target="_blank" rel="noopener"><span data-en="Everything in the shop" data-el="Όλο το e-shop">Όλο το e-shop</span></a></li></ul></div><div><h3><a href="https://boulevart.gr/el/" target="_blank" rel="noopener">Boulev<b>art</b> Studios</a></h3><p data-en="Our partner studio" data-el="Συνεργάτης μας">Συνεργάτης μας</p><ul><li><a href="https://boulevart.gr/el/#stages" target="_blank" rel="noopener"><span data-en="The three stages" data-el="Τα τρία πλατό">Τα τρία πλατό</span></a></li><li><a href="https://boulevart.gr/el/booking" target="_blank" rel="noopener"><span data-en="Book a stage" data-el="Κράτηση πλατό">Κράτηση πλατό</span></a></li></ul></div></div></aside><!--/seo:famfoot-->
 <footer>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" class="on">EN</button>
+    <button type="button" data-lang="el">GR</button>
+  </div>
   <img class="wordmark" src="../wordmark.png" alt="The Mad Lions">
   <a href="../legal/site/" data-t="ft.legal">Απόρρητο &amp; Όροι</a>
   <span data-t="footer">© 2026 The Mad Lions · Εταιρεία κινηματογραφικής παραγωγής</span>
@@ -1540,7 +1534,6 @@ function countUp(el) {
   const tick = (now) => { const k = Math.min(1, (now - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick) }
   requestAnimationFrame(tick)
 }
-const bar = document.getElementById('bar')
 // back to the top: appears a screen down, takes the page up smoothly (at once for someone who asks for less motion)
 const totop = document.createElement('button')
 totop.type = 'button'; totop.className = 'totop'; totop.setAttribute('aria-label', 'Back to the top'); totop.title = 'Back to the top'
@@ -1548,8 +1541,7 @@ totop.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 totop.onclick = () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
 document.body.appendChild(totop)
 addEventListener('scroll', () => totop.classList.toggle('on', scrollY > innerHeight * 0.9), { passive: true })
-const onScroll = () => bar.classList.toggle('solid', scrollY > innerHeight * 0.6)
-addEventListener('scroll', onScroll, { passive: true })
+
 
 /* reading and writing the database straight through its REST door, with the public key */
 const api = (path, opts = {}) => fetch(`${SUPABASE_URL}/rest/v1/${path}`, { ...opts, headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json', ...(opts.headers || {}) } })
@@ -1980,7 +1972,7 @@ function openFilmFromLink() {
   filmLinkDone = true; play(w)
 }
 
-startReel(); renderClients(); applyLang(); onScroll()
+startReel(); renderClients(); applyLang()
 loadTheme(); loadWorks(); loadShop(); loadPeople(); track('view')
 </script>
 <script>
@@ -2018,6 +2010,6 @@ loadTheme(); loadWorks(); loadShop(); loadPeople(); track('view')
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; step() }, { threshold: .35 }).observe(list)
 })()
 </script>
-<script src="../family/family.js"></script>
+<script src="../family/family.js?v=2"></script>
 </body>
 </html>
