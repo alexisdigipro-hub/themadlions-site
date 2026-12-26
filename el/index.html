@@ -835,10 +835,10 @@ body:has(.player.open) .totop, body:has(.btsall.open) .totop { opacity: 0; point
     <a href="#work" data-t="nav.work">Δουλειά</a>
     <a href="#services" data-t="nav.services">Υπηρεσίες</a>
     <a href="#aibsent">Aibsent Studios</a>
+    <a href="../lab/" data-sec="lab">Lab</a>
     <a href="#about" data-t="nav.about">Εμείς</a>
     <a href="#clients" data-t="nav.clients">Πελάτες</a>
     <a href="#shop" data-t="nav.shop" id="navShop" hidden>Shop</a>
-    <a href="../lab/" data-sec="lab">Lab</a>
     <a href="#contact" data-t="nav.contact">Επαφή</a>
   </nav>
   <a class="lab-m" href="../lab/">Lab</a>
@@ -999,7 +999,7 @@ body:has(.player.open) .totop, body:has(.btsall.open) .totop { opacity: 0; point
   <img class="wordmark" src="../wordmark.png" alt="The Mad Lions">
   <a href="../legal/site/" data-t="ft.legal">Απόρρητο &amp; Όροι</a>
   <span data-t="footer">© 2026 The Mad Lions · Εταιρεία κινηματογραφικής παραγωγής</span>
-  <div class="ft-co"><nav><a href="pricing/">Pricing</a><a href="terms/">Terms</a><a href="refunds/">Refunds</a><a href="privacy/">Privacy</a></nav><span>MAD LIONS LTD · 22 Vasil Mechkuevski Street, 2700 Blagoevgrad, Bulgaria · <a href="mailto:info@themadlions.com">info@themadlions.com</a></span></div>
+  <div class="ft-co"><nav><a href="../pricing/">Pricing</a><a href="../terms/">Terms</a><a href="../refunds/">Refunds</a><a href="../privacy/">Privacy</a></nav><span>MAD LIONS LTD · 22 Vasil Mechkuevski Street, 2700 Blagoevgrad, Bulgaria · <a href="mailto:info@themadlions.com">info@themadlions.com</a></span></div>
 </footer>
 
 <div class="btsall" id="btsView" role="dialog" aria-modal="true" aria-label="Behind the scenes">
@@ -1372,6 +1372,16 @@ function orderSections(order) {
   sectionOrder = order
 }
 try { orderSections(JSON.parse(localStorage.getItem('tml_site_order') || 'null')) } catch (e) {}
+/* a link from another page to a section (/#contact from the Lab): the films, the team and the logos load after the browser
+   has already jumped and push the section away, so keep it at the top until the visitor touches the page or 5 seconds pass */
+if (location.hash.length > 1 && window.ResizeObserver) {
+  const goal = document.getElementById(decodeURIComponent(location.hash.slice(1)))
+  if (goal && goal.tagName === 'SECTION') {
+    const ro = new ResizeObserver(() => goal.scrollIntoView({ behavior: 'instant', block: 'start' }))
+    const EV = ['wheel', 'touchstart', 'pointerdown', 'keydown'], stop = () => { ro.disconnect(); EV.forEach((e) => removeEventListener(e, stop)) }
+    ro.observe(document.getElementById('top')); EV.forEach((e) => addEventListener(e, stop, { passive: true })); setTimeout(stop, 5000)
+  }
+}
 let svcMedia = {}
 try { svcMedia = JSON.parse(localStorage.getItem('tml_site_svc') || '{}') || {} } catch (e) {}
 function renderServices() {

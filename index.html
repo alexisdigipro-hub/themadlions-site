@@ -835,10 +835,10 @@ body:has(.player.open) .totop, body:has(.btsall.open) .totop { opacity: 0; point
     <a href="#work" data-t="nav.work">Work</a>
     <a href="#services" data-t="nav.services">Services</a>
     <a href="#aibsent">Aibsent Studios</a>
+    <a href="lab/" data-sec="lab">Lab</a>
     <a href="#about" data-t="nav.about">About</a>
     <a href="#clients" data-t="nav.clients">Clients</a>
     <a href="#shop" data-t="nav.shop" id="navShop" hidden>Shop</a>
-    <a href="lab/" data-sec="lab">Lab</a>
     <a href="#contact" data-t="nav.contact">Contact</a>
   </nav>
   <a class="lab-m" href="lab/">Lab</a>
@@ -1372,6 +1372,16 @@ function orderSections(order) {
   sectionOrder = order
 }
 try { orderSections(JSON.parse(localStorage.getItem('tml_site_order') || 'null')) } catch (e) {}
+/* a link from another page to a section (/#contact from the Lab): the films, the team and the logos load after the browser
+   has already jumped and push the section away, so keep it at the top until the visitor touches the page or 5 seconds pass */
+if (location.hash.length > 1 && window.ResizeObserver) {
+  const goal = document.getElementById(decodeURIComponent(location.hash.slice(1)))
+  if (goal && goal.tagName === 'SECTION') {
+    const ro = new ResizeObserver(() => goal.scrollIntoView({ behavior: 'instant', block: 'start' }))
+    const EV = ['wheel', 'touchstart', 'pointerdown', 'keydown'], stop = () => { ro.disconnect(); EV.forEach((e) => removeEventListener(e, stop)) }
+    ro.observe(document.getElementById('top')); EV.forEach((e) => addEventListener(e, stop, { passive: true })); setTimeout(stop, 5000)
+  }
+}
 let svcMedia = {}
 try { svcMedia = JSON.parse(localStorage.getItem('tml_site_svc') || '{}') || {} } catch (e) {}
 function renderServices() {

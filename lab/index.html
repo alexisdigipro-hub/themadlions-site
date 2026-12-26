@@ -239,19 +239,21 @@ footer .wordmark { width: 130px; opacity: .6; }
 <header class="bar" id="bar">
   <a href="../" aria-label="The Mad Lions"><img class="wordmark" src="../wordmark.png" alt="The Mad Lions"></a>
   <nav>
-    <a href="../#work" data-t="nav.work">Work</a>
-    <a href="../#services" data-t="nav.services">Services</a>
-    <a href="../aibsent/">Aibsent Studios</a>
-    <a href="../#about" data-t="nav.about">About</a>
-    <a href="../#clients" data-t="nav.clients">Clients</a>
-    <a href="./" class="on" aria-current="page">Lab</a>
-    <a href="../#contact" data-t="nav.contact">Contact</a>
+    <a href="../#work" data-sec="work" data-t="nav.work">Work</a>
+    <a href="../#services" data-sec="services" data-t="nav.services">Services</a>
+    <a href="../aibsent/" data-sec="aibsent">Aibsent Studios</a>
+    <a href="./" data-sec="lab" class="on" aria-current="page">Lab</a>
+    <a href="../#about" data-sec="about" data-t="nav.about">About</a>
+    <a href="../#clients" data-sec="clients" data-t="nav.clients">Clients</a>
+    <a href="../#shop" data-sec="shop" hidden>Shop</a>
+    <a href="../#contact" data-sec="contact" data-t="nav.contact">Contact</a>
   </nav>
   <div class="lang" role="group" aria-label="Language">
     <button type="button" data-lang="en" class="on">EN</button>
     <button type="button" data-lang="el">GR</button>
   </div>
 </header>
+<script src="../menu.js"></script>
 
 <main>
   <!-- the Lab (Alex, 26 Dec 2026): a slider with the finished ones in the place of the opening picture; then the finished
