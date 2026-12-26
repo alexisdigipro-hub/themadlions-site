@@ -84,7 +84,7 @@ const doc = (path, title, desc, body, { home, ld, noindex, fam = true, img = '/i
 <!-- Built by _src/build.mjs. Edit that, not this file. -->
 <title>${title}</title>
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${URL_}${path}">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">`}
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">`}${path === '/' || path === '' ? '\n<meta name="msvalidate.01" content="59092B00303236C88F8AB6CF7787777B">' : ''}
 <meta name="description" content="${desc}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
