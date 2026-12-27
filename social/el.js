@@ -1004,6 +1004,7 @@ window.RD_EL = {
 "{name} is blocked": "Μπλοκαρίστηκε: {name}",
 "{name} is unblocked": "Ξεμπλοκαρίστηκε: {name}",
 "Blocked people": "Μπλοκαρισμένοι",
+"Roardino is for people 18 and over.": "Το Roardino είναι για άτομα 18 και άνω.",
 "You and they do not see each other.": "Εσύ και αυτοί δεν βλέπετε ο ένας τον άλλον.",
 "Unblock": "Ξεμπλοκάρισμα",
 "Unblock {name}": "Ξεμπλοκάρισμα: {name}",

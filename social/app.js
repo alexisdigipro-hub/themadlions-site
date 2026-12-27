@@ -4103,6 +4103,7 @@ async function viewEdit(which) {
   };
   const drawGuard = () => {
     if (!isMinor()) { put(guard, ); return; }
+    if (!old?.minor) { put(guard, h('section', { class: 'sec guardian' }, h('p', { class: 'hint' }, t('Roardino is for people 18 and over.')))); return; }
     const g = p.guardian || (p.guardian = {});
     if (!g.email) g.email = session.user.email;
     put(guard, h('section', { class: 'sec guardian' },
@@ -4206,6 +4207,8 @@ async function viewEdit(which) {
     if (!p.name?.trim()) return toast(t('Write the name.'));
     if (!p.kinds.length) return toast(t('Pick at least one thing you do.'));
     if (kid && !p.birth) return toast(t('Add the child\'s date of birth.'));
+    // 18 and over only (Alex, 15 Nov): a new profile with a younger date of birth is not made (27 Dec: it still could be)
+    if (isMinor() && !old?.minor) return toast(t('Roardino is for people 18 and over.'));
     if (isMinor()) {
       const g = p.guardian || {};
       if (!g.name || !g.phone || !g.email) return toast(t('Fill in the parent\'s details.'));
