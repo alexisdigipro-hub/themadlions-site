@@ -497,6 +497,7 @@ const ICON = {
   flag: SVG('<path d="M5.5 21V4.5M5.5 4.5h11.3a.6.6 0 0 1 .5.9l-2.2 3.7 2.2 3.7a.6.6 0 0 1-.5.9H5.5"/>'),
   unfollow: SVG('<circle cx="10" cy="8.2" r="4"/><path d="M3 20.5a7 7 0 0 1 12.6-4.2M16.5 18.5h5"/>'),
   ban: SVG('<circle cx="12" cy="12" r="8.6"/><path d="M6 6l12 12"/>'),
+  case: SVG('<rect x="3.5" y="7.5" width="17" height="12" rx="2.4"/><path d="M9 7.5V6a1.8 1.8 0 0 1 1.8-1.8h2.4A1.8 1.8 0 0 1 15 6v1.5M3.5 12.5h17"/>'),
   follow: SVG('<circle cx="10" cy="8.2" r="4"/><path d="M3 20.5a7 7 0 0 1 12.6-4.2M19 15.5v6M16 18.5h6"/>'),
   check: SVG('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
   link: SVG('<path d="M10.2 13.8a4.2 4.2 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1.2 1.2"/><path d="M13.8 10.2a4.2 4.2 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1.2-1.2"/>'),
@@ -1142,7 +1143,9 @@ function seg(items, on, pick) {
 // Calls and Seminars are put away (Alex, 14 Nov: "take Calls, Seminars off roardino.com"): nothing of them shows anywhere;
 // their pages and data stay, and true here brings all of it back
 const JOBS = false;
-const NAV = [['feed', 'Feed', 'home'], ['people', 'Industry', 'people'], ['search', 'Search', 'search'], ['calls', 'Calls', 'calls'], ['seminars', 'Seminars', 'cal'], ['chat', 'Chat', 'talk']].filter(([k]) => JOBS || (k !== 'calls' && k !== 'seminars'));
+const NAV0 = [['feed', 'Feed', 'home'], ['people', 'Industry', 'people'], ['search', 'Search', 'search'], ['calls', 'Calls', 'calls'], ['seminars', 'Seminars', 'cal'], ['chat', 'Chat', 'talk']].filter(([k]) => JOBS || (k !== 'calls' && k !== 'seminars'));
+// with booking on (book.js) Jobs stands where Chat was: people talk inside a paid job
+const navNow = () => (bookOn() ? NAV0.map((x) => (x[0] === 'chat' ? ['jobs', 'Jobs', 'case'] : x)) : NAV0);
 let openTabNext = null;
 function topBar(on) {
   const m = me();
@@ -1156,6 +1159,9 @@ function topBar(on) {
     h('a', { href: '#/me' }, icon(JOBS ? 'star' : 'people'), JOBS ? t('Applications and seats') : t('My profiles')),
     // the company site's contact form, for the administrators (Alex, 9 Nov)
     isAdmin ? h('a', { href: '#/inbox' }, icon('mail'), t('Site messages'), siteUnread ? h('span', { class: 'menu-n' }, String(siteUnread)) : null) : null,
+    isAdmin && bookCfg && !bookCfg.book_open ? h('button', { type: 'button', onclick: () => { setPref('tryBook', !prefs.tryBook); wearBook(); if (location.hash === '#/people') route(); else location.hash = '#/people'; } }, icon('case'), prefs.tryBook ? t('Leave booking') : t('Try booking')) : null,
+    isAdmin && bookOn() ? h('a', { href: '#/desk' }, icon('case'), t('Jobs and percentage')) : null,
+    bookOn() ? h('a', { href: '#/chat' }, icon('talk'), t('Conversations')) : null,
     h('button', { type: 'button', onclick: (e) => { e.stopPropagation(); setPref('theme', dark() ? 'light' : 'dark'); fill(); } }, icon(dark() ? 'sun' : 'moon'), dark() ? t('Switch to light') : t('Switch to dark')),
     h('hr'),
     ...mine.filter((x) => x !== m).map((x) => h('a', { href: `#/p/${x.id}` }, avatar(x, 'sm'), x.name)),
@@ -1167,7 +1173,7 @@ function topBar(on) {
   return h('header', { class: 'bar' + (on === 'feed' ? ' bar-feed' : '') }, h('div', { class: 'bar-in' },
     h('a', { href: '#/feed', class: 'brand', 'aria-label': 'Roardino', onclick: goHome }, mark()),
     // the menu in words, a glass capsule with the gliding lens, as Qubi's (Alex, 5 Nov); the search takes the rest
-    h('nav', { class: 'words', 'aria-label': t('Menu') }, seg(NAV.filter(([k]) => k !== 'search').map(([k, s2]) => [k, k === 'feed' ? t('Home') : t(s2)]), on, (k) => { if (k === 'feed') goHome(); else location.hash = `#/${k}`; })),
+    h('nav', { class: 'words', 'aria-label': t('Menu') }, seg(navNow().filter(([k]) => k !== 'search').map(([k, s2]) => [k, k === 'feed' ? t('Home') : t(s2)]), on, (k) => { if (k === 'feed') goHome(); else location.hash = `#/${k}`; })),
     // the search field became an icon that opens Industry, where the search lives (Alex, 6 Nov); a spacer keeps the icons right
     h('span', { class: 'bar-grow' }),
     // on a phone the top left is Search; the + went to the middle of the bottom bar (Alex, 14 Nov: "put the + that posts somewhere")
@@ -1190,7 +1196,7 @@ function tabBar(on) {
   const m = me();
   // on a phone (Alex, 5 Nov): Feed, Industry, Chat and me with my own picture; Calls and Seminars live on my profile's tiles
   const tab = ([k, s, ic]) => h('a', { href: `#/${k}`, class: on === k ? 'on' : '', onclick: k === 'feed' ? goHome : null }, icon(ic), t(s));
-  const tabs = NAV.filter(([k]) => !['calls', 'seminars', 'search'].includes(k));
+  const tabs = navNow().filter(([k]) => !['calls', 'seminars', 'search'].includes(k));
   // Home, Industry, the + that posts in the middle (Alex, 14 Nov), Chat, me; Search sits on the top left
   // the chosen tab's soft capsule glides from the tab you were on to the new one (Alex, 15 Nov: "animation everywhere")
   const lens = h('span', { class: 'tb-lens', 'aria-hidden': 'true' });
@@ -1298,6 +1304,8 @@ async function route() {
     if (JOBS && a === 's' && b) return await viewSeminar(b);
     if (a === 'me') return await viewMe();
     if (a === 'inbox' && isAdmin) return await viewInbox();
+    if (a === 'desk' && isAdmin && bookCfg) return await viewDesk();
+    if (a === 'jobs' && bookOn()) return b ? await viewJob(b) : await viewJobs();
     if (a === 'chat') return viewChat(b);
     if (a === 'settings') return viewSettings();
     if (a === 'edit') return await viewEdit(b || 'new');
@@ -2517,7 +2525,7 @@ function openReels(fromArt, onClose, signedHq) {
     const withN = (btn, n) => { if (n) { btn.classList.add('has-n'); btn.append(h('em', {}, String(n))); } return btn; };
     const main = () => { card.className = 'rl-menu ico'; put(card,
       withN(ico(ICON.heart, t('Like'), () => { a.like(); main(); }, 'like' + (a.liked() ? ' on' : '')), a.likes()),
-      a.it.r.comments_off ? null : withN(ico(ICON.talk, t('Comments'), () => { menuOff(); a.comments(); }), a.talkN()),
+      a.it.r.comments_off || bookOn() ? null : withN(ico(ICON.talk, t('Comments'), () => { menuOff(); a.comments(); }), a.talkN()),
       ico(ICON.send, t('Send'), () => { menuOff(); a.send(); }),
       ico(feedSound ? ICON.vol : ICON.mute, t('Sound'), () => { soundBtn.onclick(); main(); }),
       // the gear opens a second, smaller and fainter row of round icons beside it (Alex, 16 Nov: "another menu like
@@ -3062,11 +3070,11 @@ function postCard(r, st, refresh) {
   }
   const bar =
     h('div', { class: 'ig-bar' }, h('span', { class: 'ig-pair' }, bravoBtn, likeN),
-      r.comments_off ? null : h('span', { class: 'ig-pair' }, h('button', { type: 'button', class: 'ig-ico', title: t('Comment'), 'aria-label': t('Comment'), html: ICON.talk, onclick: () => { if (talk.classList.contains('hidden')) { openTalk(); cap?.classList.remove('hidden'); } else { talk.classList.add('hidden'); cap?.classList.add('hidden'); } } }), talkN),
+      r.comments_off || bookOn() ? null : h('span', { class: 'ig-pair' }, h('button', { type: 'button', class: 'ig-ico', title: t('Comment'), 'aria-label': t('Comment'), html: ICON.talk, onclick: () => { if (talk.classList.contains('hidden')) { openTalk(); cap?.classList.remove('hidden'); } else { talk.classList.add('hidden'); cap?.classList.add('hidden'); } } }), talkN),
       h('button', { type: 'button', class: 'ig-ico', title: t('Send'), 'aria-label': t('Send'), html: ICON.send, onclick: () => sendToRoarMe(r, p) }),
       viewsEl, soundEl,
       h('span', { class: 'grow' }),
-      own ? null : h('button', { type: 'button', class: 'btn sm main', onclick: () => jobOffer({ owner: r.owner, name: p.name }) }, t('Work with me')), saveBtn);
+      own ? null : h('button', { type: 'button', class: 'btn sm main', onclick: () => { if (bookOn()) location.hash = `#/p/${r.person_id}`; else jobOffer({ owner: r.owner, name: p.name }); } }, bookOn() ? t('Book') : t('Work with me')), saveBtn);
   const time = h('p', { class: 'ig-time' }, ago(r.created_at));
   if (!media.length) { const el = h('article', { class: 'post ig', 'data-post': r.id }, head, replyBit(r), r.body ? h('p', { class: 'post-body big' }, ...tagText(r.body)) : null, bar, cap, time, talk); threadOf.set(el, { r, p }); return el; }
   // a picture or a video only, on a phone (Alex, 5 Nov): one tap slides in who it is (top) and the icons (bottom) over it,
@@ -3539,7 +3547,7 @@ let peopleSide = 'creators', peopleKind = '', peopleQ = '';
 const sideNow = () => (SIDES[peopleSide] ? peopleSide : (peopleSide = 'creators'));
 let peopleKinds = new Set(); // the specialties picked, more than one at a time
 let castF = { from: '', to: '', hFrom: '', hTo: '', gender: '', cities: new Set(), hair: new Set(), eyes: new Set() };
-let castOpen = !matchMedia('(max-width:820px)').matches; // the cast filters start folded on a phone
+let castOpen = null; // closed with booking on (book.js), where the people come first; else open on a computer. the cast filters start folded on a phone
 let peopleRedraw = null; // the top bar's search filters the Industry page as you type
 const sideOf = (k) => (k === 'theatre' ? 'front' : SIDE[k]);
 const SIDES = Object.fromEntries(GROUPS.map((g) => [g[0], g[1]]));
@@ -3614,11 +3622,13 @@ async function viewPeople(opts = {}) {
   else frame('people', h('div', { class: 'head ind-head' }, h('h1', { class: 'ind-title' }, t('Industry')), search, countBox), sideBox, kindsBox, filterBox, grid);
   const { data, error } = await sb.from('roardino_people').select('id,name,kinds,city,years,gender,avatar,headline,minor,data').eq('visible', true).order('updated_at', { ascending: false }).limit(500);
   if (error) throw error;
+  if (bookOn()) await bookRates(data);
   await sign(data.map((p) => p.avatar));
   // the cities people are in, the most common first; Athens and Αθήνα are one
   const cityCount = new Map();
   data.forEach((p) => { if (!p.city) return; const k = cityKey(p.city); const e = cityCount.get(k) || { name: p.city, n: 0 }; e.n++; cityCount.set(k, e); });
   const cities = [...cityCount.entries()].sort((a, b) => b[1].n - a[1].n).slice(0, 10);
+  castOpen ??= !bookOn() && !matchMedia('(max-width:820px)').matches;
   const castOn = () => peopleSide === 'cast' || [...peopleKinds].some((k) => CAST_KINDS.includes(k));
   const filtersUsed = () => !!(castF.from || castF.to || castF.hFrom || castF.hTo || castF.gender || castF.cities.size || castF.hair.size || castF.eyes.size);
   const toggle = (set, k) => { if (set.has(k)) set.delete(k); else set.add(k); draw(); };
@@ -3703,7 +3713,7 @@ async function viewPeople(opts = {}) {
     put(kindsBox, h('section', { class: 'card cf2 ind-kcard', style: { '--c': HUE[sd] } },
       // no title (Alex, 9 Nov); Clear shows only when something is picked
       peopleKinds.size ? h('div', { class: 'cf-top' }, h('span', { class: 'grow' }), h('button', { type: 'button', class: 'btn sm', onclick: () => { peopleKinds = new Set(); draw(); } }, icon('x'), t('Clear'))) : null,
-      h('div', { class: 'kind-row ind-kinds' }, h('div', { class: 'fbody' }, [...new Set(order)].map(kchip)))));
+      h('div', { class: 'kind-row ind-kinds' }, h('div', { class: 'fbody' }, [...new Set(order)].filter((k) => !bookOn() || nOf(k) || peopleKinds.has(k)).map(kchip)))));
     drawFilters(); drawGrid();
   }
   peopleRedraw = () => { if (search.isConnected || opts.search) { search.value = peopleQ; draw(); } };
@@ -3714,6 +3724,7 @@ function faceTile(p) {
   return h('a', { class: 'face', href: `#/p/${p.id}` },
     h('div', { class: 'pic', style: bg(p.avatar) }, urlOf(p.avatar) ? '' : initials(p.name)),
     p.minor ? h('span', { class: 'flag' }, t('Under 18')) : null,
+    bookOn() && p._rate ? h('span', { class: 'bk-price' }, h('b', {}, euro(p._rate * 100)), ' ', t('a day')) : null,
     // fresher (Alex, 9 Nov): the name, the first specialty as a chip in its group's colour, the city with a pin and the age
     h('div', { class: 'txt' }, h('b', {}, p.name),
       (p.kinds || []).length ? h('span', { class: 'face-k', style: { '--c': HUE[sideOf((p.kinds[0] === 'theatre' ? 'actor' : p.kinds[0]))] || '#8d929c' } }, h('i'), kindName(p.kinds[0]), p.kinds.length > 1 ? h('em', {}, '+' + (p.kinds.length - 1)) : null) : null,
@@ -3774,7 +3785,8 @@ async function viewPerson(id) {
   const K = ctRow || {}; // email and phone, only when this account may see them
   // Contact (Alex, 5 Nov): Message through RoarMe first, then Email, then Call; no Instagram. Made afresh each time it is
   // shown, so the phone's Contact window gets working buttons too
-  const contactList = () => (own ? [] : p.minor
+  // with booking on nobody writes or calls before a job is paid; the database keeps email and phone back too
+  const contactList = () => (own ? [] : bookOn() ? [K.email && h('a', { class: 'btn sm', href: `mailto:${K.email}` }, icon('mail'), t('Email')), K.phone && h('a', { class: 'btn sm', href: `tel:${K.phone}` }, icon('phone'), LANG === 'el' ? 'Κλήση' : t('Call'))].filter(Boolean) : p.minor
     ? [h('button', { type: 'button', class: 'btn sm', onclick: () => messageOnRoarMe(p) }, icon('talk'), t('Message the parent')), p.guardian?.email && h('a', { class: 'btn sm', href: `mailto:${p.guardian.email}` }, icon('mail'), t('Email the parent')), p.guardian?.phone && h('a', { class: 'btn sm', href: `tel:${p.guardian.phone}` }, icon('phone'), t('Call the parent'))]
     : [h('button', { type: 'button', class: 'btn sm main', onclick: () => messageOnRoarMe(p) }, icon('talk'), t('Message')), h('button', { type: 'button', class: 'btn sm', onclick: () => jobOffer(p) }, icon('star'), t('Work with me')), K.email && h('a', { class: 'btn sm', href: `mailto:${K.email}` }, icon('mail'), t('Email')), K.phone && h('a', { class: 'btn sm', href: `tel:${K.phone}` }, icon('phone'), LANG === 'el' ? 'Κλήση' : t('Call')), C.site && h('a', { class: 'btn sm', href: /^https?:/.test(C.site) ? C.site : `https://${C.site}`, target: '_blank', rel: 'noopener' }, icon('globe'), t('Website'))]).filter(Boolean);
   const contact = contactList();
@@ -3820,6 +3832,11 @@ async function viewPerson(id) {
     put(body, note, tab === 'work' ? work : tab === 'photos' ? pics : tab === 'threads' ? threads : tab === 'saved' ? savedGrid(own ? session.user.id : p.owner) : details);
   };
   drawTab();
+  if (bookOn()) {
+    const firstPic = (grid || []).map((g) => (g.media || [])[0]).find((m) => m?.type === 'image')?.path;
+    const bf = [['Works in', (d.where || []).map((x) => t(x)).join(', ')], ['Languages', S.languages], ['Availability', d.avail ? t(AV[d.avail] || '') : ''], ['Playing age', L.playFrom || L.playTo ? `${L.playFrom || '?'}–${L.playTo || '?'}` : ''], ['Height', L.height ? `${L.height} cm` : ''], ['Years in the job', d.years]].filter(([, v]) => v);
+    return frame(mineTab, bookHead(p, { own, stats, theirStories, photos, followBtn, contactList, rate, facts: bf, pic: firstPic }), tabRow, body);
+  }
   frame(mineTab,
     (p.data?.cover || own) ? h('div', { class: 'ig-cover' }, coverOf(p, own)) : null,
     // fresher (Alex, 9 Nov): the head as a glass card tinted with the colour of what they do first
@@ -4651,6 +4668,7 @@ function startNotes() {
 }
 function stopNotes() { clearInterval(chatTimer); try { notesChannel && sb.removeChannel(notesChannel); } catch { /* gone */ } notesChannel = null; }
 function noteText(n) {
+  if (n.kind === 'job') return jobNote(n).say;
   const who = n.who?.name || t('Someone');
   return {
     bravo: t('{who} liked your work', { who }),
@@ -4689,7 +4707,7 @@ async function openNotes(anchor) {
   const msgs = chatUnread.map((c) => row(avatar({ name: c.sender, avatar: c.avatar }), h('b', {}, c.sender), (c.n > 1 ? t('{n} new messages', { n: c.n }) + ' · ' : '') + (c.body || ''), ago(c.at), null, () => go('#/chat'), true));
   const rows = notes.map((n) => {
     const thumb = (n.post?.media || [])[0];
-    const target = n.kind === 'follow' ? `#/p/${n.who?.id || ''}` : n.post_id ? `#/p/${n.post?.person_id || n.person_id}` : n.call_id ? `#/c/${n.call_id}` : '#/feed';
+    const target = n.kind === 'job' ? `#/jobs/${jobNote(n).id}` : n.kind === 'follow' ? `#/p/${n.who?.id || ''}` : n.post_id ? `#/p/${n.post?.person_id || n.person_id}` : n.call_id ? `#/c/${n.call_id}` : '#/feed';
     return row(avatar(n.who || {}), noteText(n), null, ago(n.created_at), thumb?.type === 'image' ? thumb.path : null, () => {
       if (n.post_id && n.post) { closeAll(); sb.from('roardino_posts').select('*, person:roardino_people(id,name,avatar,kinds,headline)').eq('id', n.post_id).maybeSingle().then(({ data }) => data && openPost(data, data.person)); }
       else go(target);
@@ -4900,17 +4918,17 @@ async function chatLoadRooms() {
   // ones wait under Requests. A conversation that carries a job offer (roardino_chat_jobs) goes under Jobs instead,
   // known or not, so a proposal for work is never lost among strangers' hellos.
   const [, known, jobs, mineOf] = await Promise.all([
-    chatLoadPeople(rows.flatMap((r) => [...(r.kind === 'direct' ? (r.members || []).filter((u) => u !== meId) : []), r.last_user])),
+    chatLoadPeople(rows.flatMap((r) => [...(r.kind === 'direct' || r.kind === 'job' ? (r.members || []).filter((u) => u !== meId) : []), r.last_user])),
     sb.rpc('roardino_chat_known').then(({ data: d, error: e }) => (e ? null : new Set((d || []).map((x) => (typeof x === 'string' ? x : x.roardino_chat_known || x.room_id)))), () => null),
     sb.from('roardino_chat_jobs').select('id,room_id,from_user,title,details,created_at').order('created_at', { ascending: false }).limit(500).then(({ data: d }) => d || [], () => []),
     Promise.resolve(new Map())]);
   const jobOf = new Map(); jobs.forEach((j) => { if (!jobOf.has(j.room_id)) jobOf.set(j.room_id, j); });
   chatRooms = rows.map((r) => {
-    const o = r.kind === 'direct' ? chatPeople.get((r.members || []).find((u) => u !== meId)) : null;
+    const o = r.kind === 'direct' || r.kind === 'job' ? chatPeople.get((r.members || []).find((u) => u !== meId)) : null;
     const job = r.kind === 'direct' ? jobOf.get(r.room_id) || null : null;
     // with no answer from the database about what is known (an older database), nothing is held back as a request
     const req = !!(known && r.kind === 'direct' && o && !job && !known.has(r.room_id) && !(o.rd && follows.has(o.rd)) && !mineOf.has(o.id));
-    return { ...r, job, req, id: r.room_id, name: o ? o.name : r.title || (r.kind === 'direct' ? t('Saved messages') : t('Group')), avatar: o ? o.avatar : /^https?:/.test(r.avatar_url || '') ? r.avatar_url : null, other: o || null };
+    return { ...r, job, req, id: r.room_id, name: r.kind === 'job' ? r.title : o ? o.name : r.title || (r.kind === 'direct' ? t('Saved messages') : t('Group')), avatar: o ? o.avatar : /^https?:/.test(r.avatar_url || '') ? r.avatar_url : null, other: o || null };
   }).sort((a, b) => String(b.last_message_at || '').localeCompare(String(a.last_message_at || '')));
   return chatRooms;
 }
@@ -4943,7 +4961,7 @@ async function viewChat(roomId) {
   // opens the field, and a second press (or leaving the field empty) puts it away
   find.hidden = !chatFinding;
   const tabsBox = h('div', { class: 'ch-tabs' });
-  const newBtn = h('button', { type: 'button', class: 'ch-new', title: t('New message'), 'aria-label': t('New message'), html: ICON.edit, onclick: () => chatNew() });
+  const newBtn = bookOn() ? null : h('button', { type: 'button', class: 'ch-new', title: t('New message'), 'aria-label': t('New message'), html: ICON.edit, onclick: () => chatNew() });
   const headEl = h('div', { class: 'head ind-head ch-top' }, h('h1', { class: 'ind-title' }, t('Chat')), h('span', { class: 'grow' }), newBtn, find);
   const pane = wide ? h('aside', { class: 'ch-pane', onscroll: () => { chatPaneTop = pane.scrollTop; } }, headEl, tabsBox, box) : null;
   const inList = () => { const hh = location.hash || ''; return hh === '#/chat' || (wide && hh.startsWith('#/chat/')); };
@@ -4954,7 +4972,7 @@ async function viewChat(roomId) {
     viewChatRoom(roomId, pane);
     await framed;
   } else if (wide) {
-    frame('chat', h('div', { class: 'ch-split' }, pane, h('div', { class: 'card ch-blank' }, h('span', { class: 'fp-ic', html: ICON.talk }), h('b', {}, t('Chat')), h('p', {}, t('Press the pencil to write to someone.')))));
+    frame('chat', h('div', { class: 'ch-split' }, pane, h('div', { class: 'card ch-blank' }, h('span', { class: 'fp-ic', html: ICON.talk }), h('b', {}, t('Chat')), h('p', {}, (bookOn() ? t('A conversation opens when a job is paid.') : t('Press the pencil to write to someone.'))))));
   } else frame('chat', headEl, tabsBox, box);
   document.querySelectorAll('.bar a[href="#/search"], .bar .find-btn').forEach((el) => el.addEventListener('click', (e) => {
     e.preventDefault(); e.stopImmediatePropagation();
@@ -4973,14 +4991,14 @@ async function viewChat(roomId) {
     const lab = (k, word, n) => [k, h('span', { class: 'ch-tab' }, word, n ? h('em', { class: newIn(k) ? 'new' : '' }, String(n)) : null)];
     put(tabsBox, nJobs || nReq ? seg([lab('main', t('Messages'), 0), ...(nJobs ? [lab('jobs', t('Jobs'), nJobs)] : []), ...(nReq ? [lab('req', t('Requests'), nReq)] : [])], chatTab, (k) => { chatTab = k; draw(); }) : null);
     const rows = all.filter((r) => (q ? true : shelf(r) === chatTab) && (!q || fold(r.name + ' ' + (r.other?.username || '') + ' ' + (r.job?.title || '')).includes(q)));
-    if (!rows.length) return put(box, h('div', { class: 'empty first-post' }, h('span', { class: 'fp-ic', html: ICON.talk }), h('b', {}, q ? t('Nothing found') : t('No conversations yet')), h('p', {}, q ? t('Try another name.') : t('Press the pencil to write to someone.')), q ? null : h('button', { type: 'button', class: 'btn main fp-btn', onclick: () => chatNew() }, t('New message'))));
+    if (!rows.length) return put(box, h('div', { class: 'empty first-post' }, h('span', { class: 'fp-ic', html: ICON.talk }), h('b', {}, q ? t('Nothing found') : t('No conversations yet')), h('p', {}, q ? t('Try another name.') : (bookOn() ? t('A conversation opens when a job is paid.') : t('Press the pencil to write to someone.'))), q || bookOn() ? null : h('button', { type: 'button', class: 'btn main fp-btn', onclick: () => chatNew() }, t('New message'))));
     put(box, ...rows.map((r) => {
       const last = { kind: r.last_kind, body: r.last_body, deleted_at: r.last_deleted ? 1 : null, file: {} };
       const words = r.last_kind || r.last_body ? chatWords(last) : '';
       const by = r.last_user === meId ? t('You') + ': ' : r.kind !== 'direct' && chatPeople.get(r.last_user) ? chatPeople.get(r.last_user).name.split(' ')[0] + ': ' : '';
       return h('a', { class: 'ch-row' + (r.unread > 0 ? ' new' : '') + (r.id === roomId ? ' on' : ''), href: `#/chat/${r.id}` },
         avatar({ name: r.name, avatar: r.avatar }, 'ch-av'),
-        h('span', { class: 'ch-who' }, h('b', {}, h('span', {}, r.name), r.job ? h('em', { class: 'job-badge' }, t('Job')) : null, null), h('small', {}, r.job && (shelf(r) === 'jobs') && !(r.unread > 0) ? r.job.title : words ? by + words : r.kind === 'direct' ? '' : t('Group'))),
+        h('span', { class: 'ch-who' }, h('b', {}, h('span', {}, r.name), r.job ? h('em', { class: 'job-badge' }, t('Job')) : null, null), h('small', {}, r.job && (shelf(r) === 'jobs') && !(r.unread > 0) ? r.job.title : words ? by + words : r.kind === 'job' ? r.other?.name || '' : r.kind === 'direct' ? '' : t('Group'))),
         h('span', { class: 'ch-side' }, h('small', {}, chatTime(r.last_message_at)), r.unread > 0 ? h('em', {}, r.unread > 99 ? '99+' : String(r.unread)) : r.muted ? h('i', { class: 'ch-mute', html: ICON.bell }) : null));
     }));
     if (pane) pane.scrollTop = chatPaneTop;
@@ -5013,9 +5031,10 @@ async function viewChatRoom(roomId, pane) {
     onkeydown: (e) => { if (e.key === 'Enter' && !e.shiftKey && !isPhone()) { e.preventDefault(); send(); } } });
   const pick = h('input', { type: 'file', accept: 'image/*,video/*', multiple: true, hidden: true, onchange: (e) => { const fs = [...e.target.files].slice(0, 10); e.target.value = ''; sendFiles(fs); } });
   const sendBtn = h('button', { type: 'button', class: 'ch-send', title: t('Send'), 'aria-label': t('Send'), html: ICON.send, onclick: () => send() });
-  const foot = h('div', { class: 'ch-foot' }, replyBox, h('div', { class: 'ch-write' },
+  const shut = bookOn() && room.kind !== 'job'; // an old conversation can still be read
+  const foot = shut ? h('p', { class: 'ch-shut' }, t('You can talk once a job is paid.')) : h('div', { class: 'ch-foot' }, replyBox, h('div', { class: 'ch-write' },
     h('button', { type: 'button', class: 'ch-clip', title: t('Photo / video'), 'aria-label': t('Photo / video'), html: ICON.pic, onclick: () => pick.click() }), pick, text, sendBtn));
-  const sub = group ? t('{n} members', { n: (room.members || []).length }) : room.other?.username ? '@' + room.other.username : '';
+  const sub = group ? room.kind === 'job' ? [...(room.members || [])].map((u) => (u === meId ? null : chatPeople.get(u)?.name)).filter(Boolean).join(', ') : t('{n} members', { n: (room.members || []).length }) : room.other?.username ? '@' + room.other.username : '';
   const jobBox = h('div', { class: 'ch-jobs' });
   const reqBox = h('div', { class: 'ch-req', hidden: true });
   const person = !group && room.other ? () => { if (room.other.rd) location.hash = `#/p/${room.other.rd}`;  } : null;
@@ -5638,7 +5657,7 @@ function hideSplash() {
 setTimeout(hideSplash, 8000);
 async function enter(s) {
   session = s;
-  if (!s) { mine = []; isAdmin = false; stopNotes(); return route(); }
+  if (!s) { mine = []; isAdmin = false; stopNotes(); wearBook(); return route(); }
   const savedSeen = s.user?.user_metadata?.roardino_show_seen;
   if (typeof savedSeen === 'boolean' && savedSeen !== prefs.showSeen) setPref('showSeen', savedSeen);
   const savedStories = s.user?.user_metadata?.roardino_stories;
@@ -5649,6 +5668,7 @@ async function enter(s) {
     await loadMine();
     const { data } = await sb.rpc('roar_is_admin');
     isAdmin = data === true;
+    await loadBook();
     countSiteMessages().catch(() => {});
   } catch (e) { fail(e); }
   crumb('signed in, drawing');
