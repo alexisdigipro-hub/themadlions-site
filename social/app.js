@@ -490,6 +490,7 @@ const ICON = {
   dots: SVG('<circle cx="5.5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.4" fill="currentColor" stroke="none"/>'),
   flag: SVG('<path d="M5.5 21V4.5M5.5 4.5h11.3a.6.6 0 0 1 .5.9l-2.2 3.7 2.2 3.7a.6.6 0 0 1-.5.9H5.5"/>'),
   unfollow: SVG('<circle cx="10" cy="8.2" r="4"/><path d="M3 20.5a7 7 0 0 1 12.6-4.2M16.5 18.5h5"/>'),
+  ban: SVG('<circle cx="12" cy="12" r="8.6"/><path d="M6 6l12 12"/>'),
   follow: SVG('<circle cx="10" cy="8.2" r="4"/><path d="M3 20.5a7 7 0 0 1 12.6-4.2M19 15.5v6M16 18.5h6"/>'),
   check: SVG('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
   link: SVG('<path d="M10.2 13.8a4.2 4.2 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1.2 1.2"/><path d="M13.8 10.2a4.2 4.2 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1.2-1.2"/>'),
@@ -2718,7 +2719,8 @@ function postMenu(r, p, { own, media, refresh, saveBtn, hq }) {
         follows.has(p.id) ? row('unfollow', t('Unfollow'), () => toggleFollow(p.id).then((ok) => ok && refresh?.())) : row('follow', t('Follow'), () => toggleFollow(p.id).then((ok) => ok && refresh?.()))),
       h('div', { class: 'pm-group' },
         row('user', t('About this account'), () => aboutAccount(p.id)),
-        row('flag', t('Report account'), () => reportAccount(p, r), 'red'))]);
+        row('flag', t('Report account'), () => reportAccount(p, r), 'red'),
+        r.owner && r.owner !== session.user.id ? row('ban', t('Block'), () => blockAccount(r.owner, p.name), 'red') : null)]);
   close = openWin(p.name || t('Post'), body, null);
   document.querySelector('.veil:last-of-type')?.classList.add('pm-veil');
 }
@@ -2771,6 +2773,61 @@ async function aboutAccount(id) {
       line('user', t('Followers'), stats ? String(stats.followers) : '')),
     h('a', { class: 'btn main', href: `#/p/${q.id}` }, t('View profile'))), null);
 }
+// block (27 Dec 2026, asked by the App Store): works both ways and for every profile of the account; the database hides the
+// one from the other everywhere (supabase/roardino-blocks.sql). Undone in Settings, Privacy
+async function blockAccount(owner, name) {
+  const who = name || t('This person');
+  const yes = await new Promise((done) => {
+    let out = false;
+    const close = openWin(t('Block {name}?', { name: who }), h('p', { class: 'hint', style: { fontSize: '14.5px' } }, t('You will not see each other\'s profile, posts, comments or messages. They are not told. You can undo it in Settings.')), (c) => [
+      h('button', { type: 'button', class: 'btn', onclick: c }, t('Cancel')),
+      h('button', { type: 'button', class: 'btn main red', onclick: () => { out = true; c(); done(true); } }, t('Block'))]);
+    const veil = document.querySelector('.veil:last-of-type'); void close;
+    new MutationObserver((_, o) => { if (!veil.isConnected) { o.disconnect(); if (!out) done(false); } }).observe(document.body, { childList: true });
+  });
+  if (!yes) return false;
+  const { error } = await sb.from('roardino_blocks').upsert({ user_id: session.user.id, blocked: owner, name: who.slice(0, 200) }, { onConflict: 'user_id,blocked', ignoreDuplicates: true });
+  if (error) { fail(error); return false; }
+  chatRooms = null;
+  await loadMine().catch(() => {});
+  toast(t('{name} is blocked', { name: who }));
+  if (/^#\/(feed)?$/.test(location.hash) || !location.hash) location.reload(); else location.hash = '#/feed';
+  return true;
+}
+// the ⋯ of someone else's profile, comment or message: Report and Block
+function personMenu(p, owner, r) {
+  let close;
+  const row = (ic, label, fn) => h('button', { type: 'button', class: 'pm-row red', onclick: () => { close(); fn(); } }, h('span', { class: 'pm-ic', html: ICON[ic] }), label);
+  close = openWin(p.name || t('Member'), h('div', { class: 'pm' }, h('div', { class: 'pm-group' },
+    row('flag', t(r?.what ? 'Report' : 'Report account'), () => reportAccount(p, r)),
+    owner ? row('ban', t('Block'), () => blockAccount(owner, p.name)) : null)), null);
+  document.querySelector('.veil:last-of-type')?.classList.add('pm-veil');
+}
+// the Roar Account and everything in it, deleted from here (27 Dec 2026, asked by the App Store)
+function deleteAccount() {
+  const word = input('', { placeholder: 'DELETE', autocomplete: 'off', autocapitalize: 'characters', spellcheck: false, 'aria-label': t('Type DELETE') });
+  const msg = h('p', { class: 'msg' });
+  let busy = false;
+  openWin(t('Delete account'), h('div', {},
+    h('p', { class: 'hint', style: { fontSize: '14.5px' } }, t('This deletes your Roar Account: your Roardino profiles, posts and messages, and what every other Roar app keeps for it, RoarMe\'s chats included. It cannot be undone.')),
+    field(t('Type DELETE'), word), msg), (c) => [
+    h('button', { type: 'button', class: 'btn', onclick: () => busy || c() }, t('Cancel')),
+    h('button', { type: 'button', class: 'btn main red', onclick: async (e) => {
+      if (busy) return;
+      if (word.value.trim().toUpperCase() !== 'DELETE') { msg.textContent = t('Type DELETE to go on.'); msg.className = 'msg err'; return; }
+      busy = true; e.currentTarget.disabled = true; msg.textContent = t('Deleting…'); msg.className = 'msg';
+      try {
+        // the files first: once the account is gone nobody may touch them
+        const { data: ps } = await sb.from('roardino_posts').select('media').eq('owner', session.user.id);
+        const files = [...mine.flatMap((x) => [...(x.photos || []).map((y) => y.path), x.avatar, x.data?.cover, x.reel, x.cv]), ...(ps || []).flatMap((x) => (x.media || []).flatMap((m) => [m.path, m.poster, m.posterFull, m.hq]))].filter((x) => x && !/^https?:/.test(x));
+        for (let i = 0; i < files.length; i += 100) await removeFiles(files.slice(i, i + 100));
+        const { error } = await sb.rpc('roar_delete_me');
+        if (error) throw error;
+        await sb.auth.signOut({ scope: 'local' }).catch(() => {});
+        location.hash = ''; location.reload();
+      } catch (er) { busy = false; e.target.disabled = false; msg.textContent = errText(er); msg.className = 'msg err'; }
+    } }, t('Delete account'))]);
+}
 function reportAccount(p, r) {
   const reasons = [['spam', 'Spam or scam'], ['fake', 'Fake account, pretending to be someone'], ['nude', 'Nudity or sexual content'], ['harass', 'Harassment or hate'], ['child', 'A child may be at risk'], ['other', 'Something else']];
   let pick = '';
@@ -2784,7 +2841,7 @@ function reportAccount(p, r) {
       if (!pick) { toast(t('Pick a reason')); return; }
       const label = reasons.find((x) => x[0] === pick)[1];
       const { error } = await sb.from('roardino_messages').insert({ topic: pick === 'child' ? 'child' : 'report', email: session.user.email, user_id: session.user.id, name: me()?.name || null,
-        body: `Report account: ${p.name}${p.handle ? ' (@' + p.handle + ')' : ''} [${p.id}]\nReason: ${label}${r?.id ? '\nPost: ' + r.id : ''}${note.value.trim() ? '\n\n' + note.value.trim() : ''}`, page: location.href.slice(0, 500) });
+        body: `Report account: ${p.name}${p.handle ? ' (@' + p.handle + ')' : ''} [${p.id}]\nReason: ${label}${r?.id ? '\nPost: ' + r.id : ''}${r?.what ? '\n' + r.what : ''}${note.value.trim() ? '\n\n' + note.value.trim() : ''}`, page: location.href.slice(0, 500) });
       if (error) return fail(error);
       c(); toast(t('Thank you. We will look at it.'));
     } }, t('Report'))]);
@@ -3057,7 +3114,8 @@ async function drawTalk(box, r, st, recount) {
         st.comments--; recount();
         el.style.height = el.offsetHeight + 'px'; void el.offsetHeight; el.classList.add('cmt-gone');
         setTimeout(() => el.remove(), 750);
-      } }) : null);
+      } }) : null,
+      c.owner !== session.user.id ? h('button', { type: 'button', class: 'cmt-del', title: t('More'), 'aria-label': t('More'), html: ICON.dots, onclick: () => personMenu(c.person || { name: t('Member'), id: '' }, c.owner, { id: r.id, what: `Comment ${c.id}: ${String(c.body || '').slice(0, 500)}` }) }) : null);
     return el;
   };
   put(list, ...(data || []).map((c, i) => row(c, i, false)));
@@ -3725,7 +3783,7 @@ async function viewPerson(id) {
       // a tidier head (Alex, 5 Nov): the name with Edit profile and + on the right; the numbers, what they do and the city on one line
       h('div', { class: 'ig-info' },
         h('div', { class: 'ig-name' }, h('h1', {}, p.name), p.handle ? h('span', { class: 'ig-handle' }, '@' + p.handle) : null, h('span', { class: 'grow' }),
-          own ? h('div', { class: 'ig-acts' }, h('a', { class: 'btn sm main', href: `#/edit/${p.id}` }, icon('edit'), t('Edit profile')), h('button', { type: 'button', class: 'btn sm main round', title: t('Create'), 'aria-label': t('Create'), onclick: createMenu }, icon('plus'))) : followBtn),
+          own ? h('div', { class: 'ig-acts' }, h('a', { class: 'btn sm main', href: `#/edit/${p.id}` }, icon('edit'), t('Edit profile')), h('button', { type: 'button', class: 'btn sm main round', title: t('Create'), 'aria-label': t('Create'), onclick: createMenu }, icon('plus'))) : h('div', { class: 'ig-acts' }, followBtn, h('button', { type: 'button', class: 'btn sm round', title: t('More'), 'aria-label': t('More'), onclick: () => personMenu(p, p.owner) }, icon('dots')))),
         h('div', { class: 'ig-row' },
           stats ? h('div', { class: 'ig-stats' }, [[stats.posts ?? 0, t('posts'), null], [stats.followers ?? 0, t('followers'), 'followers'], [stats.following ?? 0, t('following'), 'following']].map(([n, s2, w]) => h(w ? 'button' : 'span', { type: w ? 'button' : null, class: w ? 'stat-btn' : null, onclick: w ? () => peopleList(p, w) : null }, h('b', {}, String(n)), ' ', s2))) : null,
           h('div', { class: 'chips' }, (p.kinds || []).map(kindChip), p.minor ? h('span', { class: 'chip', style: { '--c': '#e0a33a' } }, h('i'), t('Under 18 · with a parent')) : null),
@@ -3777,7 +3835,7 @@ function phoneHead(p, { own, stats, theirStories, photos, followBtn, contactList
     (p.kinds || []).length || p.minor ? h('div', { class: 'chips' }, (p.kinds || []).map(kindChip), p.minor ? h('span', { class: 'chip', style: { '--c': '#e0a33a' } }, h('i'), t('Under 18 · with a parent')) : null) : null,
     h('p', { class: 'igm-meta' }, [p.city, a != null && PERFORMER(p.kinds) ? t('{n} years', { n: a }) : '', L.height ? `${L.height} cm` : ''].filter(Boolean).join(' · ')),
     site ? h('a', { class: 'igm-link', href: /^https?:/.test(site) ? site : `https://${site}`, target: '_blank', rel: 'noopener' }, h('span', { html: ICON.link }), site.replace(/^https?:\/\//, '').replace(/\/$/, '')) : null,
-    h('div', { class: 'igm-btns' }, first, second));
+    h('div', { class: 'igm-btns' }, first, second, own ? null : h('button', { type: 'button', class: 'btn igm-btn igm-more', title: t('More'), 'aria-label': t('More'), onclick: () => personMenu(p, p.owner) }, icon('dots'))));
 }
 
 // the profile's posts as Instagram's grid; its owner can put them in any order
@@ -4600,7 +4658,7 @@ async function openNotes(anchor) {
    Privacy Policy and Terms (Alex, 5 Nov: "what else is needed"). Only what Roardino's code does; readable without an
    account, from the footer. English first, through t() like the rest.
    ===================================================================================================================== */
-const LEGAL_DATE = '5 November 2026';
+const LEGAL_DATE = '27 December 2026';
 const INFO_MAIL = 'info@themadlions.com';
 const PRIVACY = [
   ['In short', ['Roardino is a place to show your work and to find people for film, theatre, dance and photography. What you put on a profile is seen by the members of Roardino, as you choose. Roardino is for people 18 and over. We do not sell data and we show no ads.']],
@@ -4610,6 +4668,7 @@ const PRIVACY = [
     'Your profiles: name, what you do, city, date of birth, gender, a line about you, a text about you, and, as you choose, your looks, skills, languages, equipment, software, credits, studies, agent and website.',
     'Your pictures, your self-tape or showreel, your cover picture and your CV.',
     'Your email and phone for contact, kept apart from the profile.',
+    'The people you block, so that you and they do not see each other.',
     'What you do on Roardino: posts with their pictures and videos, stories, comments, likes, who you follow, the calls you post and the applications you send or receive, the seats you keep at seminars (with the name and phone you give), and the notifications made from all of these.',
     'Choices remembered with your account (Everyone or Following, stories shown or hidden) and on your device only (light or dark, text size, the stories you have seen).',
   ]],
@@ -4630,7 +4689,7 @@ const PRIVACY = [
   ['No ads, no selling', ['We do not sell your data, show ads, or use what you post to train AI.']],
   ['How to delete', [
     'Delete a post, a story, a comment, a call or an application whenever you like. Deleting a profile deletes its pictures, videos, CV and posts too.',
-    'To delete everything, delete your Roar Account at themadlions.com/account (Settings, Delete account): your profiles and everything in them go with it.',
+    'To delete everything, delete your Roar Account in Settings, Account, Delete account (or at themadlions.com/account): your profiles and everything in them go with it.',
   ]],
   ['Your rights', [`Under the GDPR you can ask to see, correct, export or delete your data, and you can object to its use. Write to ${INFO_MAIL} and we answer within one month. You can also complain to the Hellenic Data Protection Authority (www.dpa.gr).`]],
   ['Changes', ['If this policy changes, the date at the top changes too, and anything important is shown on Roardino before it applies.']],
@@ -4640,7 +4699,7 @@ const TERMS = [
   ['Your account', ['You must be 18 or older to have an account. Keep your password to yourself; what happens through your account is your responsibility.']],
   ['Be real', ['A profile is you. Do not make profiles for other people, do not pretend to be someone else, and keep what you say about your work true.']],
   ['What you post is yours', ['Your pictures, videos and words stay yours. You let us keep them and show them to members as you set, only to run Roardino. Post only what you have the right to post, and only pictures of people who agree to be shown.']],
-  ['Not allowed', ['Nudity or sexual content; harassment, threats or hate; spam, scams or fake calls; asking a child for anything except through their parent; sharing someone else\'s contact details without their consent; anything against the law.']],
+  ['Not allowed', ['Nudity or sexual content; harassment, threats or hate; spam, scams or fake calls; asking a child for anything except through their parent; sharing someone else\'s contact details without their consent; anything against the law.', 'There is no tolerance for objectionable content or abusive people. Report and Block are in the ⋯ of every profile, post, comment and message. We look at each report within 24 hours, remove what breaks these terms and close the account behind it.']],
   ['Calls', ['A call is between the person who posts it and the people who apply. We are not part of the deal. Check a call before you go, and never pay to apply. A production that works with children follows the law on children at work, with the parent present.']],
   ['Seminars', ['Each seminar shows who gives it, when, where and its price. A paid seminar is settled with its organiser.']],
   ['When things go wrong', ['We may remove content or close an account that breaks these terms, and we will tell you why where we can. Tell us about anything wrong at ' + INFO_MAIL + '.']],
@@ -4708,6 +4767,16 @@ function viewSettings() {
   const choice = (k, items) => { const box = h('div'); const draw = () => put(box, seg(items, prefs[k], (v) => { setPref(k, v); draw(); })); draw(); return box; };
   const toggle = (k) => h('input', { type: 'checkbox', class: 'switch', checked: !!prefs[k], onchange: (e) => setPref(k, e.target.checked) });
   const msg = h('p', { class: 'msg' });
+  const blockedBox = h('div', { class: 'set-blocked' }, h('small', {}, '…'));
+  const drawBlocked = async () => {
+    const { data } = await sb.from('roardino_blocks').select('blocked,name').order('created_at', { ascending: false });
+    put(blockedBox, (data || []).length ? data.map((b) => h('button', { type: 'button', class: 'btn sm', title: t('Unblock'), onclick: async () => {
+      const { error } = await sb.from('roardino_blocks').delete().eq('user_id', session.user.id).eq('blocked', b.blocked);
+      if (error) return fail(error);
+      chatRooms = null; toast(t('{name} is unblocked', { name: b.name || t('Member') })); drawBlocked();
+    } }, t('Unblock {name}', { name: b.name || t('Member') }))) : h('small', {}, t('No one')));
+  };
+  drawBlocked();
   frame('me', h('div', { class: 'form' },
     h('div', { class: 'head' }, h('h1', {}, t('Settings'))),
     h('div', { class: 'phone-tiles on-settings' }, meTiles()),
@@ -4734,12 +4803,14 @@ function viewSettings() {
       row(t('Stories you have seen'), t('Seen stories turn grey on this device.'), h('button', { type: 'button', class: 'btn sm', onclick: () => { seenStories = new Set(); try { localStorage.removeItem('roardino-seen'); } catch { /* none */ } toast(t('All stories show as new again')); } }, t('Reset')))),
     h('section', { class: 'sec' }, h('h2', {}, t('Privacy')),
       row(t('Who sees my profile, email and phone'), t('Set it in your profile, under Contact and Settings.'), me() ? h('a', { class: 'btn sm', href: `#/edit/${me().id}` }, t('Edit profile')) : h('a', { class: 'btn sm', href: '#/edit/new' }, t('Create your profile'))),
-      row(t('Children\'s profiles'), t('Seen only by trusted productions and by whoever runs a call they apply to.'), h('a', { class: 'btn sm', href: '#/me' }, t('My profiles')))),
+      row(t('Children\'s profiles'), t('Seen only by trusted productions and by whoever runs a call they apply to.'), h('a', { class: 'btn sm', href: '#/me' }, t('My profiles'))),
+      row(t('Blocked people'), t('You and they do not see each other.'), blockedBox)),
     h('section', { class: 'sec' }, h('h2', {}, t('Account')),
       row(t('Signed in as'), session.user.email, null),
       row(t('Password'), t('We email you a link to set a new one.'), h('button', { type: 'button', class: 'btn sm', onclick: async () => { const { error } = await sb.auth.resetPasswordForEmail(session.user.email, { redirectTo: location.origin + location.pathname }); msg.textContent = error ? errText(error) : t('Check your email for the link.'); msg.className = 'msg ' + (error ? 'err' : 'ok'); } }, t('Change password'))),
       row(t('Other devices'), t('Sign out everywhere else; this device stays signed in.'), h('button', { type: 'button', class: 'btn sm', onclick: async () => { const { error } = await sb.auth.signOut({ scope: 'others' }); toast(error ? errText(error) : t('Signed out on other devices')); } }, t('Sign out others'))),
       row(t('This device'), null, h('button', { type: 'button', class: 'btn sm red', onclick: () => sb.auth.signOut({ scope: 'local' }) }, icon('out'), t('Sign out'))),
+      row(t('Delete account'), t('Your Roar Account and everything in it, for good.'), h('button', { type: 'button', class: 'btn sm red', onclick: deleteAccount }, icon('trash'), t('Delete account'))),
       msg)));
 }
 
@@ -5134,7 +5205,9 @@ async function viewChatRoom(roomId, pane) {
         const { error } = await sb.from('rdc_messages').update({ deleted_at: new Date().toISOString(), body: '' }).eq('id', m.id);
         if (error) return fail(error);
         m.deleted_at = new Date().toISOString(); m.body = ''; draw('stay');
-      }, 'red') : null)), null);
+      }, 'red') : null,
+      mine || !m.user_id ? null : row('flag', t('Report'), () => reportAccount({ name: nameOf(m.user_id), id: m.user_id }, { what: `Message ${m.id}: ${words.slice(0, 500)}` }), 'red'),
+      mine || !m.user_id ? null : row('ban', t('Block'), () => blockAccount(m.user_id, nameOf(m.user_id)), 'red'))), null);
     document.querySelector('.veil:last-of-type')?.classList.add('pm-veil');
   }
   chatRoomLive = { id: roomId,

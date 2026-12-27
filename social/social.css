@@ -4720,3 +4720,8 @@ html.kb-fall .ss-back .ss{translate:0 0;transition:translate .25s cubic-bezier(.
 .auth-check a{color:inherit;font-weight:700;text-decoration:none}
 .auth-check.nudge .auth-box{border-color:#ff3b30;animation:auth-nudge .5s ease}
 @keyframes auth-nudge{20%,60%{transform:translateX(-3px)}40%,80%{transform:translateX(3px)}}
+
+/* Report and Block on someone else's profile, and the blocked ones in Settings (27 Dec 2026) */
+.igm-btns:has(.igm-more){grid-template-columns:1fr 1fr 44px}
+.igm-btns .btn.igm-more{padding:0!important}
+.set-blocked{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
