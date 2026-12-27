@@ -1,6 +1,6 @@
 {
-  "version": "1.13",
-  "url": "https://themadlions.com/lab/plugins/roarfx-editing/RoarFxEditing-1.13.zip",
-  "sha256": "194a375f46940c359cd6793a16bc4800d42ef0946f89903b91391604096f1505",
-  "notes": "Cancel: press the running button to stop it and put the project back."
+  "version": "1.14",
+  "url": "https://themadlions.com/lab/plugins/roarfx-editing/RoarFxEditing-1.14.zip",
+  "sha256": "f608637043024dabf8822dec04a9761cdbf53d0e9fb2f1a0550315cea413845c",
+  "notes": "Undo: several steps back in a row now open the right timeline."
 }
