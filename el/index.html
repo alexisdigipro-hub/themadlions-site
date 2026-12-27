@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- themadlions.com (Alex, 13 Oct 2026). No city or country on the visible page (Alex): the company is not
-     where most of its work is. Athens, Greece sits only in the structured data and llms.txt (Alex, 18 Oct). Films, look, shop and enquiries come from Supabase and are edited in /admin/.
+     where most of its work is. Athens, Greece sits only in the structured data and llms.txt (Alex, 18 Oct). Films, look and enquiries come from Supabase and are edited in /admin/.
      Everything between the seo: markers is written by scripts/site-seo.mjs in the hub repo (title, links, JSON-LD
      in the head; the films, services, steps, team, clients and questions as plain text for search engines and AI
      crawlers that do not run scripts). Run it after every change here; the page's own script replaces that text. -->
@@ -333,24 +333,6 @@ footer .wordmark { width: 130px; opacity: .6; }
 .tile .cap span { color: rgba(242,240,236,.72); }
 html[data-theme='light'] .hero::after { background: radial-gradient(ellipse at center, rgba(243,240,232,.55), rgba(243,240,232,.9) 75%), linear-gradient(180deg, rgba(243,240,232,.6), transparent 30%, transparent 60%, var(--bg)); }
 
-/* shop */
-.shop { border-top: 1px solid var(--line); }
-.products { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-top: 44px; }
-.product { border-radius: 18px; overflow: hidden; background: var(--bg-2); border: 1px solid var(--line); display: flex; flex-direction: column; }
-.product .ph { position: relative; aspect-ratio: 4 / 5; background: var(--bg-3); overflow: hidden; }
-.product .ph img { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--z, 1)); transition: transform 1s cubic-bezier(.2,.7,.2,1), opacity .5s; }
-.product .ph img + img { position: absolute; inset: 0; opacity: 0; }
-.product:hover .ph img { transform: scale(calc(var(--z, 1) * 1.04)); }
-.product:hover .ph img + img { opacity: 1; }
-.product .tag { position: absolute; top: 12px; left: 12px; z-index: 1; padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; background: var(--bg); color: var(--text); }
-.product .in { padding: 18px 18px 20px; display: grid; gap: 10px; flex: 1; align-content: start; }
-.product h3 { margin: 0; font-size: 18px; font-weight: 500; }
-.product p { margin: 0; font-size: 14px; font-weight: 300; line-height: 1.5; color: var(--muted); }
-.product .price { font-size: 17px; font-weight: 500; font-variant-numeric: tabular-nums; }
-.product .sizes { display: flex; flex-wrap: wrap; gap: 6px; }
-.product .sizes span { min-width: 34px; height: 28px; padding: 0 9px; border-radius: 999px; border: 1px solid var(--line); display: grid; place-items: center; font-size: 12px; color: var(--muted); }
-.product .buy { margin-top: 6px; height: 42px; }
-
 /* AiBSENT Studios: The Mad Lions' post-production & AI studio, a panel of its own with a red glow */
 .aibsent { border-top: 1px solid var(--line); }
 .aib { position: relative; display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(28px, 5vw, 72px); align-items: center; padding: clamp(28px, 4vw, 56px); border-radius: 28px; overflow: hidden; background: radial-gradient(60% 80% at 0% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%), radial-gradient(50% 70% at 100% 100%, color-mix(in srgb, #6d28d9 16%, transparent), transparent 70%), var(--bg-2); border: 1px solid var(--line); }
@@ -637,8 +619,8 @@ html[data-labels='normal'] :is(.label, .bar nav a, .hero-in .kicker) { text-tran
 html[data-shape='16-9'] .tile { aspect-ratio: 16 / 9; }
 html[data-shape='square'] .tile { aspect-ratio: 1; }
 html[data-shape='portrait'] .tile { aspect-ratio: 4 / 5; }
-html[data-corners='sharp'] :is(.tile, .svb, .stat, .lab-x, .faq details, .product) { border-radius: 2px; }
-html[data-corners='round'] :is(.tile, .svb, .stat, .product) { border-radius: 24px; }
+html[data-corners='sharp'] :is(.tile, .svb, .stat, .lab-x, .faq details) { border-radius: 2px; }
+html[data-corners='round'] :is(.tile, .svb, .stat) { border-radius: 24px; }
 html[data-gap='tight'] .grid { gap: 2px; }
 html[data-gap='airy'] .grid { gap: 18px; }
 html[data-titles='never'] .tile .cap { display: none; }
@@ -736,7 +718,6 @@ body:has(.player.open) .totop, body:has(.btsall.open) .totop { opacity: 0; point
     <a href="#services" data-t="nav.services">Υπηρεσίες</a>
     <a href="#about" data-t="nav.about">Εμείς</a>
     <a href="#clients" data-t="nav.clients">Πελάτες</a>
-    <a href="#shop" data-t="nav.shop" id="navShop" hidden>Shop</a>
     <a href="#contact" data-t="nav.contact">Επαφή</a>
   </nav>
   <button class="fam-mb" type="button" aria-label="Menu" aria-expanded="false"><svg class="o" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -862,12 +843,6 @@ body:has(.player.open) .totop, body:has(.btsall.open) .totop { opacity: 0; point
     <div class="more"><a class="pill" href="../lab/" data-t="lab.go">Δες το Lab</a></div>
   </section>
 
-  <section id="shop" class="shop" hidden>
-    <p class="label reveal" data-t="shop.label">Shop</p>
-    <h2 class="reveal" data-t="shop.title" data-html>Mad <b>merch.</b></h2>
-    <div class="products" id="products"></div>
-  </section>
-
   <section id="faq" class="faq">
     <p class="label reveal" data-t="faq.label">Ερωτήσεις</p>
     <h2 class="reveal" data-t="faq.title" data-html>Καλό <b>να ξέρετε.</b></h2>
@@ -955,9 +930,8 @@ const SUPABASE_KEY = 'sb_publishable_o1OB_ohozPq1Xr2jg2ZSHA_3GsusXFL'
 
 const T = {
   en: {
-    'nav.work': 'Work', 'nav.services': 'Services', 'nav.process': 'Process', 'nav.clients': 'Clients', 'nav.about': 'About', 'nav.shop': 'Shop', 'nav.contact': 'Contact',
+    'nav.work': 'Work', 'nav.services': 'Services', 'nav.process': 'Process', 'nav.clients': 'Clients', 'nav.about': 'About', 'nav.contact': 'Contact',
     'aib.kicker': 'Post Production, CGI & AI', 'aib.lead': 'Our in-house post and AI studio. It finishes our films and takes on yours: from the edit and the grade to visual effects, motion graphics and films made with AI.', 'aib.talk': 'Work with AiBSENT Studios', 'aib.all': 'Discover AiBSENT Studios', 'aib.badge': 'AiBSENT STUDIOS', 'svc.aib': 'Meet AiBSENT Studios',
-    'shop.label': 'Shop', 'shop.title': 'Mad <b>merch.</b>', 'shop.buy': 'Buy', 'shop.soldout': 'Sold out',
     'hero.kicker': 'Film production house',
     'stats.years': 'Years making films', 'stats.prod': 'Productions', 'stats.clients': 'Brands & artists',
     'work.label': 'Selected work', 'work.title': 'Films, <b>made mad.</b>', 'work.more': 'Show all work', 'work.less': 'Show less', 'all': 'All',
@@ -983,9 +957,8 @@ const T = {
     'gl.label': 'At a glance', 'gl.who': 'Who', 'gl.whoT': 'The Mad Lions is a film production house led by producer and film director Alex Konstantinidis.', 'gl.where': 'Where', 'gl.whereT': 'Our studio is in Athens, Greece, and we shoot in Greece and abroad.', 'gl.since': 'Since', 'gl.sinceT': 'Making films since 2016.', 'gl.what': 'What', 'gl.whatT': 'Commercials, music videos, feature and short films, documentaries, corporate films, stage visuals, and post-production and AI films at AiBSENT Studios.', 'gl.for': 'For whom', 'gl.forT': 'Brands such as Visa, L’Oréal, UNESCO and Aperol, and artists with Panik Records, Heaven Music and Universal Music.', 'gl.contact': 'Contact', 'gl.contactT': 'info@themadlions.com, answered within a working day, in English or Greek.',
   },
   el: {
-    'nav.work': 'Δουλειά', 'nav.services': 'Υπηρεσίες', 'nav.process': 'Διαδικασία', 'nav.clients': 'Πελάτες', 'nav.about': 'Εμείς', 'nav.shop': 'Shop', 'nav.contact': 'Επαφή',
+    'nav.work': 'Δουλειά', 'nav.services': 'Υπηρεσίες', 'nav.process': 'Διαδικασία', 'nav.clients': 'Πελάτες', 'nav.about': 'Εμείς', 'nav.contact': 'Επαφή',
     'aib.kicker': 'Post Production, CGI & AI', 'aib.lead': 'Το δικό μας studio για post-production και AI. Ολοκληρώνει τις ταινίες μας και αναλαμβάνει και τις δικές σας: από μοντάζ και χρώμα ως visual effects, motion graphics και ταινίες με AI.', 'aib.talk': 'Δουλέψτε με την AiBSENT Studios', 'aib.all': 'Γνώρισε την AiBSENT Studios', 'aib.badge': 'AiBSENT STUDIOS', 'svc.aib': 'Γνωρίστε την AiBSENT Studios',
-    'shop.label': 'Shop', 'shop.title': 'Mad <b>merch.</b>', 'shop.buy': 'Αγορά', 'shop.soldout': 'Εξαντλήθηκε',
     'hero.kicker': 'Εταιρεία κινηματογραφικής παραγωγής',
     'stats.years': 'Χρόνια στις ταινίες', 'stats.prod': 'Παραγωγές', 'stats.clients': 'Brands & καλλιτέχνες',
     'work.label': 'Επιλεγμένη δουλειά', 'work.title': 'Ταινίες, <b>με τρέλα.</b>', 'work.more': 'Όλη η δουλειά', 'work.less': 'Λιγότερα', 'all': 'Όλα',
@@ -1278,7 +1251,7 @@ document.getElementById('more').onclick = () => { showAll = !showAll; renderGrid
 
 /* the order of the home page's sections, from Studio > Home page (site_settings.section_order, Alex 18 Oct);
    the menu at the top follows the same order. The opening stays first; a section missing from the list keeps its place after the others */
-const SECTION_IDS = ['house', 'work', 'services', 'aibsent', 'about', 'clients', 'bts', 'lab', 'shop', 'faq', 'contact']
+const SECTION_IDS = ['house', 'work', 'services', 'aibsent', 'about', 'clients', 'bts', 'lab', 'faq', 'contact']
 let sectionOrder = null
 function orderSections(order) {
   if (!Array.isArray(order) || !order.length) return
@@ -1289,6 +1262,8 @@ function orderSections(order) {
   if (nav) ids.forEach((id) => { const a = nav.querySelector(`a[href="#${id}"], a[data-sec="${id}"]`); if (a) nav.appendChild(a) })
   sectionOrder = order
 }
+// the old Shop section is RoarStars now (Alex, 27 Dec 2026): a saved link to it goes there
+if (location.hash === '#shop') location.replace('https://roarstars.com/')
 try { orderSections(JSON.parse(localStorage.getItem('tml_site_order') || 'null')) } catch (e) {}
 /* a link from another page to a section (/#contact from the Lab): the films, the team and the logos load after the browser
    has already jumped and push the section away, so keep it at the top until the visitor touches the page or 5 seconds pass */
@@ -1518,7 +1493,7 @@ function applyLang() {
   document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (el.hasAttribute('data-html')) el.innerHTML = v; else el.textContent = v })
   document.querySelectorAll('[data-ph]').forEach((el) => { el.placeholder = t(el.dataset.ph) })
   document.querySelectorAll('.lang button').forEach((b) => b.classList.toggle('on', b.dataset.lang === lang))
-  renderFilters(); renderGrid(); renderBts(); renderServices(); renderAibsent(); renderSteps(); renderFaq(); renderAbout(); renderChoices(); if (typeof renderShop === 'function' && products) renderShop(); observe()
+  renderFilters(); renderGrid(); renderBts(); renderServices(); renderAibsent(); renderSteps(); renderFaq(); renderAbout(); renderChoices(); observe()
 }
 document.querySelectorAll('.lang button').forEach((b) => { b.onclick = () => { lang = b.dataset.lang; try { localStorage.setItem('tml_site_lang', lang); localStorage.setItem('tml_site_lang_set', '1') } catch (e) {} applyLang(); if (window.TML_DESIGN && window.TML_DESIGN.notice) applyDesign(window.TML_DESIGN) } })
 
@@ -1692,40 +1667,6 @@ async function loadTheme() {
     if (th === 'dark') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = th
     localStorage.setItem('tml_site_theme', th)
   } catch (e) {}
-}
-
-/* the shop: the products switched on in the admin; Buy opens their Stripe page */
-var products = [] // var: applyLang may run before this line
-async function loadShop() {
-  try { products = await (await api('site_products?active=eq.true&select=*&order=position.asc,created_at.desc')).json() } catch (e) { products = [] }
-  renderShop()
-}
-const money = (p) => p.price == null ? '' : new Intl.NumberFormat(lang === 'el' ? 'el-GR' : 'en-IE', { style: 'currency', currency: p.currency || 'EUR' }).format(p.price)
-function renderShop() {
-  const has = Array.isArray(products) && products.length > 0
-  document.getElementById('shop').hidden = !has
-  document.getElementById('navShop').hidden = !has
-  if (!has) return
-  const box = document.getElementById('products')
-  box.innerHTML = ''
-  products.forEach((p) => {
-    const card = document.createElement('div')
-    card.className = 'product reveal'
-    const imgs = (p.images || []).slice(0, 2).map((u) => `<img src="${encodeURI(u)}" alt="" loading="lazy">`).join('')
-    card.innerHTML = `<div class="ph">${p.sold_out ? `<span class="tag">${t('shop.soldout')}</span>` : ''}${imgs}</div><div class="in"><h3></h3><p></p><div class="price"></div><div class="sizes"></div></div>`
-    const cover = card.querySelector('.ph img'); if (cover) frameImg(cover, p.frame)
-    card.querySelector('h3').textContent = p.title
-    card.querySelector('p').textContent = p.description || ''
-    card.querySelector('.price').textContent = money(p)
-    card.querySelector('.sizes').innerHTML = (p.sizes || []).map((z) => `<span>${String(z).replace(/[<>&]/g, '')}</span>`).join('')
-    const buy = document.createElement(p.sold_out || !p.stripe_link ? 'button' : 'a')
-    buy.className = 'pill main buy'
-    buy.textContent = p.sold_out ? t('shop.soldout') : t('shop.buy')
-    if (buy.tagName === 'A') { buy.href = p.stripe_link; buy.target = '_blank'; buy.rel = 'noopener'; buy.onclick = () => track('shop', p.title) } else buy.disabled = true
-    card.querySelector('.in').appendChild(buy)
-    box.appendChild(card)
-  })
-  observe()
 }
 
 /* the work as Alex keeps it in the admin (site_works); works.js is only the first paint */
@@ -1975,7 +1916,7 @@ function openFilmFromLink() {
 }
 
 startReel(); renderClients(); applyLang()
-loadTheme(); loadWorks(); loadShop(); loadPeople(); track('view')
+loadTheme(); loadWorks(); loadPeople(); track('view')
 </script>
 <script>
 // the Lab's posters (Alex, 30 Oct): the open one takes turns by itself while the row is in view and nobody points at it
