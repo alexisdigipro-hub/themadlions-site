@@ -4725,3 +4725,8 @@ html.kb-fall .ss-back .ss{translate:0 0;transition:translate .25s cubic-bezier(.
 .igm-btns:has(.igm-more){grid-template-columns:1fr 1fr 44px}
 .igm-btns .btn.igm-more{padding:0!important}
 .set-blocked{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+
+/* the Lab's apps beside the feed: their line could not be read by day, grey on the dark icon melted behind it (27 Dec 2026) */
+html:not([data-theme=dark]) .fs-card.fs-app.tint::before{display:none!important}
+/* the three pills under Sign in on a narrow phone: whole words, never squeezed out of their pill (27 Dec 2026) */
+@media (max-width:430px){.auth-pills{flex-wrap:wrap;gap:5px}.auth-pill{flex:0 0 auto;padding:0 9px;gap:5px}}

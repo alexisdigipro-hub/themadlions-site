@@ -460,6 +460,10 @@ function errText(e) {
   if (/under 18 needs/i.test(m)) return t('Under 18: the parent\'s details and consent are needed.');
   if (/consent/i.test(m)) return t('Your consent for the details is needed.');
   if (/No seats/i.test(m)) return t('No seats left.');
+  if (/Too much at once/i.test(m)) return t('Too much at once. Wait a little and try again.');
+  if (/up to five profiles/i.test(m)) return t('An account can hold up to five profiles.');
+  if (/kept for Roardino/i.test(m)) return t('This username is kept for Roardino. Try another one.');
+  if (/18 and over/i.test(m)) return t('Roardino is for people 18 and over.');
   if (/duplicate key/i.test(m)) return t('You have already done that.');
   return m || t('Something went wrong.');
 }
@@ -547,6 +551,8 @@ const when = (iso, opt = {}) => new Date(iso).toLocaleString(LOCALE(), { weekday
 const shortDate = (iso) => new Date(iso).toLocaleDateString(LOCALE(), { day: 'numeric', month: 'short' });
 const initials = (s) => String(s || '?').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 const kindChip = (k) => h('span', { class: 'chip', style: { '--c': HUE[SIDE[k]] || '#6f8fbf' } }, h('i'), kindName(k));
+// a link somebody else wrote opens only if it is of the web (never javascript: and the like)
+const webLink = (u) => { try { const x = new URL(String(u || '')); return /^https?:$/.test(x.protocol) ? x.href : null; } catch { return null; } };
 const tags = (s) => String(s || '').split(',').map((x) => x.trim()).filter(Boolean);
 function ytEmbed(url) {
   const u = String(url || '');
@@ -1003,10 +1009,22 @@ let saved = new Set(); // posts I saved (Alex, 5 Nov)
 const app = $('#app');
 const me = () => mine.find((m) => !m.minor) || mine[0] || null; // the profile that is me (a parent's own, not a child's)
 
+// what anybody may read of a profile: never a star, the database refuses the date of birth (supabase/roardino-safety-2.sql)
+const PERSON = 'id,owner,created_at,updated_at,name,kinds,city,gender,headline,bio,minor,years,data,avatar,photos,reel,reel_url,cv,visible,consent_at,handle';
+// how old someone is: the years the database counted, or from the date on my own form
+const yearsOf = (p) => (p.birth ? age(p.birth) : p.years ?? null);
 async function loadMine() {
-  const { data, error } = await sb.from('roardino_people').select('*').eq('owner', session.user.id).order('created_at');
+  // the date of birth is read by nobody but its owner, through roardino_my_private (27 Dec 2026)
+  const [{ data, error }, priv, rates] = await Promise.all([sb.from('roardino_people').select(PERSON).eq('owner', session.user.id).order('created_at'),
+    sb.rpc('roardino_my_private'), sb.from('roardino_rates').select('person_id,rate').eq('owner', session.user.id)]);
   if (error) throw error;
+  if (priv.error) throw priv.error; // without it a save would write the date of birth away
+  if (rates.error) throw rates.error;
   mine = data || [];
+  mine.forEach((p) => {
+    const x = (priv.data || []).find((y) => y.id === p.id), rt = (rates.data || []).find((y) => y.person_id === p.id);
+    p.birth = x?.birth || null; p.guardian = x?.guardian || null; p.rate = rt?.rate || null;
+  });
   const f = await sb.from('roardino_follows').select('person_id').eq('user_id', session.user.id);
   follows = new Set((f.data || []).map((x) => x.person_id));
   const sv = await sb.from('roardino_saves').select('post_id').eq('user_id', session.user.id);
@@ -1385,7 +1403,7 @@ async function viewFront() {
       input(f.password, { class: 'input auth-in', type: 'password', placeholder: up ? t('Password (at least 6 characters)') : t('Password'), autocomplete: up ? 'new-password' : 'current-password', 'aria-label': t('Password'), oninput: (e) => { f.password = e.target.value; } }),
       // the two boxes on sign-up (Alex, 24 Nov: "with ticks, to be sure"): the Terms must be ticked, the emails may be
       up ? h('div', { class: 'auth-checks' },
-        check(f.agree, (v) => { f.agree = v; if (v) say(''); }, [t('I agree to the'), ' ', h('a', { href: '#/legal/terms', target: '_blank', rel: 'noreferrer' }, t('Terms of Service')), ' ', t('and the'), ' ', h('a', { href: '#/legal/privacy', target: '_blank', rel: 'noreferrer' }, t('Privacy Policy')), '.'], 'agree'),
+        check(f.agree, (v) => { f.agree = v; if (v) say(''); }, [t('I am 18 or over and I agree to the'), ' ', h('a', { href: '#/legal/terms', target: '_blank', rel: 'noreferrer' }, t('Terms of Service')), ' ', t('and the'), ' ', h('a', { href: '#/legal/privacy', target: '_blank', rel: 'noreferrer' }, t('Privacy Policy')), '.'], 'agree'),
         check(f.news, (v) => { f.news = v; }, [t('Send me news and updates from Roardino by email.')])) : null,
       h('button', { type: 'submit', class: 'auth-go' }, up ? t('Create account') : t('Sign in')),
       up ? null : h('p', { class: 'auth-legal' }, t('By continuing you accept the'), ' ', h('a', { href: '#/legal/terms' }, t('Terms')), ' ', t('and the'), ' ', h('a', { href: '#/legal/privacy' }, t('Privacy Policy')), '.'),
@@ -3413,7 +3431,7 @@ function storyEditor(file) {
 // one sticker on a story: text, @tag (opens the profile) or a link (opens in a new tab)
 function stickerEl(o, editing) {
   if (o.type === 'tag') return h(editing ? 'div' : 'a', { class: 'stk stk-tag', href: editing ? null : `#/p/${o.id}` }, '@' + o.handle);
-  if (o.type === 'link') { let host = ''; try { host = new URL(o.url).hostname.replace(/^www\./, ''); } catch { /* bad */ } return h(editing ? 'div' : 'a', { class: 'stk stk-link', href: editing ? null : o.url, target: '_blank', rel: 'noopener nofollow' }, h('span', { html: ICON.link }), o.text || host); }
+  if (o.type === 'link') { let host = ''; try { host = new URL(o.url).hostname.replace(/^www\./, ''); } catch { /* bad */ } return h(editing ? 'div' : 'a', { class: 'stk stk-link', href: editing ? null : webLink(o.url), target: '_blank', rel: 'noopener nofollow' }, h('span', { html: ICON.link }), o.text || host); }
   const light = ['#ffffff', '#f2c94c'].includes(o.color);
   return h('div', { class: 'stk stk-text' + (o.box ? ' box' : ''), style: o.box ? { background: o.color, color: light ? '#111' : '#fff' } : { color: o.color } }, o.text);
 }
@@ -3568,7 +3586,7 @@ async function viewPeople(opts = {}) {
   if (opts.search) frame('search', searchHead((q) => { peopleQ = q; draw(); }), h('div', { class: 'head s-side' }, sideBox, h('span', { class: 'grow' }), countBox), kindsBox, filterBox, grid);
   // one top row (Alex, 9 Nov): INDUSTRY, the search filling the space, how many; the groups under it
   else frame('people', h('div', { class: 'head ind-head' }, h('h1', { class: 'ind-title' }, t('Industry')), search, countBox), sideBox, kindsBox, filterBox, grid);
-  const { data, error } = await sb.from('roardino_people').select('id,name,kinds,city,birth,gender,avatar,headline,minor,data').eq('visible', true).order('updated_at', { ascending: false }).limit(500);
+  const { data, error } = await sb.from('roardino_people').select('id,name,kinds,city,years,gender,avatar,headline,minor,data').eq('visible', true).order('updated_at', { ascending: false }).limit(500);
   if (error) throw error;
   await sign(data.map((p) => p.avatar));
   // the cities people are in, the most common first; Athens and Αθήνα are one
@@ -3612,7 +3630,7 @@ async function viewPeople(opts = {}) {
   }
   function passCast(p) {
     if (!castOn()) return true;
-    const L = p.data?.looks || {}, a = age(p.birth), ht = parseInt(L.height, 10);
+    const L = p.data?.looks || {}, a = yearsOf(p), ht = parseInt(L.height, 10);
     if ((castF.from || castF.to) && a == null) return false;
     if (castF.from && a < +castF.from) return false;
     if (castF.to && a > +castF.to) return false;
@@ -3666,7 +3684,7 @@ async function viewPeople(opts = {}) {
   draw();
 }
 function faceTile(p) {
-  const a = age(p.birth);
+  const a = yearsOf(p);
   return h('a', { class: 'face', href: `#/p/${p.id}` },
     h('div', { class: 'pic', style: bg(p.avatar) }, urlOf(p.avatar) ? '' : initials(p.name)),
     p.minor ? h('span', { class: 'flag' }, t('Under 18')) : null,
@@ -3692,30 +3710,32 @@ function savedGrid(uid = session.user.id) {
   return box;
 }
 async function viewPerson(id) {
-  const { data: p, error } = await sb.from('roardino_people').select('*').eq('id', id).maybeSingle();
+  const { data: p, error } = await sb.from('roardino_people').select(PERSON).eq('id', id).maybeSingle();
   if (error) throw error;
   const mineTab = mine.some((m) => m.id === id) ? 'me' : 'people';
   if (!p) return frame(mineTab, h('div', { class: 'empty' }, h('b', {}, t('Not found')), t('This profile does not exist or is not shown to you.')));
   document.title = `${p.name} · Roardino`;
   const own = p.owner === session.user.id;
   const photos = (p.photos || []).map((x) => x.path);
-  const [{ data: stats }, { data: grid }, { data: ctRow }, theirStories] = await Promise.all([
+  const [{ data: stats }, { data: grid }, { data: ctRow }, theirStories, { data: rateRow }] = await Promise.all([
     sb.rpc('roardino_person_stats', { p: id }),
     sb.from('roardino_posts').select('*').eq('person_id', id).order('pos', { ascending: true, nullsFirst: false }).order('created_at', { ascending: false }).limit(120),
     sb.from('roardino_contacts').select('email,phone').eq('person_id', id).maybeSingle(),
-    loadStories(id)]);
+    loadStories(id),
+    // the day rate comes only to whom its owner lets see it (the database decides)
+    sb.from('roardino_rates').select('rate').eq('person_id', id).maybeSingle()]);
   await sign([p.avatar, p.data?.cover, ...photos, p.reel, p.cv, ...(grid || []).flatMap((g) => (g.media || []).slice(0, 1).flatMap((m) => [m.path, m.poster, m.posterFull]))]);
   const d = p.data || {};
   const L = d.looks || {}, S = d.skills || {}, C = d.contact || {};
-  const a = age(p.birth);
+  const a = yearsOf(p);
   const fact = (k, v) => (v ? h('div', { class: 'fact' }, h('small', {}, t(k)), h('span', {}, v)) : null);
   // what the profile form in steps adds (Alex, 9 Nov): playing age, measurements, availability, where, the day rate
   // when its owner lets this viewer see it, years, what they make, licences and stunts
-  const rateSeen = d.rate && (d.rate.from || d.rate.to) && (own || d.rate.show === 'all' || ((d.rate.show || 'pros') === 'pros' && mine.some((m) => (m.kinds || []).some((k) => ['lead', 'pre'].includes(SIDE[k])))));
+  const rate = rateRow?.rate, rateSeen = rate && (rate.from || rate.to);
   const AV = { now: 'Available now', busy: 'Busy for a while', off: 'Not taking work' };
   const facts = [fact('Age', a != null && PERFORMER(p.kinds) ? `${a}` : ''), fact('Playing age', L.playFrom || L.playTo ? `${L.playFrom || '?'}–${L.playTo || '?'}` : ''), fact('City', p.city), fact('Height', L.height ? `${L.height} cm` : ''), fact('Clothes', L.size), fact('Shoe', L.shoe),
     fact('Measurements', L.chest || L.waist || L.hips ? [L.chest, L.waist, L.hips].map((x) => x || '–').join(' / ') : ''), fact('Hair', L.hair), fact('Eyes', L.eyes), fact('Languages', S.languages), fact('Agent', d.agent),
-    fact('Availability', d.avail ? t(AV[d.avail] || '') : ''), fact('Works in', (d.where || []).map((x) => t(x)).join(', ')), fact('Day rate', rateSeen ? `${d.rate.from || '?'}–${d.rate.to || '?'} €` : ''), fact('Years in the job', d.years)].filter(Boolean);
+    fact('Availability', d.avail ? t(AV[d.avail] || '') : ''), fact('Works in', (d.where || []).map((x) => t(x)).join(', ')), fact('Day rate', rateSeen ? `${rate.from || '?'}–${rate.to || '?'} €` : ''), fact('Years in the job', d.years)].filter(Boolean);
   const skillRows = [['What I make', (d.genres || []).map((x) => t(x)).join(', ')], ['Accents / dialects', S.accents], ['Dance', S.dance], ['Music / singing', S.music], ['Sports', S.sports], ['Driving licence', S.driving], ['Stunts', (d.stunts || []).map((x) => t(x)).join(', ')], ['Equipment', d.gear], ['Licences', (d.licences || []).map((x) => t(x)).join(', ')], ['Software', S.software], ['Portfolio', d.portfolio], ['Other', S.other]].filter(([, v]) => v);
   const followBtn = own ? null : h('button', { type: 'button', class: 'btn' + (follows.has(id) ? '' : ' main'), onclick: async (e) => {
     const on = follows.has(id);
@@ -4242,6 +4262,8 @@ async function viewEdit(which) {
       const minor = isMinor();
       const c2 = await sb.from('roardino_contacts').upsert({ person_id: id, email: minor ? null : ct.email?.trim() || null, phone: minor ? null : ct.phone?.trim() || null, show: !minor && ct.show });
       if (c2.error) throw c2.error;
+      const r2 = await sb.from('roardino_rates').upsert({ person_id: id, rate: { from: rate.from || '', to: rate.to || '', show: rate.show || 'pros' } });
+      if (r2.error) throw r2.error;
       // pictures taken out, the old self-tape or CV replaced: away from the bucket
       const gone = (old?.photos || []).map((x) => x.path).filter((x) => !allPics.some((y) => y.path === x));
       if (old?.reel && old.reel !== reel) gone.push(old.reel);
@@ -4276,12 +4298,12 @@ async function viewEdit(which) {
       h('p', { class: 'hint' }, !p.kinds.length ? t('Start by picking what you do. You can pick more than one.') : PERFORMER(p.kinds) && !d.looks.height ? t('Casting directors search by height, playing age and languages: fill them in and you show up in more searches.') : d.avail === 'now' ? t('Available now puts a green dot on your card in Industry.') : t('Every field can be changed later from your profile.'))));
   }
   // rate and availability (step 4)
-  d.rate ||= {}; d.where ||= [];
+  const rate = p.rate || (p.rate = {}); d.where ||= []; delete d.rate; // the rate lives in roardino_rates
   if (!d.avail) d.avail = 'now';
   const availBox = h('div', { class: 'wz-chips', style: { '--c': HUE.shoot } });
   const drawAvail = () => put(availBox, [['now', 'Available now'], ['busy', 'Busy for a while'], ['off', 'Not taking work']].map(([k, l]) => h('button', { type: 'button', class: 'wz-chip' + (d.avail === k ? ' on' : ''), onclick: (e) => { e.preventDefault(); d.avail = k; drawAvail(); drawSide(); } }, h('i'), t(l))));
   const rateShowBox = h('div', { class: 'wz-chips' });
-  const drawRateShow = () => put(rateShowBox, [['pros', 'Only to productions'], ['all', 'Everyone'], ['none', 'No one']].map(([k, l]) => h('button', { type: 'button', class: 'wz-chip' + ((d.rate.show || 'pros') === k ? ' on' : ''), onclick: (e) => { e.preventDefault(); d.rate.show = k; drawRateShow(); } }, t(l))));
+  const drawRateShow = () => put(rateShowBox, [['pros', 'Only to productions'], ['all', 'Everyone'], ['none', 'No one']].map(([k, l]) => h('button', { type: 'button', class: 'wz-chip' + ((rate.show || 'pros') === k ? ' on' : ''), onclick: (e) => { e.preventDefault(); rate.show = k; drawRateShow(); } }, t(l))));
   drawKinds(); drawGuard(); drawLooks(); drawTools(); drawWork(); drawLimits(); drawPicHint(); drawThumbs(); drawAvail(); drawRateShow();
   // the five steps; a profile that exists can jump to any of them and save from each
   const STEPS = [t('What you do'), t('The basics'), t('Your work'), t('Rate & availability'), t('Contact & privacy')];
@@ -4316,7 +4338,7 @@ async function viewEdit(which) {
           h('button', { type: 'button', class: 'btn sm', onclick: () => $('#cvIn').click() }, p.cv ? t('Change PDF') : t('Upload PDF')), cvName,
           h('input', { id: 'cvIn', type: 'file', accept: 'application/pdf', hidden: true, onchange: (e) => { cvFile = e.target.files[0] || null; cvName.textContent = cvFile ? cvFile.name : ''; } }))))),
     h('div', {}, h('h2', { class: 'wz-h' }, t('Rate & availability')), h('p', { class: 'hint wz-sub' }, t('Optional. Productions see it only if you want.')),
-      group('rate', t('Day rate'), null, h('div', { class: 'row' }, field(t('From'), unitIn(d.rate, 'from', '250', t('€ / day'))), field(t('To'), unitIn(d.rate, 'to', '400', t('€ / day')))), field(t('Who sees it'), rateShowBox)),
+      group('rate', t('Day rate'), null, h('div', { class: 'row' }, field(t('From'), unitIn(rate, 'from', '250', t('€ / day'))), field(t('To'), unitIn(rate, 'to', '400', t('€ / day')))), field(t('Who sees it'), rateShowBox)),
       group('avail', t('Availability'), null, availBox, field(t('Works in'), pickSet(d.where, ['Athens', 'Thessaloniki', 'All Greece', 'Abroad'], HUE.shoot))),
       group('limits', t('Limits'), null, limits)),
     h('div', {}, h('h2', { class: 'wz-h' }, t('Contact & privacy')), h('p', { class: 'hint wz-sub' }, t('How productions reach you, and what everyone sees.')),
@@ -4329,7 +4351,7 @@ async function viewEdit(which) {
         toggleRow('user', t('Show me in Industry'), t('Your profile can be found in Industry and Search.'), p.visible !== false, (v) => { p.visible = v; }),
         toggleRow('pic', t('Personal is public'), t('Off: only you see your Personal posts, anywhere on Roardino.'), !d.personal_private, (v) => { d.personal_private = !v; }),
         isMinor() ? null : toggleRow('bookmark', t('Saved is public'), t('On: a Saved tab on your profile shows what you saved.'), !!d.saved_public, (v) => { d.saved_public = v; })),
-      sec(t('Agreement'), h('label', { class: 'check' }, consentBox, h('span', {}, t('I agree that these details are kept on Roardino and seen by its members as set above. I can delete them all whenever I want.'))))),
+      sec(t('Agreement'), h('label', { class: 'check' }, consentBox, h('span', {}, t('I am 18 or over, and I agree that these details are kept on Roardino and seen by its members as set above. I can delete them all whenever I want.'))))),
   ];
   if (old) consentBox.checked = true;
   const stepsBar = h('div', { class: 'wz-steps' });
@@ -4487,7 +4509,7 @@ async function viewCall(id) {
   if (!c) return frame('calls', h('div', { class: 'empty' }, h('b', {}, t('Not found')), t('The call closed or was deleted.')));
   document.title = `${c.title} · Roardino`;
   const own = c.owner === session.user.id;
-  const { data: applies } = await sb.from('roardino_applies').select('*, person:roardino_people(id,name,kinds,city,birth,avatar,minor,data,guardian)').eq('call_id', id).order('created_at');
+  const { data: applies } = await sb.from('roardino_applies').select('*, person:roardino_people(id,name,kinds,city,years,avatar,minor,data)').eq('call_id', id).order('created_at');
   const mineApplied = (applies || []).filter((a) => a.owner === session.user.id);
   await sign([c.cover, ...(applies || []).map((a) => a.person?.avatar)]);
   const cts = {};
@@ -4503,7 +4525,7 @@ async function viewCall(id) {
     put(who, ...(list.length ? list.map((a) => {
       const tile = faceTile(a.person || {});
       tile.append(h('span', { class: 'state ' + a.status }, t(labels[a.status])));
-      const ap = a.person || {}, ct = ap.minor ? { email: ap.guardian?.email, phone: ap.guardian?.phone } : (cts[a.person_id] || {});
+      const ap = a.person || {}, ct = ap.minor ? {} : (cts[a.person_id] || {});
       return h('div', { class: 'who-cell' }, tile,
         a.note ? h('p', { class: 'hint' }, a.note) : null,
         ct.email || ct.phone ? h('p', { class: 'hint' }, ap.minor ? t('Parent: ') : '', ct.email ? h('span', {}, ct.email) : null, ct.email && ct.phone ? ' · ' : '', ct.phone ? h('span', {}, ct.phone) : null) : null,
@@ -4661,7 +4683,7 @@ async function openNotes(anchor) {
    Privacy Policy and Terms (Alex, 5 Nov: "what else is needed"). Only what Roardino's code does; readable without an
    account, from the footer. English first, through t() like the rest.
    ===================================================================================================================== */
-const LEGAL_DATE = '27 December 2026';
+const LEGAL_DATE = '28 December 2026';
 const INFO_MAIL = 'info@themadlions.com';
 const PRIVACY = [
   ['In short', ['Roardino is a place to show your work and to find people for film, theatre, dance and photography. What you put on a profile is seen by the members of Roardino, as you choose. Roardino is for people 18 and over. We do not sell data and we show no ads.']],
@@ -4678,6 +4700,7 @@ const PRIVACY = [
   ['Who sees what', [
     'Profiles and posts are seen only by signed-in members. A profile you turn off in Settings does not show in Industry.',
     'Your date of birth is never shown; only your age, and only on profiles in front of the camera.',
+    'Your day rate is seen only by whom you choose.',
     'Your email and phone show on your profile only if you choose so. Whoever runs a call you apply to sees them, so they can reach you.',
     'Applications are seen by you and by whoever runs the call. Seats at a seminar are seen by you and by its organisers.',
   ]],
@@ -4687,9 +4710,9 @@ const PRIVACY = [
   ['The chat', ['Messages in Roardino\'s chat are kept in Roardino\'s own place, read only by the people in the conversation. Photos and videos sent there are kept privately with them.']],
   ['Other services', [
     'Accounts, data and files are stored with Supabase, our database and storage provider, in London, United Kingdom (covered by the EU\'s adequacy decision for the UK). It acts on our behalf and keeps short technical logs.',
-    'Fonts load from Google Fonts and code from jsDelivr, so they see your IP address. A showreel from YouTube or Vimeo plays in their player, under their own rules.',
+    'Fonts load from Google Fonts, so it sees your IP address. A showreel from YouTube or Vimeo plays in their player, under their own rules.',
   ]],
-  ['No ads, no selling', ['We do not sell your data, show ads, or use what you post to train AI.']],
+  ['No ads, no selling', ['We do not sell your data, show ads, or use what you post to train AI.', 'Visits are only counted: the page, the kind of device, the language and the site you came from, with nothing that says who you are. There are no advertising or tracking cookies; what is kept on your device is your sign-in and your settings.']],
   ['How to delete', [
     'Delete a post, a story, a comment, a call or an application whenever you like. Deleting a profile deletes its pictures, videos, CV and posts too.',
     'To delete everything, delete your Roar Account in Settings, Account, Delete account (or at themadlions.com/account): your profiles and everything in them go with it.',
@@ -4794,8 +4817,6 @@ function viewSettings() {
     // the company site's messages, reachable on a phone too
     isAdmin ? h('section', { class: 'sec' }, h('h2', {}, t('Admin')),
       row(t('Site messages'), t('What people send through the contact form on themadlions.com.'), h('a', { class: 'btn sm', href: '#/inbox' }, icon('mail'), t('Open'), siteUnread ? ` (${siteUnread})` : ''))) : null,
-    h('section', { class: 'sec' }, h('h2', {}, t('Chat')),
-      null),
     h('section', { class: 'sec' }, h('h2', {}, t('Feed')),
       JOBS ? row(t('Calls in the feed'), t('Open calls show between the posts.'), toggle('feedCalls')) : null,
       row(t('Videos start muted'), null, toggle('mutedVideos')),
@@ -4806,7 +4827,6 @@ function viewSettings() {
       row(t('Stories you have seen'), t('Seen stories turn grey on this device.'), h('button', { type: 'button', class: 'btn sm', onclick: () => { seenStories = new Set(); try { localStorage.removeItem('roardino-seen'); } catch { /* none */ } toast(t('All stories show as new again')); } }, t('Reset')))),
     h('section', { class: 'sec' }, h('h2', {}, t('Privacy')),
       row(t('Who sees my profile, email and phone'), t('Set it in your profile, under Contact and Settings.'), me() ? h('a', { class: 'btn sm', href: `#/edit/${me().id}` }, t('Edit profile')) : h('a', { class: 'btn sm', href: '#/edit/new' }, t('Create your profile'))),
-      row(t('Children\'s profiles'), t('Seen only by trusted productions and by whoever runs a call they apply to.'), h('a', { class: 'btn sm', href: '#/me' }, t('My profiles'))),
       row(t('Blocked people'), t('You and they do not see each other.'), blockedBox)),
     h('section', { class: 'sec' }, h('h2', {}, t('Account')),
       row(t('Signed in as'), session.user.email, null),

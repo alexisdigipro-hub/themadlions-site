@@ -1,6 +1,8 @@
 {
+  "id": "/",
   "name": "Roardino",
   "short_name": "Roardino",
+  "description": "The social network for film, theatre, dance and photography.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
