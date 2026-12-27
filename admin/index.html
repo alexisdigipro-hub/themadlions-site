@@ -742,6 +742,15 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
     <div class="msg" id="loginMsg"></div>
     <button class="btn red" type="submit" id="loginBtn" style="height:46px">Sign in</button>
   </form>
+  <form id="codeForm" class="glass" hidden>
+    <img class="wordmark" src="../wordmark.png" alt="The Mad Lions">
+    <p class="studio">Studio</p>
+    <p class="sub">Type the 6 digits your phone shows for THEMADLIONS Hub</p>
+    <label class="f"><span>6-digit code</span><input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000" required></label>
+    <div class="msg" id="codeMsg"></div>
+    <button class="btn red" type="submit" id="codeBtn" style="height:46px">Continue</button>
+    <button class="btn" type="button" id="codeBack" style="height:46px">Back</button>
+  </form>
 </div>
 
 <div class="shell" id="app" hidden>
@@ -1087,8 +1096,11 @@ async function auth(grant, body) {
   const r = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=${grant}`, { method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
   const j = await r.json().catch(() => ({}))
   if (!r.ok) throw new Error(j.error_description || j.msg || 'Could not sign in.')
+  return sessionOf(j)
+}
+function sessionOf(j) {
   const meta = (j.user && j.user.user_metadata) || {}
-  return { access: j.access_token, refresh: j.refresh_token, until: Date.now() + (j.expires_in || 3600) * 1000 - 60000, email: j.user && j.user.email, name: meta.name || meta.full_name || '' }
+  return { access: j.access_token, refresh: j.refresh_token, until: Date.now() + (j.expires_in || 3600) * 1000 - 60000, email: j.user && j.user.email, name: meta.name || meta.full_name || '', factor: (((j.user && j.user.factors) || []).find((f) => f.status === 'verified' && f.factor_type === 'totp') || {}).id }
 }
 async function token() {
   if (!session) throw new Error('signed out')
@@ -1110,11 +1122,46 @@ $('login').onsubmit = async (e) => {
   const f = new FormData(e.target)
   $('loginBtn').disabled = true; $('loginMsg').textContent = ''
   try {
-    saveSession(await auth('password', { email: f.get('email').trim(), password: f.get('password') }))
-    if (!(await isAdmin())) { saveSession(null); throw new Error('This account is not an administrator of THEMADLIONS Hub.') }
-    start()
+    const s = await auth('password', { email: f.get('email').trim(), password: f.get('password') })
+    if (s.factor) { askCode(s); return }
+    await enter(s)
   } catch (err) { $('loginMsg').textContent = err.message } finally { $('loginBtn').disabled = false }
 }
+async function enter(s) {
+  const { factor, ...keep } = s
+  saveSession(keep)
+  if (!(await isAdmin())) { saveSession(null); throw new Error('This account is not an administrator of THEMADLIONS Hub.') }
+  start()
+}
+/* the second step (Alex, 27 Dec 2026): an account that turned it on in the hub (Settings, My profile) also gives the
+   6-digit code of its phone. Nothing is kept in this browser before that, and the database refuses it too. */
+let half = null
+function askCode(s) {
+  half = s
+  $('login').hidden = true; $('codeForm').hidden = false; $('codeMsg').textContent = ''
+  const i = $('codeForm').elements.code; i.value = ''; i.focus()
+}
+function endCode() { half = null; $('codeForm').hidden = true; $('login').hidden = false }
+async function factorCall(what, body) {
+  const r = await fetch(`${SUPABASE_URL}/auth/v1/factors/${half.factor}/${what}`, { method: 'POST', headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${half.access}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+  const j = await r.json().catch(() => ({}))
+  if (!r.ok) throw new Error(what === 'verify' && r.status < 429 ? 'That code is not right. Wait for the next one and try again.' : j.msg || j.message || 'Could not check the code.')
+  return j
+}
+$('codeForm').onsubmit = async (e) => {
+  e.preventDefault()
+  const code = $('codeForm').elements.code.value.replace(/\D/g, '')
+  if (!half || code.length !== 6 || $('codeBtn').disabled) return
+  $('codeBtn').disabled = true; $('codeMsg').textContent = ''
+  try {
+    const c = await factorCall('challenge', {})
+    const s = sessionOf(await factorCall('verify', { challenge_id: c.id, code }))
+    endCode()
+    try { await enter(s) } catch (err) { $('loginMsg').textContent = err.message }
+  } catch (err) { $('codeMsg').textContent = err.message; $('codeForm').elements.code.select() } finally { $('codeBtn').disabled = false }
+}
+$('codeForm').elements.code.oninput = (e) => { if (e.target.value.replace(/\D/g, '').length === 6) $('codeForm').requestSubmit() }
+$('codeBack').onclick = endCode
 $('signout').onclick = $('signout2').onclick = () => { saveSession(null); showDoor() }
 
 /* ---------- navigation and drawers ---------- */

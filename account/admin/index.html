@@ -137,6 +137,12 @@ html.embed main { max-width:none; padding:4px 4px 30px; }
         <p class="err hide" id="hErr"></p>
         <button class="btn main wide">Sign in to the hub</button>
       </form>
+      <form class="tile hide" id="hubCode" style="max-width:420px">
+        <p style="margin:0 0 6px">Type the 6 digits your phone shows for THEMADLIONS Hub.</p>
+        <label class="f">6-digit code<input class="i" id="hCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7"></label>
+        <p class="err hide" id="hCodeErr"></p>
+        <button class="btn main wide">Continue</button>
+      </form>
       <div class="hide" id="hubHome"><div class="kpis" id="hubKpis" style="margin-bottom:12px"></div><div class="rows" id="hubList"></div>
         <button class="btn small" id="hubOut" style="margin-top:12px">Sign out of the hub here</button></div>
     </section>
@@ -200,8 +206,12 @@ html.embed main { max-width:none; padding:4px 4px 30px; }
   // the hub: its own sign-in and its own rules (members of the workspace an admin can see)
   async function hubLoad() {
     const { data: s } = await hub.auth.getSession()
-    show($('hubForm'), !s.session); show($('hubHome'), !!s.session)
-    if (!s.session) return
+    // the second step: an account with it on gives its 6-digit code before anything is shown (27 Dec 2026)
+    const { data: lv } = s.session ? await hub.auth.mfa.getAuthenticatorAssuranceLevel() : {}
+    const owed = !!lv && lv.nextLevel === 'aal2' && lv.currentLevel !== 'aal2'
+    show($('hubForm'), !s.session); show($('hubCode'), owed); show($('hubHome'), !!s.session && !owed)
+    if (owed) { $('hCode').value = ''; $('hCode').focus() }
+    if (!s.session || owed) return
     const { data: m, error } = await hub.from('members').select('name, email, role, active, created_at, permissions').order('created_at', { ascending: false })
     if (error) { $('hubList').innerHTML = `<p class="err">${esc(error.message)}</p>`; return }
     const rows = m || []
@@ -212,6 +222,14 @@ html.embed main { max-width:none; padding:4px 4px 30px; }
     e.preventDefault(); show($('hErr'), false)
     const { error } = await hub.auth.signInWithPassword({ email: $('hEmail').value.trim(), password: $('hPass').value })
     if (error) { $('hErr').textContent = error.message; show($('hErr'), true); return }
+    hubLoad()
+  }
+  $('hubCode').onsubmit = async (e) => {
+    e.preventDefault(); show($('hCodeErr'), false)
+    const { data: l } = await hub.auth.mfa.listFactors()
+    const f = (l && l.totp || []).find((x) => x.status === 'verified')
+    const { error } = f ? await hub.auth.mfa.challengeAndVerify({ factorId: f.id, code: $('hCode').value.replace(/\D/g, '') }) : { error: { message: 'Sign in again.' } }
+    if (error) { $('hCodeErr').textContent = error.message; show($('hCodeErr'), true); return }
     hubLoad()
   }
   $('hubOut').onclick = async () => { await hub.auth.signOut({ scope: 'local' }); hubLoad() }
