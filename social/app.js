@@ -463,6 +463,8 @@ function errText(e) {
   if (/Too much at once/i.test(m)) return t('Too much at once. Wait a little and try again.');
   if (/up to five profiles/i.test(m)) return t('An account can hold up to five profiles.');
   if (/kept for Roardino/i.test(m)) return t('This username is kept for Roardino. Try another one.');
+  if (/words that are not allowed/i.test(m)) return t('This has words that are not allowed on Roardino.');
+  if (/account is closed/i.test(m)) return t('This account is closed. Write to info@themadlions.com.');
   if (/18 and over/i.test(m)) return t('Roardino is for people 18 and over.');
   if (/duplicate key/i.test(m)) return t('You have already done that.');
   return m || t('Something went wrong.');
@@ -1212,8 +1214,8 @@ function footBar() {
     h('span', { class: 'foot-mark' }, mark(), h('small', {}, 'by ', h('b', {}, 'THE ', h('strong', {}, 'MAD'), ' LIONS'))),
     h('span', { class: 'grow' }),
     h('nav', {},
-      h('a', { href: 'https://themadlions.com/', target: '_blank', rel: 'noopener' }, 'themadlions.com'),
-      h('a', { href: 'https://themadlions.com/lab/', target: '_blank', rel: 'noopener' }, t('Lab')),
+      shell ? null : h('a', { href: 'https://themadlions.com/', target: '_blank', rel: 'noopener' }, 'themadlions.com'),
+      shell ? null : h('a', { href: 'https://themadlions.com/lab/', target: '_blank', rel: 'noopener' }, t('Lab')),
       h('a', { href: '#/legal/contact' }, t('Contact')),
       h('a', { href: '#/legal/privacy' }, t('Privacy')),
       h('a', { href: '#/legal/terms' }, t('Terms'))),
@@ -1406,7 +1408,7 @@ async function viewFront() {
         check(f.agree, (v) => { f.agree = v; if (v) say(''); }, [t('I am 18 or over and I agree to the'), ' ', h('a', { href: '#/legal/terms', target: '_blank', rel: 'noreferrer' }, t('Terms of Service')), ' ', t('and the'), ' ', h('a', { href: '#/legal/privacy', target: '_blank', rel: 'noreferrer' }, t('Privacy Policy')), '.'], 'agree'),
         check(f.news, (v) => { f.news = v; }, [t('Send me news and updates from Roardino by email.')])) : null,
       h('button', { type: 'submit', class: 'auth-go' }, up ? t('Create account') : t('Sign in')),
-      up ? null : h('p', { class: 'auth-legal' }, t('By continuing you accept the'), ' ', h('a', { href: '#/legal/terms' }, t('Terms')), ' ', t('and the'), ' ', h('a', { href: '#/legal/privacy' }, t('Privacy Policy')), '.'),
+      up ? null : h('p', { class: 'auth-legal' }, t('By continuing you accept the'), ' ', h('a', { href: '#/legal/terms' }, LANG === 'el' ? 'Όρους' : 'Terms'), ' ', t('and the'), ' ', h('a', { href: '#/legal/privacy' }, t('Privacy Policy')), '.'),
       msg,
       h('div', { class: 'auth-pills' },
         up ? pill(t('Sign in'), () => { mode = 'in'; say(''); draw(); }) : pill(t('Sign up'), () => { mode = 'up'; say(''); draw(); }),
@@ -1659,6 +1661,8 @@ function drawFeedSide(two, calls, seminars) {
   // a small title over the newest too, the same as over the apps (Alex, 9 Nov: Home fresher)
   const newHead = h('div', { class: 'fs-apps-head' }, h('b', {}, t('Latest')), h('small', {}, t('Calls & seminars')));
   const side = h('aside', { class: 'feed-side' }, ...(JOBS ? [newHead, ...items, sep] : []), ...apps, appsHead);
+  // not inside the iPhone and iPad app: there Roardino leads to no other shop or service (Apple 3.1.1)
+  if (shell) { two.classList.add('alone'); return; }
   two.append(side);
   // the column never scrolls: the apps always show, and as many of the five as the screen holds above them
   const fit = () => {
@@ -2737,8 +2741,11 @@ function postMenu(r, p, { own, media, refresh, saveBtn, hq }) {
         follows.has(p.id) ? row('unfollow', t('Unfollow'), () => toggleFollow(p.id).then((ok) => ok && refresh?.())) : row('follow', t('Follow'), () => toggleFollow(p.id).then((ok) => ok && refresh?.()))),
       h('div', { class: 'pm-group' },
         row('user', t('About this account'), () => aboutAccount(p.id)),
-        row('flag', t('Report account'), () => reportAccount(p, r), 'red'),
-        r.owner && r.owner !== session.user.id ? row('ban', t('Block'), () => blockAccount(r.owner, p.name), 'red') : null)]);
+        row('flag', t('Report'), () => reportAccount(p, r.id ? { ...r, flag: ['post', r.id], gone: () => refresh?.() } : r), 'red'),
+        r.owner && r.owner !== session.user.id ? row('ban', t('Block'), () => blockAccount(r.owner, p.name), 'red') : null),
+      isAdmin ? h('div', { class: 'pm-group' },
+        row('trash', t('Remove post (admin)'), async () => { if (!(await ask(t('Remove this post for everyone?'), t('Remove')))) return; const { error } = await sb.from('roardino_posts').delete().eq('id', r.id); if (error) return fail(error); removeFiles(media.flatMap((m) => [m.path, m.poster, m.posterFull, m.hq])); toast(t('Deleted')); refresh?.(); }, 'red'),
+        r.owner ? row('ban', t('Close account (admin)'), () => closeAccount(r.owner, p.name), 'red') : null) : null]);
   close = openWin(p.name || t('Post'), body, null);
   document.querySelector('.veil:last-of-type')?.classList.add('pm-veil');
 }
@@ -2812,13 +2819,23 @@ async function blockAccount(owner, name) {
   if (/^#\/(feed)?$/.test(location.hash) || !location.hash) location.reload(); else location.hash = '#/feed';
   return true;
 }
+// the team closes the account behind what breaks the Terms (28 Dec 2026, Apple 1.2): signed out, unseen, writes nothing;
+// opened again from RoarMe's Admin page, Users, Unblock
+async function closeAccount(owner, name) {
+  if (!(await ask(t('Close the account of {name}? They are signed out of every Roar app and nobody sees them.', { name: name || t('Member') }), t('Close account')))) return;
+  const { error } = await sb.rpc('roar_admin_block', { u: owner, block: true });
+  if (error) return fail(error);
+  toast(t('The account is closed')); location.hash = '#/feed';
+}
 // the ⋯ of someone else's profile, comment or message: Report and Block
 function personMenu(p, owner, r) {
   let close;
   const row = (ic, label, fn) => h('button', { type: 'button', class: 'pm-row red', onclick: () => { close(); fn(); } }, h('span', { class: 'pm-ic', html: ICON[ic] }), label);
   close = openWin(p.name || t('Member'), h('div', { class: 'pm' }, h('div', { class: 'pm-group' },
     row('flag', t(r?.what ? 'Report' : 'Report account'), () => reportAccount(p, r)),
-    owner ? row('ban', t('Block'), () => blockAccount(owner, p.name)) : null)), null);
+    owner ? row('ban', t('Block'), () => blockAccount(owner, p.name)) : null,
+    isAdmin && r?.remove ? row('trash', t('Remove (admin)'), r.remove) : null,
+    isAdmin && owner ? row('ban', t('Close account (admin)'), () => closeAccount(owner, p.name)) : null)), null);
   document.querySelector('.veil:last-of-type')?.classList.add('pm-veil');
 }
 // the Roar Account and everything in it, deleted from here (27 Dec 2026, asked by the App Store)
@@ -2846,6 +2863,8 @@ function deleteAccount() {
       } catch (er) { busy = false; e.target.disabled = false; msg.textContent = errText(er); msg.className = 'msg err'; }
     } }, t('Delete account'))]);
 }
+// a report also puts the post, comment or story away from my screen at once (roardino_flags); `r.flag` says which,
+// `r.gone` takes it off the page
 function reportAccount(p, r) {
   const reasons = [['spam', 'Spam or scam'], ['fake', 'Fake account, pretending to be someone'], ['nude', 'Nudity or sexual content'], ['harass', 'Harassment or hate'], ['child', 'A child may be at risk'], ['other', 'Something else']];
   let pick = '';
@@ -2859,9 +2878,10 @@ function reportAccount(p, r) {
       if (!pick) { toast(t('Pick a reason')); return; }
       const label = reasons.find((x) => x[0] === pick)[1];
       const { error } = await sb.from('roardino_messages').insert({ topic: pick === 'child' ? 'child' : 'report', email: session.user.email, user_id: session.user.id, name: me()?.name || null,
-        body: `Report account: ${p.name}${p.handle ? ' (@' + p.handle + ')' : ''} [${p.id}]\nReason: ${label}${r?.id ? '\nPost: ' + r.id : ''}${r?.what ? '\n' + r.what : ''}${note.value.trim() ? '\n\n' + note.value.trim() : ''}`, page: location.href.slice(0, 500) });
+        body: `Report account: ${p.name}${p.handle ? ' (@' + p.handle + ')' : ''} [${p.id}]\nReason: ${label}${r?.id ? '\nPost: ' + r.id : ''}${r?.what ? '\n' + r.what : ''}${note.value.trim() ? '\n\n' + note.value.trim() : ''}`, page: `${location.origin}${location.pathname}#/${r?.id ? 'post/' + r.id : 'p/' + p.id}`.slice(0, 500) });
       if (error) return fail(error);
-      c(); toast(t('Thank you. We will look at it.'));
+      if (r?.flag) { await sb.from('roardino_flags').upsert({ user_id: session.user.id, kind: r.flag[0], target: r.flag[1] }, { onConflict: 'user_id,kind,target', ignoreDuplicates: true }); r.gone?.(); }
+      c(); toast(r?.flag ? t('Thank you. It is gone from your screen and we will look at it.') : t('Thank you. We will look at it.'));
     } }, t('Report'))]);
 }
 // posts on a computer come in as they scroll into view, once
@@ -3133,7 +3153,8 @@ async function drawTalk(box, r, st, recount) {
         el.style.height = el.offsetHeight + 'px'; void el.offsetHeight; el.classList.add('cmt-gone');
         setTimeout(() => el.remove(), 750);
       } }) : null,
-      c.owner !== session.user.id ? h('button', { type: 'button', class: 'cmt-del', title: t('More'), 'aria-label': t('More'), html: ICON.dots, onclick: () => personMenu(c.person || { name: t('Member'), id: '' }, c.owner, { id: r.id, what: `Comment ${c.id}: ${String(c.body || '').slice(0, 500)}` }) }) : null);
+      c.owner !== session.user.id ? h('button', { type: 'button', class: 'cmt-del', title: t('More'), 'aria-label': t('More'), html: ICON.dots, onclick: () => personMenu(c.person || { name: t('Member'), id: '' }, c.owner, { id: r.id, what: `Comment ${c.id}: ${String(c.body || '').slice(0, 500)}`, flag: ['comment', c.id], gone: () => el.remove(),
+        remove: async () => { const { error } = await sb.from('roardino_comments').delete().eq('id', c.id); if (error) return fail(error); el.remove(); } }) }) : null);
     return el;
   };
   put(list, ...(data || []).map((c, i) => row(c, i, false)));
@@ -3481,7 +3502,12 @@ function openStories(groups, gi) {
         grp.items.splice(i, 1);
         if (!grp.items.length) { groups.splice(g, 1); if (!groups.length) return close(); if (g >= groups.length) return close(); i = 0; } else if (i >= grp.items.length) i = grp.items.length - 1;
         show();
-      } }) : null);
+      } }) : h('button', { type: 'button', class: 'st-del', title: t('More'), 'aria-label': t('More'), html: ICON.dots, onclick: (e) => {
+        // Report and Block on a story too (28 Dec 2026)
+        e.stopPropagation(); close();
+        personMenu(grp.person, st.owner, { what: `Story ${st.id}${st.caption ? ': ' + st.caption.slice(0, 300) : ''}`, flag: ['story', st.id], gone: () => route(),
+          remove: async () => { const { error } = await sb.from('roardino_stories').delete().eq('id', st.id); if (error) return fail(error); toast(t('Deleted')); route(); } });
+      } }));
     put(stickers, (st.overlays || []).map((o) => { const el = stickerEl(o, false); el.style.left = o.x + '%'; el.style.top = o.y + '%'; el.style.transform = `translate(-50%,-50%) rotate(${o.r || 0}deg) scale(${o.s || 1})`; if (el.tagName === 'A') el.addEventListener('click', (e) => { e.stopPropagation(); if (o.type === 'tag') close(); }); el.addEventListener('pointerdown', (e) => e.stopPropagation()); return el; }));
     cap.textContent = st.caption || '';
     cap.classList.toggle('hidden', !st.caption);
@@ -4683,58 +4709,8 @@ async function openNotes(anchor) {
    Privacy Policy and Terms (Alex, 5 Nov: "what else is needed"). Only what Roardino's code does; readable without an
    account, from the footer. English first, through t() like the rest.
    ===================================================================================================================== */
-const LEGAL_DATE = '28 December 2026';
-const INFO_MAIL = 'info@themadlions.com';
-const PRIVACY = [
-  ['In short', ['Roardino is a place to show your work and to find people for film, theatre, dance and photography. What you put on a profile is seen by the members of Roardino, as you choose. Roardino is for people 18 and over. We do not sell data and we show no ads.']],
-  ['Who we are', [`The Mad Lions, a film production house in Athens, Greece, is responsible for your data on Roardino. Write to ${INFO_MAIL}.`]],
-  ['What we keep', [
-    'Your account: your name, your email and your password as a secure hash. It is your Roar Account, the same one that signs you in to the other Roar apps.',
-    'Your profiles: name, what you do, city, date of birth, gender, a line about you, a text about you, and, as you choose, your looks, skills, languages, equipment, software, credits, studies, agent and website.',
-    'Your pictures, your self-tape or showreel, your cover picture and your CV.',
-    'Your email and phone for contact, kept apart from the profile.',
-    'The people you block, so that you and they do not see each other.',
-    'What you do on Roardino: posts with their pictures and videos, stories, comments, likes, who you follow, the calls you post and the applications you send or receive, the seats you keep at seminars (with the name and phone you give), and the notifications made from all of these.',
-    'Choices remembered with your account (Everyone or Following, stories shown or hidden) and on your device only (light or dark, text size, the stories you have seen).',
-  ]],
-  ['Who sees what', [
-    'Profiles and posts are seen only by signed-in members. A profile you turn off in Settings does not show in Industry.',
-    'Your date of birth is never shown; only your age, and only on profiles in front of the camera.',
-    'Your day rate is seen only by whom you choose.',
-    'Your email and phone show on your profile only if you choose so. Whoever runs a call you apply to sees them, so they can reach you.',
-    'Applications are seen by you and by whoever runs the call. Seats at a seminar are seen by you and by its organisers.',
-  ]],
-  ['Age', ['Roardino is for people 18 and over. Profiles for anyone under 18 cannot be made.']],
-  ['Pictures and files', ['Pictures, videos and CVs are kept in private storage and shown through links that expire within an hour. Pictures are made lighter in your browser before they go up.']],
-  ['The camera', ['The camera is used only when you choose Camera for a story, and nothing is recorded until you press the button. Nothing goes up until you press Share.']],
-  ['The chat', ['Messages in Roardino\'s chat are kept in Roardino\'s own place, read only by the people in the conversation. Photos and videos sent there are kept privately with them.']],
-  ['Other services', [
-    'Accounts, data and files are stored with Supabase, our database and storage provider, in London, United Kingdom (covered by the EU\'s adequacy decision for the UK). It acts on our behalf and keeps short technical logs.',
-    'Fonts load from Google Fonts, so it sees your IP address. A showreel from YouTube or Vimeo plays in their player, under their own rules.',
-  ]],
-  ['No ads, no selling', ['We do not sell your data, show ads, or use what you post to train AI.', 'Visits are only counted: the page, the kind of device, the language and the site you came from, with nothing that says who you are. There are no advertising or tracking cookies; what is kept on your device is your sign-in and your settings.']],
-  ['How to delete', [
-    'Delete a post, a story, a comment, a call or an application whenever you like. Deleting a profile deletes its pictures, videos, CV and posts too.',
-    'To delete everything, delete your Roar Account in Settings, Account, Delete account (or at themadlions.com/account): your profiles and everything in them go with it.',
-  ]],
-  ['Your rights', [`Under the GDPR you can ask to see, correct, export or delete your data, and you can object to its use. Write to ${INFO_MAIL} and we answer within one month. You can also complain to the Hellenic Data Protection Authority (www.dpa.gr).`]],
-  ['Changes', ['If this policy changes, the date at the top changes too, and anything important is shown on Roardino before it applies.']],
-];
-const TERMS = [
-  ['Roardino', ['Roardino is a place for people who make film, theatre, dance and photography: to show their work, to find work, and to find each other. It is run by The Mad Lions, Athens, Greece.']],
-  ['Your account', ['You must be 18 or older to have an account. Keep your password to yourself; what happens through your account is your responsibility.']],
-  ['Be real', ['A profile is you. Do not make profiles for other people, do not pretend to be someone else, and keep what you say about your work true.']],
-  ['What you post is yours', ['Your pictures, videos and words stay yours. You let us keep them and show them to members as you set, only to run Roardino. Post only what you have the right to post, and only pictures of people who agree to be shown.']],
-  ['Not allowed', ['Nudity or sexual content; harassment, threats or hate; spam, scams or fake calls; asking a child for anything except through their parent; sharing someone else\'s contact details without their consent; anything against the law.', 'There is no tolerance for objectionable content or abusive people. Report and Block are in the ⋯ of every profile, post, comment and message. We look at each report within 24 hours, remove what breaks these terms and close the account behind it.']],
-  ['Calls', ['A call is between the person who posts it and the people who apply. We are not part of the deal. Check a call before you go, and never pay to apply. A production that works with children follows the law on children at work, with the parent present.']],
-  ['Seminars', ['Each seminar shows who gives it, when, where and its price. A paid seminar is settled with its organiser.']],
-  ['When things go wrong', ['We may remove content or close an account that breaks these terms, and we will tell you why where we can. Tell us about anything wrong at ' + INFO_MAIL + '.']],
-  ['Free', ['Roardino is free. It may change, gain or lose features, or stop, and we will try to tell you in good time.']],
-  ['No guarantee', ['Roardino is given as it is. We work hard for it to be right and safe, but we cannot promise it will always work. Keep your own copies of anything that matters to you.']],
-  ['Liability', ['As far as the law allows, we are not liable for indirect losses, lost data, lost profit or lost work from using Roardino. Nothing here limits rights you have as a consumer that cannot be limited.']],
-  ['Law', ['These terms follow Greek law, and the courts of Athens decide any dispute, unless the law where you live as a consumer says otherwise.']],
-  ['Contact', [`The Mad Lions, Athens, Greece · ${INFO_MAIL}`]],
-];
+// the texts themselves are in legal.js, English and Greek
+const LEGAL = window.RD_LEGAL?.[LANG] || window.RD_LEGAL?.en || { privacy: [], terms: [] };
 const CONTACT_TOPICS = [['general', 'A question'], ['report', 'Report a profile or post'], ['child', 'A child\'s safety'], ['privacy', 'My data'], ['account', 'My account'], ['partner', 'Press and partners']];
 // Roardino's own Contact page (Alex, 5 Nov: "a page of Roardino, not of The Mad Lions"): the message goes to roardino_messages
 function contactBody() {
@@ -4760,14 +4736,14 @@ function contactBody() {
   return [h('h1', {}, t('Contact Roardino')), h('p', { class: 'hint' }, t('Questions, a profile or post to report, a child\'s safety, your data: write to us here and a person from the Roardino team answers.')), form];
 }
 function viewLegal(which) {
-  const text = which === 'terms' ? TERMS : which === 'privacy' ? PRIVACY : null;
+  const text = LEGAL[which] || null;
   document.title = 'Roardino · ' + ({ terms: t('Terms'), privacy: t('Privacy Policy'), contact: t('Contact') })[which];
   const tabs = h('div', { class: 'head', style: { marginBottom: 0 } }, seg([['privacy', t('Privacy Policy')], ['terms', t('Terms')], ['contact', t('Contact')]], which, (k) => { location.hash = `#/legal/${k}`; }));
   const body = !text ? h('article', { class: 'legal sec' }, tabs, ...contactBody()) : h('article', { class: 'legal sec' },
     tabs,
     h('h1', {}, which === 'terms' ? t('Terms of use') : t('Privacy Policy')),
-    h('p', { class: 'hint' }, t('Updated {d}', { d: LEGAL_DATE })),
-    text.map(([title, paras]) => h('section', {}, h('h2', {}, t(title)), paras.map((x) => h('p', { html: esc(t(x)).replace(/info@themadlions\.com/g, '<a href="mailto:info@themadlions.com">info@themadlions.com</a>').replace(/www\.dpa\.gr/g, '<a href="https://www.dpa.gr/" target="_blank" rel="noopener">www.dpa.gr</a>') })))));
+    h('p', { class: 'hint' }, t('Updated {d}', { d: window.RD_LEGAL?.date?.[LANG] || '' })),
+    text.map(([title, paras]) => h('section', {}, h('h2', {}, title), paras.map((x) => h('p', { html: esc(x).replace(/info@themadlions\.com/g, '<a href="mailto:info@themadlions.com">info@themadlions.com</a>').replace(/www\.(dpa\.gr|cpdp\.bg)/g, '<a href="https://www.$1/" target="_blank" rel="noopener">www.$1</a>') })))));
   if (session) frame('', h('div', { class: 'form' }, body));
   else put(app, h('header', { class: 'bar' }, h('div', { class: 'bar-in' }, h('a', { href: '#/', class: 'brand' }, mark()))), h('main', { class: 'page' }, h('div', { class: 'form' }, body)), footBar());
   window.scrollTo(0, 0);
