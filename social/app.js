@@ -3591,7 +3591,7 @@ async function viewPeople(opts = {}) {
     // eyes with a swatch of their colour, Clear all on the card's own top line
     const block = (label, ...kids) => h('div', { class: 'cf-b' }, h('span', { class: 'cf-l' }, label), h('div', { class: 'cf-c' }, ...kids));
     const field = (k, ph, unit) => h('label', { class: 'cf-in' }, h('input', { type: 'text', inputmode: 'numeric', maxlength: 3, placeholder: ph, value: castF[k], 'aria-label': ph, oninput: (e) => { e.target.value = e.target.value.replace(/\D/g, ''); castF[k] = e.target.value; drawGrid(); drawBands(); } }), h('small', {}, unit));
-    const BANDS = [['', '17', t('Under 18')], ['18', '25', '18–25'], ['26', '35', '26–35'], ['36', '50', '36–50'], ['51', '', '50+']];
+    const BANDS = [['18', '25', '18–25'], ['26', '35', '26–35'], ['36', '50', '36–50'], ['51', '', '50+']];
     const bandBox = h('div', { class: 'cf-bands' });
     const drawBands = () => put(bandBox, BANDS.map(([f, to, l]) => { const on = castF.from === f && castF.to === to; return h('button', { type: 'button', class: 'cf-chip sm' + (on ? ' on' : ''), onclick: () => { if (on) { castF.from = ''; castF.to = ''; } else { castF.from = f; castF.to = to; } draw(); } }, l); }));
     drawBands();
@@ -4706,7 +4706,7 @@ const TERMS = [
   ['Calls', ['A call is between the person who posts it and the people who apply. We are not part of the deal. Check a call before you go, and never pay to apply. A production that works with children follows the law on children at work, with the parent present.']],
   ['Seminars', ['Each seminar shows who gives it, when, where and its price. A paid seminar is settled with its organiser.']],
   ['When things go wrong', ['We may remove content or close an account that breaks these terms, and we will tell you why where we can. Tell us about anything wrong at ' + INFO_MAIL + '.']],
-  ['Free, and in beta', ['Roardino is free and still in beta. It may change, gain or lose features, or stop, and we will try to tell you in good time.']],
+  ['Free', ['Roardino is free. It may change, gain or lose features, or stop, and we will try to tell you in good time.']],
   ['No guarantee', ['Roardino is given as it is. We work hard for it to be right and safe, but we cannot promise it will always work. Keep your own copies of anything that matters to you.']],
   ['Liability', ['As far as the law allows, we are not liable for indirect losses, lost data, lost profit or lost work from using Roardino. Nothing here limits rights you have as a consumer that cannot be limited.']],
   ['Law', ['These terms follow Greek law, and the courts of Athens decide any dispute, unless the law where you live as a consumer says otherwise.']],
