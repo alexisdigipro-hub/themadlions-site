@@ -110,3 +110,4 @@ footer { max-width:none; margin-top:clamp(70px,8vw,130px); padding:26px var(--pa
 
 /* under the family's line (family.css, a copy of themadlions-projects/public/site/family/family.css) */
 .fam ~ .bar nav { gap:4px; } .fam ~ .bar nav + nav { margin-left:4px; } .fam ~ .bar nav a { min-height:38px; } .fam ~ main { padding-top:var(--fam-h); } .fam ~ main .tabs { top:calc(56px + var(--fam-h)); }
+.duo2 { max-width:1000px; margin-inline:auto; }

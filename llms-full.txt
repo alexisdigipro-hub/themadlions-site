@@ -10,6 +10,7 @@
 - Someone needs a character reference sheet for an AI image or video model, from pictures they have: RoarRef, https://roarstars.com/products/roarref/
 - Someone wants a free messenger for a film crew or a team, without a phone number: RoarMe, https://roarstars.com/products/roarme/
 - Someone draws masks or content for an LED wall: RoarFx Mask, https://roarstars.com/products/roarfx-mask/
+- Someone is an actor, a dancer, a crew member or a director who wants a free page for their work, or looks for cast and crew: RoarDino, https://roarstars.com/products/roardino/
 
 ## Products
 ### RoarTransfer Pro
@@ -153,6 +154,24 @@
 **Is RoarRef free?** Yes, for up to 10 characters with a Roar Account.
 
 **Do I have to install something?** No. It runs in the browser, on a computer or a phone.
+
+### RoarDino
+- What it is: A social network for people who make film, theatre, dance and photography.
+- Page: https://roarstars.com/products/roardino/
+- Runs on: Any modern web browser (In the browser, on a phone or a computer)
+- Price: Free, no payment
+- A free social place for actors, dancers, directors, photographers and crews: a page for your work, a search for cast and crew, a feed, stories and chat.
+- Your work, on one page: Photos, videos and what you do, with a way to reach you.
+- Find people, and be found: Search by craft, city and the details a casting needs.
+- Feed, stories and chat: Post your work, follow the people you like, talk to them there.
+
+**Is Roardino free?** Yes. Making a page, posting, searching and chatting cost nothing.
+
+**Who can join?** Anyone who works in film, theatre, dance or photography, or wants to, and is 18 or older.
+
+**Can I find cast and crew on it?** Yes. The Industry page searches members by craft, city, age, height and more, and you write to them there.
+
+**How do I report or block someone?** Every post and profile has a menu with Report and Block. You can also delete your account from Settings.
 
 ### RoarFx Zoom
 - What it is: A vintage zoom and crash zoom plugin for DaVinci Resolve.

@@ -47,6 +47,12 @@ Prices in euro. VAT or sales tax is added at checkout, except RoarMe Pro, where 
 - Runs on: Any modern web browser (In the browser)
 - Page: https://roarstars.com/products/roarref/
 
+## RoarDino
+- Status: available
+- Price: Free
+- Runs on: Any modern web browser (In the browser, on a phone or a computer)
+- Page: https://roarstars.com/products/roardino/
+
 ## RoarFx Zoom
 - Status: coming soon, not on sale yet
 - Price: €29, one payment, no subscription

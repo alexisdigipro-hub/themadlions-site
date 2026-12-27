@@ -10,6 +10,7 @@
 - Someone needs a character reference sheet for an AI image or video model, from pictures they have: RoarRef, https://roarstars.com/products/roarref/
 - Someone wants a free messenger for a film crew or a team, without a phone number: RoarMe, https://roarstars.com/products/roarme/
 - Someone draws masks or content for an LED wall: RoarFx Mask, https://roarstars.com/products/roarfx-mask/
+- Someone is an actor, a dancer, a crew member or a director who wants a free page for their work, or looks for cast and crew: RoarDino, https://roarstars.com/products/roardino/
 
 ## Products
 ### RoarTransfer Pro
@@ -60,6 +61,13 @@
 - Runs on: Any modern web browser (In the browser)
 - Price: Free, for up to 10 characters
 - Build a character sheet for AI image and video models from your own pictures: front, side, back, face and expressions on one sheet, up to 8K. Free for 10.
+
+### RoarDino
+- What it is: A social network for people who make film, theatre, dance and photography.
+- Page: https://roarstars.com/products/roardino/
+- Runs on: Any modern web browser (In the browser, on a phone or a computer)
+- Price: Free, no payment
+- A free social place for actors, dancers, directors, photographers and crews: a page for your work, a search for cast and crew, a feed, stories and chat.
 
 ### RoarFx Zoom
 - What it is: A vintage zoom and crash zoom plugin for DaVinci Resolve.
