@@ -1761,7 +1761,7 @@ function openHome() {
   const ac = m.querySelector('#hAcct'); if (ac) ac.addEventListener('click', () => {
     const w = openModal(`<h2>Your Roar Account<button class="round sm" data-close title="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h2>
       <p class="hint" id="acMail"></p><p class="hint">Your masks are kept in this account: sign in anywhere and they are there. Signing out also takes them off this browser.</p><div id="acPlan"></div>
-      <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="pill" data-close>Close</button><button class="pill danger" id="acOut">Sign out</button></div>`);
+      <div class="row" style="justify-content:flex-end;margin-top:12px"><a class="pill" href="../../legal/roarmask/" target="_blank" rel="noopener">Privacy and terms</a><button class="pill" data-close>Close</button><button class="pill danger" id="acOut">Sign out</button></div>`);
     w.querySelector('#acMail').textContent = me.email || '';
     planLoad().then(p => {
       const box = w.querySelector('#acPlan'); if (!box || !p || !(p.sub || (p.sale && !p.may))) return;
