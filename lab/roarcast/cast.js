@@ -1014,7 +1014,7 @@ function settingsWindow() {
     box(h('div', { class: 'wrap' }, h('button', { class: 'pill sm', onclick: exportBackup }, ic('download'), 'Back up everything'), h('button', { class: 'pill sm', onclick: () => { $('#backupPick').value = ''; $('#backupPick').click() } }, ic('upload'), 'Restore')),
       h('div', { class: 'hint' }, 'Everything stays in this browser on this device: pads, sounds, shows and the log. A backup is one file with all of it, to keep or to move to another computer or iPad.')),
   )
-  modal('Settings', body, [h('button', { class: 'pill danger', onclick: resetAll }, 'Start over')])
+  modal('Settings', body, [h('a', { class: 'pill', href: '../../legal/roarcast/', target: '_blank', rel: 'noopener' }, 'Privacy and terms'), h('button', { class: 'pill danger', onclick: resetAll }, 'Start over')])
 }
 
 /* ---------- backup ---------- */
