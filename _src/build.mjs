@@ -10,7 +10,7 @@ import { GUIDES } from './guides.mjs'
 import { shop } from './shop.mjs'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
 const V = 44 // raise it when anything in assets/ changes
-const DAY = '2026-12-27' // the day the words last changed: sitemap, guides, structured data. Change it with them.
+const DAY = '2026-12-28' // the day the words last changed: sitemap, guides, structured data. Change it with them.
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
 
@@ -160,6 +160,9 @@ ${BETA.map(([g, xs]) => `<h3 class="s">${g}</h3><div class="gr g4 gg">${xs.map((
 </section>
 ${TRUST}`, { home: 1, ld: graph({ '@type': 'CollectionPage', '@id': URL_ + '/#page', url: URL_ + '/', name: 'RoarStars', isPartOf: { '@id': URL_ + '/#site' }, about: { '@id': URL_ + '/#org' }, dateModified: DAY, mainEntity: { '@type': 'ItemList', itemListElement: Object.values(PRODUCTS).map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: URL_ + p.href, name: p.title })) } }) })
 
+// each app's own privacy policy and terms (28 Dec 2026); what is not on sale yet has none
+const L_ = 'https://themadlions.com/legal/'
+const LEGAL = { mail: L_ + 'roarmail/', play: L_ + 'roarplay/', ref: L_ + 'roarref/', edit: L_ + 'editpanel/', mask: L_ + 'roarmask/', me: 'https://roarme.app/privacy/', pro: 'https://roartransfer.com/privacy/', social: 'https://roardino.com/#/legal/privacy' }
 for (const p of Object.values(PRODUCTS)) {
   const own = ['edit', 'zoom', 'mask', 'lens', 'pro', 'me'].includes(p.k) ? page('product-' + p.k) : ''
   const buy = (end) => p.buy ? p.buy.map(([k, t], i) => `<button class="pill${i ? '' : ' g'}" type="button" data-buy="${p.slug}-${k}" data-app="roarfx-editing">${t}</button>`).join('') : p.get ? (end ? '' : link('#get', 'Download', 'g')) : act(p)
@@ -178,7 +181,7 @@ ${faq(x.faq)}${gs.length ? `<section class="feat"><div class="head"><h2>How <b>t
 ${own ? `<div class="end">${wm(p, 'h2')}<span class="pr">${p.price}<small>${p.per}</small></span><div class="acts">${buy(1)}</div><p class="msg" aria-live="polite"></p></div>` : ''}</div>
 <section class="more"><h2>More on <b>RoarStars</b></h2><div class="gr g3 mini">
 ${pick(others)}
-</div><div class="acts">${link('/', 'All products')}</div></section>`, { img: `/img/og/${p.slug}.jpg`, ld: graph(appLd(p), crumbs([p.title, p.href]), faqLd(x.faq)) })
+</div><div class="acts">${LEGAL[p.k] ? link(LEGAL[p.k], 'Privacy and terms') : ''}${link('/', 'All products')}</div></section>`, { img: `/img/og/${p.slug}.jpg`, ld: graph(appLd(p), crumbs([p.title, p.href]), faqLd(x.faq)) })
 }
 
 for (const n of ['pricing', 'privacy', 'support', 'terms', 'refunds', 'thanks', 'checkout', '404']) {
