@@ -35,8 +35,8 @@ export function doors(p, home, l = 'en') {
 export function foot(cur, p, home, l = 'en') {
   const a = addr(p, home, l), P = `${RS}products/`
   const C = [
-    ['home', 'The<b>Mad</b>Lions', ['Film production', 'Παραγωγή ταινιών'], [[`${home}#work`, 'Work', 'Δουλειά'], [`${home}#services`, 'Services', 'Υπηρεσίες'], [`${home}#about`, 'About', 'Εμείς'], [`${home}#contact`, 'Contact', 'Επαφή']]],
-    ['aibsent', '<b class="asis">AiBSENT</b> Studios', ['Post, CGI and AI', 'Post, CGI και AI'], [[a.aibsent, 'Editing and color', 'Μοντάζ και χρώμα'], [a.aibsent, 'CGI and VFX', 'CGI και VFX'], [a.aibsent, 'Films made with AI', 'Ταινίες με AI']]],
+    ['home', 'The<b>Mad</b>Lions', ['Film production', 'Παραγωγή ταινιών'], [[`${home}#work`, 'Work', 'Δουλειά'], [`${home}music-video-production/`, 'Music videos', 'Βίντεο κλιπ'], [`${home}commercial-production/`, 'Commercials', 'Διαφημιστικά'], [`${home}corporate-video-production/`, 'Corporate films', 'Εταιρικές ταινίες'], [`${home}#contact`, 'Contact', 'Επαφή']]],
+    ['aibsent', '<b class="asis">AiBSENT</b> Studios', ['Post, CGI and AI', 'Post, CGI και AI'], [[a.aibsent, 'The studio', 'Το studio'], [`${home}post-production/`, 'Editing, color and VFX', 'Μοντάζ, χρώμα και VFX'], [`${home}ai-film-production/`, 'Films made with AI', 'Ταινίες με AI']]],
     ['lab', `The<b>Lab</b>`, ['Apps in beta', 'Εφαρμογές σε beta'], [[`${a.lab}roarwriter/`, 'RoarWriter'], [`${a.lab}roarlist/`, 'RoarList'], [`${a.lab}roarkit/`, 'RoarKit'], [`${a.lab}roarloop/`, 'RoarLoop'], [a.lab, 'All of the Lab', 'Όλο το Lab']]],
     ['roarstars', `${STAR}Roar<b>Stars</b>`, ['Our e-shop', 'Το e-shop μας'], [[`${P}roarmail/`, 'RoarMail'], [`${P}roarme/`, 'RoarMe'], [`${P}roartransfer-pro/`, 'RoarTransfer Pro'], [`${P}editpanel/`, 'EditPanel'], [RS, 'Everything in the shop', 'Όλο το e-shop']]],
     ['boulevart', 'Boulev<b>art</b> Studios', ['Our partner studio', 'Συνεργάτης μας'], [[`${a.boulevart}#stages`, 'The three stages', 'Τα τρία πλατό'], [`${a.boulevart}booking`, 'Book a stage', 'Κράτηση πλατό']]],
