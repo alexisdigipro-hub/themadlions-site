@@ -3950,6 +3950,30 @@ async function openSheets(first){
   const tick = '<svg class="ptick" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
   /* Recently deleted (Alex, 20 Nov: "somewhere a bin with the deleted ones, for safety"): what was deleted in the last 30
      days, each with Restore and Delete for good; Empty the bin; older than 30 days goes by itself when the bin is opened */
+  /* Delete account (27 Dec 2026, asked by the App Store): the whole Roar Account, from inside the app, with DELETE typed. Its
+     files go first, because once the account is gone nobody may touch them; the rows go with the account by themselves */
+  const openDelete = () => {
+    const w = document.createElement('div'); w.className = 'modal ptm';
+    w.innerHTML = `<div class="card ptmcard"><div class="row whead"><button type="button" class="pill round" data-dl="x" data-close aria-label="Close" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Delete account</h2><i></i></div>
+      <p>This deletes your Roar Account <b>${esc(me.email || '')}</b>: your characters and photos here, and what every other Roar app keeps for it, RoarMe's chats included. It cannot be undone.</p>
+      <input class="field" type="text" placeholder="Type DELETE" aria-label="Type DELETE" autocomplete="off" autocapitalize="characters" spellcheck="false"><p class="gerr" hidden></p>
+      <div class="row ptmfoot"><button type="button" class="pill" data-dl="x">Cancel</button><button type="button" class="pill danger" data-dl="go"><svg viewBox="0 0 24 24">${IC.trash}</svg>Delete account</button></div></div>`;
+    document.body.appendChild(w);
+    const shut = () => { w.remove(); document.removeEventListener('keydown', escD, true); };
+    const escD = e => { if(e.key === 'Escape' && !w.classList.contains('busy')){ e.stopPropagation(); shut(); } }; document.addEventListener('keydown', escD, true);
+    const er = w.querySelector('.gerr'), tell = s => { er.textContent = s; er.hidden = !s; };
+    w.onclick = async e => { if(w.classList.contains('busy')) return; if(e.target === w) return shut();
+      const b = e.target.closest('[data-dl]'); if(!b) return; if(b.dataset.dl === 'x') return shut();
+      if(w.querySelector('input').value.trim().toUpperCase() !== 'DELETE') return tell('Type DELETE to go on.');
+      w.classList.add('busy'); tell('');
+      try{
+        const { data, error } = await sb.from('roarref_sheets').select('id'); if(error) throw error;
+        await Promise.allSettled((data || []).map(async r => { const all = await store.list(`${me.id}/${r.id}`); if(all.length) await store.remove(all); }));
+        const sh = sb.storage.from('roarref-share'), { data: fs } = await sh.list(me.id, {limit:1000}); if(fs && fs.length) await sh.remove(fs.map(f => me.id + '/' + f.name));
+        const r = await sb.rpc('roar_delete_me'); if(r.error) throw r.error;
+        await sb.auth.signOut({ scope: 'local' }).catch(() => {}); location.reload();
+      }catch(x){ w.classList.remove('busy'); tell('The account could not be deleted. Check the connection and try again.'); } };
+  };
   const openTrash = async () => {
     const w = document.createElement('div'); w.className = 'modal ptm ptr';
     w.innerHTML = `<div class="card ptmcard"><div class="row whead"><button type="button" class="pill round" data-tr="x" data-close aria-label="Close" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Recently deleted</h2><i></i></div>
@@ -3995,7 +4019,8 @@ async function openSheets(first){
     popAt(btn, `<p>${esc(me.email || '')}</p><div class="pacline">${pro.pro ? `<span class="probadge">PRO</span>${pro.until ? 'until ' + day(pro.until) : 'for life'}` : `Free · ${sheets.list.length} of ${MAX_SHEETS} characters`}</div><hr>
       ${pro.admin ? `<button type="button" data-ac="admin"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Admin</span></button>` : ''}
       <button type="button" data-ac="trash"><svg viewBox="0 0 24 24">${IC.trash}</svg><span>Recently deleted</span></button>
-      <button type="button" data-ac="out"><svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span>Sign out</span></button>`, 'pacm'); };
+      <button type="button" data-ac="out"><svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span>Sign out</span></button>
+      <button type="button" class="pdanger" data-ac="delacct"><svg viewBox="0 0 24 24">${IC.trash}</svg><span>Delete account</span></button>`, 'pacm'); };
   const openView = btn => { const it = (k, v, l) => `<button type="button" data-vw="${k}:${v}"${pv[k] === v ? ' aria-pressed="true"' : ''}><span>${l}</span>${pv[k] === v ? tick : ''}</button>`;
     popAt(btn, `<p>Order</p>${it('sort', 'recent', 'Recent')}${it('sort', 'name', 'Name')}${it('sort', 'made', 'Created')}<hr><p>View</p>${it('view', 'grid', 'Tiles')}${it('view', 'list', 'List')}`); };
   const selBar = () => { let bar = m.querySelector('.pselbar'); if(!selOn){ if(bar) bar.remove(); return; }
@@ -4235,6 +4260,7 @@ async function openSheets(first){
     if(t.dataset.ac){ const k = t.dataset.ac; shutMenu();
       if(k === 'out'){ close(); await save(); await sb.auth.signOut({ scope: 'local' }); return; }
       if(k === 'admin') return openAdmin(() => paint());
+      if(k === 'delacct') return openDelete();
       if(k === 'trash') return openTrash(); return; }
     if(t.dataset.vw){ const [k, v] = t.dataset.vw.split(':'); shutMenu(); pv[k] = v; keep(); m.querySelectorAll(`[data-pv^="${k}:"]`).forEach(x => x.setAttribute('aria-pressed', x.dataset.pv === k + ':' + v)); paintList(); return; }
     if(t.dataset.pv){ const [k, v] = t.dataset.pv.split(':'); pv[k] = v; keep(); m.querySelectorAll(`[data-pv^="${k}:"]`).forEach(x => x.setAttribute('aria-pressed', x === t)); paintList(); return; }
