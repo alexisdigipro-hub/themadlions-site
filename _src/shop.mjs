@@ -12,8 +12,10 @@ export const SHOP = {
   mepro: { of: 'me', id: 'roarme-pro', name: 'ME PRO', title: 'RoarMe Pro', one: 'Bigger files and more room.', btn: 'Get RoarMe Pro', href: 'https://roarme.app/app/#pro', fine: 'You finish the order in RoarMe.',
     plans: [['Month', '€4.99', 'a month, VAT included', 'Cancel any time'], ['Year', '€39.99', 'a year, VAT included', 'You keep €19.89 over the year']],
     has: ['Files up to 2 GB in a chat', '50 GB of space for big files', 'RoarTransfer links up to 20 GB', '10 accounts on a device', 'A gold paw by your name'] },
+  mask: { id: 'roarfx-mask', btn: 'Get RoarFx Mask', fine: 'You finish the order on themadlions.com, on a computer.',
+    plans: [['Month', '€15', `a month, ${VAT}`, 'Cancel any time'], ['Year', '€150', `a year, ${VAT}`, '2 months free, you keep €30'], ['Lifetime', '€399', `once, ${VAT}`, 'One payment, no renewals']],
+    has: ['Mask maker in your browser', 'Panel for DaVinci Resolve Studio, on Mac', 'One user, up to 2 Macs', 'Exports as PNG, SVG and cabinet map', 'Your masks kept in your Roar Account'] },
   zoom: { id: 'roarfx-zoom', price: ['€29', `one payment, ${VAT}`] },
-  mask: { id: 'roarfx-mask', price: ['€15', `a month, €150 a year or €399 lifetime, ${VAT}`] },
   lens: { id: 'roarfx-lens', price: ['€29', `one payment, ${VAT}`] },
 }
 export function shop(P, V) {
@@ -27,11 +29,11 @@ export function shop(P, V) {
   const btn = (p) => p.plans[0][4] ? `<button class="pill g" type="button" data-buy="${p.plans[0][4]}" data-app="roarfx-editing">${p.btn}</button>` : `<a class="pill g" href="${p.go}">${p.btn}</a>`
   const has = (p) => `<ul class="has">${p.has.map((x) => `<li>${x}</li>`).join('')}</ul>`
   const free = (k) => { const p = P[k]; return { ...p, small: k === 'ref' ? 'for up to 10 characters' : k === 'me' ? 'Pro only if you want it' : 'no payment, no trial' } }
-  const now = ['pro', 'edit', 'mepro'].map((k) => S[k]), soon = ['zoom', 'mask', 'lens'].map((k) => S[k]), gifts = ['mail', 'me', 'play', 'ref'].map(free)
+  const now = ['pro', 'edit', 'mask', 'mepro'].map((k) => S[k]), soon = ['zoom', 'lens'].map((k) => S[k]), gifts = ['mail', 'me', 'play', 'ref'].map(free)
   const head = (say, links) => `<div class="shop-top"><h1>The <b>shop</b></h1><p>${say}</p><nav class="aisles" aria-label="In the shop">${links.map(([h, t, n]) => `<a href="#${h}">${t} <b>${n}</b></a>`).join('')}</nav></div>`
   const sec = (id, h, say, body) => `<section class="shelf" id="${id}"><h2>${h}</h2><p>${say}</p>${body}</section>`
   return `<div class="shop">${head('Every price in one place. Pick your plan on the card.', [['today', 'Buy today', now.length], ['soon', 'Coming soon', soon.length], ['free', 'Free', gifts.length]])}
-<section class="shelf first" id="today"><h2 class="vh">Buy today</h2><div class="gr g3 now">${now.map((p) => `<article class="it" id="${p.id}"><a class="pic" href="${p.page}" aria-label="More on ${p.title}">${photo(p, 0)}${ui(p, 0)}</a>${wm(p)}<p class="does">${p.one}</p>${seg(p)}${cost(p)}${good(p)}${btn(p)}<p class="fine">${p.fine}</p>${has(p)}</article>`).join('')}</div><p class="msg" aria-live="polite"></p></section>
-${sec('soon', 'Coming <b>soon</b>', 'The next RoarFx plugins for DaVinci Resolve, with the price they will open at.', `<div class="gr g3 next">${soon.map((p) => `<article class="it" id="${p.id}"><a class="pic" href="${p.page}" aria-label="More on ${p.title}">${photo(p)}${ui(p)}</a>${wm(p)}<p class="does">${p.one}</p><p class="cost"><b>${p.price[0]}</b><span>${p.price[1]}</span></p><a class="pill" href="${p.page}">See what it does</a><p class="fine">${p.where}</p></article>`).join('')}</div>`)}
+<section class="shelf first" id="today"><h2 class="vh">Buy today</h2><div class="gr g4 now">${now.map((p) => `<article class="it" id="${p.id}"><a class="pic" href="${p.page}" aria-label="More on ${p.title}">${photo(p, 0)}${ui(p, 0)}</a>${wm(p)}<p class="does">${p.one}</p>${seg(p)}${cost(p)}${good(p)}${btn(p)}<p class="fine">${p.fine}</p>${has(p)}</article>`).join('')}</div><p class="msg" aria-live="polite"></p></section>
+${sec('soon', 'Coming <b>soon</b>', 'The next RoarFx plugins for DaVinci Resolve, with the price they will open at.', `<div class="gr g2 next">${soon.map((p) => `<article class="it" id="${p.id}"><a class="pic" href="${p.page}" aria-label="More on ${p.title}">${photo(p)}${ui(p)}</a>${wm(p)}<p class="does">${p.one}</p><p class="cost"><b>${p.price[0]}</b><span>${p.price[1]}</span></p><a class="pill" href="${p.page}">See what it does</a><p class="fine">${p.where}</p></article>`).join('')}</div>`)}
 ${sec('free', 'Yours for <b>€0</b>', 'Four apps for the crew and for the desk.', `<div class="gr g4 gifts">${gifts.map((p) => `<article class="it"><a class="pic" href="${p.href}" aria-label="More on ${p.title}">${photo(p)}</a>${wm(p)}<p class="does">${p.one}</p><p class="cost"><b>Free</b><span>${p.small}</span></p><a class="pill g" href="${p.act[1]}">${p.act[0]}</a><p class="fine">${p.where}</p></article>`).join('')}</div>`)}</div>`
 }

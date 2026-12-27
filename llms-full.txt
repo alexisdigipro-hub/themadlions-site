@@ -9,7 +9,7 @@
 - Someone wants one inbox for Gmail, Outlook, iCloud and an own domain on Mac or Windows, free and with trackers blocked: RoarMail, https://roarstars.com/products/roarmail/
 - Someone needs a character reference sheet for an AI image or video model, from pictures they have: RoarRef, https://roarstars.com/products/roarref/
 - Someone wants a free messenger for a film crew or a team, without a phone number: RoarMe, https://roarstars.com/products/roarme/
-- Someone draws masks or content for an LED wall: RoarFx Mask (coming soon), https://roarstars.com/products/roarfx-mask/
+- Someone draws masks or content for an LED wall: RoarFx Mask, https://roarstars.com/products/roarfx-mask/
 
 ## Products
 ### RoarTransfer Pro
@@ -60,8 +60,8 @@
 - What it is: A mask maker for LED walls and stage screens.
 - Page: https://roarstars.com/products/roarfx-mask/
 - Runs on: Any modern web browser, macOS (For the browser and DaVinci Resolve)
-- Price: coming soon, not on sale yet, €15 a month, €150 a year or €399 lifetime
-- Draw LED screen masks to the exact pixel in your browser, export PNG or SVG, then fill every box with video in DaVinci Resolve Studio on Mac. Coming soon.
+- Price: €15 a month, €150 a year or €399 lifetime
+- Draw LED screen masks to the exact pixel in your browser, export PNG or SVG, then fill every box with video in DaVinci Resolve Studio on Mac. From €15 a month.
 - To the pixel: Draw the LED screen in your browser.
 - Filled with video: Every mask takes its own clip in Resolve.
 - For Mac: A panel inside DaVinci Resolve Studio.
@@ -74,7 +74,7 @@
 
 **Do I need DaVinci Resolve to draw a mask?** No. Drawing works in the browser on Mac and Windows. DaVinci Resolve Studio on a Mac is needed only for the panel that fills the mask with video.
 
-**When does it go on sale?** It is coming soon, at €15 a month, €150 a year or €399 for a lifetime licence.
+**How much does RoarFx Mask cost?** Drawing and saving masks is free with a Roar Account. Exports and the DaVinci Resolve plugin cost €15 a month, €150 a year or €399 once for a lifetime licence, plus VAT where it applies. One user, up to two Macs, with a 14-day refund.
 
 ### RoarMail
 - What it is: A free, private email app with one inbox for every account.

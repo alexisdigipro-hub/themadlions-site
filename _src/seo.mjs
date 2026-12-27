@@ -25,7 +25,7 @@ export const SEO = {
       ['Can it cut a multicam to the beat of the song?', 'Yes. Select the multicams and the picture is cut on the bars of the song, every 1, 2 or 4 bars.'],
       ['How much does EditPanel cost?', '€15 a month, €150 a year or €399 once for a lifetime licence, plus VAT where it applies. One user, up to two Macs, with a 14-day refund.'],
     ] },
-  mask: { title: 'RoarFx Mask: LED Wall Masks for DaVinci Resolve', desc: 'Draw LED screen masks to the exact pixel in your browser, export PNG or SVG, then fill every box with video in DaVinci Resolve Studio on Mac. Coming soon.',
+  mask: { title: 'RoarFx Mask: LED Wall Masks for DaVinci Resolve', desc: 'Draw LED screen masks to the exact pixel in your browser, export PNG or SVG, then fill every box with video in DaVinci Resolve Studio on Mac. From €15 a month.',
     what: 'A mask maker for LED walls and stage screens.', os: 'Any modern web browser, macOS',
     guides: ['led-wall-pixel-map', 'workflow-integrations-davinci-resolve'],
     faq: [
@@ -33,7 +33,7 @@ export const SEO = {
       ['Which files does it export?', 'PNG at the exact size of the screen, and SVG.'],
       ['Can I draw odd LED shapes?', 'Yes. Boxes, rounds, lines, arcs and your own shapes with the Pen, with hard edges, holes, rotation and typed positions in pixels.'],
       ['Do I need DaVinci Resolve to draw a mask?', 'No. Drawing works in the browser on Mac and Windows. DaVinci Resolve Studio on a Mac is needed only for the panel that fills the mask with video.'],
-      ['When does it go on sale?', 'It is coming soon, at €15 a month, €150 a year or €399 for a lifetime licence.'],
+      ['How much does RoarFx Mask cost?', 'Drawing and saving masks is free with a Roar Account. Exports and the DaVinci Resolve plugin cost €15 a month, €150 a year or €399 once for a lifetime licence, plus VAT where it applies. One user, up to two Macs, with a 14-day refund.'],
     ] },
   mail: { title: 'RoarMail: Free Unified Inbox for Mac and Windows', desc: 'A free email app that puts Gmail, Outlook, iCloud and your own domain in one inbox, blocks tracking pixels and keeps your mail off our servers.',
     what: 'A free, private email app with one inbox for every account.', os: 'macOS, Windows',

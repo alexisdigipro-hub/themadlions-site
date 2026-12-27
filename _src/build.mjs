@@ -9,7 +9,7 @@ import { SEO } from './seo.mjs'
 import { GUIDES } from './guides.mjs'
 import { shop } from './shop.mjs'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 41 // raise it when anything in assets/ changes
+const V = 42 // raise it when anything in assets/ changes
 const DAY = '2026-12-27' // the day the words last changed: sitemap, guides, structured data. Change it with them.
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
@@ -27,8 +27,9 @@ const PRODUCTS = {
     buy: [['month', '€15 a month', '15', 'MONTH'], ['year', '€150 a year', '150', 'YEAR'], ['lifetime', '€399 lifetime', '399']],
     say: 'VAT is added at checkout where it applies. 14 days refund, no questions asked.',
     u: [['Set up and sync', 'A new job the same way every time, takes on the master audio.'], ['One graded shot per setup', 'The rest of the shots follow.'], ['Every delivery', 'Queued with the right settings.']] },
-  mask: { slug: 'roarfx-mask', pre: 'ROARFX ', name: 'MASK', one: 'LED masks, filled with video in Resolve.', where: 'For the browser and DaVinci Resolve', price: '€15', per: 'a month, €150 a year or €399 lifetime', offer: 'Coming soon',
-    act: null, cat: 'MultimediaApplication', say: 'Not on sale yet. VAT is added at checkout where it applies.',
+  mask: { slug: 'roarfx-mask', pre: 'ROARFX ', name: 'MASK', one: 'LED masks, filled with video in Resolve.', where: 'For the browser and DaVinci Resolve', price: '€15', per: 'a month, €150 a year or €399 lifetime', offer: 'One order, two tools',
+    act: ['Get RoarFx Mask', 'https://themadlions.com/lab/roarmask/?order=1'], cat: 'MultimediaApplication',
+    say: 'You sign in with your Roar Account at themadlions.com, on a computer, choose month, year or lifetime, and pay through Paddle. VAT is added at checkout where it applies. 14 days refund, no questions asked.',
     u: [['To the pixel', 'Draw the LED screen in your browser.'], ['Filled with video', 'Every mask takes its own clip in Resolve.'], ['For Mac', 'A panel inside DaVinci Resolve Studio.']] },
   mail: { slug: 'roarmail', pre: 'ROAR', name: 'MAIL', one: 'Every mailbox, one private inbox.', where: 'Mac and Windows', price: 'Free', per: 'no payment', act: ['Download', '/products/roarmail/#get'], cat: 'CommunicationApplication',
     get: [['Mac, Apple silicon', MAIL + 'Mac-arm64.dmg'], ['Mac, Intel', MAIL + 'Mac-x64.dmg'], ['Windows', MAIL + 'Windows-Setup.exe']], more: 'https://themadlions.com/lab/roarmail/',
@@ -63,7 +64,7 @@ const card = (p, top) => `<article class="pc${top ? ' big' : ''}${top && p.k ===
 
 // The menu: three each side of the mark, made from PRODUCTS and BETA, so a new product shows in it by itself.
 const sm = (href, pre, name, say) => `<a href="${href}"><span class="w"><i>${pre}</i>${name}</span>${say ? `<small>${say}</small>` : ''}</a>`
-const inMenu = (ks) => ks.map((k) => PRODUCTS[k]).map((p) => sm(p.href, p.pre, p.name, p.act ? p.price + (p.k === 'pro' || p.k === 'edit' ? ' a month' : '') : p.price === 'Soon' ? 'Coming soon' : p.price + (p.k === 'mask' ? ' a month' : '') + ', coming soon'))
+const inMenu = (ks) => ks.map((k) => PRODUCTS[k]).map((p) => sm(p.href, p.pre, p.name, p.act ? p.price + (['pro', 'edit', 'mask'].includes(p.k) ? ' a month' : '') : p.price + ', coming soon'))
 const NAV = [
   ['/#apps', 'Apps', inMenu(APPS)], ['/#service', 'Online', inMenu(ONLINE)], ['/#plugins', 'RoarFx', inMenu(PLUGINS)],
   ['/#beta', 'Beta', BETA.flatMap(([, xs]) => xs.map(([, n, , h, pre = 'ROAR']) => sm(h, pre, n)))], ['/pricing/', 'Pricing'], ['/support/', 'Support'],
@@ -133,7 +134,7 @@ const faq = (qs) => `<section class="feat faq"><div class="head"><h2>Good <b>que
 const guideCards = (gs) => `<div class="ft gl">${gs.map((g) => `<a href="/guides/${g.slug}/"><h3>${g.h}</h3><p>${g.d}</p></a>`).join('')}</div>`
 // An offer only for what can be had today: a coming soon product shows its price on the page, not here.
 const offer = (price, name, unit, vat = false) => ({ '@type': 'Offer', ...(name ? { name } : {}), price, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', ...(unit ? { priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'EUR', unitText: unit, valueAddedTaxIncluded: vat } } : {}), seller: { '@id': URL_ + '/#org' } })
-const OFFERS = { pro: [offer('25', 'Monthly', 'MONTH'), offer('250', 'Yearly', 'YEAR')], edit: PRODUCTS.edit.buy.map(([, t, a, u]) => offer(a, t, u)), me: [offer('0', 'RoarMe'), offer('4.99', 'RoarMe Pro, monthly', 'MONTH', true), offer('39.99', 'RoarMe Pro, yearly', 'YEAR', true)], mail: [offer('0')], play: [offer('0')], ref: [offer('0', 'Up to 10 characters')] }
+const OFFERS = { pro: [offer('25', 'Monthly', 'MONTH'), offer('250', 'Yearly', 'YEAR')], edit: PRODUCTS.edit.buy.map(([, t, a, u]) => offer(a, t, u)), mask: [offer('15', 'Monthly', 'MONTH'), offer('150', 'Yearly', 'YEAR'), offer('399', 'Lifetime')], me: [offer('0', 'RoarMe'), offer('4.99', 'RoarMe Pro, monthly', 'MONTH', true), offer('39.99', 'RoarMe Pro, yearly', 'YEAR', true)], mail: [offer('0')], play: [offer('0')], ref: [offer('0', 'Up to 10 characters')] }
 const appLd = (p) => ({ '@type': 'SoftwareApplication', '@id': URL_ + p.href + '#app', name: p.title, description: SEO[p.k].desc, applicationCategory: p.cat, operatingSystem: SEO[p.k].os, url: URL_ + p.href, image: URL_ + `/img/p/u-${p.img}.webp`, screenshot: URL_ + `/img/p/u-${p.img}.webp`, featureList: p.u.map(([a, b]) => `${a}: ${b}`), publisher: { '@id': URL_ + '/#org' }, ...(p.get ? { downloadUrl: URL_ + p.href + '#get' } : {}), ...(OFFERS[p.k] ? { offers: OFFERS[p.k] } : {}) })
 
 const P = PRODUCTS, pick = (ks, top) => ks.map((k) => card(P[k], top)).join('\n')
@@ -160,7 +161,7 @@ ${TRUST}`, { home: 1, ld: graph({ '@type': 'CollectionPage', '@id': URL_ + '/#pa
 for (const p of Object.values(PRODUCTS)) {
   const own = ['edit', 'zoom', 'mask', 'lens', 'pro', 'me'].includes(p.k) ? page('product-' + p.k) : ''
   const buy = (end) => p.buy ? p.buy.map(([k, t], i) => `<button class="pill${i ? '' : ' g'}" type="button" data-buy="${p.slug}-${k}" data-app="roarfx-editing">${t}</button>`).join('') : p.get ? (end ? '' : link('#get', 'Download', 'g')) : act(p)
-  const others = Object.keys(PRODUCTS).filter((k) => k !== p.k && ['pro', 'edit', 'mail', 'me'].includes(k)).slice(0, 3)
+  const others = Object.keys(PRODUCTS).filter((k) => k !== p.k && ['pro', 'edit', 'mask', 'mail'].includes(k)).slice(0, 3)
   const x = SEO[p.k], gs = x.guides.map((g) => GUIDES.find((y) => y.slug === g))
   if (gs.includes(undefined)) throw new Error('no such guide: ' + x.guides)
   doc(p.href, x.title, x.desc, `
