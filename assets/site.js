@@ -17,6 +17,15 @@
     m.addEventListener('mouseleave', () => m.classList.remove('shut')); m.addEventListener('focusin', () => m.classList.remove('shut'));
     m.addEventListener('keydown', (e) => { if (e.key === 'Escape') m.classList.add('shut'); });
   });
+  // The shop: a plan on the switch changes the price, the words under it and what the button buys.
+  document.querySelectorAll('.pick').forEach((f) => {
+    const box = f.closest('article'), pick = () => {
+      const r = f.querySelector('input:checked'); if (!r) return;
+      box.querySelector('.cost b').textContent = r.dataset.a; box.querySelector('.cost span').textContent = r.dataset.per; box.querySelector('.good').textContent = r.dataset.good;
+      const b = box.querySelector('[data-buy]'); if (b && r.dataset.plan) b.dataset.buy = r.dataset.plan;
+    };
+    f.addEventListener('change', pick); pick(); // the browser may bring back an older choice
+  });
   // Paddle checkout. The token is the public client-side one. A product can be bought once its price is in prices.
   const PADDLE = { token: 'live_06a9e27377e3b67dfc441ecab5e', prices: { 'editpanel-month': 'pri_01maserbvfekxxm0abjsamxfq6', 'editpanel-year': 'pri_01masesb6pg8jde3gmkjvjw130', 'editpanel-lifetime': 'pri_01maqpzet0pnzxqa4qcqqe47an' } };
   let ready = false;

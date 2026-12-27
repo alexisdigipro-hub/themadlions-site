@@ -1,4 +1,4 @@
-# RoarStars prices, as of 26 December 2026
+# RoarStars prices, as of 27 December 2026
 Prices in euro. VAT or sales tax is added at checkout, except RoarMe Pro, where VAT is included. 14-day refund.
 
 ## RoarTransfer Pro
