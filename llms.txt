@@ -133,7 +133,7 @@ Wherever the film needs to be, in Greece and abroad: in a studio or on location,
 English and Greek, with clients in Greece and abroad.
 
 ### What is The Mad Lions Lab?
-The Lab is where we build, between films, the tools we use ourselves. The finished ones are in our e-shop, RoarStars: the apps RoarMail, RoarMe, RoarPlay and RoarRef, the online service RoarTransfer Pro and the plugins for DaVinci Resolve. What is still in beta, like RoarWriter, RoarList and Roardino App, is at themadlions.com/lab.
+The Lab is where we build, between films, the tools we use ourselves. The finished ones are in our e-shop, RoarStars: the apps RoarMail, RoarMe, RoarPlay and RoarRef, the online services RoarTransfer Pro and Roardino, our free social network for film, theatre and dance, and the plugins for DaVinci Resolve. What is still in beta, like RoarWriter, RoarList and Roardino App, is at themadlions.com/lab.
 
 ## Στα ελληνικά
 Η The Mad Lions είναι εταιρεία κινηματογραφικής παραγωγής στην Αθήνα, με επικεφαλής τον παραγωγό και σκηνοθέτη Alex Konstantinidis. Ελληνική σελίδα: https://themadlions.com/el/
