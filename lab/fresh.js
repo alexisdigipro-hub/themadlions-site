@@ -63,16 +63,23 @@
 // Statistics for Studio (themadlions.com/admin/), anonymous and without anything kept in the browser: the page, where from,
 // phone or computer, the language, a random number of this opening, how long it was looked at. It goes through the hub's
 // functions/api/visit.js, which adds country, city, browser and system and never keeps the IP address (Alex, 28 Dec 2026).
-// Nothing is sent inside a frame or with ?nostats= in the address. The same lines stand in four places, change them together:
+// Nothing is sent inside a frame, with ?nostats= in the address, or by a browser that a machine drives (our own checks). The same lines stand in four places, change them together:
 // stats.js, social/stats.js, lab/fresh.js, index.html (and the live index.html of themadlions-site).
 ;(() => {
   const tmlTrack = (() => {
-    if (/[?&](theme|nostats)=/.test(location.search) || window.top !== window) return () => {}
+    if (/[?&](theme|nostats)=/.test(location.search) || window.top !== window || navigator.webdriver) return () => {}
     const visitor = Math.random().toString(36).slice(2) + Date.now().toString(36)
     try { localStorage.removeItem('tml_site_vid') } catch (e) {}
+    // where from: the campaign written in the link (utm_source), then the site before this one (our own too, so a second page
+    // is not taken for a new visitor), then the mark Facebook, Instagram, Google or TikTok leave on a link. Nothing else of the address
     let referrer = ''
     try { referrer = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : '' } catch (e) {}
-    if (referrer === location.hostname) referrer = ''
+    try {
+      const q = new URLSearchParams(location.search), own = referrer === location.hostname.replace(/^www\./, '')
+      const from = ['source', 'medium', 'campaign'].map((k) => (q.get(`utm_${k}`) || '').replace(/[|\s]+/g, ' ').trim().slice(0, 50))
+      if (from[0] && !own) referrer = `utm:${from.join('|')}`
+      else if (!referrer) referrer = q.has('fbclid') ? 'facebook.com' : q.has('igsh') || q.has('igshid') ? 'instagram.com' : q.has('gclid') ? 'google.com' : q.has('ttclid') ? 'tiktok.com' : ''
+    } catch (e) {}
     const device = innerWidth < 700 ? 'phone' : innerWidth < 1100 ? 'tablet' : 'computer'
     const key = 'sb_publishable_o1OB_ohozPq1Xr2jg2ZSHA_3GsusXFL'
     const track = (kind, ref) => {
