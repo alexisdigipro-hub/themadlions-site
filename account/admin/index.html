@@ -103,6 +103,8 @@ footer a { color:var(--dim); }
 .tools input { flex:1; min-width:200px; margin:0; }
 select.i { width:auto; border-radius:999px; padding:0 16px; height:46px; -webkit-appearance:none; appearance:none; cursor:pointer; }
 @media (max-width:640px) { .acc { grid-template-columns:1fr; } .acc .when { text-align:left; } }
+/* a phone: no zoom into the fields (16px), whole emails, the search on its own line */
+@media (max-width:640px) { input.i, select.i { font-size:16px; } select.i { flex:1; color:var(--text); background:rgba(255,255,255,.07); border:1px solid var(--edge); } .acc b, .acc span { white-space:normal; overflow-wrap:anywhere; } .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .tools input { flex:1 0 100%; } .tabsx button { min-height:40px; } }
 /* inside Studio (themadlions.com/admin/ > Accounts, Alex 3 Nov: every admin in one link): no own bar, Studio's backdrop */
 html.embed body { background:transparent; } html.embed body::before { display:none; } html.embed .bar { display:none; }
 html.embed main { max-width:none; padding:4px 4px 30px; }
