@@ -122,6 +122,15 @@ main { padding: 26px var(--pad) 90px; min-width: 0; }
 .legend { display: grid; gap: 8px; font-size: 13.5px; }
 .legend span { display: flex; align-items: center; gap: 8px; }
 .legend i { width: 9px; height: 9px; border-radius: 3px; }
+/* who the visitors are: place, device, hours, language (Alex, 28 Dec 2026) */
+.who { gap: 12px; }
+.dimt { font-size: 12px; font-weight: 400; color: var(--dim); }
+.rowp .nm small.sub { display: inline; color: var(--dim); margin-left: 6px; }
+.who .note { margin: 2px 0 0; font-size: 12px; color: var(--dim); }
+.hrs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; height: 150px; align-items: end; }
+.hrs i { display: block; min-height: 3px; border-radius: 5px 5px 2px 2px; background: rgba(255,255,255,.09); }
+.hrs i.v { background: linear-gradient(180deg, #ff4d4d, var(--red)); }
+.hrs-l { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); font-size: 11.5px; color: var(--dim); text-align: center; }
 .skel { border-radius: 10px; background: linear-gradient(90deg, rgba(255,255,255,.04), rgba(255,255,255,.09), rgba(255,255,255,.04)); background-size: 200% 100%; animation: sh 1.2s infinite; }
 @keyframes sh { to { background-position: -200% 0; } }
 
@@ -885,7 +894,11 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
         <div class="card glass kpi" id="k1"></div><div class="card glass kpi" id="k2"></div><div class="card glass kpi" id="k3"></div><div class="card glass kpi" id="k4"></div>
         <div class="card glass wide"><h3 id="areaTitle">Visitors per day</h3><div class="area-wrap" id="areaWrap"></div></div>
         <div class="card glass side4"><h3>Where they come from</h3><div id="sources"></div></div>
-        <div class="card glass half"><h3>Most visited pages <span class="grow"></span><button class="btn sm" type="button" data-go="sites">All</button></h3><div class="rows" id="topPages"></div></div>
+        <div class="card glass half" data-who="place" hidden><h3>Where they are <span class="grow"></span><span class="seg sm"></span></h3><div class="rows who"></div></div>
+        <div class="card glass half" data-who="gear"><h3>What they use <span class="grow"></span><span class="seg sm"></span></h3><div class="rows who"></div></div>
+        <div class="card glass half" data-who="when"><h3>When they come <span class="grow"></span><span class="seg sm"></span></h3><div class="rows who"></div></div>
+        <div class="card glass half" data-who="speaks" hidden><h3>The language of their browser <span class="grow"></span><span class="seg sm"></span></h3><div class="rows who"></div></div>
+        <div class="card glass half"><h3>Most visited pages <small class="dimt" id="pagesTime"></small><span class="grow"></span><button class="btn sm" type="button" data-go="sites">All</button></h3><div class="rows" id="topPages"></div></div>
         <div class="card glass half"><h3>Apps <span class="grow"></span><button class="btn sm" type="button" data-go="apps">All</button></h3><div class="rows" id="ovApps"></div></div>
         <div class="card glass half"><h3>Most watched</h3><div class="rows" id="topFilms"></div></div>
         <div class="card glass half"><h3>Latest enquiries <span class="grow"></span><button class="btn sm" type="button" data-go="leads">All</button></h3><div class="rows" id="latestLeads"></div></div>
@@ -1381,10 +1394,9 @@ function framer(box, opts) {
 
 /* ---------- overview ---------- */
 /* the days the statistics are for (Alex, 28 Dec 2026: "a calendar, to see the statistics of whichever days I want"): one
-   choice for every page that counts visits (Overview, Sites, Apps > In the browser). { d: 7 | 30 | 90 | 0 = all } or
-   { from, to } as local days, 2026-12-27; one day is from = to */
-let period = { d: 30 }
-try { const x = JSON.parse(sessionStorage.getItem('tml_studio_days') || 'null'); if (x && (x.from || Number.isInteger(x.d))) period = x } catch (e) {}
+   choice for every page that counts visits (Overview, Sites, Apps > In the browser). { d: 1 = today | 7 | 30 | 90 | 0 = all } or
+   { from, to } as local days, 2026-12-27; one day is from = to. Studio always opens on today (Alex, 28 Dec 2026) */
+let period = { d: 1 }
 const dayKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 const dayOf = (k) => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d) }
 const plusDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)
@@ -1399,17 +1411,16 @@ function span() {
   return period.d ? { from: plusDays(to, -period.d), to, n: period.d } : { from: new Date(0), to, n: 0, all: true }
 }
 function spanFirst(r, ev) { if (r.all) { r.from = ev.length ? plusDays(new Date(ev[0].at), 0) : today0(); r.n = daysBetween(r.from, r.to) } return r }
-const sayPeriod = (r) => r.all ? `since ${sayDay(r.from)}` : period.from ? (r.n === 1 ? `on ${sayDay(r.from)}` : sayRange(r.from, plusDays(r.to, -1))) : `last ${r.n} days`
+const sayPeriod = (r) => r.all ? `since ${sayDay(r.from)}` : period.from ? (r.n === 1 ? `on ${sayDay(r.from)}` : sayRange(r.from, plusDays(r.to, -1))) : r.n === 1 ? 'today' : `last ${r.n} days`
 const periodKey = () => JSON.stringify(period)
 function renderPer() {
   document.querySelectorAll('[data-per]').forEach((el) => {
     const say = period.from ? sayRange(dayOf(period.from), dayOf(period.to)) : ''
-    el.innerHTML = `<div class="seg">${[[7, '7 days'], [30, '30 days'], [90, '90 days'], [0, 'All time']].map(([d, l]) => `<button type="button" data-d="${d}" class="${!period.from && period.d === d ? 'on' : ''}">${l}</button>`).join('')}</div><button class="btn per-c${say ? ' on' : ''}" type="button" data-cal aria-haspopup="dialog" aria-label="${say ? `${say}, pick other days` : 'Pick days'}"><svg class="i"><use href="#i-cal"/></svg><span class="${say ? '' : 'only-pc'}">${say || 'Pick days'}</span></button>`
+    el.innerHTML = `<div class="seg">${[[1, 'Today'], [7, '7 days'], [30, '30 days'], [90, '90 days'], [0, 'All']].map(([d, l]) => `<button type="button" data-d="${d}" class="${!period.from && period.d === d ? 'on' : ''}">${l}</button>`).join('')}</div><button class="btn per-c${say ? ' on' : ''}" type="button" data-cal aria-haspopup="dialog" aria-label="${say ? `${say}, pick other days` : 'Pick days'}"><svg class="i"><use href="#i-cal"/></svg><span class="${say ? '' : 'only-pc'}">${say || 'Pick days'}</span></button>`
   })
 }
 function setPeriod(p) {
   period = p; renderPer()
-  try { sessionStorage.setItem('tml_studio_days', JSON.stringify(p)) } catch (e) {}
   ;({ overview: loadOverview, sites: loadSites, apps: renderWebApps })[tabNow]?.()
 }
 document.addEventListener('click', (e) => {
@@ -1456,7 +1467,7 @@ $('calQuick').onclick = (e) => {
   const q = e.target.dataset.q; if (!q) return
   const t = today0(), y = t.getFullYear(), m = t.getMonth()
   const [a, b] = { today: [t, t], yesterday: [plusDays(t, -1), plusDays(t, -1)], month: [new Date(y, m, 1), t], last: [new Date(y, m - 1, 1), new Date(y, m, 0)] }[q]
-  closeCal(); setPeriod({ from: dayKey(a), to: dayKey(b) })
+  closeCal(); setPeriod(q === 'today' ? { d: 1 } : { from: dayKey(a), to: dayKey(b) })
 }
 addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCal() })
 // every event between two moments, a thousand at a time (as many as the database gives in one go)
@@ -1472,7 +1483,7 @@ async function eventsOf(select, from, to, more = '') {
 const tally = (rows, f) => { const m = new Map(); rows.forEach((r) => { const k = f(r); if (k) m.set(k, (m.get(k) || 0) + 1) }); return [...m].sort((a, b) => b[1] - a[1]) }
 function kpi(el, n, label, prev, icon, r) {
   const d = prev ? Math.round((n - prev) / prev * 100) : null
-  el.innerHTML = `<h3>${label}</h3><div class="n">${n.toLocaleString('en-GB')}</div><div class="d">${r.all ? sayPeriod(r) : d == null ? 'nothing to compare yet' : `<span class="delta ${d >= 0 ? 'up' : 'down'}">${d >= 0 ? '↑' : '↓'} ${Math.abs(d)}%</span> vs the ${r.n === 1 ? 'day' : `${r.n} days`} before`}</div><span class="ic"><svg class="i"><use href="#${icon}"/></svg></span>`
+  el.innerHTML = `<h3>${label}</h3><div class="n">${n.toLocaleString('en-GB')}</div><div class="d">${r.all ? sayPeriod(r) : d == null ? 'nothing to compare yet' : `<span class="delta ${d >= 0 ? 'up' : 'down'}">${d >= 0 ? '↑' : '↓'} ${Math.abs(d)}%</span> vs ${r.live ? 'yesterday by this hour' : `the ${r.n === 1 ? 'day' : `${r.n} days`} before`}`}</div><span class="ic"><svg class="i"><use href="#${icon}"/></svg></span>`
 }
 function areaChart(points) {
   const W = 800, H = 200, max = Math.max(1, ...points.map((p) => p.v))
@@ -1497,11 +1508,16 @@ async function loadOverview() {
   ;['k1', 'k2', 'k3', 'k4'].forEach((k) => { $(k).innerHTML = '<div class="skel" style="height:14px;width:40%"></div><div class="skel" style="height:40px;width:60%;margin-top:16px"></div>' })
   // All time (Alex, 18 Oct): from the first visit ever, nothing before it to compare with
   const r = span(), key = periodKey()
-  let ev = []
-  try { ev = await eventsOf('at,kind,ref,path,device,referrer,visitor', r.all ? r.from : plusDays(r.from, -r.n), r.to) } catch (e) { toast(e.message); return }
+  let ev = [], places = true
+  const ask = (more) => eventsOf('at,kind,ref,path,device,referrer,visitor' + more, r.all ? r.from : plusDays(r.from, -r.n), r.to)
+  // country and the rest came with supabase/site_visits_where.sql; without them the page shows what it has
+  try { ev = await ask(',country,city,browser,os,speaks').catch(() => { places = false; return ask('') }) } catch (e) { toast(e.message); return }
   if (key !== periodKey()) return // other days were chosen meanwhile
   spanFirst(r, ev)
-  const cur = ev.filter((e) => new Date(e.at) >= r.from), old = ev.filter((e) => new Date(e.at) < r.from)
+  // today is compared with yesterday up to the same hour, not with the whole of it
+  const live = r.n === 1 && dayKey(r.from) === dayKey(new Date()), till = live ? plusDays(r.from, -1).getTime() + (Date.now() - r.from) : +r.from
+  r.live = live
+  const cur = ev.filter((e) => new Date(e.at) >= r.from), old = ev.filter((e) => new Date(e.at) < till)
   const vis = (rows) => new Set(rows.filter((e) => e.kind === 'view').map((e) => e.visitor)).size
   const cnt = (rows, k) => rows.filter((e) => e.kind === k).length
   kpi($('k1'), vis(cur), 'Visitors', vis(old), 'i-users', r)
@@ -1529,6 +1545,7 @@ async function loadOverview() {
     $('sources').innerHTML = `<div class="donut"><div class="ring" style="background:conic-gradient(${stops})"></div><div class="legend">${src.map(([k, v], i) => `<span><i style="background:${PALETTE[i]}"></i>${esc(k)} · ${Math.round(v / total * 100)}%</span>`).join('')}</div></div>`
   }
   renderPages(cur)
+  renderWho(cur.filter((e) => e.kind === 'view'), places)
   renderOvApps()
   const films = tally(cur.filter((e) => e.kind === 'play'), (e) => e.ref).slice(0, 6)
   if (!works.length) { try { works = await rest('site_works?select=*&order=position.asc') } catch (e) {} }
@@ -2973,11 +2990,64 @@ function pageName(p) {
   const hit = PAGES.find((x) => x[1] === p)
   return hit ? hit[0] : p
 }
+// the time a page was in front of each visitor: the largest number each one sent; the middle one of them, so that a tab
+// forgotten open for an hour does not count for fifty people
+function stayOf(rows) {
+  const m = new Map()
+  rows.forEach((e) => { if (e.kind === 'stay') m.set(e.visitor, Math.max(m.get(e.visitor) || 0, +e.ref || 0)) })
+  const t = [...m.values()].sort((a, b) => a - b)
+  return t.length ? t[Math.floor((t.length - 1) / 2)] : 0
+}
+const sayTime = (s) => s < 60 ? `${s} sec` : `${Math.floor(s / 60)} min${s % 60 ? ` ${s % 60} sec` : ''}`
+/* who the visitors are (Alex, 28 Dec 2026: "from which city and country, and anything else you can add"): each card has its
+   own small choice. Whether a visitor is a man or a woman no site can know, so it is not here. */
+const WHO = { place: ['Cities', 'Countries'], gear: ['Device', 'System', 'Browser'], when: ['Hours', 'Days'], speaks: [] }
+const whoOn = { place: 0, gear: 0, when: 0, speaks: 0 }
+let whoRows = [], whoPlaces = false
+const nameIn = (type) => { let d; try { d = new Intl.DisplayNames(['en'], { type }) } catch (e) {} return (c) => { try { return (d && d.of(c)) || c } catch (e) { return c } } }
+const countryName = nameIn('region'), langName = nameIn('language')
+function renderWho(views, places) {
+  if (views) { whoRows = views; whoPlaces = places }
+  const none = '<div class="empty">No visits in these days</div>'
+  const list = (key, rows, sub) => {
+    const all = tally(whoRows, key), n = all.reduce((a, b) => a + b[1], 0), top = all.slice(0, 8), max = Math.max(1, ...top.map((x) => x[1])), out = whoRows.length - n
+    const note = [all.length > 8 ? `and ${all.length - 8} more` : '', out ? `${num(out)} visit${out === 1 ? '' : 's'} without this` : ''].filter(Boolean).join(' · ')
+    return !whoRows.length ? none : (n ? top.map(([k, v]) => `<div class="rowp"><span class="nm">${esc(rows ? rows(k) : k)}${sub ? `<small class="sub">${esc(sub(k))}</small>` : ''}</span><small>${Math.round(v / n * 100)}%</small><b>${num(v)}</b><span class="bar"><i style="width:${v / max * 100}%"></i></span></div>`).join('') : '<div class="empty">Counted from 28 December 2026 on</div>') + (n && note ? `<p class="note">${note}</p>` : '')
+  }
+  const cap = (x) => x && x[0].toUpperCase() + x.slice(1)
+  const bars = (n, at, label, every) => {
+    if (!whoRows.length) return none
+    const c = Array(n).fill(0); whoRows.forEach((e) => { c[at(new Date(e.at))]++ })
+    const max = Math.max(...c)
+    return `<div class="hrs">${c.map((v, i) => `<i class="${v ? 'v' : ''}" style="height:${v / max * 100}%" title="${label(i)} · ${v} visit${v === 1 ? '' : 's'}"></i>`).join('')}</div><div class="hrs-l">${c.map((_, i) => i % every ? '' : `<span style="grid-column:span ${every}${every > 1 ? ';text-align:left' : ''}">${label(i)}</span>`).join('')}</div><p class="note">Busiest: ${label(c.indexOf(max))}${n === 24 ? ` to ${label((c.indexOf(max) + 1) % 24)}` : ''}, ${num(max)} visit${max === 1 ? '' : 's'}</p>`
+  }
+  const DAY = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+  const show = {
+    place: () => whoOn.place ? list((e) => e.country, countryName) : list((e) => e.city && `${e.city}|${e.country || ''}`, (k) => k.split('|')[0], (k) => k.split('|')[1] && countryName(k.split('|')[1])),
+    gear: () => list([(e) => cap(e.device), (e) => e.os, (e) => e.browser][whoOn.gear]),
+    when: () => whoOn.when ? bars(7, (d) => (d.getDay() + 6) % 7, (i) => DAY[i], 1) : bars(24, (d) => d.getHours(), (i) => `${String(i).padStart(2, '0')}:00`, 6),
+    speaks: () => list((e) => e.speaks, langName),
+  }
+  document.querySelectorAll('[data-who]').forEach((c) => {
+    const k = c.dataset.who, tabs = whoPlaces || k !== 'gear' ? WHO[k] : ['Device']
+    c.hidden = !whoPlaces && (k === 'place' || k === 'speaks')
+    c.querySelector('.seg').hidden = tabs.length < 2
+    c.querySelector('.seg').innerHTML = tabs.map((l, i) => `<button type="button" data-i="${i}" class="${whoOn[k] === i ? 'on' : ''}">${l}</button>`).join('')
+    c.querySelector('.who').innerHTML = show[k]()
+  })
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-who] .seg button'); if (!b) return
+  whoOn[b.closest('[data-who]').dataset.who] = +b.dataset.i; renderWho()
+})
 function renderPages(cur) {
-  const views = cur.filter((e) => e.kind === 'view'), by = new Map()
+  const views = cur.filter((e) => e.kind === 'view'), by = new Map(), stays = new Map()
+  cur.forEach((e) => { if (e.kind === 'stay') { const k = pageName(e.path); stays.set(k, [...(stays.get(k) || []), e]) } })
+  const time = stayOf(cur)
+  $('pagesTime').textContent = time ? `usually ${sayTime(time)} on a page` : ''
   views.forEach((e) => { const k = pageName(e.path); if (!by.has(k)) by.set(k, { n: 0, v: new Set() }); const b = by.get(k); b.n++; b.v.add(e.visitor) })
   const rows = [...by].sort((a, b) => b[1].n - a[1].n).slice(0, 8), max = Math.max(1, ...rows.map((r) => r[1].n))
-  $('topPages').innerHTML = rows.length ? rows.map(([k, b]) => `<div class="rowp"><span class="nm">${esc(k)}</span><small>${num(b.v.size)} visitor${b.v.size === 1 ? '' : 's'}</small><b>${num(b.n)}</b><span class="bar"><i style="width:${b.n / max * 100}%"></i></span></div>`).join('') : '<div class="empty">No visits in these days</div>'
+  $('topPages').innerHTML = rows.length ? rows.map(([k, b]) => `<div class="rowp"><span class="nm">${esc(k)}</span><small>${num(b.v.size)} visitor${b.v.size === 1 ? '' : 's'}${stays.has(k) ? ` · ${sayTime(stayOf(stays.get(k)))}` : ''}</small><b>${num(b.n)}</b><span class="bar"><i style="width:${b.n / max * 100}%"></i></span></div>`).join('') : '<div class="empty">No visits in these days</div>'
 }
 async function renderOvApps() {
   if (!appData) $('ovApps').innerHTML = '<div class="skel" style="height:120px"></div>'

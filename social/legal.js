@@ -40,7 +40,7 @@ window.RD_LEGAL = {
         'They work on our behalf, under contracts that ask them to protect your data as we do, and may not use it for anything of their own.',
         'Fonts load from Google Fonts, so it sees your IP address. A showreel from YouTube or Vimeo plays in their player, under their own rules.',
       ]],
-      ['No ads, no selling, no tracking', ['We do not sell your data, show ads, or use what you post to train AI. Visits are only counted: the page, the kind of device, the language and the site you came from, with nothing that says who you are. There are no advertising or tracking cookies; what is kept on your device is your sign-in and your settings.']],
+      ['No ads, no selling, no tracking', ['We do not sell your data, show ads, or use what you post to train AI. Visits are only counted: the page and how long it was open, the kind of device, the system and the browser, the language, the site you came from, and the country and city your connection seems to be in, with nothing that says who you are. Cloudflare works out the place from your IP address as the visit arrives, and we do not keep the address. There are no advertising or tracking cookies; what is kept on your device is your sign-in and your settings.']],
       ['How long we keep it', [
         'Your account, profile, posts and chats: until you delete them.',
         'A story stops showing to others after 24 hours. It is deleted when you delete it, or with your profile.',
@@ -116,7 +116,7 @@ window.RD_LEGAL = {
         'Δουλεύουν για λογαριασμό μας, με συμβάσεις που ζητούν να προστατεύουν τα δεδομένα σου όπως εμείς, και δεν μπορούν να τα χρησιμοποιήσουν για δικό τους σκοπό.',
         'Τα γράμματα φορτώνουν από το Google Fonts, που βλέπει έτσι τη διεύθυνση IP σου. Ένα showreel από YouTube ή Vimeo παίζει στον δικό τους player, με τους δικούς τους κανόνες.',
       ]],
-      ['Ούτε διαφημίσεις, ούτε πώληση, ούτε παρακολούθηση', ['Δεν πουλάμε τα δεδομένα σου, δεν δείχνουμε διαφημίσεις και δεν εκπαιδεύουμε AI με όσα ανεβάζεις. Οι επισκέψεις μόνο μετριούνται: η σελίδα, το είδος της συσκευής, η γλώσσα και από ποιο site ήρθες, χωρίς τίποτα που να λέει ποιος είσαι. Δεν υπάρχουν cookies διαφήμισης ή παρακολούθησης· στη συσκευή σου μένουν μόνο η σύνδεση και οι ρυθμίσεις σου.']],
+      ['Ούτε διαφημίσεις, ούτε πώληση, ούτε παρακολούθηση', ['Δεν πουλάμε τα δεδομένα σου, δεν δείχνουμε διαφημίσεις και δεν εκπαιδεύουμε AI με όσα ανεβάζεις. Οι επισκέψεις μόνο μετριούνται: η σελίδα και πόση ώρα έμεινε ανοιχτή, το είδος της συσκευής, το σύστημα και ο browser, η γλώσσα, από ποιο site ήρθες, και η χώρα και η πόλη όπου φαίνεται να είναι η σύνδεσή σου, χωρίς τίποτα που να λέει ποιος είσαι. Τον τόπο τον βρίσκει η Cloudflare από τη διεύθυνση IP σου τη στιγμή που φτάνει η επίσκεψη, και τη διεύθυνση δεν την κρατάμε. Δεν υπάρχουν cookies διαφήμισης ή παρακολούθησης· στη συσκευή σου μένουν μόνο η σύνδεση και οι ρυθμίσεις σου.']],
       ['Πόσο τα κρατάμε', [
         'Τον λογαριασμό, το προφίλ, τα posts και τις συνομιλίες σου: μέχρι να τα σβήσεις.',
         'Ένα story παύει να φαίνεται στους άλλους μετά από 24 ώρες. Σβήνεται όταν το σβήσεις ή μαζί με το προφίλ σου.',
