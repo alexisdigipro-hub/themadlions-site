@@ -494,6 +494,7 @@ button.cm { cursor: pointer; } button.cm:hover { background: rgba(255,255,255,.0
 .rowp small { color: var(--dim); font-size: 12px; font-variant-numeric: tabular-nums; }
 .rowp b { font-weight: 600; font-variant-numeric: tabular-nums; min-width: 34px; text-align: right; }
 .rowp .bar { grid-column: 1 / -1; }
+.deep .rowp small { grid-column: 1 / -1; grid-row: 2; overflow-wrap: anywhere; } .deep .rowp small:empty { display: none; } .deep .rowp b { grid-column: 3; grid-row: 1; } .deep .rowp .nm { grid-column: 1 / 3; }
 .rowa { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 12px; align-items: center; font-size: 14px; }
 .rowa img, .app-top img { width: 32px; height: 32px; border-radius: 9px; display: block; }
 .rowa .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1010,6 +1011,15 @@ input[type=date] { color-scheme: dark; }
           <div class="card glass half" data-who="speaks" hidden><h3>The language of their browser <span class="grow"></span><span class="seg sm"></span></h3><div class="rows who"></div></div>
           <div class="card glass half"><h3>Pages <span class="grow"></span><span class="seg sm" id="pgSeg"></span></h3><div class="rows" id="topPages"></div><p class="note" id="pagesTime"></p></div>
           <div class="card glass half"><h3>Most watched</h3><div class="rows" id="topFilms"></div></div>
+        </div>
+        <h2 class="sec-h">What they do <span class="hint">counted from 28 December 2026</span></h2>
+        <div class="bento deep">
+          <div class="card glass half"><h3>What they press</h3><div class="rows" id="dPress"></div></div>
+          <div class="card glass half"><h3>How far down they go</h3><div class="rows" id="dFar"></div></div>
+          <div class="card glass half"><h3>How much of a film they watch</h3><div class="rows" id="dSeen"></div></div>
+          <div class="card glass half"><h3>From page to page</h3><div class="rows" id="dNext"></div></div>
+          <div class="card glass half"><h3>How fast it opens</h3><div class="rows" id="dFast"></div></div>
+          <div class="card glass half"><h3>Errors they met</h3><div class="rows" id="dErr"></div></div>
         </div>
         <div id="cmpBox"><h2 class="sec-h">Side by side</h2><div class="card glass pgs-card"><div class="cmp" id="cmp"></div></div></div>
         <h2 class="sec-h">Every page <span class="hint" id="pgSum"></span></h2>
@@ -1797,7 +1807,7 @@ async function loadOverview(same) {
   renderSources(cur.filter((e) => e.kind === 'view'))
   renderPages(cur)
   renderWho(cur.filter((e) => e.kind === 'view'), places)
-  renderAllPages(cur, r)
+  renderAllPages(cur, r); renderDeep(cur)
   const films = tally(cur.filter((e) => e.kind === 'play'), (e) => e.ref).slice(0, 6)
   if (!works.length) { try { works = await rest('site_works?select=*&order=position.asc') } catch (e) {} }
   const max = Math.max(1, ...films.map((f) => f[1]))
@@ -3906,6 +3916,31 @@ function renderCmp(cur, old, r) {
 }
 $('cmp').onclick = (e) => { const b = e.target.closest('[data-cmp]'); if (b) { siteOn = b.dataset.cmp; loadOverview(true); scrollTo({ top: 0 }) } }
 
+/* what they do on a page: pressed, how far down, how much of a film, where next, how fast, the errors (public/site/deep.js, scripts/visits.js) */
+const SAYKIND = { stay: 'seconds on the page', scroll: 'how far down, %', click: 'pressed', seen: 'film watched, %', speed: 'opened in ms, first answer in ms, jump', error: 'error' }
+const quart = (list, q) => list.length ? list.slice().sort((a, b) => a - b)[Math.min(list.length - 1, Math.floor(list.length * q))] : 0
+function renderDeep(cur) {
+  const of = (k) => cur.filter((e) => e.kind === k), none = (t) => `<div class="empty">${t} in these days</div>`, site = (e) => siteOn ? '' : siteOf(e.path)
+  const group = (rows, key) => { const m = new Map(); rows.forEach((e) => { const k = key(e); m.set(k, [...(m.get(k) || []), e]) }); return [...m].sort((a, b) => b[1].length - a[1].length) }
+  const row = (nm, small, b, part) => `<div class="rowp"><span class="nm">${esc(nm)}</span><small>${esc(small)}</small><b>${b}</b><span class="bar"><i style="width:${Math.min(100, part)}%"></i></span></div>`
+  const press = group(of('click'), (e) => `${site(e)}\n${e.ref}`).slice(0, 10), top = press.length ? press[0][1].length : 1
+  $('dPress').innerHTML = press.map(([, l]) => row(l[0].ref || '', site(l[0]), num(l.length), l.length / top * 100)).join('') || none('Nothing pressed')
+  const far = of('scroll').map((e) => +e.ref || 0), at = (n) => Math.round(far.filter((x) => x >= n).length / far.length * 100)
+  $('dFar').innerHTML = far.length ? [[25, 'A quarter of the page'], [50, 'Half of it'], [75, 'Three quarters'], [95, 'The end']].map(([n, l]) => row(l, `${num(far.filter((x) => x >= n).length)} of ${num(far.length)}`, `${at(n)}%`, at(n))).join('')
+    + group(of('scroll'), (e) => pageName(e.path)).slice(0, 5).map(([k, l]) => { const m = quart(l.map((e) => +e.ref || 0), .5); return row(k, `${num(l.length)} opening${l.length === 1 ? '' : 's'}, usually`, `${m}%`, m) }).join('') : none('Nothing counted')
+  // a film is told again when they come back to it: the furthest of each person counts
+  const best = new Map(); of('seen').forEach((e) => { const m = /^(\d+)\|(.*)$/.exec(e.ref || ''); if (!m) return; const f = best.get(m[2]) || new Map(); f.set(e.visitor, Math.max(f.get(e.visitor) || 0, +m[1])); best.set(m[2], f) })
+  const seen = [...best].map(([k, f]) => { const v = [...f.values()]; return { k, n: v.length, avg: Math.round(v.reduce((a, b) => a + b, 0) / v.length), end: v.filter((x) => x >= 90).length } }).sort((a, b) => b.n - a.n || b.avg - a.avg).slice(0, 8)
+  $('dSeen').innerHTML = seen.map((x) => row(x.k || 'A film without a title', `${num(x.n)} watched, ${num(x.end)} to the end`, `${x.avg}%`, x.avg)).join('') + (seen.length ? '<p class="note">On average, of the whole film</p>' : '') || none('No film watched')
+  const next = group(of('view').filter((e) => e.ref), (e) => { const h = /^@[^/]+/.exec(e.path || ''); return `${pageName((h ? h[0] : '') + e.ref)} → ${pageName(e.path)}` }).slice(0, 8), most = next.length ? next[0][1].length : 1
+  $('dNext').innerHTML = next.map(([k, l]) => row(k, '', num(l.length), l.length / most * 100)).join('') || none('Nobody opened a second page')
+  // Google's own limits for a page's main picture or text: good up to 2.5 seconds, poor over 4, for three openings out of four
+  const fast = of('speed').map((e) => ({ e, v: String(e.ref).split('|').map(Number) })).filter((x) => x.v[0] > 0), sec = (ms) => `${(ms / 1000).toFixed(1)} s`
+  $('dFast').innerHTML = fast.length ? group(fast.map((x) => ({ ...x.e, v: x.v })), (e) => siteOn ? pageName(e.path) : siteOf(e.path)).slice(0, 8).map(([k, l]) => { const o = quart(l.map((e) => e.v[0]), .75), a = quart(l.map((e) => e.v[1]), .75); return row(k, `${o <= 2500 ? 'Good' : o <= 4000 ? 'Could be faster' : 'Slow'}, first answer ${sec(a)}, ${num(l.length)} opening${l.length === 1 ? '' : 's'}`, sec(o), o / 40) }).join('') + '<p class="note">Three openings out of four are faster than this. Google calls up to 2.5 seconds good</p>' : none('Nothing counted')
+  const err = group(of('error'), (e) => `${siteOf(e.path)}\n${e.ref}`).slice(0, 8)
+  $('dErr').innerHTML = err.map(([, l]) => row(l[0].ref || 'Error', `${pageName(l[0].path)}, ${tally(l, (e) => e.browser).map((x) => x[0]).slice(0, 2).join(', ')}`, num(l.length), l.length / err[0][1].length * 100)).join('') || (cur.some((e) => SAYKIND[e.kind] && e.kind !== 'stay') ? '<div class="empty">No errors in these days</div>' : none('Nothing counted'))
+}
+
 /* what is on the page, as a table for Excel or Numbers */
 $('stCsv').onclick = () => {
   const cell = (v) => { v = v == null ? '' : String(v); if (/^[=+\-@\t]/.test(v)) v = `'${v}`; return /[",\n;]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v } // a cell that starts like a formula is written as text
@@ -3913,7 +3948,7 @@ $('stCsv').onclick = () => {
   const app = stOn === 'apps', rows = app ? apRows.filter((e) => !apOn || e.app === apOn) : stRows
   if (!rows.length) { toast('Nothing to download in these days'); return }
   const T = app ? [['When', 'App', 'Person', 'What', 'Times', 'Country', 'Device', 'Version', 'Language'], ...rows.map((e) => [when(e.d), apName(e.app), e.who || '', e.what, e.n, e.country ? countryName(e.country) : '', e.device, e.version, e.lang])]
-    : [['When', 'Site', 'Page', 'What', 'Detail', 'From', 'Country', 'City', 'Device', 'System', 'Browser', 'Language'], ...rows.map((e) => [when(new Date(e.at)), siteOf(e.path), normPath(e.path), e.kind === 'stay' ? 'seconds on the page' : e.kind, e.ref, sourceOf(e).filter(Boolean).join(': '), e.country ? countryName(e.country) : '', e.city, e.device, e.os, e.browser, e.speaks ? langName(e.speaks) : ''])]
+    : [['When', 'Site', 'Page', 'What', 'Detail', 'From', 'Country', 'City', 'Device', 'System', 'Browser', 'Language'], ...rows.map((e) => [when(new Date(e.at)), siteOf(e.path), normPath(e.path), SAYKIND[e.kind] || e.kind, e.kind === 'view' ? '' : e.ref, sourceOf(e).filter(Boolean).join(': '), e.country ? countryName(e.country) : '', e.city, e.device, e.os, e.browser, e.speaks ? langName(e.speaks) : ''])]
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + T.map((r) => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' }))
   a.download = `studio-${app ? apOn || 'apps' : siteOn || 'sites'}-${dayKey(new Date())}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast(`${num(rows.length)} rows`)
 }
