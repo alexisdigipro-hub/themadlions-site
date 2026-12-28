@@ -801,6 +801,16 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
   .drawer .dh { padding: 12px 14px 12px 20px; } .drawer .db { padding: 16px; overscroll-behavior: contain; } .drawer .df { padding: 12px 14px; }
 }
 @media (max-width: 374px) { .per .seg button { font-size: 12px; } .subnav button { padding: 0 5px; font-size: 12.5px; } }
+/* which films played: a tap on the Films played card (Alex, 28 Dec 2026) */
+.kpi.tap { cursor: pointer; } .kpi.tap:hover { border-color: var(--edge-2); } .kpi.tap .see { color: var(--text); text-decoration: none; display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 99px; background: rgba(255,255,255,.08); font-weight: 500; }
+.fp { gap: 16px; } .fp .rowi .nm { white-space: normal; line-height: 1.35; } .fp .rowi .nm small { display: block; margin-top: 2px; color: var(--muted); font-size: 12.5px; } .fp .rowi .bar { margin-top: 0; }
+/* where they come from: a line for each kind, its sites under it */
+#sources { gap: 14px; } #sources .rowp .hs { grid-column: 1 / -1; color: var(--muted); font-size: 12.5px; line-height: 1.4; overflow-wrap: anywhere; } #sources .bar { margin-top: 2px; } #sources .unk .bar i { background: rgba(255,255,255,.22); }
+#sources .note { margin: 2px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--dim); } .our:empty { display: none; } .our { margin: 14px 4px 0; }
+/* what a stranger or a long name writes never pushes the page wider (Alex, 28 Dec 2026, from his iPhone: a Drive link in an enquiry) */
+.leads, .lead, .rows, .st, .dls { grid-template-columns: minmax(0, 1fr); }
+.lead .text, .lead .who, .lead .chip, .hmrow .t, .drawer .db, .dh h2, .head h1, .head p, .toast, .empty, .hint, .legend span, .kpi .n, .kpi .d { overflow-wrap: anywhere; min-width: 0; }
+.lead .who { flex: 1 1 0; } .lead .chip, .drawer .chip { height: auto; min-height: 30px; max-width: 100%; padding-top: 4px; padding-bottom: 4px; } .chip i { flex: none; }
 </style>
 </head>
 <body>
@@ -891,9 +901,9 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
         <div class="per" data-per></div>
       </div>
       <div class="bento">
-        <div class="card glass kpi" id="k1"></div><div class="card glass kpi" id="k2"></div><div class="card glass kpi" id="k3"></div><div class="card glass kpi" id="k4"></div>
+        <div class="card glass kpi" id="k1"></div><div class="card glass kpi" id="k2"></div><div class="card glass kpi tap" id="k3" role="button" tabindex="0" aria-label="Films played: see which" data-films></div><div class="card glass kpi" id="k4"></div>
         <div class="card glass wide"><h3 id="areaTitle">Visitors per day</h3><div class="area-wrap" id="areaWrap"></div></div>
-        <div class="card glass side4"><h3>Where they come from</h3><div id="sources"></div></div>
+        <div class="card glass side4"><h3>Where they come from</h3><div class="rows" id="sources"></div></div>
         <div class="card glass half" data-who="place" hidden><h3>Where they are <span class="grow"></span><span class="seg sm"></span></h3><div class="rows who"></div></div>
         <div class="card glass half" data-who="gear"><h3>What they use <span class="grow"></span><span class="seg sm"></span></h3><div class="rows who"></div></div>
         <div class="card glass half" data-who="when"><h3>When they come <span class="grow"></span><span class="seg sm"></span></h3><div class="rows who"></div></div>
@@ -903,6 +913,7 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
         <div class="card glass half"><h3>Most watched</h3><div class="rows" id="topFilms"></div></div>
         <div class="card glass half"><h3>Latest enquiries <span class="grow"></span><button class="btn sm" type="button" data-go="leads">All</button></h3><div class="rows" id="latestLeads"></div></div>
       </div>
+      <p class="hint our" id="ourSay"></p>
     </section>
 
     <section data-pane="work" hidden>
@@ -1137,6 +1148,10 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
   <div class="df"><span class="grow"></span><button class="btn" type="button" id="shStory">Story picture</button><button class="btn red" type="button" id="shReel">Reel video</button></div>
 </form>
 
+<form class="drawer glass" id="filmsDrawer" onsubmit="return false">
+  <div class="dh"><h2>Films played</h2><span class="grow"></span><button class="btn ghost sm" type="button" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="db"><p class="hint" id="fpSay" style="margin:0"></p><div class="rows fp" id="fpList"></div></div>
+</form>
 <form class="drawer glass" id="menuDrawer" onsubmit="return false">
   <div class="dh"><h2>Arrange the menu</h2><span class="grow"></span><button class="btn ghost sm" type="button" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="db"><p class="hint" style="margin:0">Studio's own tabs. Switch off what you do not use and drag the rest into order. Nothing is deleted, and nothing changes on the site.</p><div id="menuRows"></div></div>
@@ -1485,6 +1500,47 @@ function kpi(el, n, label, prev, icon, r) {
   const d = prev ? Math.round((n - prev) / prev * 100) : null
   el.innerHTML = `<h3>${label}</h3><div class="n">${n.toLocaleString('en-GB')}</div><div class="d">${r.all ? sayPeriod(r) : d == null ? 'nothing to compare yet' : `<span class="delta ${d >= 0 ? 'up' : 'down'}">${d >= 0 ? '↑' : '↓'} ${Math.abs(d)}%</span> vs ${r.live ? 'yesterday by this hour' : `the ${r.n === 1 ? 'day' : `${r.n} days`} before`}`}</div><span class="ic"><svg class="i"><use href="#${icon}"/></svg></span>`
 }
+/* the visits that were not visits: on 26 and 27 Dec 2026 the pages were opened by machines checking them, a computer, a phone
+   and a tablet within seconds, which filled the numbers (Alex, 28 Dec: "it cannot be that they came direct"). Five opens or more
+   within a minute before or after, from two kinds of device. Since then the pages do not count a machine at all (stats.js, api/visit) */
+const OURS = [Date.parse('2026-12-25T22:00:00Z'), Date.parse('2026-12-27T22:00:00Z')]
+function withoutOurs(ev) {
+  const t = ev.filter((e) => e.kind === 'view').map((e) => [Date.parse(e.at), e.device, e]).filter((x) => x[0] >= OURS[0] && x[0] < OURS[1])
+  const bad = new Set(); let a = 0, b = 0
+  t.forEach(([at], i) => {
+    while (t[a][0] < at - 6e4) a++
+    while (b < t.length && t[b][0] <= at + 6e4) b++
+    if (b - a >= 5 && new Set(t.slice(a, b).map((x) => x[1])).size >= 2) bad.add(t[i][2])
+  })
+  return bad.size ? ev.filter((e) => !bad.has(e)) : ev
+}
+/* where they come from, by name. What no browser tells is written as such, never as Direct */
+const FROM = [
+  ['Search', /(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|yahoo\.[a-z.]+|yandex\.[a-z.]+|ecosia\.org|qwant\.com|startpage\.com|search\.brave\.com|baidu\.com)$|googlequicksearchbox/, /^(mail|gemini|docs|drive|meet|chat|accounts|sites|calendar)\.google|^copilot|mail\.(yahoo|yandex)/],
+  ['AI', /(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com|copilot\.com|grok\.com|deepseek\.com|mistral\.ai|meta\.ai|you\.com)$/],
+  ['Social', /(^|\.)(instagram\.com|facebook\.com|fb\.com|fb\.me|messenger\.com|whatsapp\.com|wa\.me|tiktok\.com|youtube\.com|youtu\.be|linkedin\.com|lnkd\.in|twitter\.com|x\.com|t\.co|threads\.(net|com)|pinterest\.[a-z.]+|reddit\.com|vimeo\.com|telegram\.org|t\.me|viber\.com|snapchat\.com|discord\.com|bsky\.app)$/],
+  ['Mail', /^(mail|e?-?mail|webmail)\.|(^|\.)(outlook\.(com|live\.com|office\.com|office365\.com)|android\.gm)$/],
+  ['Our own sites and apps', /(^|\.)(themadlions\.com|roarstars\.com|roartransfer\.com|roardino\.com|roarme\.app|alexisk\.gr|qubi\.gr|boulevart\.gr)$|^alexisdigipro-hub\.github\.io$|^(tml-hub|roardino)\.pages\.dev$/],
+]
+const HOSTS = [[/instagram/, 'Instagram'], [/facebook|^fb\./, 'Facebook'], [/(^|\.)google\./, 'Google'], [/bing\./, 'Bing'], [/duckduckgo/, 'DuckDuckGo'], [/yahoo/, 'Yahoo'], [/yandex/, 'Yandex'], [/chatgpt|openai/, 'ChatGPT'], [/perplexity/, 'Perplexity'], [/claude/, 'Claude'], [/tiktok/, 'TikTok'], [/youtu/, 'YouTube'], [/linkedin|lnkd/, 'LinkedIn'], [/whatsapp|^wa\.me/, 'WhatsApp'], [/^t\.co$|twitter|(^|\.)x\.com$/, 'X']]
+function sourceOf(e) {
+  const h = (e.referrer || '').toLowerCase()
+  if (!h) return ['Not known', '']
+  if (h.startsWith('utm:')) { const p = e.referrer.slice(4).split('|').filter(Boolean); return ['Your campaigns', p.join(' · ')] }
+  const g = FROM.find(([, yes, no]) => yes.test(h) && !(no && no.test(h)))
+  if (!g) return ['Other sites', h]
+  const n = g[0] === 'Our own sites and apps' || g[0] === 'Mail' ? null : /^gemini/.test(h) ? 'Gemini' : (HOSTS.find((x) => x[0].test(h)) || [])[1]
+  return [g[0], n || h]
+}
+// a second page of the same site is not a new arrival, so it is not counted here (known since 28 Dec 2026)
+const moved = (e) => { const h = e.referrer || ''; return h === (normPath(e.path).startsWith('/social/') ? 'roardino.com' : 'themadlions.com') }
+function renderSources(views) {
+  const by = new Map(), from = views.filter((e) => !moved(e)), n = from.length
+  from.forEach((e) => { const [g, h] = sourceOf(e), b = by.get(g) || { n: 0, h: new Map() }; b.n++; if (h) b.h.set(h, (b.h.get(h) || 0) + 1); by.set(g, b) })
+  const rows = [...by].sort((a, b) => (a[0] === 'Not known') - (b[0] === 'Not known') || b[1].n - a[1].n), max = Math.max(1, ...rows.map((x) => x[1].n))
+  $('sources').innerHTML = !n ? '<div class="empty">No visits in these days</div>' : rows.map(([g, b]) => `<div class="rowp${g === 'Not known' ? ' unk' : ''}"><span class="nm">${g}</span><small>${Math.round(b.n / n * 100)}%</small><b>${num(b.n)}</b>${b.h.size ? `<small class="hs">${[...b.h].sort((x, y) => y[1] - x[1]).slice(0, 5).map(([h, c]) => `${esc(h)} ${num(c)}`).join(', ')}</small>` : ''}<span class="bar"><i style="width:${b.n / max * 100}%"></i></span></div>`).join('')
+    + (by.has('Not known') ? '<p class="note">Not known: the browser told us nothing. A typed address, a bookmark, or a link inside WhatsApp, Viber or a mail app. Until 28 December, also a second page of the same visitor.</p>' : '')
+}
 function areaChart(points) {
   const W = 800, H = 200, max = Math.max(1, ...points.map((p) => p.v))
   const x = (i) => i * W / Math.max(1, points.length - 1), y = (v) => H - 6 - v / max * (H - 26)
@@ -1517,6 +1573,7 @@ async function loadOverview() {
   // today is compared with yesterday up to the same hour, not with the whole of it
   const live = r.n === 1 && dayKey(r.from) === dayKey(new Date()), till = live ? plusDays(r.from, -1).getTime() + (Date.now() - r.from) : +r.from
   r.live = live
+  const before = ev.length; ev = withoutOurs(ev); $('ourSay').textContent = before > ev.length ? `Left out: ${num(before - ev.length)} opens by our own automatic checks of the pages, on 26 and 27 December.` : ''
   const cur = ev.filter((e) => new Date(e.at) >= r.from), old = ev.filter((e) => new Date(e.at) < till)
   const vis = (rows) => new Set(rows.filter((e) => e.kind === 'view').map((e) => e.visitor)).size
   const cnt = (rows, k) => rows.filter((e) => e.kind === k).length
@@ -1524,6 +1581,8 @@ async function loadOverview() {
   kpi($('k2'), cnt(cur, 'view'), 'Page views', cnt(old, 'view'), 'i-eye', r)
   kpi($('k3'), cnt(cur, 'play'), 'Films played', cnt(old, 'play'), 'i-play', r)
   kpi($('k4'), cnt(cur, 'lead'), 'Enquiries', cnt(old, 'lead'), 'i-mail', r)
+  playRows = cur.filter((e) => e.kind === 'play'); playSay = sayPeriod(r)
+  if (playRows.length) $('k3').querySelector('.d').insertAdjacentHTML('beforeend', '<span class="see">See which</span>')
   // one day is drawn by the hour, a long stretch per week, so the line stays readable
   const views = cur.filter((e) => e.kind === 'view'), put = (box, i, v) => { if (box[i]) box[i].s.add(v) }
   let pts
@@ -1537,13 +1596,7 @@ async function loadOverview() {
   }
   $('areaTitle').textContent = `Visitors per ${r.n === 1 ? 'hour' : r.n > 120 ? 'week' : 'day'}, ${sayPeriod(r)}`
   areaChart(pts.map((p) => ({ l: p.l, v: p.s.size })))
-  const src = tally(cur.filter((e) => e.kind === 'view'), (e) => e.referrer || 'Direct').slice(0, 6), total = src.reduce((a, b) => a + b[1], 0)
-  if (!total) $('sources').innerHTML = '<div class="empty">No visits in these days</div>'
-  else {
-    let acc = 0
-    const stops = src.map(([, v], i) => { const a = acc / total * 360; acc += v; return `${PALETTE[i]} ${a}deg ${acc / total * 360}deg` }).join(',')
-    $('sources').innerHTML = `<div class="donut"><div class="ring" style="background:conic-gradient(${stops})"></div><div class="legend">${src.map(([k, v], i) => `<span><i style="background:${PALETTE[i]}"></i>${esc(k)} · ${Math.round(v / total * 100)}%</span>`).join('')}</div></div>`
-  }
+  renderSources(cur.filter((e) => e.kind === 'view'))
   renderPages(cur)
   renderWho(cur.filter((e) => e.kind === 'view'), places)
   renderOvApps()
@@ -1555,6 +1608,18 @@ async function loadOverview() {
   countNew()
   $('latestLeads').innerHTML = leads.length ? leads.slice(0, 5).map((l) => `<div class="rowi"><span class="av2" style="width:32px;height:32px;font-size:13px">${esc((l.name || l.email)[0].toUpperCase())}</span><span class="nm">${esc(l.name || l.email)}${l.kind ? ` <span style="color:var(--dim)">· ${esc(l.kind)}</span>` : ''}</span>${l.status === 'new' ? '<span class="chip" style="height:24px"><i></i>New</span>' : `<small style="color:var(--dim)">${esc(l.status)}</small>`}</div>`).join('') : '<div class="empty">No enquiries yet</div>'
 }
+
+// every film played in the chosen days: how many times, when last and from where
+let playRows = [], playSay = ''
+function openFilms() {
+  const by = new Map(); playRows.forEach((e) => { const k = e.ref || 'A film without a title', b = by.get(k) || { n: 0 }; b.n++; b.last = e; by.set(k, b) })
+  const list = [...by].sort((a, b) => b[1].n - a[1].n || (a[1].last.at < b[1].last.at ? 1 : -1)), max = Math.max(1, ...list.map((x) => x[1].n))
+  $('fpSay').textContent = `${num(playRows.length)} play${playRows.length === 1 ? '' : 's'} of ${num(list.length)} film${list.length === 1 ? '' : 's'}, ${playSay}. Every press on play counts, so one person can count twice.`
+  $('fpList').innerHTML = list.map(([t, b]) => { const w = works.find((x) => x.title === t); return `<div class="rowi"><span class="th" style="background-image:url('${w ? esc(thumbOf(w)) : ''}')"></span><span class="nm">${esc(t)}<small>${b.n > 1 ? 'last ' : ''}${leadTime(b.last.at)}${b.last.city ? ` · ${esc(b.last.city)}` : ''}</small></span><b>${num(b.n)}×</b><span class="bar"><i style="width:${b.n / max * 100}%"></i></span></div>` }).join('') || '<div class="empty">No film played in these days</div>'
+  openDrawer($('filmsDrawer'))
+}
+$('k3').onclick = openFilms
+$('k3').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFilms() } }
 
 /* ---------- work ---------- */
 let works = [], workCat = 'All', editingWork = null
