@@ -3818,7 +3818,7 @@ const shutYet = (c) => /not available yet/i.test(c.err || '') // the key is righ
 const monthOf = (n) => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth() - n, 1) }
 const monthName = (d) => d.toLocaleDateString('en-GB', { month: 'long' })
 const inMonth = (rows, d) => rows.filter((q) => q.at && dayKey(new Date(q.at)).slice(0, 7) === dayKey(d).slice(0, 7))
-function useLine(m, b) { return { k: 'ok', b, s: m.list.length ? m.list.slice(0, 4).map(([k, n]) => `${k} ${cash(n, m.currency)}`).join(', ') : m.inside ? `Nothing to pay, use worth ${cash(m.inside, m.currency)} is inside the plan` : 'Nothing beyond what the plan includes', v: cash(m.total, m.currency) } }
+function useLine(m, b) { return { k: 'ok', b, s: m.list.length ? m.list.slice(0, 4).map(([k, n]) => `${k} ${cash(n, m.currency)}`).join(', ') : m.inside ? `Nothing to pay, use worth ${cash(m.inside, m.currency)} is free of charge` : 'Nothing beyond what the plan includes', v: cash(m.total, m.currency) } }
 function drawBills(x) {
   const out = { on: [], plans: [], paid: [], told: false }
   BILLS.forEach(([id, name, box]) => {
@@ -3832,7 +3832,7 @@ function drawBills(x) {
       if (plans.err) say('Its plan could not be read', plans.err); else {
         if (plans.v.list.length) out.on.push(name)
         plans.v.list.forEach((q) => { out.plans.push({ name: `${name}, ${q.name}`, amount: q.amount, currency: q.currency, every: q.every, next_on: q.next ? dayKey(new Date(q.next)) : null }); L.push({ k: 'ok', b: q.name, s: [q.zone, q.next ? `next ${sayDate(q.next)}` : ''].filter(Boolean).join(' · '), v: cash(q.amount, q.currency), vs: q.every ? `every ${q.every}` : '' }) })
-        if (!plans.v.list.length) L.push({ k: 'ok', b: plans.v.name ? `Plan: ${plans.v.name}` : 'No plan with a fixed price', s: id === 'github' ? 'GitHub does not tell its price. If you pay for it, write it in your list' : plans.v.free ? `${plans.v.free} free plan${plans.v.free === 1 ? '' : 's'}` : '' })
+        if (!plans.v.list.length) L.push({ k: 'ok', b: plans.v.name ? `Plan: ${plans.v.name}` : 'No plan with a fixed price', s: /^free$/i.test(plans.v.name) ? 'Nothing fixed to pay' : id === 'github' ? 'GitHub does not tell its price. If you pay for it, write it in your list' : plans.v.free ? `${plans.v.free} free plan${plans.v.free === 1 ? '' : 's'}` : '' })
       }
       if (month) month.err ? say('The use of this month is not given', month.err) : L.push(useLine(month.v, month.v.since ? `Use since ${sayDate(id === 'github' ? monthOf(0) : month.v.since)}` : 'Use of this month, until now'))
       if (before) before.err ? say('The use of last month is not given', before.err) : L.push(useLine(before.v, `Use in ${monthName(monthOf(1))}`))
@@ -3861,6 +3861,7 @@ async function loadCosts() {
   const next = sum.map((c) => [c, nextPay(c)]).filter((r) => r[1] && r[1] >= today0()).sort((a, b) => a[1] - b[1])[0]
   tile('c1', 'Every month', cashAll(m), 'the fixed prices, yearly ones divided by 12', 'i-money', 1); tile('c2', 'Every year', cashAll(y), 'all of it, as it stands', 'i-cal', 1); tile('c3', `Charged in ${monthName(monthOf(0))}`, now.length ? cashAll(sumBy(now, (q) => q.amount)) : by.told ? 'Nothing yet' : 'Not known', now.length ? `${[...new Set(now.map((q) => q.name))].join(' and ')}, use included` : 'invoices read by themselves', 'i-box', 1); tile('c4', 'Next payment', next ? esc(next[0].name) : 'None yet', next ? `${sayDay(next[1])}, ${cash(+next[0].amount, next[0].currency)}` : 'give a cost its date', 'i-redo', 1)
   $('coList').innerHTML = costs.map((c) => { const n = nextPay(c); return line({ b: c.name, s: [mine.includes(c) ? '' : 'not in the sums, it is read by itself', c.note, n ? `next ${sayDay(n)}` : ''].filter(Boolean).join(' · '), v: cash(+c.amount, c.currency), vs: { month: 'every month', year: 'every year', once: 'once' }[c.every], html: `<button class="ib" type="button" data-cost="${c.id}" title="Change" aria-label="Change ${esc(c.name)}"><svg class="i"><use href="#i-set"/></svg></button>` }) }).join('') || '<div class="empty">Nothing here yet. Tap a service below and type what it costs.</div>'
+  if (auto.v && auto.v.github && auto.v.github.v && auto.v.github.v.plans.v && /^free$/i.test(auto.v.github.v.plans.v.name)) by.on.push('GitHub') // a free plan has nothing to write by hand
   const have = costs.map((c) => c.name.toLowerCase()), left = COSTLY.filter((c) => !told(c[0]) && !have.some((h) => h.includes(c[0].toLowerCase())))
   $('coMore').hidden = !left.length
   $('coChips').innerHTML = left.map((c) => `<button class="chip" type="button" data-new-cost="${esc(c[0])}">${esc(c[0])}</button>`).join('')
