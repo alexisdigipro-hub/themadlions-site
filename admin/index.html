@@ -3812,7 +3812,7 @@ function nextPay(c) {
 let costs = [], editCost = {}
 /* the bills a service tells by itself (supabase/functions/studio-bills). Nothing is estimated: what it does not give, says so */
 function drawBills(x) {
-  const c = x.v && x.v.cloudflare, out = { on: false, plans: [], month: '' }, off = (b, s) => { $('coCf').innerHTML = line({ k: 'o', b, s }); $('coPaid').innerHTML = '<div class="empty">Nothing to show yet</div>' }
+  const c = x.v && x.v.cloudflare, out = { on: false, plans: [], charged: '' }, off = (b, s) => { $('coCf').innerHTML = line({ k: 'o', b, s }); $('coPaid').innerHTML = '<div class="empty">Nothing to show yet</div>' }
   if (x.err) { off('Could not be read', x.err); return out }
   if (!c || !c.set) { off('It waits for its key', 'Until then, write what Cloudflare costs in your list'); return out }
   if (c.err) { off('Cloudflare did not answer', c.err); return out }
@@ -3823,9 +3823,12 @@ function drawBills(x) {
     plans.v.list.forEach((q) => L.push({ k: 'ok', b: q.name, s: [q.zone, q.next ? `next ${sayDate(q.next)}` : ''].filter(Boolean).join(' · '), v: cash(q.amount, q.currency), vs: q.every ? `every ${q.every}` : '' }))
     if (!plans.v.list.length) L.push({ k: 'ok', b: 'No plan with a fixed price', s: plans.v.free ? `${plans.v.free} free plan${plans.v.free === 1 ? '' : 's'}` : '' })
   }
-  if (month.err) L.push({ k: 'o', b: 'The use of this month is not given', s: month.err }); else { out.month = cash(month.v.total, month.v.currency); L.push({ k: 'ok', b: 'Use of this month, until now', s: month.v.list.length ? month.v.list.slice(0, 4).map(([k, n]) => `${k} ${cash(n, month.v.currency)}`).join(', ') : 'Everything is inside the free limits', v: out.month }) }
+  if (month.err) L.push({ k: 'o', b: 'The use of this month is not given', s: month.err }); else L.push({ k: 'ok', b: month.v.since ? `Use since ${sayDate(month.v.since)}` : 'Use of this month, until now', s: month.v.list.length ? month.v.list.slice(0, 4).map(([k, n]) => `${k} ${cash(n, month.v.currency)}`).join(', ') : 'Nothing beyond what the plans include', v: cash(month.v.total, month.v.currency) })
+  const now = new Date(), sum = paid.err ? [] : [0, 1].map((n) => { const d = new Date(now.getFullYear(), now.getMonth() - n, 1), l = paid.v.filter((q) => q.at && dayKey(new Date(q.at)).slice(0, 7) === dayKey(d).slice(0, 7)); return { b: d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }), n: l.length, v: l.length ? cashAll(sumBy(l, (q) => q.amount)) : '' } })
+  if (sum.length && sum[0].n) out.charged = `${sum[0].v} in ${sum[0].b.split(' ')[0]}`
+  sum.filter((q) => q.n).reverse().forEach((q) => L.push({ k: 'ok', b: `Charged in ${q.b}`, s: `${q.n} invoice${q.n === 1 ? '' : 's'}`, v: q.v }))
   $('coCf').innerHTML = L.map(line).join('')
-  $('coPaid').innerHTML = paid.err ? line({ k: 'o', b: 'The charges could not be read', s: paid.err }) : paid.v.slice(0, 8).map((q) => line({ k: /fail|unpaid|due|open/i.test(q.status) ? 'w' : 'ok', b: q.what, s: [q.at ? sayDate(q.at) : '', q.status].filter(Boolean).join(' · '), v: cash(q.amount, q.currency) })).join('') || '<div class="empty">Cloudflare has not charged anything</div>'
+  $('coPaid').innerHTML = paid.err ? line({ k: 'o', b: 'The charges could not be read', s: paid.err }) : paid.v.slice(0, 8).map((q) => line({ k: q.left == null ? 'o' : q.left > 0 ? 'w' : 'ok', b: q.what[0].toUpperCase() + q.what.slice(1), s: [q.at ? sayDate(q.at) : '', q.left == null ? '' : q.left > 0 ? `${cash(q.left, q.currency)} still to pay` : 'nothing left to pay'].filter(Boolean).join(' · '), v: cash(q.amount, q.currency) })).join('') || '<div class="empty">Cloudflare has not charged anything</div>'
   return out
 }
 async function loadCosts() {
@@ -3837,7 +3840,7 @@ async function loadCosts() {
   // what a service tells by itself counts once: a line of the same name in the list is left out of the sums
   const mine = costs.filter((c) => !(cf.on && /cloudflare/i.test(c.name))), sum = [...mine, ...cf.plans], on = sum.filter((c) => c.every && c.every !== 'once'), m = sumBy(on, (c) => c.amount / (c.every === 'year' ? 12 : 1)), y = sumBy(on, (c) => c.amount * (c.every === 'year' ? 1 : 12))
   const next = sum.map((c) => [c, nextPay(c)]).filter((r) => r[1] && r[1] >= today0()).sort((a, b) => a[1] - b[1])[0]
-  tile('c1', 'Every month', cashAll(m), cf.month ? `yearly ones divided by 12. Cloudflare’s use this month, ${cf.month}, is apart` : 'yearly ones divided by 12', 'i-money', 1); tile('c2', 'Every year', cashAll(y), 'all of it, as it stands', 'i-cal', 1); tile('c3', 'In the list', num(costs.length), 'services and tools', 'i-box'); tile('c4', 'Next payment', next ? esc(next[0].name) : 'None yet', next ? `${sayDay(next[1])}, ${cash(+next[0].amount, next[0].currency)}` : 'give a cost its date', 'i-redo', 1)
+  tile('c1', 'Every month', cashAll(m), cf.charged ? `the fixed prices, yearly ones divided by 12. Cloudflare charged ${cf.charged}` : 'yearly ones divided by 12', 'i-money', 1); tile('c2', 'Every year', cashAll(y), 'all of it, as it stands', 'i-cal', 1); tile('c3', 'In the list', num(costs.length), 'services and tools', 'i-box'); tile('c4', 'Next payment', next ? esc(next[0].name) : 'None yet', next ? `${sayDay(next[1])}, ${cash(+next[0].amount, next[0].currency)}` : 'give a cost its date', 'i-redo', 1)
   $('coList').innerHTML = costs.map((c) => { const n = nextPay(c); return line({ b: c.name, s: [mine.includes(c) ? '' : 'not in the sums, it is read by itself', c.note, n ? `next ${sayDay(n)}` : ''].filter(Boolean).join(' · '), v: cash(+c.amount, c.currency), vs: { month: 'every month', year: 'every year', once: 'once' }[c.every], html: `<button class="ib" type="button" data-cost="${c.id}" title="Change" aria-label="Change ${esc(c.name)}"><svg class="i"><use href="#i-set"/></svg></button>` }) }).join('') || '<div class="empty">Nothing here yet. Tap a service below and type what it costs.</div>'
   const have = costs.map((c) => c.name.toLowerCase()), left = COSTLY.filter((c) => !(cf.on && c[0] === 'Cloudflare') && !have.some((h) => h.includes(c[0].toLowerCase())))
   $('coMore').hidden = !left.length
