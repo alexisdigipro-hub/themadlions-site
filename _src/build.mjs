@@ -9,7 +9,7 @@ import { SEO } from './seo.mjs'
 import { GUIDES } from './guides.mjs'
 import { shop } from './shop.mjs'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 45 // raise it when anything in assets/ changes
+const V = 46 // raise it when anything in assets/ changes
 const DAY = '2026-12-28' // the day the words last changed: sitemap, guides, structured data. Change it with them.
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
@@ -115,6 +115,7 @@ ${fam ? family.top('roarstars', TML, TML) + '\n' : ''}${bar(fam)}
 ${body}
 </main>
 ${fam ? family.foot('roarstars', TML, TML) + '\n' : ''}${FOOT}
+<script src="/assets/visits.js?v=${V}" defer></script>
 <script src="/assets/site.js?v=${V}" defer></script>${fam ? `
 <script src="/assets/family.js?v=${V}" defer></script>` : ''}
 </body>
