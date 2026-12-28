@@ -426,8 +426,6 @@ button.chip.on { color: var(--text); background: var(--red-soft); border-color: 
 
 /* ===== one admin for everything (Alex, 3 Nov 2026: "every admin in one link"): Apps, alexisk.gr, Accounts, the sites ===== */
 .subnav { margin: 0 0 18px; }
-.nav .tld { font-style: normal; }
-@media (max-width: 760px) { .nav .tld { display: none; } }
 .subnav .count { margin-left: 6px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; background: var(--red); color: #fff; font-size: 11px; font-weight: 600; display: inline-grid; place-items: center; }
 .full { grid-column: span 12; }
 .places { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
@@ -561,7 +559,6 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
 }
 
 /* ===== Studio in three groups, wider (Alex, 10 Nov 2026): Overview · Sites, Apps, Downloads · themadlions.com, alexisk.gr, Accounts ===== */
-.nav .sep { width: 1px; height: 22px; margin: 0 8px; background: var(--edge-2); align-self: center; flex: none; }
 .sec-h { display: flex; align-items: baseline; gap: 12px; }
 .sec-h.first { margin-top: 0; }
 .sec-h .hint { font-weight: 400; letter-spacing: 0; }
@@ -605,7 +602,7 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
 }
 @media (max-width: 760px) {
   .nav { overflow-x: auto; scrollbar-width: none; } .nav::-webkit-scrollbar { display: none; }
-  .nav button { flex: 0 0 62px; } .nav .sep { display: none; }
+  .nav button { flex: 0 0 62px; }
   .pg { grid-template-columns: minmax(0, 1fr) 46px 46px 34px; gap: 8px; padding: 9px 6px; }
   .pg .nm { grid-template-columns: 1fr; } .pg .nm small { display: none; }
 }
@@ -632,8 +629,6 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
 .subnav button { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: 13.5px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: color .18s, background .18s; }
 .subnav button:hover { color: var(--text); background: rgba(255,255,255,.05); }
 .subnav button.on { color: var(--text); background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.06)); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 4px 14px rgba(0,0,0,.3); }
-.trybar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; padding: 10px 12px 10px 18px; border-radius: 20px; font-size: 14px; }
-.trybar span { flex: 1 1 220px; }
 .theme .nm small { display: block; font-size: 12.5px; }
 .ordrows { max-width: none; }
 .w .aibm { text-transform: none; letter-spacing: .02em; }
@@ -693,6 +688,110 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
   .hmrow .ed { display: none; }
   #menuRows .hmrow { grid-template-columns: 26px minmax(0, 1fr) 0 0 44px; }
 }
+
+/* ===== the days of the statistics: the ready ones, and a calendar for any other (Alex, 28 Dec 2026) ===== */
+.only-ph { display: none; }
+.per { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.per-c { padding: 0 15px; font-size: 13px; }
+.per-c.on { background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.06)); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 4px 14px rgba(0,0,0,.3); }
+.sec-p { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 28px 0 14px; }
+.sec-p .sec-h { margin: 0; }
+.cal-veil { position: fixed; inset: 0; z-index: 44; display: none; }
+.cal-veil.on { display: block; }
+.cal { position: fixed; z-index: 45; width: 336px; padding: 14px; border-radius: 26px; background: rgba(28,31,36,.97); border: 1px solid var(--edge-2); box-shadow: 0 30px 80px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.12); animation: calIn .28s cubic-bezier(.2,1.2,.3,1); }
+@keyframes calIn { from { opacity: 0; transform: scale(.94) translateY(-6px); } }
+.cal-q { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.cal-q button { height: 36px; border-radius: 999px; border: 1px solid var(--edge); background: rgba(255,255,255,.05); font-size: 13px; font-weight: 500; cursor: pointer; transition: background .18s, transform .18s; }
+.cal-q button:hover { background: rgba(255,255,255,.1); } .cal-q button:active { transform: scale(.97); }
+.cal-h { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 8px; }
+.cal-h strong { font-size: 15.5px; font-weight: 600; }
+.cal-h .ib:disabled { opacity: .25; pointer-events: none; }
+.cal-w, .cal-g { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; }
+.cal-w { margin-bottom: 4px; color: var(--dim); font-size: 11.5px; }
+.cal-g { row-gap: 2px; min-height: 250px; align-content: start; }
+.cal-g button { position: relative; height: 40px; border: 0; border-radius: 999px; background: transparent; font-size: 14.5px; font-variant-numeric: tabular-nums; cursor: pointer; transition: background .15s; }
+.cal-g button:hover { background: rgba(255,255,255,.09); }
+.cal-g button:disabled { color: var(--dim); opacity: .45; background: transparent; cursor: default; }
+.cal-g button.now::after { content: ''; position: absolute; left: 50%; bottom: 5px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--red); }
+.cal-g button.mid { background: rgba(212,0,0,.2); border-radius: 0; }
+.cal-g button.on { background: var(--red); color: #fff; font-weight: 600; } .cal-g button.on.now::after { background: #fff; }
+.cal-g button.a { border-radius: 999px 0 0 999px; } .cal-g button.b { border-radius: 0 999px 999px 0; }
+.cal-f { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; padding: 12px 2px 0 6px; border-top: 1px solid var(--edge); color: var(--muted); font-size: 12.5px; }
+.cal-f b { display: block; color: var(--text); font-size: 14px; font-weight: 600; }
+.cal-f .btn { height: 40px; padding: 0 20px; }
+.area { touch-action: pan-y; }
+
+/* ===== the phone, page by page (Alex, 28 Dec 2026: "things hide, spill over, and many other mistakes") ===== */
+@media (max-width: 760px) {
+  .only-pc { display: none !important; } .only-ph { display: inline; }
+  html.locked, html.locked body { overflow: hidden; }
+  /* Safari zooms the whole page into a field with letters under 16px, and everything after it stands off the screen */
+  input:not([type=checkbox]):not([type=range]), select, textarea, .catrow input, .svcrow select { font-size: 16px; }
+  .ib { width: 40px; height: 40px; }
+  .seg button { height: 36px; }
+
+  /* the bar: solid enough to read, nearer the edge, and the page fades out behind and under it */
+  main { padding-bottom: calc(124px + env(safe-area-inset-bottom)); }
+  .side { padding-bottom: max(10px, calc(env(safe-area-inset-bottom) - 12px)); pointer-events: none; }
+  .side::before { content: ''; position: absolute; inset: -34px 0 0; background: linear-gradient(180deg, transparent, var(--bg) 62%); }
+  .side .in { position: relative; pointer-events: auto; background: rgba(30,33,38,.96); box-shadow: 0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08); }
+  .nav button, .nav button:not(.x) { font-size: 10.5px; }
+  .subnav { margin: 0 0 18px; }
+  .subnav button { flex: 1 1 auto; justify-content: center; padding: 0 8px; font-size: 13px; }
+  .head p { font-size: 14px; }
+
+  .head .per { width: 100%; } .per .seg { flex: 1 1 270px; }
+  .per .seg button { flex: 1 1 0; padding: 0 4px; font-size: 13px; white-space: nowrap; }
+  .per-c { height: 44px; min-width: 44px; padding: 0 12px; } .per-c.on { flex: 1 1 100%; }
+  .cal-veil { background: rgba(0,0,0,.6); }
+  .cal { left: 50% !important; top: 50% !important; width: min(360px, calc(100vw - 24px)); translate: -50% -50%; }
+  .cal-g button { height: 44px; } .cal-g { min-height: 274px; } .cal-q button { height: 40px; }
+
+  /* a site, a service, a web app: one line each, its name whole, its doors as round buttons */
+  .places { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .place { grid-template-columns: 40px minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: 2px 12px; padding: 12px; align-items: center; }
+  .place .pt { display: contents; }
+  .place .lg { grid-row: 1 / 3; width: 40px; height: 40px; }
+  .place .pt b { align-self: end; white-space: normal; line-height: 1.25; }
+  .place .pn { grid-column: 2; align-self: start; display: block; line-height: 1.35; }
+  .place .pn strong { margin-right: 6px; font-size: 16px; letter-spacing: 0; }
+  .place .pa { grid-column: 3; grid-row: 1 / 3; flex-wrap: nowrap; }
+  .place .pa .bw, .lead .acts > .btn.danger .bw, .catrow .bw, .svcrow .bw { display: none; }
+  .place .pa .btn, .lead .acts > .btn.danger, .catrow .btn, .svcrow .btn { width: 40px; height: 40px; padding: 0; flex: none; }
+
+  .sec-h { flex-wrap: wrap; gap: 2px 12px; } .sec-p .per { width: 100%; }
+  .pg { grid-template-columns: minmax(0, 1fr) 54px 44px 40px; }
+  .pg.hd { font-size: 11.5px; letter-spacing: 0; text-transform: none; }
+  .pg .nm b { white-space: normal; line-height: 1.3; }
+  .rowi .nm, .rowp .nm, .w strong, .akf .cap strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; line-height: 1.3; }
+  .pp .acts button, .cl .acts button { width: 34px; height: 34px; }
+  .w .in small, .pp small, .cl strong { white-space: normal; overflow-wrap: anywhere; }
+  .app-top small span, .dlr .ap small { white-space: normal; }
+  #ak3 .n { font-size: 23px; line-height: 30px; }
+  .app-foot .btn { height: 38px; }
+
+  .lead { padding: 16px; }
+  .lead .who { flex: 1; min-width: 0; } .lead .who small { overflow-wrap: anywhere; }
+  .lead .when { flex: 1 0 100%; margin: 0; }
+  .lead .acts .seg { order: -1; flex: 1 0 100%; } .lead .acts .seg button { flex: 1; }
+  .lead .acts .btn.red { flex: 1; height: 40px; } .lead .acts .grow { display: none; }
+
+  .catrow { grid-template-columns: 24px minmax(0, 1fr) 40px; gap: 6px 8px; padding: 8px 8px 8px 2px; border-radius: 16px; background: rgba(255,255,255,.035); border: 1px solid var(--edge); }
+  .catrow .grip { grid-row: 1 / 3; } .catrow input { grid-column: 2; } .catrow small { display: none; } .catrow .btn { grid-column: 3; grid-row: 1 / 3; }
+  .svcrow { grid-template-columns: 84px minmax(0, 1fr) auto auto; } .svcrow [style*='hidden'] { display: none; }
+  .switch:has(.hint) { flex-wrap: wrap; } .switch .hint { flex: 0 0 calc(100% - 54px); margin: -6px 0 0 54px; }
+
+  #lkBox .lk-nav { flex-wrap: wrap; overflow: visible; padding: 0; } #lkBox .lk-nav button { flex: 1 1 auto; padding: 0 12px; }
+  .dr .c, .dr .c > .f, .dr .c > input, .rng { width: 100%; min-width: 0; }
+  .dr .c, .dr.full .c { justify-content: stretch; }
+  .dr .seg { width: 100%; } .dr .seg button { flex: 1 1 auto; padding: 0 8px; }
+  .sw { gap: 10px; } .sw button, .sw input[type=color] { width: 36px; height: 36px; }
+
+  .drawer { bottom: calc(max(8px, env(safe-area-inset-bottom) - 12px) + var(--kb, 0px)); max-height: calc(100svh - 20px - env(safe-area-inset-top)); transition: transform .32s cubic-bezier(.2,.8,.2,1), bottom .25s cubic-bezier(.2,.8,.2,1); }
+  html.typing .drawer { bottom: calc(6px + var(--kb)); max-height: calc(var(--vh) - 14px); }
+  .drawer .dh { padding: 12px 14px 12px 20px; } .drawer .db { padding: 16px; overscroll-behavior: contain; } .drawer .df { padding: 12px 14px; }
+}
+@media (max-width: 374px) { .per .seg button { font-size: 12px; } .subnav button { padding: 0 5px; font-size: 12.5px; } }
 </style>
 </head>
 <body>
@@ -729,6 +828,10 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
   <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
 </svg>
 
@@ -770,14 +873,13 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
   <main>
     <div class="mtop"><img class="wordmark" src="../wordmark.png" alt=""><span class="grow"></span><button class="ib" type="button" data-menu title="Arrange the menu" aria-label="Arrange the menu"><svg class="i"><use href="#i-set"/></svg></button><a class="ib" href="../" target="_blank" rel="noopener" title="Open the site" aria-label="Open the site"><svg class="i"><use href="#i-ext"/></svg></a><button class="ib" type="button" id="signout2" title="Sign out" aria-label="Sign out"><svg class="i"><use href="#i-out"/></svg></button></div>
 
-    <div class="trybar glass" id="tryBar" hidden></div>
     <nav class="subnav" id="siteNav" hidden></nav>
 
     <section data-pane="overview">
       <div class="head">
         <div><h1 id="hello">Overview</h1><p id="today"></p></div>
         <span class="grow"></span>
-        <div class="seg" id="range"><button type="button" data-d="7">7 days</button><button type="button" data-d="30" class="on">30 days</button><button type="button" data-d="90">90 days</button><button type="button" data-d="0">All time</button></div>
+        <div class="per" data-per></div>
       </div>
       <div class="bento">
         <div class="card glass kpi" id="k1"></div><div class="card glass kpi" id="k2"></div><div class="card glass kpi" id="k3"></div><div class="card glass kpi" id="k4"></div>
@@ -914,7 +1016,7 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
       <div class="head">
         <div><h1>Sites &amp; pages</h1><p>Every site we run, with the way into its admin, and every page of themadlions.com with its visits.</p></div>
         <span class="grow"></span>
-        <div class="seg" id="sRange"><button type="button" data-d="7">7 days</button><button type="button" data-d="30" class="on">30 days</button><button type="button" data-d="90">90 days</button></div>
+        <div class="per" data-per></div>
       </div>
       <h2 class="sec-h first">Sites</h2>
       <div class="places" id="places"></div>
@@ -944,7 +1046,7 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
         <div class="card glass kpi" id="ak1"></div><div class="card glass kpi" id="ak2"></div><div class="card glass kpi" id="ak3"></div><div class="card glass kpi" id="ak4"></div>
       </div>
       <div class="apps" id="apps"></div>
-      <h2 class="sec-h">In the browser</h2>
+      <div class="sec-p"><h2 class="sec-h">In the browser</h2><div class="per" data-per></div></div>
       <div class="places" id="webApps"></div>
     </section>
 
@@ -1001,7 +1103,7 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
       <label class="f"><span>Client or artist</span><input name="client" maxlength="160"></label>
       <label class="f"><span>Year</span><input name="year" inputmode="numeric" maxlength="4" placeholder="2026"></label>
     </div>
-    <div class="f"><span>Categories</span><div class="chips" id="wCats"></div><input id="wNewCat" placeholder="Another category, then Enter" style="height:38px;font-size:14px"></div>
+    <div class="f"><span>Categories</span><div class="chips" id="wCats"></div><input id="wNewCat" placeholder="Another category, then Enter" style="height:40px"></div>
     <label class="f" id="wPlaceRow"><span>Place on the site</span><input name="place" inputmode="numeric" maxlength="3" style="max-width:120px"><span class="hint" id="wPlaceHint">1 is first. The first 30 are on the home page, the rest come with Show all.</span></label>
     <label class="switch"><input type="checkbox" name="visible" checked> Show on the site</label>
     <label class="switch"><input type="checkbox" name="aibsent"> Made by AiBSENT Studios <span class="hint">(post-production &amp; AI: the film gets the AiBSENT Studios mark and shows in its section)</span></label>
@@ -1068,6 +1170,15 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
 <input type="file" id="btsPick" accept="image/jpeg,image/png,image/webp" multiple hidden>
 <input type="file" id="personPick" accept="image/jpeg,image/png,image/webp" hidden>
 <input type="file" id="clientPick" accept="image/jpeg,image/png,image/webp" hidden>
+
+<div class="cal-veil" id="calVeil"></div>
+<div class="cal" id="cal" role="dialog" aria-label="Pick days" hidden>
+  <div class="cal-q" id="calQuick"><button type="button" data-q="today">Today</button><button type="button" data-q="yesterday">Yesterday</button><button type="button" data-q="month">This month</button><button type="button" data-q="last">Last month</button></div>
+  <div class="cal-h"><button class="ib" type="button" id="calPrev" aria-label="The month before"><svg class="i"><use href="#i-left"/></svg></button><strong id="calMonth"></strong><button class="ib" type="button" id="calNext" aria-label="The month after"><svg class="i"><use href="#i-right"/></svg></button></div>
+  <div class="cal-w"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+  <div class="cal-g" id="calGrid"></div>
+  <div class="cal-f"><span id="calSay"></span><button class="btn red sm" type="button" id="calShow">Show</button></div>
+</div>
 
 <div class="toast" id="toast"></div>
 <input type="file" id="heroPick" accept="image/jpeg,image/png,image/webp" hidden>
@@ -1165,53 +1276,37 @@ $('codeBack').onclick = endCode
 $('signout').onclick = $('signout2').onclick = () => { saveSession(null); showDoor() }
 
 /* ---------- navigation and drawers ---------- */
-/* the menu (Alex, 27 Dec 2026: "group them nicely"; and "close some tabs or move them up and down"). A group is one button
-   of the bar; with more than one page it has a second row. Two ways to group, until Alex keeps the new one; what he keeps,
-   the tabs he switched off and their order are site_settings.studio { menu, off, order } */
+/* the menu, in five groups (Alex kept it on 27 Dec 2026). A group is one button of the bar; with more than one page it has a
+   second row. The tabs he switched off and their order are site_settings.studio { off, order }. A third word is the short
+   name for a phone, so that the second row fits without scrolling */
 const TABS = {
   overview: ['Overview', 'i-grid'], sites: ['All sites', 'i-globe'], apps: ['Apps', 'i-box'], downloads: ['Downloads', 'i-dl'], alexisk: ['alexisk.gr', 'i-user'], accounts: ['Accounts', 'i-key'],
-  home: ['Home page', 'i-home'], work: ['Films', 'i-film'], leads: ['Enquiries', 'i-mail'], bts: ['Behind the scenes', 'i-cam'], people: ['People', 'i-users'], look: ['Look', 'i-sun'],
+  home: ['Home page', 'i-home'], work: ['Films', 'i-film'], leads: ['Enquiries', 'i-mail'], bts: ['Behind the scenes', 'i-cam', 'BTS'], people: ['People', 'i-users'], look: ['Look', 'i-sun'],
 }
-const MENUS = {
-  old: [['overview', 'Overview', ['overview']], '|', ['sites', 'Sites', ['sites']], ['apps', 'Apps', ['apps']], ['downloads', 'Downloads', ['downloads']], '|', ['site', 'themadlions.com', ['home', 'work', 'leads', 'bts', 'people', 'look'], 'i-film'], ['alexisk', 'alexisk.gr', ['alexisk']], ['accounts', 'Accounts', ['accounts']]],
-  new: [['overview', 'Overview', ['overview']], ['leads', 'Enquiries', ['leads']], ['site', 'Website', ['home', 'work', 'bts', 'people', 'look'], 'i-film'], ['sites', 'Sites', ['sites', 'alexisk'], 'i-globe'], ['apps', 'Apps', ['apps', 'downloads', 'accounts'], 'i-box']],
-}
-let studio = {}, tabNow = 'overview', trying = ''
-try { trying = sessionStorage.getItem('tml_studio_try') || '' } catch (e) {}
-const menuKind = () => trying || (studio.menu === 'new' ? 'new' : 'old')
+const MENU = [['overview', 'Overview', ['overview']], ['leads', 'Enquiries', ['leads']], ['site', 'Website', ['home', 'work', 'bts', 'people', 'look'], 'i-film'], ['sites', 'Sites', ['sites', 'alexisk'], 'i-globe'], ['apps', 'Apps', ['apps', 'downloads', 'accounts'], 'i-box']]
+let studio = {}, tabNow = 'overview'
 const tabOff = (t) => t !== 'overview' && (studio.off || []).includes(t)
 const inOrder = (tabs) => { const o = studio.order || []; return [...tabs].sort((a, b) => (o.indexOf(a) < 0 ? 99 : o.indexOf(a)) - (o.indexOf(b) < 0 ? 99 : o.indexOf(b))) }
-const groups = () => MENUS[menuKind()].map((g) => g === '|' ? g : { id: g[0], name: g[1], all: inOrder(g[2]), icon: g[3] || TABS[g[2][0]][1] })
+const groups = () => MENU.map((g) => ({ id: g[0], name: g[1], all: inOrder(g[2]), icon: g[3] || TABS[g[2][0]][1] }))
 function renderMenu() {
   // a page that is switched off still opens from a link, so its group stays while it is open
-  const list = groups().map((g) => g === '|' ? g : { ...g, tabs: g.all.filter((t) => !tabOff(t) || t === tabNow) }).filter((g) => g === '|' || g.tabs.length)
-  const cur = list.find((g) => g !== '|' && g.tabs.includes(tabNow))
-  $('nav').innerHTML = list.map((g) => g === '|' ? '<i class="sep" aria-hidden="true"></i>' : `<button type="button" data-tab="${g.tabs[0]}" class="${g === cur ? 'on' : ''}"><svg class="i"><use href="#${g.icon}"/></svg><span>${g.name.replace(/(\.\w+)$/, '<i class="tld">$1</i>')}</span>${g.all.includes('leads') ? '<b class="count" data-new hidden></b>' : ''}</button>`).join('')
+  const list = groups().map((g) => ({ ...g, tabs: g.all.filter((t) => !tabOff(t) || t === tabNow) })).filter((g) => g.tabs.length)
+  const cur = list.find((g) => g.tabs.includes(tabNow))
+  $('nav').innerHTML = list.map((g) => `<button type="button" data-tab="${g.tabs[0]}" class="${g === cur ? 'on' : ''}"><svg class="i"><use href="#${g.icon}"/></svg><span>${g.name}</span>${g.all.includes('leads') ? '<b class="count" data-new hidden></b>' : ''}</button>`).join('')
   $('nav').classList.toggle('few', list.length < 6)
   const sub = cur && cur.tabs.length > 1 ? cur : null
   $('siteNav').hidden = !sub
-  $('siteNav').innerHTML = sub ? sub.tabs.map((t) => `<button type="button" data-tab="${t}" class="${t === tabNow ? 'on' : ''}">${TABS[t][0]}${t === 'leads' ? '<b class="count" data-new hidden></b>' : ''}</button>`).join('') : ''
+  $('siteNav').innerHTML = sub ? sub.tabs.map((t) => `<button type="button" data-tab="${t}" class="${t === tabNow ? 'on' : ''}">${TABS[t][2] ? `<span class="only-pc">${TABS[t][0]}</span><span class="only-ph">${TABS[t][2]}</span>` : TABS[t][0]}</button>`).join('') : ''
   if (sub) { const on = $('siteNav').querySelector('.on'); if (on) $('siteNav').scrollLeft = on.offsetLeft - 60 }
   countNew()
-  const bar = $('tryBar')
-  bar.hidden = studio.menu === 'new' || studio.menu === 'old'
-  bar.innerHTML = trying === 'new' ? '<span>This is the new menu. Everything is here, in five groups.</span><button class="btn sm" type="button" data-try="old">Back to the old one</button><button class="btn sm red" type="button" data-try="keep">Keep it</button>'
-    : '<span>There is a new menu to try, with the same pages in five groups.</span><button class="btn sm" type="button" data-try="new">Try it</button>'
 }
 async function saveStudio(msg) { try { await setSetting('studio', studio); if (msg) toast(msg) } catch (e) { toast(`Not saved: ${e.message}`) } }
 async function loadMenu() {
   try { const r = await rest('site_settings?key=eq.studio&select=key,value'); const x = (r || []).find((y) => y.key === 'studio'); studio = x && x.value && typeof x.value === 'object' ? x.value : {} } catch (e) {}
-  if (studio.menu) trying = ''
-}
-$('tryBar').onclick = (e) => {
-  const b = e.target.closest('[data-try]'); if (!b) return
-  if (b.dataset.try === 'keep') { studio.menu = 'new'; trying = ''; saveStudio('The new menu stays') } else trying = b.dataset.try === 'new' ? 'new' : ''
-  try { sessionStorage.setItem('tml_studio_try', trying) } catch (err) {}
-  renderMenu()
 }
 // Arrange the menu: the tabs of each group, to switch off or put in order
 function renderMenuRows() {
-  $('menuRows').innerHTML = groups().filter((g) => g !== '|').map((g) => `${g.all.length > 1 ? `<div class="mn-g">${esc(g.name)}</div>` : ''}<div class="hmrows" ${g.all.length > 1 ? 'data-ord' : ''} data-group="${g.id}" data-now="${g.all.join()}">${g.all.map((t) => `<div class="hmrow${tabOff(t) ? ' off' : ''}" data-id="${t}">${g.all.length > 1 ? '<span class="grip" data-grip title="Drag to move">⋮⋮</span>' : `<span class="grip fix"><svg class="i"><use href="#${TABS[t][1]}"/></svg></span>`}<div class="t"><strong>${TABS[t][0]}</strong></div><span></span><span></span>${t === 'overview' ? '<span></span>' : `<label class="switch"><input type="checkbox" data-tabsw="${t}" ${tabOff(t) ? '' : 'checked'} aria-label="${TABS[t][0]}: show it"></label>`}</div>`).join('')}</div>`).join('')
+  $('menuRows').innerHTML = groups().map((g) => `${g.all.length > 1 ? `<div class="mn-g">${esc(g.name)}</div>` : ''}<div class="hmrows" ${g.all.length > 1 ? 'data-ord' : ''} data-group="${g.id}" data-now="${g.all.join()}">${g.all.map((t) => `<div class="hmrow${tabOff(t) ? ' off' : ''}" data-id="${t}">${g.all.length > 1 ? '<span class="grip" data-grip title="Drag to move">⋮⋮</span>' : `<span class="grip fix"><svg class="i"><use href="#${TABS[t][1]}"/></svg></span>`}<div class="t"><strong>${TABS[t][0]}</strong></div><span></span><span></span>${t === 'overview' ? '<span></span>' : `<label class="switch"><input type="checkbox" data-tabsw="${t}" ${tabOff(t) ? '' : 'checked'} aria-label="${TABS[t][0]}: show it"></label>`}</div>`).join('')}</div>`).join('')
 }
 function menuOrder(group, list) {
   studio.order = [...(studio.order || []).filter((t) => !list.includes(t)), ...list]
@@ -1235,9 +1330,19 @@ function go(tab) {
 $('nav').onclick = (e) => { const b = e.target.closest('button'); if (b) go(b.dataset.tab) }
 $('siteNav').onclick = (e) => { const b = e.target.closest('button'); if (b) go(b.dataset.tab) }
 document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g && !e.target.closest('a[href]')) go(g.dataset.go) })
-function openDrawer(el) { el.classList.add('on'); $('scrim').classList.add('on') }
-function closeDrawers() { document.querySelectorAll('.drawer').forEach((d) => d.classList.remove('on')); $('scrim').classList.remove('on'); if (!$('wScrub').hidden) closeScrub() }
+function openDrawer(el) { document.documentElement.classList.add('locked'); el.classList.add('on'); $('scrim').classList.add('on') }
+function closeDrawers() { document.documentElement.classList.remove('locked'); document.querySelectorAll('.drawer').forEach((d) => d.classList.remove('on')); $('scrim').classList.remove('on'); if (!$('wScrub').hidden) closeScrub() }
 $('scrim').onclick = closeDrawers
+// on a phone the keyboard covers the foot of the screen: an open sheet stands on top of it, Save included
+if (window.visualViewport) {
+  const vv = window.visualViewport, root = document.documentElement
+  const ride = () => {
+    const up = Math.max(0, innerHeight - vv.height - vv.offsetTop), kb = root.classList.contains('locked') && up > 80 ? up : 0
+    root.style.setProperty('--kb', `${kb}px`); root.classList.toggle('typing', kb > 0)
+    if (kb) { root.style.setProperty('--vh', `${vv.height}px`); setTimeout(() => { const f = document.activeElement; if (f && f.closest('.drawer')) f.scrollIntoView({ block: 'nearest' }) }, 260) }
+  }
+  vv.addEventListener('resize', ride); vv.addEventListener('scroll', ride)
+}
 document.querySelectorAll('[data-close]').forEach((b) => { b.onclick = closeDrawers })
 addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawers() })
 
@@ -1275,37 +1380,114 @@ function framer(box, opts) {
 }
 
 /* ---------- overview ---------- */
-let days = 30, allSince = ''
-$('range').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; days = +b.dataset.d; document.querySelectorAll('#range button').forEach((x) => x.classList.toggle('on', x === b)); loadOverview() }
-async function allEvents(since) {
+/* the days the statistics are for (Alex, 28 Dec 2026: "a calendar, to see the statistics of whichever days I want"): one
+   choice for every page that counts visits (Overview, Sites, Apps > In the browser). { d: 7 | 30 | 90 | 0 = all } or
+   { from, to } as local days, 2026-12-27; one day is from = to */
+let period = { d: 30 }
+try { const x = JSON.parse(sessionStorage.getItem('tml_studio_days') || 'null'); if (x && (x.from || Number.isInteger(x.d))) period = x } catch (e) {}
+const dayKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+const dayOf = (k) => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d) }
+const plusDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)
+const today0 = () => plusDays(new Date(), 0)
+const daysBetween = (a, b) => Math.round((b - a) / 864e5)
+const sayDay = (d, y = true) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', ...(y ? { year: 'numeric' } : {}) })
+const sayRange = (a, b) => +a === +b ? sayDay(a) : `${sayDay(a, a.getFullYear() !== b.getFullYear())} to ${sayDay(b)}`
+// from is the first midnight, to the midnight after the last day; for All time, from moves to the first visit once it is known
+function span() {
+  if (period.from) { const from = dayOf(period.from), to = plusDays(dayOf(period.to), 1); return { from, to, n: daysBetween(from, to) } }
+  const to = plusDays(new Date(), 1)
+  return period.d ? { from: plusDays(to, -period.d), to, n: period.d } : { from: new Date(0), to, n: 0, all: true }
+}
+function spanFirst(r, ev) { if (r.all) { r.from = ev.length ? plusDays(new Date(ev[0].at), 0) : today0(); r.n = daysBetween(r.from, r.to) } return r }
+const sayPeriod = (r) => r.all ? `since ${sayDay(r.from)}` : period.from ? (r.n === 1 ? `on ${sayDay(r.from)}` : sayRange(r.from, plusDays(r.to, -1))) : `last ${r.n} days`
+const periodKey = () => JSON.stringify(period)
+function renderPer() {
+  document.querySelectorAll('[data-per]').forEach((el) => {
+    const say = period.from ? sayRange(dayOf(period.from), dayOf(period.to)) : ''
+    el.innerHTML = `<div class="seg">${[[7, '7 days'], [30, '30 days'], [90, '90 days'], [0, 'All time']].map(([d, l]) => `<button type="button" data-d="${d}" class="${!period.from && period.d === d ? 'on' : ''}">${l}</button>`).join('')}</div><button class="btn per-c${say ? ' on' : ''}" type="button" data-cal aria-haspopup="dialog" aria-label="${say ? `${say}, pick other days` : 'Pick days'}"><svg class="i"><use href="#i-cal"/></svg><span class="${say ? '' : 'only-pc'}">${say || 'Pick days'}</span></button>`
+  })
+}
+function setPeriod(p) {
+  period = p; renderPer()
+  try { sessionStorage.setItem('tml_studio_days', JSON.stringify(p)) } catch (e) {}
+  ;({ overview: loadOverview, sites: loadSites, apps: renderWebApps })[tabNow]?.()
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-per] button'); if (!b) return
+  if (b.dataset.cal != null) openCal(b); else setPeriod({ d: +b.dataset.d })
+})
+/* the calendar: a tap is one day, a second tap on another day makes it from-to, Show brings the numbers */
+let calMonth = null, calA = '', calB = '', firstDay = ''
+function renderCal() {
+  const y = calMonth.getFullYear(), m = calMonth.getMonth(), now = dayKey(new Date()), lead = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate()
+  $('calMonth').textContent = calMonth.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })
+  $('calPrev').disabled = !!firstDay && dayKey(new Date(y, m, 0)) < firstDay
+  $('calNext').disabled = dayKey(new Date(y, m + 1, 1)) > now
+  const b = calB || calA, two = b !== calA
+  $('calGrid').innerHTML = '<span></span>'.repeat(lead) + Array.from({ length: n }, (_, i) => {
+    const d = new Date(y, m, i + 1), k = dayKey(d), end = k === calA || k === b, mid = calA && k > calA && k < b
+    return `<button type="button" data-day="${k}" class="${end ? 'on' : ''}${mid ? ' mid' : ''}${two && k === calA ? ' a' : ''}${two && k === b ? ' b' : ''}${k === now ? ' now' : ''}" ${k > now || (firstDay && k < firstDay) ? 'disabled' : ''} aria-label="${sayDay(d)}" aria-pressed="${end || !!mid}">${i + 1}</button>`
+  }).join('')
+  $('calSay').innerHTML = !calA ? 'Tap a day' : two ? `<b>${sayRange(dayOf(calA), dayOf(calB))}</b>${daysBetween(dayOf(calA), dayOf(calB)) + 1} days` : `<b>${sayDay(dayOf(calA))}</b>${calB ? 'Tap a day to change it' : 'Tap another day for from and to'}`
+  $('calShow').disabled = !calA
+}
+function openCal(btn) {
+  calA = period.from || ''; calB = period.to || '' // both set: the next tap starts a new choice
+  const at = calA ? dayOf(calB || calA) : new Date(); calMonth = new Date(at.getFullYear(), at.getMonth(), 1)
+  const box = $('cal'); box.hidden = false; $('calVeil').classList.add('on'); renderCal()
+  // on a computer it opens under its button, on a phone it stands in the middle (styles)
+  const r = btn.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight
+  box.style.left = `${Math.max(12, Math.min(innerWidth - w - 12, r.right - w))}px`; box.style.top = `${Math.max(12, Math.min(innerHeight - h - 12, r.bottom + 8))}px`
+  // nothing was counted before the first visit, so those days cannot be picked
+  if (!firstDay) rest('site_events?select=at&order=at.asc&limit=1').then((x) => { if (x && x[0]) { firstDay = dayKey(new Date(x[0].at)); renderCal() } }).catch(() => {})
+}
+function closeCal() { $('cal').hidden = true; $('calVeil').classList.remove('on') }
+$('calVeil').onclick = closeCal
+$('calPrev').onclick = () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() - 1, 1); renderCal() }
+$('calNext').onclick = () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1); renderCal() }
+$('calGrid').onclick = (e) => {
+  const b = e.target.closest('[data-day]'); if (!b) return
+  const k = b.dataset.day
+  if (!calA || calB) { calA = k; calB = '' } else if (k !== calA) [calA, calB] = [calA, k].sort()
+  renderCal()
+}
+$('calShow').onclick = () => { if (calA) { closeCal(); setPeriod({ from: calA, to: calB || calA }) } }
+$('calQuick').onclick = (e) => {
+  const q = e.target.dataset.q; if (!q) return
+  const t = today0(), y = t.getFullYear(), m = t.getMonth()
+  const [a, b] = { today: [t, t], yesterday: [plusDays(t, -1), plusDays(t, -1)], month: [new Date(y, m, 1), t], last: [new Date(y, m - 1, 1), new Date(y, m, 0)] }[q]
+  closeCal(); setPeriod({ from: dayKey(a), to: dayKey(b) })
+}
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCal() })
+// every event between two moments, a thousand at a time (as many as the database gives in one go)
+async function eventsOf(select, from, to, more = '') {
   const out = []
-  for (let from = 0; from < 200000; from += 1000) {
-    const rows = await rest(`site_events?select=at,kind,ref,path,device,referrer,visitor&at=gte.${since.toISOString()}&order=at.asc`, { headers: { Range: `${from}-${from + 999}` } })
+  for (let at = 0; at < 200000; at += 1000) {
+    const rows = await rest(`site_events?select=${select}&at=gte.${from.toISOString()}&at=lt.${to.toISOString()}${more}&order=at.asc`, { headers: { Range: `${at}-${at + 999}` } })
     out.push(...rows)
     if (rows.length < 1000) break
   }
   return out
 }
-const dayKey = (d) => d.toISOString().slice(0, 10)
 const tally = (rows, f) => { const m = new Map(); rows.forEach((r) => { const k = f(r); if (k) m.set(k, (m.get(k) || 0) + 1) }); return [...m].sort((a, b) => b[1] - a[1]) }
-function kpi(el, n, label, prev, icon) {
+function kpi(el, n, label, prev, icon, r) {
   const d = prev ? Math.round((n - prev) / prev * 100) : null
-  el.innerHTML = `<h3>${label}</h3><div class="n">${n.toLocaleString('en-GB')}</div><div class="d">${!days ? `since ${allSince}` : d == null ? 'nothing to compare yet' : `<span class="delta ${d >= 0 ? 'up' : 'down'}">${d >= 0 ? '↑' : '↓'} ${Math.abs(d)}%</span> vs the ${days} days before`}</div><span class="ic"><svg class="i"><use href="#${icon}"/></svg></span>`
+  el.innerHTML = `<h3>${label}</h3><div class="n">${n.toLocaleString('en-GB')}</div><div class="d">${r.all ? sayPeriod(r) : d == null ? 'nothing to compare yet' : `<span class="delta ${d >= 0 ? 'up' : 'down'}">${d >= 0 ? '↑' : '↓'} ${Math.abs(d)}%</span> vs the ${r.n === 1 ? 'day' : `${r.n} days`} before`}</div><span class="ic"><svg class="i"><use href="#${icon}"/></svg></span>`
 }
 function areaChart(points) {
   const W = 800, H = 200, max = Math.max(1, ...points.map((p) => p.v))
   const x = (i) => i * W / Math.max(1, points.length - 1), y = (v) => H - 6 - v / max * (H - 26)
   let d = ''; points.forEach((p, i) => { d += `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.v).toFixed(1)}` })
   const grid = [0.33, 0.66, 1].map((k) => `<line class="gl" x1="0" x2="${W}" y1="${y(max * k)}" y2="${y(max * k)}"/>`).join('')
-  const lab = (i) => new Date(points[i].k).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+  const lab = (i) => points[i].l
   $('areaWrap').innerHTML = `<svg class="area" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="redfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d40000" stop-opacity=".45"/><stop offset="1" stop-color="#d40000" stop-opacity="0"/></linearGradient></defs>${grid}<path class="fl" d="${d}L${W},${H}L0,${H}Z"/><path class="ln" d="${d}"/></svg><div class="axis"><span>${lab(0)}</span><span>${lab(Math.floor((points.length - 1) / 2))}</span><span>${lab(points.length - 1)}</span></div><div class="area-tip" id="aTip"></div>`
   const svg = $('areaWrap').querySelector('svg'), tip = $('aTip')
-  svg.onmousemove = (e) => {
+  svg.onpointermove = svg.onpointerdown = (e) => {
     const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(points.length - 1, Math.round((e.clientX - r.left) / r.width * (points.length - 1))))
-    tip.style.left = `${x(i) / W * r.width}px`; tip.style.top = `${y(points[i].v) / H * r.height}px`; tip.style.opacity = 1
+    tip.style.left = `${Math.max(64, Math.min(r.width - 64, x(i) / W * r.width))}px`; tip.style.top = `${y(points[i].v) / H * r.height}px`; tip.style.opacity = 1
     tip.textContent = `${lab(i)} · ${points[i].v} visitor${points[i].v === 1 ? '' : 's'}`
   }
-  svg.onmouseleave = () => { tip.style.opacity = 0 }
+  svg.onpointerleave = () => { tip.style.opacity = 0 }
 }
 const PALETTE = ['#d40000', '#f87171', '#a78bfa', '#60a5fa', '#34d399', '#fbbf24', '#71717a']
 async function loadOverview() {
@@ -1314,27 +1496,33 @@ async function loadOverview() {
   $('today').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) + ' · everything at a glance'
   ;['k1', 'k2', 'k3', 'k4'].forEach((k) => { $(k).innerHTML = '<div class="skel" style="height:14px;width:40%"></div><div class="skel" style="height:40px;width:60%;margin-top:16px"></div>' })
   // All time (Alex, 18 Oct): from the first visit ever, nothing before it to compare with
-  const since = new Date(); since.setHours(0, 0, 0, 0); since.setDate(since.getDate() - (days - 1))
-  const before = new Date(since); before.setDate(before.getDate() - days)
+  const r = span(), key = periodKey()
   let ev = []
-  try { ev = await allEvents(days ? before : new Date(0)) } catch (e) { toast(e.message); return }
-  if (!days) { const first = ev.length ? new Date(ev[0].at) : new Date(); first.setHours(0, 0, 0, 0); since.setTime(first.getTime()); allSince = first.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) }
-  const span = Math.round((new Date().setHours(0, 0, 0, 0) - since) / 864e5) + 1
-  const cur = ev.filter((e) => new Date(e.at) >= since), old = ev.filter((e) => new Date(e.at) < since)
+  try { ev = await eventsOf('at,kind,ref,path,device,referrer,visitor', r.all ? r.from : plusDays(r.from, -r.n), r.to) } catch (e) { toast(e.message); return }
+  if (key !== periodKey()) return // other days were chosen meanwhile
+  spanFirst(r, ev)
+  const cur = ev.filter((e) => new Date(e.at) >= r.from), old = ev.filter((e) => new Date(e.at) < r.from)
   const vis = (rows) => new Set(rows.filter((e) => e.kind === 'view').map((e) => e.visitor)).size
   const cnt = (rows, k) => rows.filter((e) => e.kind === k).length
-  kpi($('k1'), vis(cur), 'Visitors', vis(old), 'i-users')
-  kpi($('k2'), cnt(cur, 'view'), 'Page views', cnt(old, 'view'), 'i-eye')
-  kpi($('k3'), cnt(cur, 'play'), 'Films played', cnt(old, 'play'), 'i-play')
-  kpi($('k4'), cnt(cur, 'lead'), 'Enquiries', cnt(old, 'lead'), 'i-mail')
-  // a long stretch (All time) is drawn per week, so the line stays readable
-  const step = span > 120 ? 7 : 1, bucket = (d) => { const i = Math.floor(Math.round((new Date(d).setHours(0, 0, 0, 0) - since) / 864e5) / step) * step; const b = new Date(since); b.setDate(b.getDate() + i); return dayKey(b) }
-  $('areaTitle').textContent = step === 7 ? 'Visitors per week' : 'Visitors per day'
-  const per = new Map(); for (let i = 0; i < span; i += step) { const d = new Date(since); d.setDate(d.getDate() + i); per.set(dayKey(d), new Set()) }
-  cur.filter((e) => e.kind === 'view').forEach((e) => { const k = bucket(e.at); if (per.has(k)) per.get(k).add(e.visitor) })
-  areaChart([...per].map(([k, s]) => ({ k, v: s.size })))
+  kpi($('k1'), vis(cur), 'Visitors', vis(old), 'i-users', r)
+  kpi($('k2'), cnt(cur, 'view'), 'Page views', cnt(old, 'view'), 'i-eye', r)
+  kpi($('k3'), cnt(cur, 'play'), 'Films played', cnt(old, 'play'), 'i-play', r)
+  kpi($('k4'), cnt(cur, 'lead'), 'Enquiries', cnt(old, 'lead'), 'i-mail', r)
+  // one day is drawn by the hour, a long stretch per week, so the line stays readable
+  const views = cur.filter((e) => e.kind === 'view'), put = (box, i, v) => { if (box[i]) box[i].s.add(v) }
+  let pts
+  if (r.n === 1) {
+    pts = Array.from({ length: dayKey(r.from) === dayKey(new Date()) ? new Date().getHours() + 1 : 24 }, (_, h) => ({ l: `${String(h).padStart(2, '0')}:00`, s: new Set() }))
+    views.forEach((e) => put(pts, new Date(e.at).getHours(), e.visitor))
+  } else {
+    const step = r.n > 120 ? 7 : 1
+    pts = Array.from({ length: Math.ceil(r.n / step) }, (_, i) => ({ l: sayDay(plusDays(r.from, i * step), false), s: new Set() }))
+    views.forEach((e) => put(pts, Math.floor(daysBetween(r.from, plusDays(new Date(e.at), 0)) / step), e.visitor))
+  }
+  $('areaTitle').textContent = `Visitors per ${r.n === 1 ? 'hour' : r.n > 120 ? 'week' : 'day'}, ${sayPeriod(r)}`
+  areaChart(pts.map((p) => ({ l: p.l, v: p.s.size })))
   const src = tally(cur.filter((e) => e.kind === 'view'), (e) => e.referrer || 'Direct').slice(0, 6), total = src.reduce((a, b) => a + b[1], 0)
-  if (!total) $('sources').innerHTML = '<div class="empty">No visits yet</div>'
+  if (!total) $('sources').innerHTML = '<div class="empty">No visits in these days</div>'
   else {
     let acc = 0
     const stops = src.map(([, v], i) => { const a = acc / total * 360; acc += v; return `${PALETTE[i]} ${a}deg ${acc / total * 360}deg` }).join(',')
@@ -1345,7 +1533,7 @@ async function loadOverview() {
   const films = tally(cur.filter((e) => e.kind === 'play'), (e) => e.ref).slice(0, 6)
   if (!works.length) { try { works = await rest('site_works?select=*&order=position.asc') } catch (e) {} }
   const max = Math.max(1, ...films.map((f) => f[1]))
-  $('topFilms').innerHTML = films.length ? films.map(([t, v]) => { const w = works.find((x) => x.title === t); return `<div class="rowi"><span class="th" style="background-image:url('${w ? esc(thumbOf(w)) : ''}')"></span><span class="nm">${esc(t)}</span><b>${v}</b><span class="bar"><i style="width:${v / max * 100}%"></i></span></div>` }).join('') : '<div class="empty">No film played yet</div>'
+  $('topFilms').innerHTML = films.length ? films.map(([t, v]) => { const w = works.find((x) => x.title === t); return `<div class="rowi"><span class="th" style="background-image:url('${w ? esc(thumbOf(w)) : ''}')"></span><span class="nm">${esc(t)}</span><b>${v}</b><span class="bar"><i style="width:${v / max * 100}%"></i></span></div>` }).join('') : '<div class="empty">No film played in these days</div>'
   try { leads = await rest('site_leads?select=*&order=created_at.desc&limit=500') } catch (e) {}
   countNew()
   $('latestLeads').innerHTML = leads.length ? leads.slice(0, 5).map((l) => `<div class="rowi"><span class="av2" style="width:32px;height:32px;font-size:13px">${esc((l.name || l.email)[0].toUpperCase())}</span><span class="nm">${esc(l.name || l.email)}${l.kind ? ` <span style="color:var(--dim)">· ${esc(l.kind)}</span>` : ''}</span>${l.status === 'new' ? '<span class="chip" style="height:24px"><i></i>New</span>' : `<small style="color:var(--dim)">${esc(l.status)}</small>`}</div>`).join('') : '<div class="empty">No enquiries yet</div>'
@@ -1425,7 +1613,7 @@ function renderCatRows() {
     <input data-k="en" value="${esc(c.en)}" placeholder="English" maxlength="40" ${c.gone ? 'disabled' : ''}>
     <input data-k="el" value="${esc(c.el)}" placeholder="Ελληνικά" maxlength="40" ${c.gone ? 'disabled' : ''}>
     <small>${c.was ? `${n(c.was)} film${n(c.was) === 1 ? '' : 's'}` : 'new'}</small>
-    <button class="btn sm ${c.gone ? '' : 'danger'}" type="button" data-x>${c.gone ? 'Undo' : 'Delete'}</button></div>`).join('')
+    <button class="btn sm ${c.gone ? '' : 'danger'}" type="button" data-x aria-label="${c.gone ? 'Undo' : 'Delete'}"><svg class="i only-ph"><use href="#${c.gone ? 'i-undo' : 'i-trash'}"/></svg><span class="bw">${c.gone ? 'Undo' : 'Delete'}</span></button></div>`).join('')
 }
 $('editCats').onclick = () => openCats()
 $('catRows').oninput = (e) => { const row = e.target.closest('[data-i]'); if (row && e.target.dataset.k) catEdit[row.dataset.i][e.target.dataset.k] = e.target.value }
@@ -1997,7 +2185,7 @@ function renderLeads() {
         <a class="btn red sm" href="mailto:${encodeURIComponent(l.email)}?subject=${encodeURIComponent('The Mad Lions · your project')}"><svg class="i"><use href="#i-mail"/></svg>Reply</a>
         <div class="seg">${['new', 'replied', 'closed'].map((s) => `<button type="button" data-status="${s}" class="${l.status === s ? 'on' : ''}">${s[0].toUpperCase() + s.slice(1)}</button>`).join('')}</div>
         <span class="grow"></span>
-        <button class="btn danger sm" type="button" data-del>Delete</button>
+        <button class="btn danger sm" type="button" data-del aria-label="Delete"><svg class="i only-ph"><use href="#i-trash"/></svg><span class="bw">Delete</span></button>
       </div>
     </div>`).join('')
 }
@@ -2220,8 +2408,8 @@ function renderSvcRows() {
     return `<div class="svcrow" data-n="${esc(n)}">
       <div class="th" style="background-image:url('${esc(m.img || `../services/${n.toLowerCase().replace(/ /g, '-')}.webp`)}')"></div>
       <strong>${esc(n)}</strong>
-      <button class="btn sm" type="button" data-up><svg class="i"><use href="#i-plus"/></svg>${m.img ? 'Change' : 'Picture'}</button>
-      <button class="btn sm danger" type="button" data-rm ${m.img ? '' : 'style="visibility:hidden"'}>Remove</button>
+      <button class="btn sm" type="button" data-up aria-label="${m.img ? 'Change' : 'Add'} the picture of ${esc(n)}"><svg class="i"><use href="#i-plus"/></svg><span class="bw">${m.img ? 'Change' : 'Picture'}</span></button>
+      <button class="btn sm danger" type="button" data-rm aria-label="Remove the picture" ${m.img ? '' : 'style="visibility:hidden"'}><svg class="i only-ph"><use href="#i-trash"/></svg><span class="bw">Remove</span></button>
     </div>`
   }).join('')
 }
@@ -2729,7 +2917,7 @@ async function loadApps(fresh) {
 }
 $('appsRefresh').onclick = () => loadApps(true)
 
-// the apps that live in a browser, with how many opened their page in the last 30 days (site_events, themadlions.com only)
+// the apps that live in a browser, with how many opened their page in the chosen days (site_events, themadlions.com only)
 const WEB = [
   { id: 'roardino', icon: '../lab/icons/roardino-social.png', name: 'Roardino', line: 'The social place of film people, at roardino.com', open: 'https://roardino.com/', path: '/social/' },
   { id: 'roardino', name: 'Roardino App', line: 'The call sheet in one link', open: '../roardino/', path: '/roardino/' },
@@ -2746,22 +2934,24 @@ const WEB = [
   { id: 'roarstudio', name: 'RoarTransfer Studio', line: 'Review and delivery for audio, video and pictures', open: 'https://roartransfer.com/studio/', admin: 'https://roartransfer.com/#admin' },
   { id: 'roarme', name: 'Roar Account', line: 'One sign-in for every Roar app', open: '../account/', path: '/account/' },
 ]
-let webViews = null
+let webViews = null, webKey = '', webSay = ''
 async function renderWebApps() {
   const draw = () => {
     $('webApps').innerHTML = WEB.map((w) => {
       const v = w.path && webViews ? webViews.filter((p) => p === w.path).length : null
       return `<div class="place" data-href="${w.open}"><div class="pt"><span class="lg">${w.id ? `<img src="${w.icon || `../lab/icons/${w.id}.png`}" alt="">` : esc(w.name[4] || w.name[0])}</span><b>${esc(w.name)}</b></div>
-        <div class="pn">${v == null ? '' : `<strong>${num(v)}</strong>`}<small>${v == null ? esc(w.line) : 'opened, last 30 days'}</small></div>
-        <div class="pa"><a class="btn sm" href="${w.open}" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>Open</a>${w.admin ? `<a class="btn sm" href="${w.admin}" target="_blank" rel="noopener">Admin</a>` : ''}</div></div>`
+        <div class="pn">${v == null ? '' : `<strong>${num(v)}</strong>`}<small>${v == null ? esc(w.line) : `opened, ${webSay}`}</small></div>
+        <div class="pa"><a class="btn sm" href="${w.open}" target="_blank" rel="noopener" aria-label="Open ${esc(w.name)}"><svg class="i"><use href="#i-ext"/></svg><span class="bw">Open</span></a>${w.admin ? `<a class="btn sm" href="${w.admin}" target="_blank" rel="noopener" aria-label="Admin of ${esc(w.name)}"><svg class="i only-ph"><use href="#i-set"/></svg><span class="bw">Admin</span></a>` : ''}</div></div>`
     }).join('')
   }
+  const key = periodKey()
+  if (webKey !== key) webViews = null
   draw()
   if (webViews) return
   try {
-    const since = new Date(Date.now() - 30 * 864e5).toISOString()
-    const rows = await rest(`site_events?select=path&kind=eq.view&at=gte.${since}&or=(path.like.*roardino*,path.like.*roarcast*,path.like.*roarref*,path.like.*roarmask*,path.like.*social*,path.like.*account*)`, { headers: { Range: '0-9999' } })
-    webViews = rows.map((r) => normPath(r.path))
+    const r = span(), rows = await eventsOf('at,path', r.from, r.to, '&kind=eq.view&or=(path.like.*roardino*,path.like.*roarcast*,path.like.*roarref*,path.like.*roarmask*,path.like.*roarloop*,path.like.*social*,path.like.*account*)')
+    if (key !== periodKey()) return
+    webSay = sayPeriod(spanFirst(r, rows)); webKey = key; webViews = rows.map((x) => normPath(x.path))
     draw()
   } catch (e) {}
 }
@@ -2787,7 +2977,7 @@ function renderPages(cur) {
   const views = cur.filter((e) => e.kind === 'view'), by = new Map()
   views.forEach((e) => { const k = pageName(e.path); if (!by.has(k)) by.set(k, { n: 0, v: new Set() }); const b = by.get(k); b.n++; b.v.add(e.visitor) })
   const rows = [...by].sort((a, b) => b[1].n - a[1].n).slice(0, 8), max = Math.max(1, ...rows.map((r) => r[1].n))
-  $('topPages').innerHTML = rows.length ? rows.map(([k, b]) => `<div class="rowp"><span class="nm">${esc(k)}</span><small>${num(b.v.size)} visitor${b.v.size === 1 ? '' : 's'}</small><b>${num(b.n)}</b><span class="bar"><i style="width:${b.n / max * 100}%"></i></span></div>`).join('') : '<div class="empty">No visits yet</div>'
+  $('topPages').innerHTML = rows.length ? rows.map(([k, b]) => `<div class="rowp"><span class="nm">${esc(k)}</span><small>${num(b.v.size)} visitor${b.v.size === 1 ? '' : 's'}</small><b>${num(b.n)}</b><span class="bar"><i style="width:${b.n / max * 100}%"></i></span></div>`).join('') : '<div class="empty">No visits in these days</div>'
 }
 async function renderOvApps() {
   if (!appData) $('ovApps').innerHTML = '<div class="skel" style="height:120px"></div>'
@@ -2810,23 +3000,23 @@ async function qubiNumbers() {
   return { n, views }
 }
 let qubi = null
-function renderPlaces(visitors, social) {
+function renderPlaces(visitors, social, when) {
   const P = [
-    { name: 'themadlions.com', lg: 'TML', n: num(visitors), small: `visitors, last ${sDays} days`, go: 'work', label: 'Admin', open: 'https://themadlions.com/' },
+    { name: 'themadlions.com', lg: 'TML', n: num(visitors), small: when ? `visitors, ${when}` : 'visitors', go: 'work', label: 'Admin', open: 'https://themadlions.com/' },
     { name: 'roarstars.com', lg: 'RS', small: 'The e-shop. Its sales, refunds and payouts are in Paddle', admin: 'https://vendors.paddle.com/', open: 'https://roarstars.com/' },
     { name: 'alexisk.gr', lg: 'AK', small: 'The order of the films on the home page', go: 'alexisk', label: 'Admin', open: 'https://alexisk.gr/' },
     { name: 'qubi.gr', lg: 'Q', img: '../lab/icons/qubi.png', n: qubi ? num(qubi.views) : '', small: qubi ? `views on ${num(qubi.n)} videos` : 'Music videos, news, records, TV', admin: 'https://qubi.gr/admin', open: 'https://qubi.gr/' },
     { name: 'boulevart.gr', lg: 'B', small: 'Bookings, props, equipment: its own admin and sign-in', admin: 'https://boulevart.gr/admin/login', open: 'https://boulevart.gr/' },
     { name: 'roartransfer.com', lg: 'RT', img: '../lab/icons/roartransfer.png', small: 'Transfers, Studio, Pro accounts: Admin with your Roar Account', admin: 'https://roartransfer.com/#admin', open: 'https://roartransfer.com/' },
-    { name: 'roardino.com', lg: 'RD', img: '../lab/icons/roardino-social.png', n: social ? num(social) : '', small: social ? `opens of the old address, last ${sDays} days · its admin is inside your profile` : 'Roardino, the social place of film people; its admin is inside your profile', open: 'https://roardino.com/' },
+    { name: 'roardino.com', lg: 'RD', img: '../lab/icons/roardino-social.png', n: social ? num(social) : '', small: social ? `opens of the old address, ${when} · its admin is inside your profile` : 'Roardino, the social place of film people; its admin is inside your profile', open: 'https://roardino.com/' },
     { name: 'roarme.app', lg: 'RM', img: '../lab/icons/roarme.png', small: 'The messenger and RoarMe Pro', open: 'https://roarme.app/' },
     { name: 'THEMADLIONS Hub', lg: 'HUB', small: 'Projects, calendar, finance, the team', open: 'https://hub.themadlions.com/' },
     { name: 'Roar Accounts', lg: 'R', img: '../lab/icons/roarme.png', small: 'Every account of the Roar apps, sign-ups', go: 'accounts', label: 'Admin' },
   ]
   $('places').innerHTML = P.map((p) => `<div class="place" ${p.go ? `data-go="${p.go}"` : `data-href="${p.admin || p.open}"`}><div class="pt"><span class="lg">${p.img ? `<img src="${p.img}" alt="">` : esc(p.lg)}</span><b>${esc(p.name)}</b></div>
     <div class="pn">${p.n ? `<strong>${p.n}</strong>` : ''}<small>${esc(p.small)}</small></div>
-    <div class="pa">${p.go ? `<button class="btn sm red" type="button" data-go="${p.go}">${p.label}</button>` : ''}${p.admin ? `<a class="btn sm red" href="${p.admin}" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>Admin</a>` : ''}${p.open ? `<a class="btn sm" href="${p.open}" target="_blank" rel="noopener">Site</a>` : ''}</div></div>`).join('')
-  if (!qubi) qubiNumbers().then((q) => { qubi = q; renderPlaces(visitors, social) }).catch(() => {})
+    <div class="pa">${p.go ? `<button class="btn sm red" type="button" data-go="${p.go}" aria-label="${p.label} of ${esc(p.name)}"><svg class="i only-ph"><use href="#i-set"/></svg><span class="bw">${p.label}</span></button>` : ''}${p.admin ? `<a class="btn sm red" href="${p.admin}" target="_blank" rel="noopener" aria-label="Admin of ${esc(p.name)}"><svg class="i only-pc"><use href="#i-ext"/></svg><svg class="i only-ph"><use href="#i-set"/></svg><span class="bw">Admin</span></a>` : ''}${p.open ? `<a class="btn sm" href="${p.open}" target="_blank" rel="noopener" aria-label="Open ${esc(p.name)}"><svg class="i only-ph"><use href="#i-ext"/></svg><span class="bw">Site</span></a>` : ''}</div></div>`).join('')
+  if (!qubi) qubiNumbers().then((q) => { qubi = q; renderPlaces(visitors, social, when) }).catch(() => {})
 }
 
 // the services every site and app runs on, three to a row (Alex, 4 Nov: "whatever else you can reach, put it in Studio")
@@ -2845,33 +3035,28 @@ const SERVICES = [
 function renderServices() {
   $('services').innerHTML = SERVICES.map((v) => `<div class="place svc" data-href="${v.url}"><div class="pt"><span class="lg">${esc(v.lg)}</span><b>${esc(v.name)}</b></div>
     <div class="pn"><small>${esc(v.line)}</small></div>
-    <div class="pa"><a class="btn sm" href="${v.url}" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>Open</a></div></div>`).join('')
+    <div class="pa"><a class="btn sm" href="${v.url}" target="_blank" rel="noopener" aria-label="Open ${esc(v.name)}"><svg class="i"><use href="#i-ext"/></svg><span class="bw">Open</span></a></div></div>`).join('')
 }
 
 /* ---------- Sites & pages (Alex, 10 Nov: "every page and app we have, statistics for those without, and I don't want to get lost") ---------- */
-let sDays = 30
-$('sRange').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; sDays = +b.dataset.d; document.querySelectorAll('#sRange button').forEach((x) => x.classList.toggle('on', x === b)); loadSites() }
 async function loadSites() {
   renderServices()
-  if (!$('places').children.length) renderPlaces(0, 0)
+  if (!$('places').children.length) renderPlaces(0, 0, '')
   if (!$('pages').children.length) $('pages').innerHTML = '<div class="skel" style="height:260px"></div>'
-  const since = new Date(); since.setHours(0, 0, 0, 0); since.setDate(since.getDate() - (sDays - 1))
+  const r = span(), key = periodKey()
   let ev = []
-  try {
-    for (let from = 0; from < 200000; from += 1000) {
-      const rows = await rest(`site_events?select=path,visitor&kind=eq.view&at=gte.${since.toISOString()}&order=at.asc`, { headers: { Range: `${from}-${from + 999}` } })
-      ev.push(...rows); if (rows.length < 1000) break
-    }
-  } catch (e) { toast(e.message); return }
+  try { ev = await eventsOf('at,path,visitor', r.from, r.to, '&kind=eq.view') } catch (e) { toast(e.message); return }
+  if (key !== periodKey()) return
+  spanFirst(r, ev)
   const by = new Map()
   ev.forEach((e) => { const k = normPath(e.path); if (!by.has(k)) by.set(k, { n: 0, v: new Set() }); const b = by.get(k); b.n++; b.v.add(e.visitor) })
   const get = (path, pre) => { let n = 0; const v = new Set(); by.forEach((b, k) => { if (pre ? k.startsWith(path) : k === path) { n += b.n; b.v.forEach((x) => v.add(x)) } }); return { n, v: v.size } }
-  renderPlaces(new Set(ev.map((e) => e.visitor)).size, get('/social/').n)
+  renderPlaces(new Set(ev.map((e) => e.visitor)).size, get('/social/').n, sayPeriod(r))
   const known = PAGES.map(([name, path, off]) => ({ name, path, off: off === 'off', ...get(path, path === '/legal/') }))
   const named = new Set(PAGES.map((x) => x[1]))
   const other = [...by].filter(([k]) => !named.has(k) && !k.startsWith('/legal/')).map(([k, b]) => ({ name: k, path: k, n: b.n, v: b.v.size, extra: true }))
   const rows = [...known, ...other].sort((a, b) => b.n - a.n || (a.extra ? 1 : 0) - (b.extra ? 1 : 0)), max = Math.max(1, ...rows.map((r) => r.n))
-  $('pgSum').textContent = `${rows.length} pages · ${num(ev.length)} views in ${sDays} days`
+  $('pgSum').textContent = `${rows.length} pages · ${num(ev.length)} views, ${sayPeriod(r)}`
   $('pages').innerHTML = `<div class="pg hd"><span>Page</span><span>Visitors</span><span>Views</span><span></span></div>` + rows.map((r) => `<div class="pg${r.n ? '' : ' zero'}">
     <span class="nm"><b>${esc(r.name)}</b>${r.extra ? '' : `<small>${esc(r.path)}</small>`}${r.off && !r.n ? '<em>not counted</em>' : ''}<i class="bar"><i style="width:${r.n / max * 100}%"></i></i></span>
     <span class="v">${num(r.v)}</span><span class="n">${num(r.n)}</span>
@@ -2901,6 +3086,14 @@ $('dlCopyAll').onclick = async () => {
 
 /* ---------- Accounts: Roar Admin (its own sign-in, the Roar Account) inside this page ---------- */
 function loadAccounts() { const f = $('accFrame'); if (f.src === 'about:blank' || !f.src.includes('/account/admin/')) f.src = '../account/admin/' }
+// on a phone the frame is as tall as what is in it, so there is one page to scroll and not a small window inside it
+$('accFrame').addEventListener('load', () => {
+  try {
+    const f = $('accFrame'), b = f.contentDocument.body, fit = () => { f.style.height = innerWidth <= 760 && b.offsetHeight > 80 ? `${b.offsetHeight + 4}px` : '' }
+    if (f.contentWindow.ResizeObserver) new f.contentWindow.ResizeObserver(fit).observe(b)
+    fit()
+  } catch (e) {}
+})
 $('accReload').onclick = () => { $('accFrame').src = '../account/admin/?' + Date.now() }
 
 /* ---------- alexisk.gr: the order of its films (was alexisk.gr/admin/; the same table alexisk_site, the same rules) ---------- */
@@ -3001,6 +3194,7 @@ document.querySelector('[data-pane="alexisk"]').addEventListener('click', (e) =>
   list.addEventListener('contextmenu', (e) => { if (drag) e.preventDefault() })
 })()
 
+renderPer()
 async function start() {
   try { if (!session || !(await isAdmin())) { showDoor(); return } } catch (e) { showDoor(); return }
   $('door').hidden = true; $('app').hidden = false
