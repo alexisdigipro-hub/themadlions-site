@@ -133,6 +133,10 @@
 
 **Can I save a frame as a picture?** Yes. One shortcut saves the frame as a PNG at full size, from the original file, named by its timecode.
 
+**Can it stay small over my other windows?** Yes. The mini player is one thin strip with play, the clock and the bar, and it stays on top. A button in the player turns it on.
+
+**Does it open without a warning?** On a Mac, yes: it is signed and notarized by Apple. On Windows it is not signed yet, so Windows may ask. Press More info, then Run anyway.
+
 **Is it free?** Yes. No subscription, no ads and no account. Your files are never uploaded.
 
 ### RoarRef
