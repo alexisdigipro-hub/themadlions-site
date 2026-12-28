@@ -810,6 +810,38 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
   .drawer .dh { padding: 12px 14px 12px 20px; } .drawer .db { padding: 16px; overscroll-behavior: contain; } .drawer .df { padding: 12px 14px; }
 }
 @media (max-width: 374px) { .per .seg button { font-size: 12px; } .subnav button { padding: 0 5px; font-size: 12.5px; } }
+/* ===== the control centre: Today, Products, Money, Services (Alex, 28 Dec 2026) ===== */
+.c7 { grid-column: span 7; } .c5 { grid-column: span 5; } .full { grid-column: 1 / -1; }
+.under { margin: 14px 4px 0; }
+.st { display: grid; }
+.str { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 9px 0; border: 0; border-top: 1px solid var(--edge); background: none; text-align: left; font: inherit; color: inherit; }
+.str:first-child { border-top: 0; }
+.str .t { flex: 1; min-width: 0; } .str .t b { display: block; font-size: 14.5px; font-weight: 500; line-height: 1.35; } .str .t small { display: block; margin-top: 1px; color: var(--muted); font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
+.str > .v { flex: none; text-align: right; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; } .str > .v small { display: block; font-size: 12.5px; font-weight: 400; color: var(--dim); }
+.str > .btn, .str > .ib { flex: none; } .str > img { width: 34px; height: 34px; border-radius: 10px; flex: none; }
+input[type=date] { color-scheme: dark; }
+.str .f { display: block; } .str input[type=date] { width: 150px; height: 38px; }
+.dot-s { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--ok); } .dot-s.w { background: #fbbf24; } .dot-s.b { background: #f87171; } .dot-s.o { background: none; border: 2px solid var(--dim); }
+.pds { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.pd { display: grid; gap: 14px; align-content: start; padding: 16px; border-radius: 20px; border: 1px solid var(--edge); background: rgba(255,255,255,.035); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background .18s, border-color .18s, transform .18s; }
+.pd:hover { background: rgba(255,255,255,.06); border-color: var(--edge-2); transform: translateY(-1px); } .pd:active { transform: scale(.985); }
+.pd-t { display: flex; align-items: center; gap: 12px; min-width: 0; } .pd-t b { display: block; font-size: 15.5px; font-weight: 600; } .pd-t small { display: block; color: var(--muted); font-size: 13px; line-height: 1.35; }
+.pi { width: 44px; height: 44px; flex: none; border-radius: 12px; display: grid; place-items: center; overflow: hidden; background: #2b3036; font-size: 13px; font-weight: 600; } .pi img { width: 100%; height: 100%; object-fit: cover; }
+.pd-f { display: flex; flex-wrap: wrap; gap: 6px; } .tg { display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 11px; border-radius: 99px; background: rgba(255,255,255,.06); color: var(--muted); font-size: 12.5px; white-space: nowrap; } .tg .dot-s { width: 8px; height: 8px; }
+.pd-h { display: flex; align-items: center; gap: 14px; } .pd-h .pi { width: 56px; height: 56px; border-radius: 16px; }
+.meter { margin-bottom: 18px; } .meter > div { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; } .meter > div span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; }
+.meter > i { display: block; height: 7px; margin-top: 9px; border-radius: 9px; background: rgba(255,255,255,.08); overflow: hidden; } .meter > i i { display: block; height: 100%; min-width: 3px; border-radius: 9px; background: var(--ok); } .meter > i i.w { background: #fbbf24; }
+.nav button { position: relative; } .nav .warn { position: absolute; top: 8px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: #f87171; }
+.kpi .n.sm { font-size: 26px; line-height: 40px; }
+.hrs.d14 { height: 130px; }
+@media (max-width: 1180px) { .c7, .c5 { grid-column: span 12; } }
+@media (max-width: 760px) {
+  .pds { grid-template-columns: minmax(0, 1fr); gap: 8px; } .pd { padding: 14px; gap: 12px; }
+  #pdSeg, #saSeg { width: 100%; } #pdSeg button, #saSeg button { flex: 1 1 auto; padding: 0 6px; }
+  .str > .btn { height: 40px; } .kpi .n.sm { font-size: 21px; line-height: 30px; }
+  .nav .warn { top: 6px; right: 26%; }
+  .str input[type=date] { width: 142px; height: 42px; padding: 0 8px; }
+}
 /* which films played: a tap on the Films played card (Alex, 28 Dec 2026) */
 .kpi.tap { cursor: pointer; } .kpi.tap:hover { border-color: var(--edge-2); } .kpi.tap .see { color: var(--text); text-decoration: none; display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 99px; background: rgba(255,255,255,.08); font-weight: 500; }
 .fp { gap: 16px; } .fp .rowi .nm { white-space: normal; line-height: 1.35; } .fp .rowi .nm small { display: block; margin-top: 2px; color: var(--muted); font-size: 12.5px; } .fp .rowi .bar { margin-top: 0; }
@@ -858,6 +890,9 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
   <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-today" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-money" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18M7 14h3"/></symbol>
+  <symbol id="i-serv" viewBox="0 0 24 24"><path d="M4 5h16v5H4zM4 14h16v5H4zM8 7.5h.01M8 16.5h.01"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
@@ -907,6 +942,21 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
       <div class="head">
         <div><h1 id="hello">Overview</h1><p id="today"></p></div>
         <span class="grow"></span>
+        <button class="btn" type="button" data-again><svg class="i"><use href="#i-redo"/></svg>Check again</button>
+      </div>
+      <div class="bento">
+        <div class="card glass c7"><h3>Needs you</h3><div class="st" id="ovNeeds"></div></div>
+        <div class="card glass c5"><h3>Everything that runs</h3><div class="st" id="ovRuns"></div></div>
+        <div class="card glass kpi" id="o1"></div><div class="card glass kpi" id="o2"></div><div class="card glass kpi" id="o3"></div><div class="card glass kpi" id="o4"></div>
+        <div class="card glass half"><h3>Visitors a day, last 14 days <span class="grow"></span><button class="btn sm" type="button" data-go="visitors">Visitors</button></h3><div id="ovDays"></div></div>
+        <div class="card glass half"><h3>Latest enquiries <span class="grow"></span><button class="btn sm" type="button" data-go="leads">All</button></h3><div class="rows" id="latestLeads"></div></div>
+      </div>
+    </section>
+
+    <section data-pane="visitors" hidden>
+      <div class="head">
+        <div><h1>Visitors</h1><p>Everyone who opened a site of yours, for the days you pick. Tap a site to see only that one</p></div>
+        <span class="grow"></span>
         <div class="per" data-per></div>
       </div>
       <div class="sts" id="sts" aria-label="Which site"></div>
@@ -918,11 +968,11 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
         <div class="card glass half" data-who="gear"><h3>What they use <span class="grow"></span><span class="seg sm"></span></h3><div class="rows who"></div></div>
         <div class="card glass half" data-who="when"><h3>When they come <span class="grow"></span><span class="seg sm"></span></h3><div class="rows who"></div></div>
         <div class="card glass half" data-who="speaks" hidden><h3>The language of their browser <span class="grow"></span><span class="seg sm"></span></h3><div class="rows who"></div></div>
-        <div class="card glass half"><h3>Most visited pages <small class="dimt" id="pagesTime"></small><span class="grow"></span><button class="btn sm" type="button" data-go="sites">All</button></h3><div class="rows" id="topPages"></div></div>
-        <div class="card glass half"><h3>Apps <span class="grow"></span><button class="btn sm" type="button" data-go="apps">All</button></h3><div class="rows" id="ovApps"></div></div>
+        <div class="card glass half"><h3>Most visited pages <small class="dimt" id="pagesTime"></small></h3><div class="rows" id="topPages"></div></div>
         <div class="card glass half"><h3>Most watched</h3><div class="rows" id="topFilms"></div></div>
-        <div class="card glass half"><h3>Latest enquiries <span class="grow"></span><button class="btn sm" type="button" data-go="leads">All</button></h3><div class="rows" id="latestLeads"></div></div>
       </div>
+      <h2 class="sec-h">Every page <span class="hint" id="pgSum"></span></h2>
+      <div class="card glass pgs-card"><div class="pgs" id="pages"></div></div>
       <p class="hint our" id="ourSay"></p>
     </section>
 
@@ -1046,18 +1096,16 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
       </div>
     </section>
 
-    <section data-pane="sites" hidden>
-      <div class="head">
-        <div><h1>Sites &amp; pages</h1><p>Every site we run, with the way into its admin, and every page of themadlions.com with its visits.</p></div>
-        <span class="grow"></span>
-        <div class="per" data-per></div>
+    <section data-pane="products" hidden>
+      <div id="pdAll">
+        <div class="head">
+          <div><h1>Products</h1><p id="pdSay">Every site, app and plugin you have made, in one place</p></div>
+          <span class="grow"></span>
+          <div class="seg" id="pdSeg"></div>
+        </div>
+        <div class="pds" id="pdGrid"></div>
       </div>
-      <h2 class="sec-h first">Sites</h2>
-      <div class="places" id="places"></div>
-      <h2 class="sec-h">Pages of themadlions.com <span class="hint" id="pgSum"></span></h2>
-      <div class="card glass pgs-card"><div class="pgs" id="pages"></div></div>
-      <h2 class="sec-h">Behind the scenes <span class="hint">what everything runs on</span></h2>
-      <div class="places" id="services"></div>
+      <div id="pdOne" hidden></div>
     </section>
 
     <section data-pane="downloads" hidden>
@@ -1067,21 +1115,81 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
         <button class="btn" type="button" id="dlCopyAll"><svg class="i"><use href="#i-copy"/></svg>Copy every link</button>
         <button class="btn" type="button" id="dlRefresh"><svg class="i"><use href="#i-redo"/></svg>Refresh</button>
       </div>
-      <div class="card glass dlt-card"><div class="dlt" id="dlTable"></div></div>
-    </section>
-
-    <section data-pane="apps" hidden>
-      <div class="head">
-        <div><h1>Apps</h1><p>Every app with its newest version, its downloads and the links to give people.</p></div>
-        <span class="grow"></span>
-        <button class="btn" type="button" id="appsRefresh"><svg class="i"><use href="#i-redo"/></svg>Refresh</button>
-      </div>
       <div class="bento" style="margin-bottom:14px">
         <div class="card glass kpi" id="ak1"></div><div class="card glass kpi" id="ak2"></div><div class="card glass kpi" id="ak3"></div><div class="card glass kpi" id="ak4"></div>
       </div>
-      <div class="apps" id="apps"></div>
-      <div class="sec-p"><h2 class="sec-h">In the browser</h2><div class="per" data-per></div></div>
-      <div class="places" id="webApps"></div>
+      <div class="card glass dlt-card"><div class="dlt" id="dlTable"></div></div>
+    </section>
+
+    <section data-pane="sales" hidden>
+      <div class="head">
+        <div><h1>Sales</h1><p id="saSay">What Paddle sold, every product together, before VAT</p></div>
+        <span class="grow"></span>
+        <div class="seg" id="saSeg"></div>
+        <a class="btn" href="https://vendors.paddle.com/" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>Paddle</a>
+      </div>
+      <div class="bento">
+        <div class="card glass kpi" id="s1"></div><div class="card glass kpi" id="s2"></div><div class="card glass kpi" id="s3"></div><div class="card glass kpi" id="s4"></div>
+        <div class="card glass half"><h3>By product</h3><div class="rows" id="saBy"></div></div>
+        <div class="card glass half"><h3>Sales</h3><div class="st" id="saList"></div></div>
+      </div>
+      <p class="hint under">Payouts, the bank account and the tax form are only at Paddle.</p>
+    </section>
+
+    <section data-pane="subs" hidden>
+      <div class="head">
+        <div><h1>Subscriptions</h1><p>What renews, what stops and when</p></div>
+        <span class="grow"></span>
+        <a class="btn" href="https://vendors.paddle.com/subscriptions-v2" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>Paddle</a>
+      </div>
+      <div class="bento">
+        <div class="card glass kpi" id="u1"></div><div class="card glass kpi" id="u2"></div><div class="card glass kpi" id="u3"></div><div class="card glass kpi" id="u4"></div>
+        <div class="card glass full"><h3>Every subscription</h3><div class="st" id="suList"></div></div>
+      </div>
+    </section>
+
+    <section data-pane="costs" hidden>
+      <div class="head">
+        <div><h1>Costs</h1><p>What you pay for the services and tools, in one list</p></div>
+        <span class="grow"></span>
+        <button class="btn red" type="button" id="coAdd"><svg class="i"><use href="#i-plus"/></svg>Add a cost</button>
+      </div>
+      <div class="bento">
+        <div class="card glass kpi" id="c1"></div><div class="card glass kpi" id="c2"></div><div class="card glass kpi" id="c3"></div><div class="card glass kpi" id="c4"></div>
+        <div class="card glass full"><h3>Your list</h3><div class="st" id="coList"></div></div>
+        <div class="card glass full" id="coMore"><h3>Services you use, not in the list yet</h3><div class="chips" id="coChips"></div></div>
+      </div>
+    </section>
+
+    <section data-pane="health" hidden>
+      <div class="head">
+        <div><h1>Health</h1><p id="heSay">Everything your products stand on, checked now</p></div>
+        <span class="grow"></span>
+        <button class="btn" type="button" data-again><svg class="i"><use href="#i-redo"/></svg>Check again</button>
+      </div>
+      <div class="bento">
+        <div class="card glass half"><h3>Services</h3><div class="st" id="heServices"></div></div>
+        <div class="card glass half"><h3>Sites</h3><div class="st" id="heSites"></div></div>
+        <div class="card glass half"><h3>Backups and scheduled jobs</h3><div class="st" id="heJobs"></div></div>
+        <div class="card glass half"><h3>Doors to the rest</h3><div class="st" id="heDoors"></div></div>
+      </div>
+      <p class="hint under">Green runs, yellow needs a look, red is broken, a ring is something Studio cannot check yet.</p>
+    </section>
+
+    <section data-pane="limits" hidden>
+      <div class="head"><div><h1>Limits</h1><p>How much of each service is used, of what the plan includes</p></div></div>
+      <div class="bento">
+        <div class="card glass half"><h3>Supabase · Hub</h3><div id="liHub"></div></div>
+        <div class="card glass half"><h3>Supabase · Roar</h3><div id="liRoar"></div></div>
+        <div class="card glass full"><h3>Not readable from here yet</h3><div class="st" id="liNo"></div></div>
+      </div>
+      <p class="hint under">Supabase Pro includes 8 GB of database for each project and 100 GB of files for all of them together. Over that it charges, it does not stop.</p>
+    </section>
+
+    <section data-pane="domains" hidden>
+      <div class="head"><div><h1>Domains</h1><p>Until when each one is yours</p></div></div>
+      <div class="card glass"><div class="st" id="doList"></div></div>
+      <p class="hint under">The .gr registry gives no dates to a machine: type each one once, from your registrar.</p>
     </section>
 
     <section data-pane="alexisk" hidden>
@@ -1158,6 +1266,20 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
   <div class="df"><span class="grow"></span><button class="btn" type="button" id="shStory">Story picture</button><button class="btn red" type="button" id="shReel">Reel video</button></div>
 </form>
 
+<form class="drawer glass" id="costDrawer">
+  <div class="dh"><h2 id="coTitle">Add a cost</h2><span class="grow"></span><button class="btn ghost sm" type="button" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="db">
+    <label class="f"><span>What it is</span><input name="name" maxlength="80" placeholder="Supabase" required></label>
+    <div class="two">
+      <label class="f"><span>Amount</span><input name="amount" inputmode="decimal" placeholder="25" required></label>
+      <div class="f"><span>Currency</span><div class="seg" data-pick="currency"><button type="button" data-v="EUR">€</button><button type="button" data-v="USD">$</button><button type="button" data-v="GBP">£</button></div></div>
+    </div>
+    <div class="f"><span>How often</span><div class="seg" data-pick="every"><button type="button" data-v="month">Every month</button><button type="button" data-v="year">Every year</button><button type="button" data-v="once">Once</button></div></div>
+    <label class="f"><span>Next payment</span><input name="next_on" type="date"><span class="hint">Studio reminds you two weeks before a yearly one. After that it moves on by itself.</span></label>
+    <label class="f"><span>Note</span><input name="note" maxlength="300" placeholder="Pro plan"></label>
+  </div>
+  <div class="df"><button class="btn danger" type="button" id="coDelete">Delete</button><span class="grow"></span><button class="btn" type="button" data-close>Cancel</button><button class="btn red" type="submit" id="coSave">Save</button></div>
+</form>
 <form class="drawer glass" id="filmsDrawer" onsubmit="return false">
   <div class="dh"><h2>Films played</h2><span class="grow"></span><button class="btn ghost sm" type="button" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="db"><p class="hint" id="fpSay" style="margin:0"></p><div class="rows fp" id="fpList"></div></div>
@@ -1318,10 +1440,13 @@ $('signout').onclick = $('signout2').onclick = () => { saveSession(null); showDo
    second row. The tabs he switched off and their order are site_settings.studio { off, order }. A third word is the short
    name for a phone, so that the second row fits without scrolling */
 const TABS = {
-  overview: ['Overview', 'i-grid'], sites: ['All sites', 'i-globe'], apps: ['Apps', 'i-box'], downloads: ['Downloads', 'i-dl'], alexisk: ['alexisk.gr', 'i-user'], accounts: ['Accounts', 'i-key'],
-  home: ['Home page', 'i-home'], work: ['Films', 'i-film'], leads: ['Enquiries', 'i-mail'], bts: ['Behind the scenes', 'i-cam', 'BTS'], people: ['People', 'i-users'], look: ['Look', 'i-sun'],
+  overview: ['Overview', 'i-today'], visitors: ['Visitors', 'i-users'], leads: ['Enquiries', 'i-mail'],
+  products: ['Products', 'i-grid', 'All'], downloads: ['Downloads', 'i-dl'], accounts: ['Accounts', 'i-key'],
+  sales: ['Sales', 'i-money'], subs: ['Subscriptions', 'i-redo'], costs: ['Costs', 'i-box'],
+  health: ['Health', 'i-serv'], limits: ['Limits', 'i-grid'], domains: ['Domains', 'i-globe'],
+  home: ['Home page', 'i-home', 'Home'], work: ['Films', 'i-film'], bts: ['Behind the scenes', 'i-cam', 'BTS'], people: ['People', 'i-users'], look: ['Look', 'i-sun'], alexisk: ['alexisk.gr', 'i-user'],
 }
-const MENU = [['overview', 'Overview', ['overview']], ['leads', 'Enquiries', ['leads']], ['site', 'Website', ['home', 'work', 'bts', 'people', 'look'], 'i-film'], ['sites', 'Sites', ['sites', 'alexisk'], 'i-globe'], ['apps', 'Apps', ['apps', 'downloads', 'accounts'], 'i-box']]
+const MENU = [['today', 'Today', ['overview', 'visitors', 'leads'], 'i-today'], ['products', 'Products', ['products', 'downloads', 'accounts'], 'i-grid'], ['money', 'Money', ['sales', 'subs', 'costs'], 'i-money'], ['services', 'Services', ['health', 'limits', 'domains'], 'i-serv'], ['site', 'Website', ['home', 'work', 'bts', 'people', 'look', 'alexisk'], 'i-film']]
 let studio = {}, tabNow = 'overview'
 const tabOff = (t) => t !== 'overview' && (studio.off || []).includes(t)
 const inOrder = (tabs) => { const o = studio.order || []; return [...tabs].sort((a, b) => (o.indexOf(a) < 0 ? 99 : o.indexOf(a)) - (o.indexOf(b) < 0 ? 99 : o.indexOf(b))) }
@@ -1330,13 +1455,13 @@ function renderMenu() {
   // a page that is switched off still opens from a link, so its group stays while it is open
   const list = groups().map((g) => ({ ...g, tabs: g.all.filter((t) => !tabOff(t) || t === tabNow) })).filter((g) => g.tabs.length)
   const cur = list.find((g) => g.tabs.includes(tabNow))
-  $('nav').innerHTML = list.map((g) => `<button type="button" data-tab="${g.tabs[0]}" class="${g === cur ? 'on' : ''}"><svg class="i"><use href="#${g.icon}"/></svg><span>${g.name}</span>${g.all.includes('leads') ? '<b class="count" data-new hidden></b>' : ''}</button>`).join('')
+  $('nav').innerHTML = list.map((g) => `<button type="button" data-group="${g.id}" data-tab="${g.tabs[0]}" class="${g === cur ? 'on' : ''}"><svg class="i"><use href="#${g.icon}"/></svg><span>${g.name}</span>${g.all.includes('leads') ? '<b class="count" data-new hidden></b>' : ''}</button>`).join('')
   $('nav').classList.toggle('few', list.length < 6)
   const sub = cur && cur.tabs.length > 1 ? cur : null
   $('siteNav').hidden = !sub
   $('siteNav').innerHTML = sub ? sub.tabs.map((t) => `<button type="button" data-tab="${t}" class="${t === tabNow ? 'on' : ''}">${TABS[t][2] ? `<span class="only-pc">${TABS[t][0]}</span><span class="only-ph">${TABS[t][2]}</span>` : TABS[t][0]}</button>`).join('') : ''
   if (sub) { const on = $('siteNav').querySelector('.on'); if (on) $('siteNav').scrollLeft = on.offsetLeft - 60 }
-  countNew()
+  countNew(); showBroken(broken)
 }
 async function saveStudio(msg) { try { await setSetting('studio', studio); if (msg) toast(msg) } catch (e) { toast(`Not saved: ${e.message}`) } }
 async function loadMenu() {
@@ -1363,7 +1488,8 @@ function go(tab) {
   document.querySelectorAll('[data-pane]').forEach((p) => { p.hidden = p.dataset.pane !== tab })
   scrollTo({ top: 0 })
   try { sessionStorage.setItem('tml_studio_tab', tab) } catch (e) {}
-  ;({ overview: loadOverview, home: loadHome, work: loadWorks, leads: loadLeads, people: loadPeople, bts: loadBts, look: loadLook, apps: loadApps, alexisk: loadAk, accounts: loadAccounts, sites: loadSites, downloads: loadDownloads })[tab]()
+  ;({ overview: loadToday, visitors: loadOverview, home: loadHome, work: loadWorks, leads: loadLeads, people: loadPeople, bts: loadBts, look: loadLook, alexisk: loadAk, accounts: loadAccounts, downloads: loadDownloads,
+    products: loadProducts, sales: loadSales, subs: loadSubs, costs: loadCosts, health: loadHealth, limits: loadLimits, domains: loadDomains })[tab]()
 }
 $('nav').onclick = (e) => { const b = e.target.closest('button'); if (b) go(b.dataset.tab) }
 $('siteNav').onclick = (e) => { const b = e.target.closest('button'); if (b) go(b.dataset.tab) }
@@ -1419,7 +1545,7 @@ function framer(box, opts) {
 
 /* ---------- overview ---------- */
 /* the days the statistics are for (Alex, 28 Dec 2026: "a calendar, to see the statistics of whichever days I want"): one
-   choice for every page that counts visits (Overview, Sites, Apps > In the browser). { d: 1 = today | 7 | 30 | 90 | 0 = all } or
+   choice for every page that counts visits (Visitors, and the page of each product). { d: 1 = today | 7 | 30 | 90 | 0 = all } or
    { from, to } as local days, 2026-12-27; one day is from = to. Studio always opens on today (Alex, 28 Dec 2026) */
 let period = { d: 1 }
 const dayKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
@@ -1446,7 +1572,7 @@ function renderPer() {
 }
 function setPeriod(p) {
   period = p; renderPer()
-  ;({ overview: loadOverview, sites: loadSites, apps: renderWebApps })[tabNow]?.()
+  ;({ visitors: loadOverview, products: loadPv })[tabNow]?.()
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-per] button'); if (!b) return
@@ -1579,10 +1705,8 @@ function areaChart(points) {
   svg.onpointerleave = () => { tip.style.opacity = 0 }
 }
 const PALETTE = ['#d40000', '#f87171', '#a78bfa', '#60a5fa', '#34d399', '#fbbf24', '#71717a']
+// Today > Visitors
 async function loadOverview(same) {
-  const h = new Date().getHours(), name = (session && session.name) || 'Alex'
-  $('hello').textContent = `${h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'}, ${name.split(' ')[0]}`
-  $('today').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) + ' · everything at a glance'
   ;['k1', 'k2', 'k3', 'k4'].forEach((k) => { $(k).innerHTML = '<div class="skel" style="height:14px;width:40%"></div><div class="skel" style="height:40px;width:60%;margin-top:16px"></div>' })
   // All time (Alex, 18 Oct): from the first visit ever, nothing before it to compare with
   const r = span(), key = periodKey()
@@ -1623,14 +1747,11 @@ async function loadOverview(same) {
   renderSources(cur.filter((e) => e.kind === 'view'))
   renderPages(cur)
   renderWho(cur.filter((e) => e.kind === 'view'), places)
-  renderOvApps()
+  renderAllPages(cur, r)
   const films = tally(cur.filter((e) => e.kind === 'play'), (e) => e.ref).slice(0, 6)
   if (!works.length) { try { works = await rest('site_works?select=*&order=position.asc') } catch (e) {} }
   const max = Math.max(1, ...films.map((f) => f[1]))
   $('topFilms').innerHTML = films.length ? films.map(([t, v]) => { const w = works.find((x) => x.title === t); return `<div class="rowi"><span class="th" style="background-image:url('${w ? esc(thumbOf(w)) : ''}')"></span><span class="nm">${esc(t)}</span><b>${v}</b><span class="bar"><i style="width:${v / max * 100}%"></i></span></div>` }).join('') : '<div class="empty">No film played in these days</div>'
-  try { leads = await rest('site_leads?select=*&order=created_at.desc&limit=500') } catch (e) {}
-  countNew()
-  $('latestLeads').innerHTML = leads.length ? leads.slice(0, 5).map((l) => `<div class="rowi"><span class="av2" style="width:32px;height:32px;font-size:13px">${esc((l.name || l.email)[0].toUpperCase())}</span><span class="nm">${esc(l.name || l.email)}${l.kind ? ` <span style="color:var(--dim)">· ${esc(l.kind)}</span>` : ''}</span>${l.status === 'new' ? '<span class="chip" style="height:24px"><i></i>New</span>' : `<small style="color:var(--dim)">${esc(l.status)}</small>`}</div>`).join('') : '<div class="empty">No enquiries yet</div>'
 }
 
 // every film played in the chosen days: how many times, when last and from where
@@ -2995,73 +3116,6 @@ document.addEventListener('click', (e) => { const t = e.target.closest('.place[d
 const iconOf = (a) => `../lab/icons/${a.id}.png`
 const verLine = (x) => x.failed ? 'GitHub did not answer, press Refresh' : x.latest ? `${x.version ? `${x.version}${x.beta ? ' beta' : ''}` : esc(x.latest.name)} · ${ago(x.latest.at)}` : 'no release yet'
 
-async function loadApps(fresh) {
-  ['ak1', 'ak2', 'ak3', 'ak4'].forEach((k) => { $(k).innerHTML = '<div class="skel" style="height:14px;width:40%"></div><div class="skel" style="height:40px;width:60%;margin-top:16px"></div>' })
-  if (!appData || fresh) $('apps').innerHTML = APPS.map(() => '<div class="card glass app"><div class="skel" style="height:46px;width:60%"></div><div class="skel" style="height:120px"></div></div>').join('')
-  renderWebApps()
-  const list = await getApps(fresh === true)
-  if (appErr) toast(appErr)
-  const withRel = list.filter((x) => x.latest), newest = withRel.slice().sort((a, b) => Date.parse(b.latest.at) - Date.parse(a.latest.at))[0]
-  const month = Date.now() - 30 * 864e5
-  const box = (el, n, label, d, icon) => { el.innerHTML = `<h3>${label}</h3><div class="n">${n}</div><div class="d">${d}</div><span class="ic"><svg class="i"><use href="#${icon}"/></svg></span>` }
-  box($('ak1'), num(list.reduce((n, x) => n + x.total, 0)), 'Downloads', 'every app, every version', 'i-dl')
-  box($('ak2'), list.length, 'Desktop apps', `${withRel.length} with a release`, 'i-box')
-  box($('ak3'), newest ? esc(newest.app.name) : '—', 'Newest release', newest ? `${newest.version} · ${ago(newest.latest.at)}` : '', 'i-up')
-  box($('ak4'), list.reduce((n, x) => n + x.rows.filter((r) => Date.parse(r.at) > month).length, 0), 'Releases, 30 days', 'new versions sent out', 'i-redo')
-  $('apps').innerHTML = list.map((x) => {
-    const max = Math.max(1, ...x.spark), fresh7 = x.latest && Date.now() - Date.parse(x.latest.at) < 7 * 864e5
-    return `<div class="card glass app">
-      <div class="app-top"><img src="${iconOf(x.app)}" alt=""><div><b>${esc(x.app.name)}</b><small>${fresh7 ? '<i class="fresh" title="New this week"></i>' : ''}<span>${verLine(x)}</span></small></div>${x.app.note ? `<span class="chip">${esc(x.app.note)}</span>` : ''}</div>
-      <div class="app-n"><div><span class="n">${num(x.total)}</span><small>downloads in all</small></div>
-        <div class="spark" title="Downloads per version, the newest in red">${x.spark.map((v) => `<i style="height:${Math.max(5, v / max * 100)}%"></i>`).join('')}</div></div>
-      <div class="dls">${x.plats.map((p) => `<div class="dl"><span><svg class="i os"><use href="#i-${p.os}"/></svg>${p.label}</span><b title="Downloads of this version">${num(p.count)}</b>
-        <button class="ib" type="button" data-copy="${esc(p.link)}" title="Copy the link" aria-label="Copy the link"><svg class="i"><use href="#i-copy"/></svg></button>
-        <a class="ib" href="${esc(p.link)}" title="Download" aria-label="Download"><svg class="i"><use href="#i-dl"/></svg></a></div>`).join('') || `<div class="hint">${x.failed ? 'The links show once GitHub answers.' : 'No installers in the newest release.'}</div>`}</div>
-      <div class="app-foot">${x.app.page ? `<a class="btn sm" href="${x.app.page}" target="_blank" rel="noopener">Page</a>` : ''}${x.app.web ? `<a class="btn sm" href="${x.app.web}" target="_blank" rel="noopener">Web</a>` : ''}${x.latest ? `<a class="btn sm" href="${esc(x.latest.url)}" target="_blank" rel="noopener">What's new</a>` : ''}</div>
-    </div>`
-  }).join('')
-}
-$('appsRefresh').onclick = () => loadApps(true)
-
-// the apps that live in a browser, with how many opened their page in the chosen days (site_events, themadlions.com only)
-const WEB = [
-  { id: 'roardino', icon: '../lab/icons/roardino-social.png', name: 'Roardino', line: 'The social place of film people, at roardino.com', open: 'https://roardino.com/', path: '/social/' },
-  { id: 'roardino', name: 'Roardino App', line: 'The call sheet in one link', open: '../roardino/', path: '/roardino/' },
-  { id: 'roarlist', name: 'RoarList', line: 'Shot lists in the browser (its visits are not counted)', open: '../roarlist/' },
-  { id: 'roarcast', icon: '../lab/roarcast/icon.png', name: 'RoarCast', line: 'Jingle player and show planner', open: '../lab/roarcast/', path: '/lab/roarcast/' },
-  { id: 'roarref', icon: '../lab/roarref/icon.png', name: 'RoarRef', line: 'Character sheets for AI', open: '../lab/roarref/app/', path: '/lab/roarref/app/' },
-  { id: 'roarmask', icon: '../lab/roarmask/icon.png', name: 'RoarFx Mask', line: 'Pixel-exact masks for LED screens', open: '../lab/roarmask/', path: '/lab/roarmask/' },
-  { id: 'roar3d', icon: '../lab/icons/roar3d.png', name: 'Roar3D', line: 'Camera previz for AI video', open: 'https://hub.themadlions.com/previz/', path: '/previz/' },
-  { id: 'roarphotos', icon: '../lab/icons/roarphotos.png', name: 'RoarPhotos', line: 'Offline photo library for the Mac', open: '../lab/#roarphotos', path: '/lab/#roarphotos' },
-  { id: 'roarloop', icon: '../lab/roarloop/icon.png', name: 'RoarLoop', line: 'A picture in, a seamless loop out', open: '../lab/roarloop/', path: '/lab/roarloop/' },
-  { id: 'roarwriter', name: 'RoarWriter', line: 'Write in the browser', open: 'https://alexisdigipro-hub.github.io/roarwriter/' },
-  { id: 'roarme', name: 'RoarMe', line: 'The messenger, in the browser, at roarme.app', open: 'https://roarme.app/app/' },
-  { id: 'roartransfer', name: 'RoarTransfer', line: 'Files up to 5 GB with one link', open: 'https://roartransfer.com/', admin: 'https://roartransfer.com/#admin' },
-  { id: 'roarstudio', name: 'RoarTransfer Studio', line: 'Review and delivery for audio, video and pictures', open: 'https://roartransfer.com/studio/', admin: 'https://roartransfer.com/#admin' },
-  { id: 'roarme', name: 'Roar Account', line: 'One sign-in for every Roar app', open: '../account/', path: '/account/' },
-]
-let webViews = null, webKey = '', webSay = ''
-async function renderWebApps() {
-  const draw = () => {
-    $('webApps').innerHTML = WEB.map((w) => {
-      const v = w.path && webViews ? webViews.filter((p) => p === w.path).length : null
-      return `<div class="place" data-href="${w.open}"><div class="pt"><span class="lg">${w.id ? `<img src="${w.icon || `../lab/icons/${w.id}.png`}" alt="">` : esc(w.name[4] || w.name[0])}</span><b>${esc(w.name)}</b></div>
-        <div class="pn">${v == null ? '' : `<strong>${num(v)}</strong>`}<small>${v == null ? esc(w.line) : `opened, ${webSay}`}</small></div>
-        <div class="pa"><a class="btn sm" href="${w.open}" target="_blank" rel="noopener" aria-label="Open ${esc(w.name)}"><svg class="i"><use href="#i-ext"/></svg><span class="bw">Open</span></a>${w.admin ? `<a class="btn sm" href="${w.admin}" target="_blank" rel="noopener" aria-label="Admin of ${esc(w.name)}"><svg class="i only-ph"><use href="#i-set"/></svg><span class="bw">Admin</span></a>` : ''}</div></div>`
-    }).join('')
-  }
-  const key = periodKey()
-  if (webKey !== key) webViews = null
-  draw()
-  if (webViews) return
-  try {
-    const r = span(), rows = await eventsOf('at,path', r.from, r.to, '&kind=eq.view&or=(path.like.*roardino*,path.like.*roarcast*,path.like.*roarref*,path.like.*roarmask*,path.like.*roarloop*,path.like.*social*,path.like.*account*)')
-    if (key !== periodKey()) return
-    webSay = sayPeriod(spanFirst(r, rows)); webKey = key; webViews = rows.map((x) => normPath(x.path))
-    draw()
-  } catch (e) {}
-}
-
 // Overview: the pages people read, every app at a glance, and every place with its own admin
 // every page themadlions.com has, by name; a page whose visits are not counted says so
 const PAGES = [
@@ -3140,13 +3194,6 @@ function renderPages(cur) {
   const rows = [...by].sort((a, b) => b[1].n - a[1].n).slice(0, 8), max = Math.max(1, ...rows.map((r) => r[1].n))
   $('topPages').innerHTML = rows.length ? rows.map(([k, b]) => `<div class="rowp"><span class="nm">${esc(k)}</span><small>${num(b.v.size)} visitor${b.v.size === 1 ? '' : 's'}${stays.has(k) ? ` · ${sayTime(stayOf(stays.get(k)))}` : ''}</small><b>${num(b.n)}</b><span class="bar"><i style="width:${b.n / max * 100}%"></i></span></div>`).join('') : '<div class="empty">No visits in these days</div>'
 }
-async function renderOvApps() {
-  if (!appData) $('ovApps').innerHTML = '<div class="skel" style="height:120px"></div>'
-  let list
-  try { list = await getApps() } catch (e) { $('ovApps').innerHTML = '<div class="empty">GitHub did not answer</div>'; return }
-  const rows = list.filter((x) => x.latest).sort((a, b) => Date.parse(b.latest.at) - Date.parse(a.latest.at)).slice(0, 6)
-  $('ovApps').innerHTML = rows.map((x) => `<div class="rowa"><img src="${iconOf(x.app)}" alt=""><span class="nm">${esc(x.app.name)}<small>${verLine(x)}</small></span><b>${num(x.total)}<small>downloads</small></b></div>`).join('') || '<div class="empty">No releases yet</div>'
-}
 // qubi.gr keeps its own database: published videos and their views are public, so they show here too
 async function qubiNumbers() {
   const URL_ = 'https://vzboewhdsmqvubzycirc.supabase.co', KEY = 'sb_publishable_BdrF2wKdGA80hv7QhSlLkA_02L-Cdqp'
@@ -3160,60 +3207,12 @@ async function qubiNumbers() {
   }
   return { n, views }
 }
-let qubi = null
-function renderPlaces(visitors, social, when) {
-  const P = [
-    { name: 'themadlions.com', lg: 'TML', n: num(visitors), small: when ? `visitors, ${when}` : 'visitors', go: 'work', label: 'Admin', open: 'https://themadlions.com/' },
-    { name: 'roarstars.com', lg: 'RS', small: 'The e-shop. Its sales, refunds and payouts are in Paddle', admin: 'https://vendors.paddle.com/', open: 'https://roarstars.com/' },
-    { name: 'alexisk.gr', lg: 'AK', small: 'The order of the films on the home page', go: 'alexisk', label: 'Admin', open: 'https://alexisk.gr/' },
-    { name: 'qubi.gr', lg: 'Q', img: '../lab/icons/qubi.png', n: qubi ? num(qubi.views) : '', small: qubi ? `views on ${num(qubi.n)} videos` : 'Music videos, news, records, TV', admin: 'https://qubi.gr/admin', open: 'https://qubi.gr/' },
-    { name: 'boulevart.gr', lg: 'B', small: 'Bookings, props, equipment: its own admin and sign-in', admin: 'https://boulevart.gr/admin/login', open: 'https://boulevart.gr/' },
-    { name: 'roartransfer.com', lg: 'RT', img: '../lab/icons/roartransfer.png', small: 'Transfers, Studio, Pro accounts: Admin with your Roar Account', admin: 'https://roartransfer.com/#admin', open: 'https://roartransfer.com/' },
-    { name: 'roardino.com', lg: 'RD', img: '../lab/icons/roardino-social.png', n: social ? num(social) : '', small: social ? `opens of the old address, ${when} · its admin is inside your profile` : 'Roardino, the social place of film people; its admin is inside your profile', open: 'https://roardino.com/' },
-    { name: 'roarme.app', lg: 'RM', img: '../lab/icons/roarme.png', small: 'The messenger and RoarMe Pro', open: 'https://roarme.app/' },
-    { name: 'THEMADLIONS Hub', lg: 'HUB', small: 'Projects, calendar, finance, the team', open: 'https://hub.themadlions.com/' },
-    { name: 'Roar Accounts', lg: 'R', img: '../lab/icons/roarme.png', small: 'Every account of the Roar apps, sign-ups', go: 'accounts', label: 'Admin' },
-  ]
-  $('places').innerHTML = P.map((p) => `<div class="place" ${p.go ? `data-go="${p.go}"` : `data-href="${p.admin || p.open}"`}><div class="pt"><span class="lg">${p.img ? `<img src="${p.img}" alt="">` : esc(p.lg)}</span><b>${esc(p.name)}</b></div>
-    <div class="pn">${p.n ? `<strong>${p.n}</strong>` : ''}<small>${esc(p.small)}</small></div>
-    <div class="pa">${p.go ? `<button class="btn sm red" type="button" data-go="${p.go}" aria-label="${p.label} of ${esc(p.name)}"><svg class="i only-ph"><use href="#i-set"/></svg><span class="bw">${p.label}</span></button>` : ''}${p.admin ? `<a class="btn sm red" href="${p.admin}" target="_blank" rel="noopener" aria-label="Admin of ${esc(p.name)}"><svg class="i only-pc"><use href="#i-ext"/></svg><svg class="i only-ph"><use href="#i-set"/></svg><span class="bw">Admin</span></a>` : ''}${p.open ? `<a class="btn sm" href="${p.open}" target="_blank" rel="noopener" aria-label="Open ${esc(p.name)}"><svg class="i only-ph"><use href="#i-ext"/></svg><span class="bw">Site</span></a>` : ''}</div></div>`).join('')
-  if (!qubi) qubiNumbers().then((q) => { qubi = q; renderPlaces(visitors, social, when) }).catch(() => {})
-}
-
-// the services every site and app runs on, three to a row (Alex, 4 Nov: "whatever else you can reach, put it in Studio")
-const SERVICES = [
-  { lg: 'GH', name: 'GitHub', line: 'The code of every site and app, and the apps’ releases', url: 'https://github.com/alexisdigipro-hub?tab=repositories' },
-  { lg: 'SB', name: 'Supabase · Hub', line: 'The hub, themadlions.com and alexisk.gr: data and sign-in', url: 'https://supabase.com/dashboard/project/naibamqexcqnqhbbqafa' },
-  { lg: 'SB', name: 'Supabase · Roar', line: 'Roar Accounts: RoarMe, RoarMail, RoarWriter, RoarList, Roardino, RoarTransfer', url: 'https://supabase.com/dashboard/project/bzmjhbnwhdwmncxkqkdl' },
-  { lg: 'SB', name: 'Supabase · qubi', line: 'qubi.gr: videos, artists, people, sign-in', url: 'https://supabase.com/dashboard/project/vzboewhdsmqvubzycirc' },
-  { lg: 'CF', name: 'Cloudflare', line: 'RoarTransfer’s files (R2) and its link previews', url: 'https://dash.cloudflare.com/' },
-  { lg: 'pC', name: 'pCloud', line: 'Deliveries, logos and the films kept there', url: 'https://my.pcloud.com/' },
-  { lg: 'P', name: 'Papaki', line: 'The domains, their DNS and the company email', url: 'https://www.papaki.com/' },
-  { lg: 'R', name: 'Resend', line: 'The emails the hub sends (invoices, deliveries)', url: 'https://resend.com/emails' },
-  { lg: 'Pd', name: 'Paddle', line: 'What RoarStars, RoarTransfer Pro and RoarMe Pro sell', url: 'https://vendors.paddle.com/' },
-  { lg: 'G', name: 'Search Console', line: 'How Google finds and shows your sites', url: 'https://search.google.com/search-console' },
-]
-function renderServices() {
-  $('services').innerHTML = SERVICES.map((v) => `<div class="place svc" data-href="${v.url}"><div class="pt"><span class="lg">${esc(v.lg)}</span><b>${esc(v.name)}</b></div>
-    <div class="pn"><small>${esc(v.line)}</small></div>
-    <div class="pa"><a class="btn sm" href="${v.url}" target="_blank" rel="noopener" aria-label="Open ${esc(v.name)}"><svg class="i"><use href="#i-ext"/></svg><span class="bw">Open</span></a></div></div>`).join('')
-}
-
-/* ---------- Sites & pages (Alex, 10 Nov: "every page and app we have, statistics for those without, and I don't want to get lost") ---------- */
-async function loadSites() {
-  renderServices()
-  if (!$('places').children.length) renderPlaces(0, 0, '')
-  if (!$('pages').children.length) $('pages').innerHTML = '<div class="skel" style="height:260px"></div>'
-  const r = span(), key = periodKey()
-  let ev = []
-  try { ev = await eventsOf('at,path,visitor', r.from, r.to, '&kind=eq.view') } catch (e) { toast(e.message); return }
-  if (key !== periodKey()) return
-  spanFirst(r, ev)
-  const by = new Map()
+/* every page of the site with its visits, under Today > Visitors (Alex, 10 Nov: "every page we have, statistics for those without") */
+function renderAllPages(cur, r) {
+  const by = new Map(), ev = cur.filter((e) => e.kind === 'view')
   ev.forEach((e) => { const k = normPath(e.path); if (!by.has(k)) by.set(k, { n: 0, v: new Set() }); const b = by.get(k); b.n++; b.v.add(e.visitor) })
   const get = (path, pre) => { let n = 0; const v = new Set(); by.forEach((b, k) => { if (pre ? k.startsWith(path) : k === path) { n += b.n; b.v.forEach((x) => v.add(x)) } }); return { n, v: v.size } }
-  renderPlaces(new Set(ev.map((e) => e.visitor)).size, get('/social/').n, sayPeriod(r))
-  const known = PAGES.map(([name, path, off]) => ({ name, path, off: off === 'off', ...get(path, path === '/legal/') }))
+  const known = PAGES.filter((x) => !siteOn || siteOf(x[1]) === siteOn).map(([name, path, off]) => ({ name, path, off: off === 'off', ...get(path, path === '/legal/') }))
   const named = new Set(PAGES.map((x) => x[1]))
   const other = [...by].filter(([k]) => !named.has(k) && !k.startsWith('/legal/')).map(([k, b]) => ({ name: pageName(k), path: k, n: b.n, v: b.v.size, extra: true }))
   const rows = [...known, ...other].sort((a, b) => b.n - a.n || (a.extra ? 1 : 0) - (b.extra ? 1 : 0)), max = Math.max(1, ...rows.map((r) => r.n))
@@ -3229,6 +3228,11 @@ async function loadDownloads(fresh) {
   if (!appData || fresh === true) $('dlTable').innerHTML = '<div class="skel" style="height:320px"></div>'
   const list = await getApps(fresh === true)
   if (appErr) toast(appErr)
+  const withRel = list.filter((x) => x.latest), newest = withRel.slice().sort((a, b) => Date.parse(b.latest.at) - Date.parse(a.latest.at))[0], month = Date.now() - 30 * 864e5
+  tile('ak1', 'Downloads', num(list.reduce((n, x) => n + x.total, 0)), 'every app, every version', 'i-dl')
+  tile('ak2', 'Desktop apps', num(list.length), `${withRel.length} with a release`, 'i-box')
+  tile('ak3', 'Newest release', newest ? esc(newest.app.name) : '—', newest ? `${newest.version} · ${ago(newest.latest.at)}` : '', 'i-up')
+  tile('ak4', 'Releases, 30 days', num(list.reduce((n, x) => n + x.rows.filter((r) => Date.parse(r.at) > month).length, 0)), 'new versions sent out', 'i-redo')
   const cols = PLATS.map((p) => p[0])
   const rows = list.slice().sort((a, b) => (b.latest ? Date.parse(b.latest.at) : 0) - (a.latest ? Date.parse(a.latest.at) : 0))
   $('dlTable').innerHTML = `<div class="dlr hd"><span>App</span>${cols.map((c) => `<span>${c}</span>`).join('')}<span>In all</span></div>` + rows.map((x) => `<div class="dlr">
@@ -3354,6 +3358,431 @@ document.querySelector('[data-pane="alexisk"]').addEventListener('click', (e) =>
   addEventListener('pointerup', end); addEventListener('pointercancel', end)
   list.addEventListener('contextmenu', (e) => { if (drag) e.preventDefault() })
 })()
+
+/* ---------- the control centre (Alex, 28 Dec 2026: "Studio for all my sites and apps, to go in and see everything":
+   Today, Products, Money, Services, Website). Each source is asked on its own, so one that does not answer hides nothing else.
+   - /api/health of the hub (functions/api/health.js): do the sites open, what the services say of themselves, the domains
+   - studio_state, studio_sales, studio_costs of the hub's database (supabase/studio_centre.sql)
+   - roar_admin_state of RoarMe's own database, with the Roar Account this browser is signed in to (Products > Accounts)
+   No key of any service is in this page: only what a server of ours says to an administrator. ---------- */
+const HEALTH = 'https://hub.themadlions.com/api/health'
+const ROAR = ['https://bzmjhbnwhdwmncxkqkdl.supabase.co', 'sb_publishable_7mQ3e0NH5lCmdoIKx2-FUA_EgCoXx9X']
+const kept = {}
+// what was asked in the last five minutes is not asked again (Check again asks)
+function keep(name, ask) {
+  const c = kept[name]
+  if (c && (!c.done || Date.now() - c.at < 3e5)) return c.p
+  const k = kept[name] = { at: Date.now(), done: false }
+  k.p = ask().then((v) => { if (v == null) throw new Error('No answer'); return { v } }).catch( (e) => ({ err: (e && e.message) || 'No answer', code: e && e.code })).then((x) => { k.done = true; if (x.err) k.at = 0; return x })
+  return k.p
+}
+const askHealth = async (what = '') => { const r = await fetch(HEALTH + what, { headers: { Authorization: `Bearer ${await token()}` } }); if (!r.ok) throw new Error(`The check did not answer (${r.status})`); return r.json() }
+let roarDb = null
+async function roarClient() {
+  if (roarDb) return roarDb
+  if (!window.supabase) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js'; s.onload = ok; s.onerror = () => { s.remove(); no(new Error('No answer')) }; document.head.append(s) })
+  return roarDb = window.supabase.createClient(...ROAR, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'roar-account' } }) // the same sign-in as account/admin
+}
+const ask = {
+  health: () => keep('health', askHealth),
+  domains: () => keep('domains', () => askHealth('?what=domains')),
+  hub: () => keep('hub', () => rest('rpc/studio_state', { method: 'POST', body: '{}' })),
+  sales: () => keep('sales', () => rest('rpc/studio_sales', { method: 'POST', body: '{}' })),
+  costs: () => keep('costs', () => rest('studio_costs?select=*&order=name.asc')),
+  roar: () => keep('roar', async () => {
+    const sb = await roarClient(), { data } = await sb.auth.getSession()
+    if (!data.session) throw Object.assign(new Error('Sign in once with your Roar Account'), { code: 'door' })
+    const r = await sb.rpc('roar_admin_state'); if (r.error) throw new Error(r.error.message)
+    return r.data
+  }),
+  week: () => keep('week', () => eventsOf('at,path,visitor', plusDays(today0(), -13), plusDays(today0(), 1), '&kind=eq.view')),
+  qubi: () => keep('qubi', qubiNumbers),
+}
+const dotS = (k) => `<i class="dot-s ${k === 'ok' ? '' : k}" role="img" aria-label="${{ ok: 'Runs', w: 'Needs a look', b: 'Broken', o: 'Not checked' }[k]}"></i>`
+const line = (o) => `<div class="str">${o.img ? `<img src="${o.img}" alt="">` : o.k ? dotS(o.k) : ''}<span class="t"><b>${esc(o.b)}</b>${o.s ? `<small>${esc(o.s)}</small>` : ''}</span>${o.v ? `<span class="v">${esc(o.v)}${o.vs ? `<small>${esc(o.vs)}</small>` : ''}</span>` : ''}${o.html || ''}${o.go ? `<button class="btn sm" type="button" data-go="${o.go}">${o.label || 'See'}</button>` : ''}${o.pd ? `<button class="btn sm" type="button" data-pd="${o.pd}">${o.label || 'See'}</button>` : ''}${o.href ? `<a class="btn sm" href="${esc(o.href)}" target="_blank" rel="noopener">${o.label || 'Open'}</a>` : ''}</div>`
+const skelIn = (...ids) => ids.forEach((i) => { if (!$(i).children.length) $(i).innerHTML = '<div class="skel" style="height:96px"></div>' })
+const tile = (id, label, n, d, icon, small) => { $(id).innerHTML = `<h3>${label}</h3><div class="n${small ? ' sm' : ''}">${n}</div><div class="d">${d}</div><span class="ic"><svg class="i"><use href="#${icon}"/></svg></span>` }
+const cash = (n, cur) => { try { return new Intl.NumberFormat('en-IE', { style: 'currency', currency: cur, minimumFractionDigits: n % 1 ? 2 : 0 }).format(n) } catch (e) { return `${n} ${cur}` } }
+// money of different currencies is never added together
+const sumBy = (rows, f) => { const m = {}; rows.forEach((r) => { const v = f(r); if (r.currency) m[r.currency] = Math.round(((m[r.currency] || 0) + v) * 100) / 100 }); return m }
+const cashAll = (m) => Object.entries(m).filter((x) => x[1]).sort((a, b) => b[1] - a[1]).map(([c, n]) => cash(n, c)).join(' + ') || cash(0, 'EUR')
+const size = (b) => b >= 1073741824 ? `${(b / 1073741824).toFixed(1)} GB` : `${Math.round(b / 1048576)} MB`
+const hoursOld = (d) => (Date.now() - Date.parse(d)) / 36e5
+const sayDate = (d) => sayDay(/^\d{4}-\d\d-\d\d$/.test(d) ? dayOf(d) : new Date(d))
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-again]'), p = e.target.closest('[data-pd]')
+  if (a) { Object.keys(kept).forEach((k) => { if (!/^(qubi|code:)/.test(k)) delete kept[k] }); ['ovNeeds', 'ovRuns', 'heServices', 'heSites', 'heJobs'].forEach((k) => { $(k).innerHTML = '' }); go(tabNow) }
+  if (p) { pdOpen = p.dataset.pd; go('products'); if (!pdBack) { history.pushState({ pd: pdOpen }, ''); pdBack = true } }
+})
+$('nav').addEventListener('click', () => { pdOpen = null }, true)
+$('siteNav').addEventListener('click', () => { pdOpen = null }, true)
+
+/* every product, once: what it is called in /api/health (site), in site_events (path), in APPS (app) and at Paddle (sale) */
+const PRODUCTS = [
+  { id: 'tml', dom: 'themadlions.com', name: 'themadlions.com', lg: 'TML', g: 'Sites', line: 'The company site, English and Greek', site: 'themadlions.com', path: '/', open: 'https://themadlions.com/', go: 'home', on: ['pages', 'hubdb'] },
+  { id: 'aibsent', name: 'AiBSENT Studios', lg: 'Ai', g: 'Sites', line: 'Post-production and AI', site: 'aibsent', path: '/aibsent/', open: 'https://themadlions.com/aibsent/', on: ['pages'] },
+  { id: 'lab', name: 'The Lab', lg: 'Lab', g: 'Sites', line: 'Every app, one page each', site: 'lab', path: '/lab/', open: 'https://themadlions.com/lab/', on: ['pages'] },
+  { id: 'roarstars', path: '@roarstars.com/', dom: 'roarstars.com', name: 'roarstars.com', lg: 'RS', g: 'Sites', line: 'The store', site: 'roarstars.com', open: 'https://roarstars.com/', go: 'sales', goSay: 'Sales', on: ['cf', 'paddle'] },
+  { id: 'alexisk', path: '@alexisk.gr/', dom: 'alexisk.gr', name: 'alexisk.gr', lg: 'AK', g: 'Sites', line: 'Your own site', site: 'alexisk.gr', open: 'https://alexisk.gr/', go: 'alexisk', on: ['pages', 'hubdb'] },
+  { id: 'qubi', path: '@qubi.gr/', dom: 'qubi.gr', name: 'qubi.gr', icon: 'qubi.png', g: 'Sites', line: 'Music videos, news, records, TV', site: 'qubi.gr', open: 'https://qubi.gr/', admin: 'https://qubi.gr/admin', on: ['qubidb'] },
+  { id: 'boulevart', path: '@boulevart.gr/', dom: 'boulevart.gr', name: 'boulevart.gr', lg: 'B', g: 'Sites', line: 'The studio: bookings, props, equipment', site: 'boulevart.gr', open: 'https://boulevart.gr/', admin: 'https://boulevart.gr/admin/login', on: ['own'] },
+  { id: 'hub', name: 'Hub', lg: 'HUB', g: 'Online', line: 'Projects, calendar, finance, the team', site: 'hub', open: 'https://hub.themadlions.com/', on: ['cf', 'hubdb', 'resend'] },
+  { id: 'roardino', dom: 'roardino.com', name: 'Roardino', icon: 'roardino-social.png', g: 'Online', line: 'The social network of film people. Its admin is inside your profile', site: 'roardino', path: '/social/', open: 'https://roardino.com/', on: ['cf', 'roardb'] },
+  { id: 'roartransfer', path: '@roartransfer.com/', dom: 'roartransfer.com', name: 'RoarTransfer', icon: 'roartransfer.png', g: 'Online', line: 'Send files, review and deliver. Free and Pro', site: 'roartransfer', open: 'https://roartransfer.com/', admin: 'https://roartransfer.com/#admin', sale: /RoarTransfer/i, on: ['cf', 'roardb', 'paddle'] },
+  { id: 'roarref', name: 'RoarRef', icon: '../roarref/icon.png', g: 'Online', line: 'References and character sheets', site: 'roarref', path: '/lab/roarref/app/', open: 'https://themadlions.com/lab/roarref/app/', on: ['cf', 'roardb'] },
+  { id: 'roardinoapp', name: 'Roardino App', icon: 'roardino.png', g: 'Online', line: 'The call sheet in one link', site: 'roardinoapp', path: '/roardino/', open: 'https://themadlions.com/roardino/', on: ['pages', 'roardb'] },
+  { id: 'roar3d', name: 'Roar3D', icon: 'roar3d.png', g: 'Online', line: 'Camera previz for AI video', open: 'https://hub.themadlions.com/previz/', on: ['cf', 'hubdb'] },
+  { id: 'roarcast', name: 'RoarCast', icon: '../roarcast/icon.png', g: 'Online', line: 'Jingle player and show planner', site: 'roarcast', path: '/lab/roarcast/', open: 'https://themadlions.com/lab/roarcast/', on: ['pages'] },
+  { id: 'roarloop', name: 'RoarLoop', icon: '../roarloop/icon.png', g: 'Online', line: 'A picture in, a seamless loop out', site: 'roarloop', path: '/lab/roarloop/', open: 'https://themadlions.com/lab/roarloop/', on: ['pages'] },
+  { id: 'account', name: 'Roar Account', lg: 'R', g: 'Online', line: 'One sign-in for every Roar app', path: '/account/', open: 'https://themadlions.com/account/', go: 'accounts', on: ['pages', 'roardb'] },
+  { id: 'roarme', name: 'RoarMe', icon: 'roarme.png', g: 'Apps', path: '@roarme.app/', dom: 'roarme.app', line: 'The messenger, Free and Pro', site: 'roarme', app: 'roarme', open: 'https://roarme.app/', sale: /RoarMe/i, on: ['roardb', 'livekit', 'paddle', 'releases'] },
+  { id: 'roarmail', name: 'RoarMail', icon: 'roarmail.png', g: 'Apps', line: 'Mail for Mac and Windows', app: 'roarmail', path: '/lab/roarmail/', open: 'https://themadlions.com/lab/roarmail/', on: ['roardb', 'cf', 'anthropic', 'releases'] },
+  { id: 'roarwriter', name: 'RoarWriter', icon: 'roarwriter.png', g: 'Apps', line: 'Scripts', site: 'roarwriter', app: 'roarwriter', path: '/lab/roarwriter/', open: 'https://themadlions.com/lab/roarwriter/', web: 'https://alexisdigipro-hub.github.io/roarwriter/', on: ['roardb', 'anthropic', 'releases'] },
+  { id: 'roarlist', name: 'RoarList', icon: 'roarlist.png', g: 'Apps', line: 'Shot lists', site: 'roarlist', app: 'roarlist', path: '/lab/roarlist/', open: 'https://themadlions.com/lab/roarlist/', web: 'https://themadlions.com/roarlist/', on: ['roardb', 'releases'] },
+  { id: 'roarplay', name: 'RoarPlay', icon: 'roarplay.png', g: 'Apps', line: 'The player', app: 'roarplay', path: '/lab/roarplay/', open: 'https://themadlions.com/lab/roarplay/', on: ['releases'] },
+  { id: 'roarmorph', name: 'RoarMorph', icon: 'roarmorph.png', g: 'Apps', line: 'The converter', app: 'roarmorph', path: '/lab/roarmorph/', open: 'https://themadlions.com/lab/roarmorph/', on: ['releases'] },
+  { id: 'roarkit', name: 'RoarKit', icon: 'roarkit.png', g: 'Apps', line: 'Care for the Mac', app: 'roarkit', path: '/lab/roarkit/', open: 'https://themadlions.com/lab/roarkit/', on: ['releases'] },
+  { id: 'roargrab', name: 'RoarGrab', icon: 'roargrab.png', g: 'Apps', line: 'Team only, not on the sites', app: 'roargrab', on: ['releases'] },
+  { id: 'roarphotos', name: 'RoarPhotos', icon: 'roarphotos.png', g: 'Apps', line: 'Offline photo library for the Mac', open: 'https://themadlions.com/lab/#roarphotos', on: [] },
+  { id: 'editpanel', name: 'EditPanel', icon: 'editpanel.svg', g: 'Plugins', line: 'Panel for DaVinci Resolve', open: 'https://roarstars.com/products/editpanel/', sale: /EditPanel|RoarFx Editing/i, on: ['paddle', 'hubdb'] },
+  { id: 'roarfxmask', name: 'RoarFx Mask', icon: '../roarmask/icon.png', g: 'Plugins', line: 'Masks for LED screens, online and plugin', path: '/lab/roarmask/', open: 'https://roarstars.com/products/roarfx-mask/', web: 'https://themadlions.com/lab/roarmask/', sale: /Mask/i, on: ['paddle', 'roardb'] },
+  { id: 'roarfxzoom', name: 'RoarFx Zoom', icon: 'roarfx-zoom.png', g: 'Plugins', line: 'Camera moves for DaVinci Resolve', open: 'https://roarstars.com/products/roarfx-zoom/', sale: /Zoom/i, on: ['paddle'] },
+  { id: 'roarfxlens', name: 'RoarFx Lens', icon: 'roarfx-lens.svg', g: 'Plugins', line: 'Lens looks for DaVinci Resolve', open: 'https://roarstars.com/products/roarfx-lens/', sale: /Lens/i, on: ['paddle'] },
+  { id: 'airemover', name: 'AI Remover', icon: 'airemover.svg', g: 'Plugins', line: 'Takes things out of a shot', open: 'https://themadlions.com/lab/#airemover', on: [] },
+]
+const ON = { pages: ['GitHub Pages', 'github'], releases: ['GitHub releases', 'github'], cf: ['Cloudflare', 'cloudflare'], hubdb: ['Supabase · Hub', 'supabase'], roardb: ['Supabase · Roar', 'supabase'], qubidb: ['Supabase · qubi', 'supabase'], paddle: ['Paddle'], resend: ['Resend'], livekit: ['LiveKit'], anthropic: ['Anthropic', 'anthropic'], own: ['Its own server and database'] }
+const pIcon = (p) => `<span class="pi">${p.icon ? `<img src="../lab/icons/${p.icon}" alt="">` : esc(p.lg)}</span>`
+const siteSay = (s) => !s ? ['o', 'Not checked'] : s.ok ? ['ok', `Opens, ${(s.ms / 1000).toFixed(1)} sec`] : ['b', s.status ? `Answers with error ${s.status}` : 'Does not open']
+const inPath = (p, e) => p.path === '/' ? siteOf(e.path) === 'themadlions.com' : p.path === '/lab/' ? normPath(e.path) === '/lab/' : normPath(e.path).startsWith(p.path)
+const G = ['All', 'Sites', 'Online', 'Apps', 'Plugins']
+let pdG = 'All', pdOpen = null, pdBack = false
+addEventListener('popstate', () => { pdBack = false; if (pdOpen) { pdOpen = null; if (tabNow === 'products') loadProducts() } })
+$('pdSeg').onclick = (e) => { const b = e.target.closest('button'); if (b) { pdG = b.dataset.v; drawProducts() } }
+let pdFacts = {}
+function drawProducts() {
+  $('pdSeg').innerHTML = G.map((x) => `<button type="button" data-v="${x}" class="${x === pdG ? 'on' : ''}">${x}</button>`).join('')
+  const list = PRODUCTS.filter((p) => pdG === 'All' || p.g === pdG)
+  $('pdGrid').innerHTML = list.map((p) => { const f = pdFacts[p.id] || []; return `<button class="pd" type="button" data-pd="${p.id}"><span class="pd-t">${pIcon(p)}<span><b>${esc(p.name)}</b><small>${esc(p.line)}</small></span></span>${f.length ? `<span class="pd-f">${f.map((x) => `<span class="tg">${x[0] ? dotS(x[0]) : ''}${esc(x[1])}</span>`).join('')}</span>` : ''}</button>` }).join('')
+}
+async function loadProducts() {
+  $('pdAll').hidden = !!pdOpen; $('pdOne').hidden = !pdOpen
+  if (pdOpen) return loadProduct(PRODUCTS.find((p) => p.id === pdOpen))
+  drawProducts()
+  const put = () => { if (tabNow === 'products' && !pdOpen) drawProducts() }, got = {}
+  const facts = () => {
+    pdFacts = {}
+    PRODUCTS.forEach((p) => {
+      const f = pdFacts[p.id] = [], a = got.apps && p.app && got.apps.find((x) => x.app.id === p.app)
+      if (p.site && got.health) { const s = got.health.sites[p.site]; f.push([siteSay(s)[0], s ? s.ok ? 'Opens' : 'Does not open' : 'Not checked']) }
+      if (a && a.latest) f.push(['', `${a.version}${a.beta ? ' beta' : ''}`], ['', `${num(a.total)} downloads`])
+      if (p.path && got.week) { const n = got.week.filter((e) => inPath(p, e)).length; f.push(['', `${num(n)} visit${n === 1 ? '' : 's'}, 7 days`]) }
+      if (p.id === 'qubi' && got.qubi) f.push(['', `${num(got.qubi.n)} videos`])
+      if (p.sale && got.sales) { const n = got.sales.subs.filter((s) => p.sale.test(s.product || '') && liveSub(s)).length; if (n) f.push(['', `${n} subscription${n === 1 ? '' : 's'}`]) }
+    }); put()
+  }
+  const take = (k, pr, f = (v) => v) => pr.then((x) => { if (!x.err) { got[k] = f(x.v); facts() } })
+  const from = plusDays(today0(), -6).getTime()
+  take('health', ask.health()); take('week', ask.week(), (v) => v.filter((e) => Date.parse(e.at) >= from)); take('qubi', ask.qubi()); take('sales', ask.sales())
+  getApps().then((v) => { got.apps = v; facts() }).catch(() => {})
+}
+let pdAsk = 0
+async function loadProduct(p) {
+  const me = ++pdAsk, still = () => me === pdAsk && pdOpen === p.id && tabNow === 'products'
+  $('pdOne').innerHTML = `<div class="head"><div class="pd-h">${pIcon(p)}<div><h1>${esc(p.name)}</h1><p>${esc(p.line)}</p></div></div><span class="grow"></span>
+    <button class="btn" type="button" id="pdBackB"><svg class="i"><use href="#i-left"/></svg>All products</button>
+    ${p.go ? `<button class="btn red" type="button" data-go="${p.go}">${p.goSay || 'Admin'}</button>` : ''}${p.admin ? `<a class="btn red" href="${p.admin}" target="_blank" rel="noopener">Admin</a>` : ''}${p.web ? `<a class="btn" href="${p.web}" target="_blank" rel="noopener">In the browser</a>` : ''}${p.open ? `<a class="btn" href="${p.open}" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>Open it</a>` : ''}</div>
+    <div class="bento">
+      <div class="card glass half"><h3>Now</h3><div class="st" id="p1"><div class="skel" style="height:96px"></div></div></div>
+      <div class="card glass half"><h3>What it stands on</h3><div class="st" id="p2"></div></div>
+      ${p.dom ? '<div class="card glass full"><h3>Keep an eye on it</h3><div class="st" id="p7"><div class="skel" style="height:150px"></div></div></div>' : ''}
+      ${p.path ? `<div class="card glass full"><div class="sec-p" style="margin-top:0"><h3 style="margin:0">Visits <span class="dimt" id="pvSay"></span></h3><div class="per" data-per></div></div><div id="p3"></div></div>` : ''}
+      ${p.app ? '<div class="card glass half"><h3>The newest installer</h3><div class="dls" id="p4"><div class="skel" style="height:120px"></div></div></div><div class="card glass half"><h3>Downloads, version by version</h3><div class="rows" id="p5"></div></div>' : ''}
+      ${p.sale ? '<div class="card glass full"><h3>Sales and subscriptions</h3><div class="st" id="p6"><div class="skel" style="height:60px"></div></div></div>' : ''}
+    </div>`
+  renderPer(); scrollTo({ top: 0 })
+  $('pdBackB').onclick = () => { if (pdBack) history.back(); else { pdOpen = null; loadProducts() } }
+  $('p2').innerHTML = p.on.map((k) => line({ k: 'o', b: ON[k][0], go: 'health' })).join('') || '<div class="empty">Nothing online: it runs on its own</div>'
+  const now = {}
+  const drawNow = () => { if (still()) $('p1').innerHTML = Object.values(now).filter(Boolean).join('') || '<div class="empty">Nothing to check here yet</div>' }
+  const [h] = [ask.health().then((x) => {
+    if (!still()) return
+    if (p.site) { const [k, s] = siteSay(x.v && x.v.sites[p.site]); now.a = line({ k, b: 'The address', s: x.err || s }) }
+    if (x.v && p.on.length) $('p2').innerHTML = p.on.map((c) => { const s = ON[c][1] && x.v.services[ON[c][1]]; return line({ k: s ? s.ok ? 'ok' : 'w' : 'o', b: ON[c][0], s: s ? s.say : 'Studio cannot check it yet', go: 'health' }) }).join('')
+  })]
+  const apps = p.app && getApps().then((l) => {
+    const x = l.find((a) => a.app.id === p.app); if (!x || !still()) return
+    now.b = line({ k: x.latest ? 'ok' : 'o', b: x.latest ? `Version ${x.version || x.latest.name}${x.beta ? ' beta' : ''}` : 'Version', s: x.failed ? 'GitHub did not answer, try again in a while' : x.latest ? `Sent out ${ago(x.latest.at)}` : 'No release yet', href: x.latest && x.latest.url, label: 'What’s new' })
+    now.c = x.latest ? line({ k: 'ok', b: 'Downloads', s: 'Every version together', v: num(x.total) }) : ''
+    $('p4').innerHTML = x.plats.map((q) => `<div class="dl"><span><svg class="i os"><use href="#i-${q.os}"/></svg>${q.label}</span><b title="Downloads of this version">${num(q.count)}</b><button class="ib" type="button" data-copy="${esc(q.link)}" title="Copy the link" aria-label="Copy the link"><svg class="i"><use href="#i-copy"/></svg></button><a class="ib" href="${esc(q.link)}" title="Download" aria-label="Download"><svg class="i"><use href="#i-dl"/></svg></a></div>`).join('') || `<div class="empty">${x.failed ? 'GitHub did not answer' : 'No installers in the newest release'}</div>`
+    const v = x.rows.slice(0, 6).map((r) => [(r.name.match(VER) || [r.name])[0], r.assets.filter((a) => INSTALLER.test(a.n)).reduce((n, a) => n + a.c, 0), r.at]), max = Math.max(1, ...v.map((r) => r[1]))
+    $('p5').innerHTML = v.map(([n, c, at]) => `<div class="rowp"><span class="nm">${esc(n)}</span><small>${ago(at)}</small><b>${num(c)}</b><span class="bar"><i style="width:${c / max * 100}%"></i></span></div>`).join('') || '<div class="empty">No releases yet</div>'
+  })
+  const sales = p.sale && ask.sales().then((x) => {
+    if (!still()) return
+    if (x.err) { $('p6').innerHTML = line({ k: 'o', b: 'The sales could not be read', s: x.err }); return }
+    const mine = (r) => p.sale.test(r.product || ''), all = [...x.v.subs.filter(mine).map(subLine), ...x.v.sales.filter(mine).slice(0, 20).map((s) => saleLine(s, x.v))]
+    $('p6').innerHTML = all.join('') || '<div class="empty">No sale yet</div>'
+  })
+  const more = p.id === 'qubi' && ask.qubi().then((x) => { if (x.v) now.d = line({ k: 'ok', b: `${num(x.v.n)} videos`, s: 'Published', v: num(x.v.views), vs: 'views' }) })
+  const roar = ['roarme', 'account', 'roartransfer'].includes(p.id) && ask.roar().then((x) => {
+    if (x.err) { now.e = line({ k: 'o', b: 'Its numbers', s: x.err, go: x.code === 'door' ? 'accounts' : '', label: 'Sign in' }); return }
+    if (p.id === 'roartransfer') { now.e = line({ k: 'ok', b: 'Transfers', s: 'Files sent, last 7 days', v: num(x.v.transfers_week) }); return }
+    now.e = line({ k: 'ok', b: 'Accounts', s: `${num(x.v.accounts_month)} new in 30 days`, v: num(x.v.accounts), go: 'accounts' })
+    if (p.id === 'roarme') now.f = x.v.errors_new ? line({ k: 'w', b: `${num(x.v.errors_new)} new error${x.v.errors_new === 1 ? '' : 's'} in the app`, s: 'Nobody has looked at them yet' }) : line({ k: 'ok', b: 'No new errors in the app' })
+  })
+  if (p.path) loadPv()
+  if (p.dom) loadControl(p, still)
+  await Promise.allSettled([h, apps, sales, more, roar]); drawNow()
+}
+/* what tells whether a site of ours is well (Alex, 28 Dec 2026: "and whatever else we need to check them"): until when its name
+   is ours, when it last changed, whether Google may show it, its forms, its last visit */
+const CODE = { tml: ['themadlions-site', 'main', ''], roarstars: ['themadlions-site', 'roarstars', ''], roardino: ['themadlions-site', 'main', 'social'], roartransfer: ['roartransfer', 'main', ''], roarme: ['roarme', 'main', 'landing'], alexisk: ['alexisk-site', 'main', ''] }
+const FORMS = { boulevart: ['Booking requests', 'They arrive in its own admin and by email', 'https://boulevart.gr/admin/bookings'], qubi: ['Songs sent to Qubi Music', 'They wait in its own admin', 'https://qubi.gr/admin'], alexisk: ['The contact form', 'It opens the visitor’s own mail, nothing is kept here'], roarstars: ['Buying', 'Paddle takes the order, see Sales', '', 'sales'] }
+async function loadControl(p, still) {
+  const rows = {}, order = ['name', 'google', 'map', 'last', 'form', 'visit', 'tools']
+  const draw = () => { if (still() && $('p7')) $('p7').innerHTML = order.map((k) => rows[k] || '').join('') }
+  const f = FORMS[p.id]; if (f) rows.form = line({ k: 'o', b: f[0], s: f[1], href: f[2] || '', go: f[3] || '' })
+  rows.tools = line({ k: 'o', b: 'Search Console', s: 'What people typed in Google to find it', href: `https://search.google.com/search-console?resource_id=${encodeURIComponent(`sc-domain:${p.dom}`)}` })
+  if (!CODE[p.id]) rows.last = line({ k: 'o', b: 'Last change', s: 'Its code is private, so the date cannot be read from here' })
+  const jobs = [
+    ask.domains().then((x) => { const at = domainDate(x, p.dom), n = at ? leftDays(at) : 0; rows.name = line({ k: !at ? 'o' : n < 14 ? 'b' : n < 45 ? 'w' : 'ok', b: `The name ${p.dom}`, s: at ? `Yours until ${sayDate(at)}, ${num(n)} days` : 'Type its date once, under Domains', go: at ? '' : 'domains' }) }),
+    keep(`site:${p.dom}`, () => askHealth(`?what=site&site=${p.dom}`)).then((x) => {
+      if (x.err || !x.v.site) { rows.google = line({ k: 'o', b: 'Google', s: 'The check did not run' }); return }
+      const g = x.v.site
+      rows.google = line(g.open == null ? { k: 'o', b: 'Google', s: 'The page did not answer the check' } : g.open ? { k: 'ok', b: 'Google may show it', s: 'Nothing on the page or in robots.txt keeps it out' } : { k: 'b', b: 'Google is kept out', s: g.why })
+      rows.map = line(g.pages ? { k: 'ok', b: 'Its list of pages for Google', s: 'sitemap.xml', v: num(g.pages), vs: 'pages' } : { k: 'w', b: 'No list of pages for Google', s: 'sitemap.xml did not answer' })
+    }),
+    eventsOf('at,path,city,country', plusDays(today0(), -30), plusDays(today0(), 1), `&kind=eq.view&${p.id === 'roardino' ? 'path=like.*social*' : p.id === 'tml' ? 'path=not.like.@*' : `path=like.@${p.dom}*`}`).then((ev) => { const e = ev.filter((x) => inPath(p, x)).pop(); rows.visit = line(e ? { k: 'ok', b: 'Last visit', s: `${ago(e.at)}${e.city ? `, from ${e.city}` : ''}` } : { k: 'o', b: 'Last visit', s: 'None counted yet. Counting began on 28 December 2026' }) }),
+  ]
+  if (p.id === 'tml') jobs.push(rest('site_leads?select=id&status=eq.new').then((l) => { rows.form = line({ k: l.length ? 'w' : 'ok', b: 'Enquiries', s: l.length ? `${l.length} new` : 'None waiting', go: 'leads' }) }))
+  if (CODE[p.id]) jobs.push(keep(`code:${p.id}`, async () => {
+    const [repo, branch, path] = CODE[p.id], r = await fetch(`https://api.github.com/repos/alexisdigipro-hub/${repo}/commits?per_page=1&sha=${branch}${path ? `&path=${path}` : ''}`, { headers: { Accept: 'application/vnd.github+json' } })
+    if (!r.ok) throw new Error('GitHub did not answer, try again in a while')
+    return (await r.json())[0]
+  }).then((x) => { rows.last = line(x.err || !x.v || !x.v.commit ? { k: 'o', b: 'Last change', s: x.err || 'Not known' } : { k: 'ok', b: `Last change ${ago(x.v.commit.committer.date)}`, s: x.v.commit.message.split('\n')[0].slice(0, 90) }) }))
+  jobs.forEach((j) => j.then(draw, draw)); await Promise.allSettled(jobs); draw()
+}
+// the visits of the open product, for the days chosen
+async function loadPv() {
+  const p = PRODUCTS.find((x) => x.id === pdOpen); if (!p || !p.path || !$('p3')) return
+  const r = span(), key = periodKey(), box = $('p3'); let ev
+  box.innerHTML = '<div class="skel" style="height:130px"></div>'
+  try { ev = (await eventsOf('at,path,visitor', r.from, r.to, '&kind=eq.view')).filter((e) => inPath(p, e)) } catch (e) { box.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return }
+  if (key !== periodKey() || !box.isConnected) return
+  spanFirst(r, ev)
+  $('pvSay').textContent = `${num(ev.length)} by ${num(new Set(ev.map((e) => e.visitor)).size)} visitor${new Set(ev.map((e) => e.visitor)).size === 1 ? '' : 's'}, ${sayPeriod(r)}`
+  if (!ev.length) { box.innerHTML = '<div class="empty">No visits in these days</div>'; return }
+  const step = r.n > 120 ? 7 : 1, n = r.n === 1 ? 24 : Math.ceil(r.n / step), c = Array(n).fill(0)
+  ev.forEach((e) => { const d = new Date(e.at), i = r.n === 1 ? d.getHours() : Math.floor(daysBetween(r.from, plusDays(d, 0)) / step); if (i in c) c[i]++ })
+  box.innerHTML = barsOf(c, (i) => r.n === 1 ? `${String(i).padStart(2, '0')}:00` : sayDay(plusDays(r.from, i * step), false))
+}
+const barsOf = (c, lab) => { const max = Math.max(1, ...c), m = Math.floor((c.length - 1) / 2); return `<div class="hrs d14">${c.map((v, i) => `<i class="${v ? 'v' : ''}" style="height:${v / max * 100}%" title="${lab(i)} · ${v}"></i>`).join('')}</div><div class="axis"><span>${lab(0)}</span><span>${lab(m)}</span><span>${lab(c.length - 1)}</span></div>` }
+
+/* ---------- Money ---------- */
+const liveSub = (s) => ['active', 'trialing', 'past_due'].includes(s.status)
+const refundOf = (s, all) => all.refunds.filter((r) => r.tx === s.id && ['refund', 'chargeback'].includes(r.action) && r.status !== 'rejected')
+function saleLine(s, all) {
+  const r = refundOf(s, all), done = r.some((x) => x.status === 'approved')
+  return line({ k: r.length ? 'w' : 'ok', b: `${s.product || 'A product'}${s.price ? `, ${s.price}` : ''}`, s: `${sayDate(s.at)}${r.length ? done ? ' · refunded' : ' · refund waits for Paddle' : s.sub ? ' · subscription' : ''}`, v: cash(s.net / 100, s.currency) })
+}
+const subLine = (s) => line({ k: s.status === 'past_due' || s.status === 'paused' ? 'w' : liveSub(s) ? 'ok' : 'o', b: s.product || 'A product',
+  s: s.status === 'canceled' ? `Ended${s.ended ? ` ${sayDate(s.ended)}` : ''}` : s.status === 'past_due' ? 'The payment did not go through, Paddle tries again' : s.change === 'cancel' ? `Stops on ${sayDate(s.until || s.at)}` : s.next ? `Renews on ${sayDate(s.next)}` : s.status,
+  v: cash(s.amount / 100, s.currency), vs: s.every ? `every ${s.times > 1 ? `${s.times} ${s.every}s` : s.every}` : '' })
+const SPANS = [['m', 'This month'], ['l', 'Last month'], ['y', 'This year'], ['a', 'All']]
+let saSpan = 'm'
+$('saSeg').onclick = (e) => { const b = e.target.closest('button'); if (b) { saSpan = b.dataset.v; loadSales() } }
+const saRange = (k) => { const d = new Date(), y = d.getFullYear(), m = d.getMonth(); return { m: [new Date(y, m, 1), new Date(y, m + 1, 1)], l: [new Date(y, m - 1, 1), new Date(y, m, 1)], y: [new Date(y, 0, 1), new Date(y + 1, 0, 1)], a: [new Date(0), new Date(9e15 / 1e3)] }[k] }
+const cents = (f) => (r) => f(r) / 100
+function moneyIn(all, k) {
+  const [a, b] = saRange(k), inside = (r) => { const t = Date.parse(r.at); return t >= +a && t < +b }
+  const sales = all.sales.filter(inside), back = all.refunds.filter((r) => inside(r) && ['refund', 'chargeback'].includes(r.action) && r.status !== 'rejected'), done = back.filter((r) => r.status === 'approved')
+  // a refund gives back what you had earned, and Paddle keeps its fee
+  return { sales, back, done, net: sumBy(sales, cents((r) => +r.net)), yours: sumBy([...sales.map((r) => ({ currency: r.currency, x: +r.earned })), ...done.map((r) => ({ currency: r.currency, x: -(+r.earned) - (+r.retained || 0) }))], cents((r) => r.x)), refunds: sumBy(back, cents((r) => +r.net)) }
+}
+const monthly = (subs) => sumBy(subs.filter((s) => liveSub(s) && s.change !== 'cancel' && ({ month: 1, year: 1, week: 1, day: 1 })[s.every]), (s) => s.amount / 100 / (s.times || 1) * { month: 1, year: 1 / 12, week: 52 / 12, day: 365 / 12 }[s.every])
+const noMoney = (ids, err) => ids.forEach((i) => { $(i).innerHTML = line({ k: 'o', b: 'The sales could not be read', s: err }) })
+async function loadSales() {
+  $('saSeg').innerHTML = SPANS.map(([k, l]) => `<button type="button" data-v="${k}" class="${k === saSpan ? 'on' : ''}">${l}</button>`).join('')
+  skelIn('saBy', 'saList', 's1', 's2', 's3', 's4')
+  const x = await ask.sales()
+  if (x.err) { noMoney(['saBy', 'saList'], x.err); ['s1', 's2', 's3', 's4'].forEach((k) => { $(k).innerHTML = '' }); return }
+  const m = moneyIn(x.v, saSpan), wait = m.back.length - m.done.length
+  tile('s1', 'Sold', cashAll(m.net), `${m.sales.length} sale${m.sales.length === 1 ? '' : 's'}, before VAT`, 'i-money', 1)
+  tile('s2', 'Yours', cashAll(m.yours), 'after Paddle’s fee and refunds', 'i-user', 1)
+  tile('s3', 'Refunds', cashAll(m.refunds), `${m.back.length} refund${m.back.length === 1 ? '' : 's'}${wait ? `, ${wait} waiting` : ''}`, 'i-undo', 1)
+  tile('s4', 'Every month', cashAll(monthly(x.v.subs)), 'from subscriptions that renew', 'i-redo', 1)
+  const by = new Map(); m.sales.forEach((s) => { const k = `${s.product}|${s.currency}`; const b = by.get(k) || { n: 0, c: 0 }; b.n += s.net / 100; b.c++; by.set(k, b) })
+  const rows = [...by].sort((a, b) => b[1].n - a[1].n), max = Math.max(1, ...rows.map((r) => r[1].n))
+  $('saBy').innerHTML = rows.map(([k, b]) => `<div class="rowp"><span class="nm">${esc(k.split('|')[0])}</span><small>${b.c} sale${b.c === 1 ? '' : 's'}</small><b>${cash(b.n, k.split('|')[1])}</b><span class="bar"><i style="width:${b.n / max * 100}%"></i></span></div>`).join('') || '<div class="empty">No sale in these days</div>'
+  $('saList').innerHTML = m.sales.slice(0, 50).map((s) => saleLine(s, x.v)).join('') || '<div class="empty">No sale in these days</div>'
+}
+async function loadSubs() {
+  skelIn('suList', 'u1', 'u2', 'u3', 'u4')
+  const x = await ask.sales()
+  if (x.err) { noMoney(['suList'], x.err); ['u1', 'u2', 'u3', 'u4'].forEach((k) => { $(k).innerHTML = '' }); return }
+  const s = x.v.subs, on = s.filter(liveSub), stop = on.filter((r) => r.change === 'cancel'), late = s.filter((r) => r.status === 'past_due')
+  tile('u1', 'Active', num(on.length), 'paid for right now', 'i-users'); tile('u2', 'Stopping', num(stop.length), 'will not renew', 'i-x'); tile('u3', 'Payment failed', num(late.length), 'Paddle tries again', 'i-redo'); tile('u4', 'Every month', cashAll(monthly(s)), 'from those that renew', 'i-money', 1)
+  const rank = (r) => r.status === 'past_due' ? 0 : liveSub(r) ? 1 : 2
+  $('suList').innerHTML = [...s].sort((a, b) => rank(a) - rank(b)).map(subLine).join('') || '<div class="empty">No subscription yet</div>'
+}
+const COSTLY = [['Supabase', 'Pro plan, 3 databases'], ['Cloudflare', 'Files, workers, domains'], ['GitHub', 'Code and builds'], ['Apple Developer', 'Yearly'], ['Papaki', 'Domains and company email'], ['pCloud', 'Storage'], ['LiveKit', 'RoarMe calls'], ['Resend', 'Emails of the hub and the apps'], ['Anthropic', 'AI inside the apps'], ['OpenAI', 'AI inside the apps'], ['Claude', ''], ['Higgsfield', ''], ['Suno', '']]
+// the next payment of a cost: a date that has passed moves on by itself, month by month or year by year
+function nextPay(c) {
+  if (!c.next_on) return null
+  const d = dayOf(c.next_on), t = today0(); if (c.every === 'once' || d >= t) return d
+  for (let i = 1; i < 1200; i++) { const m = c.every === 'year' ? i * 12 : i, last = new Date(d.getFullYear(), d.getMonth() + m + 1, 0).getDate(), n = new Date(d.getFullYear(), d.getMonth() + m, Math.min(d.getDate(), last)); if (n >= t) return n }
+  return null
+}
+let costs = [], editCost = {}
+async function loadCosts() {
+  skelIn('coList', 'c1', 'c2', 'c3', 'c4')
+  const x = await ask.costs()
+  $('coAdd').hidden = $('coMore').hidden = !!x.err
+  if (x.err) { $('coList').innerHTML = line({ k: 'o', b: 'The costs could not be read', s: x.err }); ['c1', 'c2', 'c3', 'c4'].forEach((k) => { $(k).innerHTML = '' }); return }
+  costs = x.v || []
+  const on = costs.filter((c) => c.every !== 'once'), m = sumBy(on, (c) => c.amount / (c.every === 'year' ? 12 : 1)), y = sumBy(on, (c) => c.amount * (c.every === 'year' ? 1 : 12))
+  const next = costs.map((c) => [c, nextPay(c)]).filter((r) => r[1] && r[1] >= today0()).sort((a, b) => a[1] - b[1])[0]
+  tile('c1', 'Every month', cashAll(m), 'yearly ones divided by 12', 'i-money', 1); tile('c2', 'Every year', cashAll(y), 'all of it, as it stands', 'i-cal', 1); tile('c3', 'In the list', num(costs.length), 'services and tools', 'i-box'); tile('c4', 'Next payment', next ? esc(next[0].name) : 'None yet', next ? `${sayDay(next[1])}, ${cash(+next[0].amount, next[0].currency)}` : 'give a cost its date', 'i-redo', 1)
+  $('coList').innerHTML = costs.map((c) => { const n = nextPay(c); return line({ b: c.name, s: [c.note, n ? `next ${sayDay(n)}` : ''].filter(Boolean).join(' · '), v: cash(+c.amount, c.currency), vs: { month: 'every month', year: 'every year', once: 'once' }[c.every], html: `<button class="ib" type="button" data-cost="${c.id}" title="Change" aria-label="Change ${esc(c.name)}"><svg class="i"><use href="#i-set"/></svg></button>` }) }).join('') || '<div class="empty">Nothing here yet. Tap a service below and type what it costs.</div>'
+  const have = costs.map((c) => c.name.toLowerCase()), left = COSTLY.filter((c) => !have.some((h) => h.includes(c[0].toLowerCase())))
+  $('coMore').hidden = !left.length
+  $('coChips').innerHTML = left.map((c) => `<button class="chip" type="button" data-new-cost="${esc(c[0])}">${esc(c[0])}</button>`).join('')
+}
+function openCost(c) {
+  editCost = { currency: 'EUR', every: 'month', ...c }
+  const f = $('costDrawer').elements
+  $('coTitle').textContent = c.id ? c.name : 'Add a cost'; $('coDelete').hidden = !c.id
+  f.name.value = c.name || ''; f.amount.value = c.amount == null ? '' : +c.amount; f.next_on.value = c.next_on || ''; f.note.value = c.note || ''
+  drawPick(); openDrawer($('costDrawer'))
+}
+const drawPick = () => $('costDrawer').querySelectorAll('[data-pick] button').forEach((b) => b.classList.toggle('on', editCost[b.parentNode.dataset.pick] === b.dataset.v))
+$('costDrawer').addEventListener('click', (e) => { const b = e.target.closest('[data-pick] button'); if (b) { editCost[b.parentNode.dataset.pick] = b.dataset.v; drawPick() } })
+$('coAdd').onclick = () => openCost({})
+$('coChips').onclick = (e) => { const b = e.target.closest('[data-new-cost]'); if (b) { const c = COSTLY.find((x) => x[0] === b.dataset.newCost); openCost({ name: c[0], note: c[1], every: c[0] === 'Apple Developer' ? 'year' : 'month' }) } }
+$('coList').onclick = (e) => { const b = e.target.closest('[data-cost]'); if (b) openCost(costs.find((c) => c.id === b.dataset.cost)) }
+$('costDrawer').onsubmit = async (e) => {
+  e.preventDefault()
+  const f = $('costDrawer').elements, t = f.amount.value.trim().replace(/\s/g, ''), amount = Number(/,\d{1,2}$/.test(t) ? t.replace(/\./g, '').replace(',', '.') : t.replace(/,/g, ''))
+  if (!f.name.value.trim() || !t || !(amount >= 0)) { toast('Give it a name and an amount'); return }
+  const row = { name: f.name.value.trim(), amount, currency: editCost.currency, every: editCost.every, next_on: f.next_on.value || null, note: f.note.value.trim() }
+  $('coSave').disabled = true
+  try { await rest(`studio_costs${editCost.id ? `?id=eq.${editCost.id}` : ''}`, { method: editCost.id ? 'PATCH' : 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(row) }); delete kept.costs; closeDrawers(); toast('Saved'); loadCosts() } catch (err) { toast(`Not saved: ${err.message}`) } finally { $('coSave').disabled = false }
+}
+$('coDelete').onclick = async () => {
+  if (!editCost.id || !confirm(`Take ${editCost.name} off the list?`)) return
+  try { await rest(`studio_costs?id=eq.${editCost.id}`, { method: 'DELETE' }); delete kept.costs; closeDrawers(); toast('Deleted'); loadCosts() } catch (err) { toast(err.message) }
+}
+
+/* ---------- Services ---------- */
+const SITE_NAME = Object.fromEntries(PRODUCTS.filter((p) => p.site).map((p) => [p.site, p]))
+const DOORS = [['Paddle', 'Sales, payouts, refunds', 'https://vendors.paddle.com/'], ['Resend', 'The emails of the hub and the apps', 'https://resend.com/emails'], ['LiveKit', 'Calls in RoarMe', 'https://cloud.livekit.io/'], ['App Store Connect', 'The iPhone apps', 'https://appstoreconnect.apple.com/apps'], ['pCloud', 'Deliveries, logos, films', 'https://my.pcloud.com/'], ['Papaki', 'Domains and company email', 'https://www.papaki.com/'], ['Search Console', 'How Google shows your sites', 'https://search.google.com/search-console']]
+const SVC = [['supabase', 'Supabase', 'https://supabase.com/dashboard/org/xombkjdplbwwfyglfpzq'], ['cloudflare', 'Cloudflare', 'https://dash.cloudflare.com/'], ['github', 'GitHub', 'https://github.com/alexisdigipro-hub?tab=repositories'], ['anthropic', 'Anthropic', 'https://platform.claude.com/'], ['openai', 'OpenAI', 'https://platform.openai.com/']]
+const doorLine = (what, x) => line({ k: 'o', b: what, s: x.err, go: x.code === 'door' ? 'accounts' : '', label: 'Sign in' })
+const oldBackup = 30 // hours: both databases are copied once a night
+const jobsLine = (name, jobs) => { const bad = jobs.filter((j) => j.failed); return line({ k: bad.length ? 'w' : 'ok', b: `${name}: ${jobs.length} scheduled jobs`, s: bad.length ? bad.slice(0, 4).map((j) => `${j.name} failed ${j.failed} time${j.failed === 1 ? '' : 's'}`).join(', ') + ', last 7 days' : 'None failed in 7 days' }) }
+async function loadHealth() {
+  skelIn('heServices', 'heSites', 'heJobs')
+  $('heDoors').innerHTML = DOORS.map(([b, s, href]) => line({ k: 'o', b, s, href })).join('')
+  ask.health().then((x) => {
+    if (x.err) { $('heServices').innerHTML = line({ k: 'o', b: 'The check did not run', s: x.err }); $('heSites').innerHTML = line({ k: 'o', b: 'The check did not run', s: x.err }); return }
+    $('heSay').textContent = `Everything your products stand on, checked ${ago(x.v.at)}`
+    $('heServices').innerHTML = SVC.map(([k, b, href]) => { const s = x.v.services[k]; return line({ k: s ? s.ok ? 'ok' : s.level === 'minor' || s.level === 'maintenance' ? 'w' : 'b' : 'o', b, s: s ? s.say : 'Its status page did not answer', href }) }).join('')
+    const rows = Object.entries(x.v.sites).sort((a, b) => (a[1] && a[1].ok ? 1 : 0) - (b[1] && b[1].ok ? 1 : 0))
+    $('heSites').innerHTML = rows.map(([k, s]) => { const p = SITE_NAME[k], [d, say] = siteSay(s); return line({ k: d, b: p ? p.name : k, s: say, pd: p && p.id }) }).join('')
+  })
+  const [h, r] = await Promise.all([ask.hub(), ask.roar()])
+  $('heJobs').innerHTML = (h.err ? doorLine('Hub database', h) : line({ k: h.v.backup_at && hoursOld(h.v.backup_at) < oldBackup ? 'ok' : 'b', b: 'Hub: copy of the data', s: h.v.backup_at ? `Last one ${ago(h.v.backup_at)}` : 'There is none' }) + jobsLine('Hub', h.v.jobs))
+    + (r.err ? doorLine('Roar database', r) : line({ k: r.v.backup_at && hoursOld(r.v.backup_at) < oldBackup ? 'ok' : 'b', b: 'Roar: copy of the data', s: r.v.backup_at ? `Last one ${ago(r.v.backup_at)}` : 'There is none' }) + line(offsite(r.v)) + jobsLine('Roar', r.v.jobs))
+}
+const offsite = (v) => v.offsite && !v.offsite.error && hoursOld(v.offsite.at) < 6 ? { k: 'ok', b: 'Roar: second copy at Cloudflare', s: `Last one ${ago(v.offsite.at)}` }
+  : { k: 'b', b: 'Roar: second copy at Cloudflare fails', s: v.offsite && /403|denied/i.test(v.offsite.error || '') ? 'Cloudflare refuses the key: it may not write to roarme-offsite' : (v.offsite && v.offsite.error) || 'It has not run', href: 'https://dash.cloudflare.com/?to=/:account/r2/api-tokens' }
+const meter = (l, a, b) => { const p = a / b * 100; return `<div class="meter"><div><span>${l}</span><span>${size(a)} of ${size(b)}</span></div><i><i class="${p > 80 ? 'w' : ''}" style="width:${Math.min(100, p)}%"></i></i></div>` }
+async function loadLimits() {
+  skelIn('liHub', 'liRoar')
+  $('liNo').innerHTML = line({ k: 'o', b: 'Cloudflare', s: 'Files kept in R2, worker requests, builds', href: 'https://dash.cloudflare.com/?to=/:account/billing' }) + line({ k: 'o', b: 'GitHub', s: 'Build minutes and storage', href: 'https://github.com/settings/billing' }) + line({ k: 'o', b: 'Resend', s: 'Emails sent this month', href: 'https://resend.com/settings/usage' }) + line({ k: 'o', b: 'Supabase · qubi', s: 'Its own project', href: 'https://supabase.com/dashboard/project/vzboewhdsmqvubzycirc' })
+  const GB = 1073741824, put = (id, x, what) => { $(id).innerHTML = x.err ? doorLine(what, x) : meter('Database', x.v.db_bytes, 8 * GB) + meter('Files', x.v.files_bytes, 100 * GB) + line({ b: 'Accounts', v: num(x.v.accounts) }) }
+  ask.hub().then((x) => put('liHub', x, 'Hub database')); ask.roar().then((x) => put('liRoar', x, 'Roar database'))
+}
+const MY_DOMAINS = ['themadlions.com', 'roarstars.com', 'roartransfer.com', 'roardino.com', 'roarme.app', 'qubi.gr', 'alexisk.gr', 'boulevart.gr']
+const leftDays = (d) => Math.ceil((new Date(/^\d{4}-\d\d-\d\d$/.test(d) ? dayOf(d) : d) - Date.now()) / 864e5)
+const domainDate = (x, d) => (x.v && x.v.domains[d]) || (studio.domains || {})[d] || ''
+async function loadDomains() {
+  skelIn('doList')
+  const x = await ask.domains()
+  const rows = MY_DOMAINS.map((d) => [d, domainDate(x, d), !!(x.v && x.v.domains[d])]).sort((a, b) => (a[1] || '9').localeCompare(b[1] || '9'))
+  $('doList').innerHTML = rows.map(([d, at, auto]) => { const n = at ? leftDays(at) : 0; return line({ k: !at ? 'o' : n < 14 ? 'b' : n < 45 ? 'w' : 'ok', b: d, s: at ? `${n < 0 ? 'Ran out' : `${num(n)} days left`}${auto ? '' : ', typed by you'}` : d.endsWith('.gr') ? 'Type the date once' : 'The registry did not answer', v: at && auto ? sayDate(at) : '', html: auto ? '' : `<input type="date" data-domain="${d}" value="${at}" aria-label="${d}: until when">` }) }).join('')
+}
+$('doList').onchange = (e) => { const d = e.target.dataset.domain; if (!d) return; studio.domains = { ...(studio.domains || {}) }; if (e.target.value) studio.domains[d] = e.target.value; else delete studio.domains[d]; saveStudio('Saved'); loadDomains() }
+
+/* ---------- Overview: what needs you, what runs, the day in four numbers ---------- */
+function needs(g) {
+  const L = [], add = (k, b, s, o = {}) => L.push({ k, b, s, ...o })
+  if (g.health && g.health.v) {
+    Object.entries(g.health.v.sites).forEach(([k, s]) => { if (s && !s.ok) { const p = SITE_NAME[k]; add('b', `${p ? p.name : k} does not open`, siteSay(s)[1], { pd: p && p.id }) } })
+    SVC.forEach(([k, n, href]) => { const s = g.health.v.services[k]; if (s && !s.ok) add('w', `${n} has a problem`, s.say, { href }) })
+  }
+  if (g.roar && g.roar.v) {
+    const v = g.roar.v, o = offsite(v); if (o.k !== 'ok') add('b', 'Roar’s second backup fails', o.s, { href: o.href, label: 'Fix' })
+    if (!v.backup_at || hoursOld(v.backup_at) >= oldBackup) add('b', 'Roar has no fresh backup', v.backup_at ? `Last one ${ago(v.backup_at)}` : 'There is none', { go: 'health' })
+    if (v.jobs.some((j) => j.failed)) add('w', 'Scheduled jobs failed at Roar', v.jobs.filter((j) => j.failed).map((j) => j.name).slice(0, 3).join(', '), { go: 'health' })
+    if (v.reports_open) add('w', `${v.reports_open} report${v.reports_open === 1 ? '' : 's'} open in RoarMe`, 'Someone reported a person or a message', { href: 'https://roarme.app/app/' })
+    if (v.errors_new) add('w', `${v.errors_new} new error${v.errors_new === 1 ? '' : 's'} in RoarMe`, 'Nobody has looked at them yet', { pd: 'roarme' })
+  }
+  if (g.roar && g.roar.code === 'door') add('o', 'Roar’s numbers are locked', 'Sign in once with your Roar Account and they stay open', { go: 'accounts', label: 'Sign in' })
+  if (g.hub && g.hub.v) {
+    if (!g.hub.v.backup_at || hoursOld(g.hub.v.backup_at) >= oldBackup) add('b', 'The hub has no fresh backup', g.hub.v.backup_at ? `Last one ${ago(g.hub.v.backup_at)}` : 'There is none', { go: 'health' })
+    if (g.hub.v.jobs.some((j) => j.failed)) add('w', 'Scheduled jobs failed at the hub', g.hub.v.jobs.filter((j) => j.failed).map((j) => j.name).slice(0, 3).join(', '), { go: 'health' })
+  }
+  if (g.sales && g.sales.v) { const n = g.sales.v.subs.filter((s) => s.status === 'past_due').length; if (n) add('w', `${n} subscription payment${n === 1 ? '' : 's'} failed`, 'Paddle tries again by itself', { go: 'subs' }) }
+  if (g.domains) MY_DOMAINS.forEach((d) => { const at = domainDate(g.domains, d); if (at && leftDays(at) < 45) add(leftDays(at) < 14 ? 'b' : 'w', `${d} runs out ${leftDays(at) < 0 ? '' : `in ${leftDays(at)} days`}`.trim(), sayDate(at), { go: 'domains' }) })
+  if (g.costs && g.costs.v) g.costs.v.forEach((c) => { const n = c.every === 'month' ? null : nextPay(c); if (n && n >= today0() && daysBetween(today0(), n) <= 14) add('w', `${c.name}: ${cash(+c.amount, c.currency)}`, `To be paid on ${sayDay(n)}`, { go: 'costs' }) })
+  const fresh = leads.filter((l) => !l.seen_at).length
+  if (fresh) add('w', `${fresh} new enquir${fresh === 1 ? 'y' : 'ies'}`, 'From the form of themadlions.com', { go: 'leads' })
+  return L.sort((a, b) => 'bwo'.indexOf(a.k) - 'bwo'.indexOf(b.k))
+}
+let broken = false
+const showBroken = (yes) => { broken = yes; const b = $('nav').querySelector('[data-group="services"]'); if (b) { const w = b.querySelector('.warn'); if (yes && !w) b.insertAdjacentHTML('beforeend', '<i class="warn" title="Something is broken"></i>'); if (!yes && w) w.remove() } }
+async function loadToday() {
+  const h = new Date().getHours(), name = (session && session.name) || 'Alex'
+  $('hello').textContent = `${h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'}, ${name.split(' ')[0]}`
+  $('today').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) + ' · what needs you, what sells, what runs'
+  skelIn('ovNeeds', 'ovRuns', 'o1', 'o2', 'o3', 'o4', 'ovDays', 'latestLeads')
+  const g = {}, all = ['health', 'hub', 'roar', 'sales', 'costs', 'domains']
+  const draw = () => {
+    const L = needs(g), wait = all.length - Object.keys(g).length
+    $('ovNeeds').innerHTML = L.map(line).join('') + (wait ? '<div class="skel" style="height:44px;margin-top:8px"></div>' : L.length ? '' : line({ k: 'ok', b: 'Nothing needs you', s: 'Everything Studio can check is fine' }))
+    showBroken(L.some((x) => x.k === 'b' && !x.pd))
+    const S = g.health && g.health.v && Object.values(g.health.v.sites), dbs = ['hub', 'roar'].filter((k) => g[k] && g[k].v), jobs = dbs.flatMap((k) => g[k].v.jobs), bad = jobs.filter((j) => j.failed).length, sup = g.health && g.health.v && g.health.v.services.supabase
+    const okS = S && S.filter((s) => s && s.ok).length, off = g.roar && g.roar.v && offsite(g.roar.v), fresh = dbs.filter((k) => g[k].v.backup_at && hoursOld(g[k].v.backup_at) < oldBackup).length
+    $('ovRuns').innerHTML = [
+      S ? { k: okS === S.length ? 'ok' : 'b', b: 'Sites and online apps', s: `${okS} of ${S.length} open`, go: 'health' } : { k: 'o', b: 'Sites and online apps', s: g.health ? g.health.err : 'Checking', go: 'health' },
+      { k: sup ? sup.ok ? 'ok' : 'w' : 'o', b: 'Databases', s: sup ? `Supabase: ${sup.say}` : g.health ? 'Its status page did not answer' : 'Checking', go: 'limits' },
+      dbs.length ? { k: off && off.k !== 'ok' || fresh < dbs.length ? 'b' : 'ok', b: 'Backups', s: off && off.k !== 'ok' ? 'The nightly copies are fine, the second copy fails' : `${fresh} of ${dbs.length} copied within the day`, go: 'health' } : { k: 'o', b: 'Backups', s: g.hub ? 'Could not be read' : 'Checking', go: 'health' },
+      dbs.length ? { k: bad ? 'w' : 'ok', b: 'Scheduled jobs', s: bad ? `${bad} of ${jobs.length} failed in 7 days` : `${jobs.length}, none failed in 7 days`, go: 'health' } : { k: 'o', b: 'Scheduled jobs', s: g.hub ? 'Could not be read' : 'Checking', go: 'health' },
+    ].map(line).join('')
+    if (off && off.k !== 'ok' && fresh < dbs.length) $('ovRuns').children[2].querySelector('small').textContent = 'Not every copy is fresh'
+    if (g.sales) {
+      if (g.sales.err) { tile('o2', 'Sold this month', '—', 'could not be read', 'i-money', 1); tile('o3', 'Subscriptions', '—', 'could not be read', 'i-redo') } else {
+        const m = moneyIn(g.sales.v, 'm'), on = g.sales.v.subs.filter(liveSub), stop = on.filter((s) => s.change === 'cancel').length
+        tile('o2', 'Sold this month', cashAll(m.net), `${m.sales.length} sale${m.sales.length === 1 ? '' : 's'}${m.back.length ? `, ${m.back.length} refunded` : ''}`, 'i-money', 1)
+        tile('o3', 'Subscriptions', num(on.length), stop ? `${stop} will not renew` : 'all renew', 'i-redo')
+      }
+    }
+  }
+  all.forEach((k) => ask[k]().then((x) => { g[k] = x; if (tabNow === 'overview') draw() }))
+  draw()
+  ask.week().then((x) => {
+    if (x.err) { $('ovDays').innerHTML = `<div class="empty">${esc(x.err)}</div>`; return }
+    const from = plusDays(today0(), -13), c = Array.from({ length: 14 }, () => new Set())
+    x.v.forEach((e) => { const i = daysBetween(from, plusDays(new Date(e.at), 0)); if (c[i]) c[i].add(e.visitor) })
+    $('ovDays').innerHTML = barsOf(c.map((s) => s.size), (i) => sayDay(plusDays(from, i), false))
+    const t = c[13].size, y = c[12].size; tile('o1', 'Visitors today', num(t), `yesterday, the whole day: ${num(y)}`, 'i-users')
+  })
+  getApps().then((l) => { const n = l.reduce((a, b) => a + b.total, 0); tile('o4', 'Downloads', l.every((b) => b.failed) ? '—' : num(n), l.some((b) => b.failed) ? 'GitHub did not answer for all of them' : 'every app, every version', 'i-dl') })
+  try { leads = await rest('site_leads?select=*&order=created_at.desc&limit=500') } catch (e) {}
+  countNew(); draw()
+  $('latestLeads').innerHTML = leads.length ? leads.slice(0, 5).map((l) => `<div class="rowi"><span class="av2" style="width:32px;height:32px;font-size:13px">${esc((l.name || l.email)[0].toUpperCase())}</span><span class="nm">${esc(l.name || l.email)}${l.kind ? ` <span style="color:var(--dim)">· ${esc(l.kind)}</span>` : ''}</span>${l.status === 'new' ? '<span class="chip" style="height:24px"><i></i>New</span>' : `<small style="color:var(--dim)">${esc(l.status)}</small>`}</div>`).join('') : '<div class="empty">No enquiries yet</div>'
+}
 
 renderPer()
 async function start() {
