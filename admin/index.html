@@ -3814,6 +3814,7 @@ function nextPay(c) {
 let costs = [], editCost = {}
 /* the bills a service tells by itself (supabase/functions/studio-bills). Nothing is estimated: what it does not give, says so */
 const BILLS = [['cloudflare', 'Cloudflare', 'coCf'], ['supabase', 'Supabase', 'coSb'], ['github', 'GitHub', 'coGh']]
+const shutYet = (c) => /not available yet/i.test(c.err || '') // the key is right, the service has not opened its bills
 const monthOf = (n) => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth() - n, 1) }
 const monthName = (d) => d.toLocaleDateString('en-GB', { month: 'long' })
 const inMonth = (rows, d) => rows.filter((q) => q.at && dayKey(new Date(q.at)).slice(0, 7) === dayKey(d).slice(0, 7))
@@ -3824,6 +3825,7 @@ function drawBills(x) {
     const c = x.v && x.v[id], L = [], say = (b, s) => L.push({ k: 'o', b, s })
     if (x.err) say('Could not be read', x.err)
     else if (!c || !c.set) say('It waits for its key', `Until then, write what ${name} costs in your list`)
+    else if (shutYet(c)) say(`${name} has not opened its bills yet`, 'The key is in place and they come by themselves once it does. Until then your list counts')
     else if (c.err) say(`${name} did not answer`, c.err)
     else {
       const { plans, month, before, paid } = c.v
@@ -4052,7 +4054,7 @@ function needs(g) {
   if (g.bills && g.bills.v) BILLS.forEach(([id, name]) => {
     const c = g.bills.v[id], due = c && c.v && c.v.paid && c.v.paid.v ? c.v.paid.v.filter((q) => q.left > 0) : []
     if (due.length) add('w', `${name}: ${cashAll(sumBy(due, (q) => q.left))} to pay`, `${due.length} open invoice${due.length === 1 ? '' : 's'}`, { go: 'costs' })
-    if (c && c.err && / 40[13]/.test(c.err)) add('w', `${name}’s costs are not read`, 'Its key does not work any more', { go: 'costs' })
+    if (c && c.err && / 40[13]/.test(c.err) && !shutYet(c)) add('w', `${name}’s costs are not read`, 'Its key does not work any more', { go: 'costs' })
   })
   if (g.costs && g.costs.v) g.costs.v.forEach((c) => { const n = c.every === 'month' ? null : nextPay(c); if (n && n >= today0() && daysBetween(today0(), n) <= 14) add('w', `${c.name}: ${cash(+c.amount, c.currency)}`, `To be paid on ${sayDay(n)}`, { go: 'costs' }) })
   const fresh = leads.filter((l) => !l.seen_at).length
