@@ -171,7 +171,7 @@ for (const p of Object.values(PRODUCTS)) {
   if (gs.includes(undefined)) throw new Error('no such guide: ' + x.guides)
   doc(p.href, x.title, x.desc, `
 <div class="hero prod"><img src="/img/p/p-${p.img}.webp?v=${V}" alt="" width="1280" height="640" fetchpriority="high">${wm(p, 'h1')}<p>${p.one}</p><span class="pr">${p.price}<small>${p.per}</small></span><div class="acts">${buy()}${own ? link('#features', p.k === 'me' ? 'Free and Pro' : 'All features') : ''}</div><p class="msg" aria-live="polite"></p>${p.say ? `<p class="say">${p.say}</p>` : ''}</div>
-<div class="body"><div class="win"><img src="/img/p/u-${p.img}.webp${p.img === 'me' ? '?v=2' : ''}" alt="${p.title} on the screen" width="1600" height="${p.img === 'mail' ? 782 : 1000}"></div>
+<div class="body"><div class="win"><img src="/img/p/u-${p.img}.webp?v=${V}" alt="${p.title} on the screen" width="1600" height="${p.img === 'mail' ? 782 : 1000}"></div>
 <div class="u3">${p.u.map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('')}</div>
 <p class="wh">${p.where}</p>
 <h2 class="what">${x.what}</h2>${x.about ? `<p class="long">${x.about}</p>` : ''}

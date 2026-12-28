@@ -22,7 +22,7 @@ export function shop(P, V) {
   const S = Object.fromEntries(Object.entries(SHOP).map(([k, s]) => { const p = P[s.of || k]; return [k, { ...p, ...s, k, page: p.href, go: s.href || (p.act && p.act[1]) }] }))
   const wm = (p, t = 'h3') => `<${t} class="w"><i>${p.pre}</i>${p.name}</${t}>`
   const photo = (p, lazy = 1) => `<img class="ph" src="/img/p/p-${p.img}.webp?v=${V}" alt=""${lazy ? ' loading="lazy"' : ''}>`
-  const ui = (p, lazy = 1) => `<img class="ui" src="/img/p/u-${p.img}.webp${p.img === 'me' ? '?v=2' : ''}" alt="${p.title} on the screen"${lazy ? ' loading="lazy"' : ''}>`
+  const ui = (p, lazy = 1) => `<img class="ui" src="/img/p/u-${p.img}.webp?v=${V}" alt="${p.title} on the screen"${lazy ? ' loading="lazy"' : ''}>`
   const seg = (p) => `<fieldset class="pick"><legend>Plan for ${p.title}</legend>${p.plans.map(([w, a, per, good, buy], i) => `<label><input type="radio" name="plan-${p.id}" value="${w.toLowerCase()}" data-a="${a}" data-per="${per}" data-good="${good}"${buy ? ` data-plan="${buy}"` : ''}${i ? '' : ' checked'}><span>${w}</span></label>`).join('')}</fieldset>`
   const cost = (p) => `<p class="cost" aria-live="polite"><b>${p.plans[0][1]}</b><span>${p.plans[0][2]}</span></p>`
   const good = (p) => `<p class="good">${p.plans[0][3]}</p>`
