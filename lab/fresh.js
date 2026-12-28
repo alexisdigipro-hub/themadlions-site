@@ -60,19 +60,39 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false) })
 })()
 
-// Statistics (Alex, 3 Nov 2026: "every page's statistics in one admin"): the Lab's pages count their visits like the home page,
-// into the hub's site_events (anonymous: a random number of this opening, kept nowhere since 26 Dec 2026 because a stored id needs consent, the page, where from, phone or computer, the language).
-// Studio (themadlions.com/admin/) shows them under Overview > Most visited pages. Nothing is sent with ?nostats= in the address.
+// Statistics for Studio (themadlions.com/admin/), anonymous and without anything kept in the browser: the page, where from,
+// phone or computer, the language, a random number of this opening, how long it was looked at. It goes through the hub's
+// functions/api/visit.js, which adds country, city, browser and system and never keeps the IP address (Alex, 28 Dec 2026).
+// Nothing is sent inside a frame or with ?nostats= in the address. The same lines stand in four places, change them together:
+// stats.js, social/stats.js, lab/fresh.js, index.html (and the live index.html of themadlions-site).
 ;(() => {
-  if (/[?&](theme|nostats)=/.test(location.search) || window.top !== window) return
-  const visitor = Math.random().toString(36).slice(2) + Date.now().toString(36)
-  try { localStorage.removeItem('tml_site_vid') } catch (e) {}
-  let referrer = ''
-  try { referrer = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : '' } catch (e) {}
-  if (referrer === location.hostname) referrer = ''
-  const device = innerWidth < 700 ? 'phone' : innerWidth < 1100 ? 'tablet' : 'computer'
-  const key = 'sb_publishable_o1OB_ohozPq1Xr2jg2ZSHA_3GsusXFL'
-  fetch('https://naibamqexcqnqhbbqafa.supabase.co/rest/v1/site_events', { method: 'POST', keepalive: true,
-    headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-    body: JSON.stringify({ kind: 'view', path: location.pathname.slice(0, 200), referrer: referrer.slice(0, 200), device, lang: (document.documentElement.lang || '').slice(0, 10), visitor }) }).catch(() => {})
+  const tmlTrack = (() => {
+    if (/[?&](theme|nostats)=/.test(location.search) || window.top !== window) return () => {}
+    const visitor = Math.random().toString(36).slice(2) + Date.now().toString(36)
+    try { localStorage.removeItem('tml_site_vid') } catch (e) {}
+    let referrer = ''
+    try { referrer = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : '' } catch (e) {}
+    if (referrer === location.hostname) referrer = ''
+    const device = innerWidth < 700 ? 'phone' : innerWidth < 1100 ? 'tablet' : 'computer'
+    const key = 'sb_publishable_o1OB_ohozPq1Xr2jg2ZSHA_3GsusXFL'
+    const track = (kind, ref) => {
+      const row = { kind, ref: ref ? String(ref).slice(0, 200) : null, path: location.pathname.slice(0, 200), referrer: referrer.slice(0, 200), device, lang: (document.documentElement.lang || '').slice(0, 10), visitor }
+      // plain text, so the browser asks nothing first; if that door is shut the visit is written straight, without the place
+      fetch('https://hub.themadlions.com/api/visit', { method: 'POST', keepalive: true, body: JSON.stringify({ ...row, touch: navigator.maxTouchPoints > 1 }) })
+        .then((r) => { if (!r.ok) throw 0 })
+        .catch(() => kind === 'stay' || fetch('https://naibamqexcqnqhbbqafa.supabase.co/rest/v1/site_events', { method: 'POST', keepalive: true,
+          headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) }).catch(() => {}))
+    }
+    // how long the page was in front of the visitor: told when they leave it, again only if they came back for 5 seconds more
+    let since = document.hidden ? 0 : Date.now(), sum = 0, told = 0
+    const left = () => {
+      if (since) { sum += Date.now() - since; since = 0 }
+      const s = Math.min(3600, Math.round(sum / 1000))
+      if (s >= told + 5 || (!told && s)) { told = s; track('stay', s) }
+    }
+    document.addEventListener('visibilitychange', () => { if (document.hidden) left(); else since = Date.now() })
+    addEventListener('pagehide', left)
+    return track
+  })()
+  tmlTrack('view')
 })()

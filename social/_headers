@@ -2,7 +2,7 @@
 # shows Roardino inside a page of theirs; the camera and the microphone are for Roardino alone. A new service the page
 # talks to (a player, a font, a database) has to be added here, or the browser refuses it.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data: blob: capacitor:; media-src 'self' https: data: blob: capacitor:; connect-src 'self' https://bzmjhbnwhdwmncxkqkdl.supabase.co wss://bzmjhbnwhdwmncxkqkdl.supabase.co https://naibamqexcqnqhbbqafa.supabase.co data: blob: capacitor:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data: blob: capacitor:; media-src 'self' https: data: blob: capacitor:; connect-src 'self' https://bzmjhbnwhdwmncxkqkdl.supabase.co wss://bzmjhbnwhdwmncxkqkdl.supabase.co https://naibamqexcqnqhbbqafa.supabase.co https://hub.themadlions.com data: blob: capacitor:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
