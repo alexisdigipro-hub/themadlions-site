@@ -670,6 +670,11 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
 .head > .grow { display: none; }
 .head p { max-width: 96ch; text-wrap: pretty; }
 .empty { grid-column: 1 / -1; }
+/* Health: every site, day and night */
+.wat { display: grid; } .wa { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr) 76px 76px; gap: 16px; align-items: center; min-height: 52px; padding: 8px 6px; font-size: 14px; }
+.wa + .wa { box-shadow: 0 -1px 0 var(--edge); } .wa b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .wa .r { text-align: right; font-variant-numeric: tabular-nums; } .wa small { display: block; color: var(--dim); font-size: 11.5px; }
+.wa .dd { display: flex; gap: 3px; height: 26px; } .wa .dd i { flex: 1; min-width: 2px; border-radius: 3px; background: rgba(255,255,255,.08); } .wa .dd .g { background: #34c77b; } .wa .dd .y { background: #f0b429; } .wa .dd .b { background: #ff5a4f; }
+@media (max-width: 760px) { .wa { grid-template-columns: minmax(0, 1fr) 64px 64px; gap: 6px 10px; padding: 12px 4px; } .wa .dd { grid-column: 1 / -1; grid-row: 2; height: 20px; gap: 2px; } }
 /* Find anything */
 #findDrawer { height: 100svh; } @media (min-width: 761px) { #findDrawer { height: auto; } } /* the field stays where it is when little is found */
 #fiQ { flex: 1; min-width: 0; appearance: none; } #fiQ::-webkit-search-cancel-button { display: none; } #fiList { gap: 4px; } #fiList h3 { margin: 12px 4px 4px; font-size: 13px; font-weight: 500; color: var(--dim); } #fiList h3:first-child { margin-top: 0; }
@@ -1177,6 +1182,10 @@ input[type=date] { color-scheme: dark; }
       <div class="bento" style="margin-bottom:14px">
         <div class="card glass kpi" id="ak1"></div><div class="card glass kpi" id="ak2"></div><div class="card glass kpi" id="ak3"></div><div class="card glass kpi" id="ak4"></div>
       </div>
+      <div class="bento" style="margin-bottom:14px">
+        <div class="card glass wide"><h3>Downloads per day <span class="grow"></span><span class="hint" id="ddSay"></span></h3><div class="area-wrap" id="ddArea"></div></div>
+        <div class="card glass side4"><h3>The last 7 days, by app</h3><div class="rows" id="ddApps"></div></div>
+      </div>
       <div class="card glass dlt-card"><div class="dlt" id="dlTable"></div></div>
     </section>
 
@@ -1232,6 +1241,9 @@ input[type=date] { color-scheme: dark; }
         <div class="card glass half"><h3>Backups and scheduled jobs</h3><div class="st" id="heJobs"></div></div>
         <div class="card glass half"><h3>Doors to the rest</h3><div class="st" id="heDoors"></div></div>
       </div>
+      <h2 class="sec-h">Day and night <span class="hint" id="waSay"></span></h2>
+      <div class="card glass pgs-card"><div class="wat" id="waList"></div></div>
+      <div class="bento" style="margin-top:14px"><div class="card glass full"><h3>When something did not open</h3><div class="st" id="waFalls"></div></div></div>
       <p class="hint under">Green runs, yellow needs a look, red is broken, a ring is something Studio cannot check yet.</p>
     </section>
 
@@ -3297,7 +3309,22 @@ function renderAllPages(cur, r) {
 }
 
 /* ---------- Downloads: the newest installer of every app, one list ---------- */
+// GitHub gives only totals; the database writes them four times a day, so a day is the difference from the day before
+async function dayDownloads() {
+  let rows
+  try { rows = await rest('studio_downloads?select=app,day,total&order=day.asc') } catch (e) { $('ddArea').innerHTML = `<div class="empty">Could not be read: ${esc(e.message)}</div>`; $('ddApps').innerHTML = '<div class="empty">Could not be read</div>'; $('ddSay').textContent = ''; return }
+  const by = {}, sum = new Map(), app = new Map(), week = dayKey(plusDays(today0(), -6))
+  rows.forEach((r) => { const b = by[r.app]; if (b) { const n = Math.max(0, r.total - b.total); sum.set(r.day, (sum.get(r.day) || 0) + n); if (r.day >= week) app.set(r.app, (app.get(r.app) || 0) + n) } by[r.app] = r })
+  const first = rows.length ? rows[0].day : '', days = [...sum.keys()].sort()
+  $('ddSay').textContent = first ? `since ${sayDate(first)}` : ''
+  if (!days.length) { const t = `<div class="empty">${first ? 'Counting has started. The first day shows tomorrow' : 'The first count has not run yet'}</div>`; $('ddArea').innerHTML = t; $('ddApps').innerHTML = t; return }
+  const from = Math.max(0, days.length - 60), pts = []; for (let d = dayOf(days[from]); dayKey(d) <= days[days.length - 1]; d = plusDays(d, 1)) pts.push({ l: sayDay(d, false), v: sum.get(dayKey(d)) || 0 })
+  areaChart(pts, 'ddArea', 'download')
+  const list = [...app].filter((x) => x[1]).sort((a, b) => b[1] - a[1]), name = (id) => (APPS.find((a) => a.id === id) || { name: id }).name
+  $('ddApps').innerHTML = list.length ? rowsOf(list, name) : '<div class="empty">No download in these days</div>'
+}
 async function loadDownloads(fresh) {
+  dayDownloads()
   if (!appData || fresh === true) $('dlTable').innerHTML = '<div class="skel" style="height:320px"></div>'
   const list = await getApps(fresh === true)
   if (appErr) toast(appErr)
@@ -3461,6 +3488,7 @@ const ask = {
   domains: () => keep('domains', () => askHealth('?what=domains')),
   hub: () => keep('hub', () => rest('rpc/studio_state', { method: 'POST', body: '{}' })),
   sales: () => keep('sales', () => rest('rpc/studio_sales', { method: 'POST', body: '{}' })),
+  watch: () => keep('watch', () => rest('rpc/studio_watch', { method: 'POST', body: '{}' })),
   costs: () => keep('costs', () => rest('studio_costs?select=*&order=name.asc')),
   roar: () => keep('roar', async () => {
     const sb = await roarClient(), { data } = await sb.auth.getSession()
@@ -3796,7 +3824,22 @@ const SVC = [['supabase', 'Supabase', 'https://supabase.com/dashboard/org/xombkj
 const doorLine = (what, x) => line({ k: 'o', b: what, s: x.err, go: x.code === 'door' ? 'accounts' : '', label: 'Sign in' })
 const oldBackup = 30 // hours: both databases are copied once a night
 const jobsLine = (name, jobs) => { const bad = jobs.filter((j) => j.failed); return line({ k: bad.length ? 'w' : 'ok', b: `${name}: ${jobs.length} scheduled jobs`, s: bad.length ? bad.slice(0, 4).map((j) => `${j.name} failed ${j.failed} time${j.failed === 1 ? '' : 's'}`).join(', ') + ', last 7 days' : 'None failed in 7 days' }) }
+/* the check that runs by itself every 10 minutes (supabase/studio_watch.sql, Edge Function studio-watch) */
+const sayFor = (ms) => { const m = Math.max(10, Math.round(ms / 6e4)); return m < 90 ? `about ${m} minutes` : m < 2880 ? `about ${Math.round(m / 60)} hours` : `about ${Math.round(m / 1440)} days` }
+async function loadWatch() {
+  skelIn('waList', 'waFalls')
+  const x = await ask.watch()
+  if (x.err || !x.v || !x.v.since) { const say = line({ k: 'o', b: x.err ? 'The check could not be read' : 'The first check has not run yet', s: x.err || 'It runs every 10 minutes' }); $('waSay').textContent = ''; $('waList').innerHTML = say; $('waFalls').innerHTML = say; return }
+  const v = x.v, late = hoursOld(v.last) > .75, days = Array.from({ length: 30 }, (_, i) => dayKey(plusDays(today0(), i - 29))), by = {}
+  v.days.forEach(([site, day, n, good, ms]) => { (by[site] = by[site] || {})[day] = { n, good, ms } })
+  $('waSay').textContent = late ? `it stopped, the last one was ${ago(v.last)}` : `every 10 minutes, the last one ${ago(v.last)}. An email comes when one stays down`
+  const open = new Set(v.falls.filter((f) => !f[5]).map((f) => f[0]))
+  const rows = Object.entries(by).map(([k, d]) => { const c = days.map((y) => d[y]), t = c.filter(Boolean), n = t.reduce((a, y) => a + y.n, 0), good = t.reduce((a, y) => a + y.good, 0), last = t[t.length - 1]; return { k, c, p: n ? good / n * 100 : 0, ms: last ? last.ms : 0 } }).sort((a, b) => open.has(b.k) - open.has(a.k) || a.p - b.p)
+  $('waList').innerHTML = rows.map((r) => { const p = SITE_NAME[r.k]; return `<div class="wa"><b>${dotS(open.has(r.k) ? 'b' : 'ok')} ${esc(p ? p.name : r.k)}</b><div class="dd">${r.c.map((d, i) => `<i class="${!d ? '' : d.good === d.n ? 'g' : d.good / d.n > .98 ? 'y' : 'b'}" title="${sayDate(days[i])} · ${d ? `${d.good} of ${d.n} checks opened` : 'not checked'}"></i>`).join('')}</div><span class="r">${r.p === 100 ? '100' : Math.min(99.9, r.p).toFixed(1)}%<small>opened</small></span><span class="r">${(r.ms / 1000).toFixed(1)} s<small>to open</small></span></div>` }).join('')
+  $('waFalls').innerHTML = v.falls.slice(0, 12).map(([k, a, b, n, status, up]) => { const p = SITE_NAME[k]; return line({ k: up ? n > 1 ? 'w' : 'o' : 'b', b: p ? p.name : k, s: `${new Date(a).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}, ${up ? n === 1 ? 'one check only' : `for ${sayFor(Date.parse(b) - Date.parse(a) + 6e5)}` : 'still down'}${status ? `, error ${status}` : ', no answer'}` }) }).join('') || line({ k: 'ok', b: 'Every check so far opened', s: `Since ${sayDate(v.since)}` })
+}
 async function loadHealth() {
+  loadWatch()
   skelIn('heServices', 'heSites', 'heJobs')
   $('heDoors').innerHTML = DOORS.map(([b, s, href]) => line({ k: 'o', b, s, href })).join('')
   ask.health().then((x) => {
@@ -4131,6 +4174,7 @@ async function start() {
   let t = 'overview'; try { t = sessionStorage.getItem('tml_studio_tab') || t } catch (e) {}
   await loadMenu()
   if (LEAD_LINK.test(location.hash)) t = 'leads'
+  if (location.hash === '#health') t = 'health' // from the "does not open" email (supabase/functions/studio-watch)
   go(document.querySelector(`[data-pane="${t}"]`) ? t : 'overview')
   if (t !== 'overview' && t !== 'leads') checkLeads()
 }
