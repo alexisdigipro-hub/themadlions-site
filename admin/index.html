@@ -1243,8 +1243,10 @@ input[type=date] { color-scheme: dark; }
       </div>
       <div class="bento">
         <div class="card glass kpi" id="c1"></div><div class="card glass kpi" id="c2"></div><div class="card glass kpi" id="c3"></div><div class="card glass kpi" id="c4"></div>
-        <div class="card glass half"><h3>Cloudflare, by itself</h3><div class="st" id="coCf"></div></div>
-        <div class="card glass half"><h3>What Cloudflare charged</h3><div class="st" id="coPaid"></div></div>
+        <div class="card glass half"><h3>Cloudflare</h3><div class="st" id="coCf"></div></div>
+        <div class="card glass half"><h3>Supabase</h3><div class="st" id="coSb"></div></div>
+        <div class="card glass half"><h3>GitHub</h3><div class="st" id="coGh"></div></div>
+        <div class="card glass half"><h3>Latest invoices</h3><div class="st" id="coPaid"></div></div>
         <div class="card glass full"><h3>Your list</h3><div class="st" id="coList"></div></div>
         <div class="card glass full" id="coMore"><h3>Services you use, not in the list yet</h3><div class="chips" id="coChips"></div></div>
       </div>
@@ -3811,38 +3813,53 @@ function nextPay(c) {
 }
 let costs = [], editCost = {}
 /* the bills a service tells by itself (supabase/functions/studio-bills). Nothing is estimated: what it does not give, says so */
+const BILLS = [['cloudflare', 'Cloudflare', 'coCf'], ['supabase', 'Supabase', 'coSb'], ['github', 'GitHub', 'coGh']]
+const monthOf = (n) => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth() - n, 1) }
+const monthName = (d) => d.toLocaleDateString('en-GB', { month: 'long' })
+const inMonth = (rows, d) => rows.filter((q) => q.at && dayKey(new Date(q.at)).slice(0, 7) === dayKey(d).slice(0, 7))
+function useLine(m, b) { return { k: 'ok', b, s: m.list.length ? m.list.slice(0, 4).map(([k, n]) => `${k} ${cash(n, m.currency)}`).join(', ') : m.inside ? `Nothing to pay, use worth ${cash(m.inside, m.currency)} is inside the plan` : 'Nothing beyond what the plan includes', v: cash(m.total, m.currency) } }
 function drawBills(x) {
-  const c = x.v && x.v.cloudflare, out = { on: false, plans: [], charged: '' }, off = (b, s) => { $('coCf').innerHTML = line({ k: 'o', b, s }); $('coPaid').innerHTML = '<div class="empty">Nothing to show yet</div>' }
-  if (x.err) { off('Could not be read', x.err); return out }
-  if (!c || !c.set) { off('It waits for its key', 'Until then, write what Cloudflare costs in your list'); return out }
-  if (c.err) { off('Cloudflare did not answer', c.err); return out }
-  const { plans, month, paid } = c.v, L = []
-  out.on = !plans.err
-  if (plans.err) L.push({ k: 'o', b: 'Its plans could not be read', s: plans.err }); else {
-    out.plans = plans.v.list.map((q) => ({ name: `Cloudflare, ${q.name}`, amount: q.amount, currency: q.currency, every: q.every, next_on: q.next ? dayKey(new Date(q.next)) : null }))
-    plans.v.list.forEach((q) => L.push({ k: 'ok', b: q.name, s: [q.zone, q.next ? `next ${sayDate(q.next)}` : ''].filter(Boolean).join(' · '), v: cash(q.amount, q.currency), vs: q.every ? `every ${q.every}` : '' }))
-    if (!plans.v.list.length) L.push({ k: 'ok', b: 'No plan with a fixed price', s: plans.v.free ? `${plans.v.free} free plan${plans.v.free === 1 ? '' : 's'}` : '' })
-  }
-  if (month.err) L.push({ k: 'o', b: 'The use of this month is not given', s: month.err }); else L.push({ k: 'ok', b: month.v.since ? `Use since ${sayDate(month.v.since)}` : 'Use of this month, until now', s: month.v.list.length ? month.v.list.slice(0, 4).map(([k, n]) => `${k} ${cash(n, month.v.currency)}`).join(', ') : 'Nothing beyond what the plans include', v: cash(month.v.total, month.v.currency) })
-  const now = new Date(), sum = paid.err ? [] : [0, 1].map((n) => { const d = new Date(now.getFullYear(), now.getMonth() - n, 1), l = paid.v.filter((q) => q.at && dayKey(new Date(q.at)).slice(0, 7) === dayKey(d).slice(0, 7)); return { b: d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }), n: l.length, v: l.length ? cashAll(sumBy(l, (q) => q.amount)) : '' } })
-  if (sum.length && sum[0].n) out.charged = `${sum[0].v} in ${sum[0].b.split(' ')[0]}`
-  sum.filter((q) => q.n).reverse().forEach((q) => L.push({ k: 'ok', b: `Charged in ${q.b}`, s: `${q.n} invoice${q.n === 1 ? '' : 's'}`, v: q.v }))
-  $('coCf').innerHTML = L.map(line).join('')
-  $('coPaid').innerHTML = paid.err ? line({ k: 'o', b: 'The charges could not be read', s: paid.err }) : paid.v.slice(0, 8).map((q) => line({ k: q.left == null ? 'o' : q.left > 0 ? 'w' : 'ok', b: q.what[0].toUpperCase() + q.what.slice(1), s: [q.at ? sayDate(q.at) : '', q.left == null ? '' : q.left > 0 ? `${cash(q.left, q.currency)} still to pay` : 'nothing left to pay'].filter(Boolean).join(' · '), v: cash(q.amount, q.currency) })).join('') || '<div class="empty">Cloudflare has not charged anything</div>'
+  const out = { on: [], plans: [], paid: [], told: false }
+  BILLS.forEach(([id, name, box]) => {
+    const c = x.v && x.v[id], L = [], say = (b, s) => L.push({ k: 'o', b, s })
+    if (x.err) say('Could not be read', x.err)
+    else if (!c || !c.set) say('It waits for its key', `Until then, write what ${name} costs in your list`)
+    else if (c.err) say(`${name} did not answer`, c.err)
+    else {
+      const { plans, month, before, paid } = c.v
+      if (plans.err) say('Its plan could not be read', plans.err); else {
+        if (plans.v.list.length) out.on.push(name)
+        plans.v.list.forEach((q) => { out.plans.push({ name: `${name}, ${q.name}`, amount: q.amount, currency: q.currency, every: q.every, next_on: q.next ? dayKey(new Date(q.next)) : null }); L.push({ k: 'ok', b: q.name, s: [q.zone, q.next ? `next ${sayDate(q.next)}` : ''].filter(Boolean).join(' · '), v: cash(q.amount, q.currency), vs: q.every ? `every ${q.every}` : '' }) })
+        if (!plans.v.list.length) L.push({ k: 'ok', b: plans.v.name ? `Plan: ${plans.v.name}` : 'No plan with a fixed price', s: id === 'github' ? 'GitHub does not tell its price. If you pay for it, write it in your list' : plans.v.free ? `${plans.v.free} free plan${plans.v.free === 1 ? '' : 's'}` : '' })
+      }
+      if (month) month.err ? say('The use of this month is not given', month.err) : L.push(useLine(month.v, month.v.since ? `Use since ${sayDate(id === 'github' ? monthOf(0) : month.v.since)}` : 'Use of this month, until now'))
+      if (before) before.err ? say('The use of last month is not given', before.err) : L.push(useLine(before.v, `Use in ${monthName(monthOf(1))}`))
+      if (paid && paid.err) say('Its invoices could not be read', paid.err)
+      if (paid && paid.v) {
+        out.told = true
+        out.paid.push(...paid.v.map((q) => ({ ...q, name })));
+        [0, 1].forEach((n) => { const l = inMonth(paid.v, monthOf(n)); if (l.length) L.push({ k: 'ok', b: `Charged in ${monthName(monthOf(n))}`, s: `${l.length} invoice${l.length === 1 ? '' : 's'}`, v: cashAll(sumBy(l, (q) => q.amount)) }) })
+      }
+    }
+    $(box).innerHTML = L.map(line).join('')
+  })
+  out.paid.sort((a, b) => (a.at < b.at ? 1 : -1))
+  $('coPaid').innerHTML = out.paid.slice(0, 8).map((q) => line({ k: q.left == null ? 'o' : q.left > 0 ? 'w' : 'ok', b: q.what === 'invoice' || q.what === 'Invoice' ? q.name : `${q.name}, ${q.what}`, s: [q.at ? sayDate(q.at) : '', q.left == null ? '' : q.left > 0 ? `${cash(q.left, q.currency)} still to pay` : 'nothing left to pay'].filter(Boolean).join(' · '), v: cash(q.amount, q.currency) })).join('') || '<div class="empty">Nothing to show yet</div>'
   return out
 }
 async function loadCosts() {
-  skelIn('coList', 'coCf', 'coPaid', 'c1', 'c2', 'c3', 'c4')
-  const [x, auto] = await Promise.all([ask.costs(), ask.bills()]), cf = drawBills(auto)
+  skelIn('coList', 'coCf', 'coSb', 'coGh', 'coPaid', 'c1', 'c2', 'c3', 'c4')
+  const [x, auto] = await Promise.all([ask.costs(), ask.bills()]), by = drawBills(auto), told = (n) => by.on.some((s) => n.toLowerCase().includes(s.toLowerCase()))
   $('coAdd').hidden = $('coMore').hidden = !!x.err
   if (x.err) { $('coList').innerHTML = line({ k: 'o', b: 'The costs could not be read', s: x.err }); ['c1', 'c2', 'c3', 'c4'].forEach((k) => { $(k).innerHTML = '' }); return }
   costs = x.v || []
   // what a service tells by itself counts once: a line of the same name in the list is left out of the sums
-  const mine = costs.filter((c) => !(cf.on && /cloudflare/i.test(c.name))), sum = [...mine, ...cf.plans], on = sum.filter((c) => c.every && c.every !== 'once'), m = sumBy(on, (c) => c.amount / (c.every === 'year' ? 12 : 1)), y = sumBy(on, (c) => c.amount * (c.every === 'year' ? 1 : 12))
+  const mine = costs.filter((c) => !told(c.name)), sum = [...mine, ...by.plans], on = sum.filter((c) => c.every && c.every !== 'once'), m = sumBy(on, (c) => c.amount / (c.every === 'year' ? 12 : 1)), y = sumBy(on, (c) => c.amount * (c.every === 'year' ? 1 : 12))
+  const now = inMonth(by.paid, monthOf(0))
   const next = sum.map((c) => [c, nextPay(c)]).filter((r) => r[1] && r[1] >= today0()).sort((a, b) => a[1] - b[1])[0]
-  tile('c1', 'Every month', cashAll(m), cf.charged ? `the fixed prices, yearly ones divided by 12. Cloudflare charged ${cf.charged}` : 'yearly ones divided by 12', 'i-money', 1); tile('c2', 'Every year', cashAll(y), 'all of it, as it stands', 'i-cal', 1); tile('c3', 'In the list', num(costs.length), 'services and tools', 'i-box'); tile('c4', 'Next payment', next ? esc(next[0].name) : 'None yet', next ? `${sayDay(next[1])}, ${cash(+next[0].amount, next[0].currency)}` : 'give a cost its date', 'i-redo', 1)
+  tile('c1', 'Every month', cashAll(m), 'the fixed prices, yearly ones divided by 12', 'i-money', 1); tile('c2', 'Every year', cashAll(y), 'all of it, as it stands', 'i-cal', 1); tile('c3', `Charged in ${monthName(monthOf(0))}`, now.length ? cashAll(sumBy(now, (q) => q.amount)) : by.told ? 'Nothing yet' : 'Not known', now.length ? `${[...new Set(now.map((q) => q.name))].join(' and ')}, use included` : 'invoices read by themselves', 'i-box', 1); tile('c4', 'Next payment', next ? esc(next[0].name) : 'None yet', next ? `${sayDay(next[1])}, ${cash(+next[0].amount, next[0].currency)}` : 'give a cost its date', 'i-redo', 1)
   $('coList').innerHTML = costs.map((c) => { const n = nextPay(c); return line({ b: c.name, s: [mine.includes(c) ? '' : 'not in the sums, it is read by itself', c.note, n ? `next ${sayDay(n)}` : ''].filter(Boolean).join(' · '), v: cash(+c.amount, c.currency), vs: { month: 'every month', year: 'every year', once: 'once' }[c.every], html: `<button class="ib" type="button" data-cost="${c.id}" title="Change" aria-label="Change ${esc(c.name)}"><svg class="i"><use href="#i-set"/></svg></button>` }) }).join('') || '<div class="empty">Nothing here yet. Tap a service below and type what it costs.</div>'
-  const have = costs.map((c) => c.name.toLowerCase()), left = COSTLY.filter((c) => !(cf.on && c[0] === 'Cloudflare') && !have.some((h) => h.includes(c[0].toLowerCase())))
+  const have = costs.map((c) => c.name.toLowerCase()), left = COSTLY.filter((c) => !told(c[0]) && !have.some((h) => h.includes(c[0].toLowerCase())))
   $('coMore').hidden = !left.length
   $('coChips').innerHTML = left.map((c) => `<button class="chip" type="button" data-new-cost="${esc(c[0])}">${esc(c[0])}</button>`).join('')
 }
@@ -4032,6 +4049,11 @@ function needs(g) {
   }
   if (g.sales && g.sales.v) { const n = g.sales.v.subs.filter((s) => s.status === 'past_due').length; if (n) add('w', `${n} subscription payment${n === 1 ? '' : 's'} failed`, 'Paddle tries again by itself', { go: 'subs' }) }
   if (g.domains) MY_DOMAINS.forEach((d) => { const at = domainDate(g.domains, d); if (at && leftDays(at) < 45) add(leftDays(at) < 14 ? 'b' : 'w', `${d} runs out ${leftDays(at) < 0 ? '' : `in ${leftDays(at)} days`}`.trim(), sayDate(at), { go: 'domains' }) })
+  if (g.bills && g.bills.v) BILLS.forEach(([id, name]) => {
+    const c = g.bills.v[id], due = c && c.v && c.v.paid && c.v.paid.v ? c.v.paid.v.filter((q) => q.left > 0) : []
+    if (due.length) add('w', `${name}: ${cashAll(sumBy(due, (q) => q.left))} to pay`, `${due.length} open invoice${due.length === 1 ? '' : 's'}`, { go: 'costs' })
+    if (c && c.err && / 40[13]/.test(c.err)) add('w', `${name}’s costs are not read`, 'Its key does not work any more', { go: 'costs' })
+  })
   if (g.costs && g.costs.v) g.costs.v.forEach((c) => { const n = c.every === 'month' ? null : nextPay(c); if (n && n >= today0() && daysBetween(today0(), n) <= 14) add('w', `${c.name}: ${cash(+c.amount, c.currency)}`, `To be paid on ${sayDay(n)}`, { go: 'costs' }) })
   const fresh = leads.filter((l) => !l.seen_at).length
   if (fresh) add('w', `${fresh} new enquir${fresh === 1 ? 'y' : 'ies'}`, 'From the form of themadlions.com', { go: 'leads' })
@@ -4044,7 +4066,7 @@ async function loadToday() {
   $('hello').textContent = `${h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'}, ${name.split(' ')[0]}`
   $('today').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) + ' · what needs you, what sells, what runs'
   skelIn('ovNeeds', 'ovRuns', 'o1', 'o2', 'o3', 'o4', 'ovDays', 'latestLeads')
-  const g = {}, all = ['health', 'hub', 'roar', 'sales', 'costs', 'domains']
+  const g = {}, all = ['health', 'hub', 'roar', 'sales', 'costs', 'bills', 'domains']
   const draw = () => {
     const L = needs(g), wait = all.length - Object.keys(g).length
     $('ovNeeds').innerHTML = L.map(line).join('') + (wait ? '<div class="skel" style="height:44px;margin-top:8px"></div>' : L.length ? '' : line({ k: 'ok', b: 'Nothing needs you', s: 'Everything Studio can check is fine' }))
