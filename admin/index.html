@@ -860,6 +860,8 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
 .st { display: grid; }
 .str { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 9px 0; border: 0; border-top: 1px solid var(--edge); background: none; text-align: left; font: inherit; color: inherit; }
 .str:first-child { border-top: 0; }
+.gch { display: flex; flex-wrap: wrap; gap: 8px; } .goal + .goal { border-top: 1px solid var(--edge); padding-top: 4px; margin-top: 12px; } .goal .bar { display: block; }
+#wkSites .cm { grid-template-columns: minmax(0, 1fr) 84px 84px 84px; } @media (max-width: 900px) { #wkSites .cm { grid-template-columns: minmax(0, 1fr) 62px 62px; } }
 .str .t { flex: 1; min-width: 0; } .str .t b { display: block; font-size: 14.5px; font-weight: 500; line-height: 1.35; } .str .t small { display: block; margin-top: 1px; color: var(--muted); font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
 .str > .v { flex: none; text-align: right; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; } .str > .v small { display: block; font-size: 12.5px; font-weight: 400; color: var(--dim); }
 .str > .btn, .str > .ib { flex: none; } .str > img { width: 34px; height: 34px; border-radius: 10px; flex: none; }
@@ -995,6 +997,23 @@ input[type=date] { color-scheme: dark; }
         <div class="card glass half"><h3>Visitors a day, last 14 days <span class="grow"></span><button class="btn sm" type="button" data-go="visitors">Visitors</button></h3><div id="ovDays"></div></div>
         <div class="card glass half"><h3>Latest enquiries <span class="grow"></span><button class="btn sm" type="button" data-go="leads">All</button></h3><div class="rows" id="latestLeads"></div></div>
       </div>
+    </section>
+
+    <section data-pane="week" hidden>
+      <div class="head">
+        <div><h1>The week</h1><p id="wkSay"></p></div>
+        <span class="grow"></span>
+        <div class="per"><button class="ib" type="button" id="wkPrev" title="The week before" aria-label="The week before"><svg class="i"><use href="#i-left"/></svg></button><button class="btn" type="button" id="wkNow">This week</button><button class="ib" type="button" id="wkNext" title="The week after" aria-label="The week after"><svg class="i"><use href="#i-right"/></svg></button></div>
+      </div>
+      <div class="bento">
+        <div class="card glass kpi" id="wk1"></div><div class="card glass kpi" id="wk2"></div><div class="card glass kpi" id="wk3"></div><div class="card glass kpi" id="wk4"></div>
+        <div class="card glass half"><h3>Goals <span class="grow"></span><button class="btn sm" type="button" id="wkAdd" hidden><svg class="i"><use href="#i-plus"/></svg>Add a goal</button></h3><div class="st" id="wkGoals"></div></div>
+        <div class="card glass half"><h3>What stood out</h3><div class="st" id="wkOut"></div></div>
+        <div class="card glass half"><h3>From a visit to a sale</h3><div class="rows" id="wkShop"></div></div>
+        <div class="card glass half"><h3>From a visit to an enquiry</h3><div class="rows" id="wkHome"></div></div>
+        <div class="card glass full"><h3>Every site</h3><div class="cmp" id="wkSites"></div></div>
+      </div>
+      <label class="switch" id="wkMailRow" style="margin:18px 4px 0"><input type="checkbox" id="wkMail"> Email me the week every Monday at 9:00</label>
     </section>
 
     <section data-pane="visitors" hidden>
@@ -1351,6 +1370,16 @@ input[type=date] { color-scheme: dark; }
   </div>
   <div class="df"><button class="btn danger" type="button" id="coDelete">Delete</button><span class="grow"></span><button class="btn" type="button" data-close>Cancel</button><button class="btn red" type="submit" id="coSave">Save</button></div>
 </form>
+<form class="drawer glass" id="goalDrawer">
+  <div class="dh"><h2 id="goTitle">Add a goal</h2><span class="grow"></span><button class="btn ghost sm" type="button" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="db">
+    <div class="f"><span>What to count</span><div class="gch" id="goWhat"></div></div>
+    <div class="f" id="goSiteRow"><span>Of which site</span><div class="gch" id="goSite"></div></div>
+    <label class="f"><span id="goUnit">How many</span><input name="target" inputmode="decimal" placeholder="1000" required></label>
+    <div class="f"><span>In how long</span><div class="seg" id="goEvery"><button type="button" data-v="week">Every week</button><button type="button" data-v="month">Every month</button></div><span class="hint">It starts again from zero every Monday, or on the first of the month.</span></div>
+  </div>
+  <div class="df"><button class="btn danger" type="button" id="goDelete">Delete</button><span class="grow"></span><button class="btn" type="button" data-close>Cancel</button><button class="btn red" type="submit" id="goSave">Save</button></div>
+</form>
 <form class="drawer glass" id="filmsDrawer" onsubmit="return false">
   <div class="dh"><h2>Films played</h2><span class="grow"></span><button class="btn ghost sm" type="button" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="db"><p class="hint" id="fpSay" style="margin:0"></p><div class="rows fp" id="fpList"></div></div>
@@ -1515,13 +1544,13 @@ $('signout').onclick = $('signout2').onclick = () => { saveSession(null); showDo
    second row. The tabs he switched off and their order are site_settings.studio { off, order }. A third word is the short
    name for a phone, so that the second row fits without scrolling */
 const TABS = {
-  overview: ['Overview', 'i-today'], visitors: ['Statistics', 'i-users', 'Stats'], leads: ['Enquiries', 'i-mail'],
+  overview: ['Overview', 'i-today'], week: ['The week', 'i-cal', 'Week'], visitors: ['Statistics', 'i-users', 'Stats'], leads: ['Enquiries', 'i-mail'],
   products: ['Products', 'i-grid', 'All'], downloads: ['Downloads', 'i-dl'], accounts: ['Accounts', 'i-key'],
   sales: ['Sales', 'i-money'], subs: ['Subscriptions', 'i-redo'], costs: ['Costs', 'i-box'],
   health: ['Health', 'i-serv'], limits: ['Limits', 'i-grid'], domains: ['Domains', 'i-globe'],
   home: ['Home page', 'i-home', 'Home'], work: ['Films', 'i-film'], bts: ['Behind the scenes', 'i-cam', 'BTS'], people: ['People', 'i-users'], look: ['Look', 'i-sun'], alexisk: ['alexisk.gr', 'i-user'],
 }
-const MENU = [['today', 'Today', ['overview', 'visitors', 'leads'], 'i-today'], ['products', 'Products', ['products', 'downloads', 'accounts'], 'i-grid'], ['money', 'Money', ['sales', 'subs', 'costs'], 'i-money'], ['services', 'Services', ['health', 'limits', 'domains'], 'i-serv'], ['site', 'Website', ['home', 'work', 'bts', 'people', 'look', 'alexisk'], 'i-film']]
+const MENU = [['today', 'Today', ['overview', 'week', 'visitors', 'leads'], 'i-today'], ['products', 'Products', ['products', 'downloads', 'accounts'], 'i-grid'], ['money', 'Money', ['sales', 'subs', 'costs'], 'i-money'], ['services', 'Services', ['health', 'limits', 'domains'], 'i-serv'], ['site', 'Website', ['home', 'work', 'bts', 'people', 'look', 'alexisk'], 'i-film']]
 let studio = {}, tabNow = 'overview'
 const tabOff = (t) => t !== 'overview' && (studio.off || []).includes(t)
 const inOrder = (tabs) => { const o = studio.order || []; return [...tabs].sort((a, b) => (o.indexOf(a) < 0 ? 99 : o.indexOf(a)) - (o.indexOf(b) < 0 ? 99 : o.indexOf(b))) }
@@ -1563,7 +1592,7 @@ function go(tab) {
   document.querySelectorAll('[data-pane]').forEach((p) => { p.hidden = p.dataset.pane !== tab })
   scrollTo({ top: 0 })
   try { sessionStorage.setItem('tml_studio_tab', tab) } catch (e) {}
-  ;({ overview: loadToday, visitors: loadOverview, home: loadHome, work: loadWorks, leads: loadLeads, people: loadPeople, bts: loadBts, look: loadLook, alexisk: loadAk, accounts: loadAccounts, downloads: loadDownloads,
+  ;({ overview: loadToday, week: loadWeek, visitors: loadOverview, home: loadHome, work: loadWorks, leads: loadLeads, people: loadPeople, bts: loadBts, look: loadLook, alexisk: loadAk, accounts: loadAccounts, downloads: loadDownloads,
     products: loadProducts, sales: loadSales, subs: loadSubs, costs: loadCosts, health: loadHealth, limits: loadLimits, domains: loadDomains })[tab]()
 }
 $('nav').onclick = (e) => { const b = e.target.closest('button'); if (b) go(b.dataset.tab) }
@@ -3817,6 +3846,90 @@ $('coDelete').onclick = async () => {
   try { await rest(`studio_costs?id=eq.${editCost.id}`, { method: 'DELETE' }); delete kept.costs; closeDrawers(); toast('Deleted'); loadCosts() } catch (err) { toast(err.message) }
 }
 
+/* ---------- Today > The week: goals, from a visit to a sale, what stood out (supabase/studio_week.sql). The database counts, the
+   same numbers go in the Monday email (supabase/functions/studio-watch) ---------- */
+const GOALS = { visitors: 'Visitors', views: 'Page views', plays: 'Films played', enquiries: 'Enquiries', sold: 'Euros sold', sales: 'Sales', subs: 'New subscriptions', downloads: 'Downloads' }
+const monday = () => { const t = today0(); return plusDays(t, -((t.getDay() + 6) % 7)) }
+let wkOff = 0, wkSeq = 0, wkGoals = [], editGoal = {}
+$('wkPrev').onclick = () => { wkOff--; loadWeek() }
+$('wkNext').onclick = () => { if (wkOff < 0) { wkOff++; loadWeek() } }
+$('wkNow').onclick = () => { wkOff = 0; loadWeek() }
+async function loadWeek() {
+  const me = ++wkSeq, a = plusDays(monday(), 7 * wkOff), z = plusDays(a, 6), boxes = ['wkGoals', 'wkOut', 'wkShop', 'wkHome', 'wkSites'], tiles = ['wk1', 'wk2', 'wk3', 'wk4']
+  $('wkSay').textContent = `${sayRange(a, z)}${wkOff ? '' : ', until now'}, next to ${wkOff ? 'the week before it' : 'the same days of the week before'}`
+  $('wkNext').disabled = $('wkNow').disabled = !wkOff; $('wkPrev').disabled = dayKey(a) <= '2026-10-12' // the first week that was counted
+  $('wkMail').checked = !studio.nomail
+  ;[...boxes, ...tiles].forEach((k) => { $(k).innerHTML = '<div class="skel" style="height:72px"></div>' })
+  const x = await keep(`week:${dayKey(a)}`, () => rest('rpc/studio_week', { method: 'POST', body: JSON.stringify({ p_from: dayKey(a) }) }))
+  if (me !== wkSeq) return
+  $('wkAdd').hidden = !!x.err
+  if (x.err) { boxes.forEach((k) => { $(k).innerHTML = line({ k: 'o', b: 'The week could not be read', s: x.err }) }); tiles.forEach((k) => { $(k).innerHTML = '' }); return }
+  const v = x.v, n = v.n, none = '<div class="empty">Nothing in this week</div>', s1 = (k, one, many = `${one}s`) => `${num(k)} ${k === 1 ? one : many}`
+  // a site that was not counted the whole week before is not compared
+  const fair = (since) => since && new Date(since) < plusDays(a, -6), allFair = v.sites.every((q) => !q[1] || fair(q[4]))
+  const vs = (now, was, ok = true, why = '') => !ok ? why : !was ? now ? 'none the week before' : 'none the week before either' : `${change(now, was)} from ${num(was)}`
+  tile('wk1', 'Visitors', num(n.visitors[0]), vs(n.visitors[0], n.visitors[1], allFair, 'some sites were not counted the week before'), 'i-users')
+  tile('wk2', 'Enquiries', num(n.enquiries[0]), vs(n.enquiries[0], n.enquiries[1]), 'i-mail')
+  const money = (i) => Object.fromEntries(v.sold.map((q) => [q[0], +q[i]]))
+  tile('wk3', 'Sold', cashAll(money(1)), `${s1(n.sales[0], 'sale')}, ${n.sales[1] ? `${cashAll(money(2))} the week before` : 'none the week before'}`, 'i-money', 1)
+  const dl0 = v.dl_since, dlOk = dl0 && dl0 < dayKey(plusDays(a, 7))
+  tile('wk4', 'Downloads', dlOk ? num(n.downloads[0]) : '—', !dlOk ? dl0 ? `counted since ${sayDate(dl0)}` : 'the count has not started' : dl0 >= dayKey(plusDays(a, -7)) ? `counted since ${sayDate(dl0)}` : vs(n.downloads[0], n.downloads[1]), 'i-dl')
+  drawGoals(v)
+  // three steps, each as part of the first
+  const steps = (list, empty) => list[0][1] || list.some((q) => q[1]) ? list.map(([b, k, s], i) => `<div class="rowp"><span class="nm">${b}</span><small>${i && list[0][1] ? `${k && k / list[0][1] < .001 ? 'under 0.1' : +(k / list[0][1] * 100).toFixed(1)}%` : ''}</small><b>${num(k)}</b>${bar(Math.min(k, list[0][1] || k), list[0][1] || k)}</div>`).join('') : `<div class="empty">${empty}</div>`
+  $('wkShop').innerHTML = steps([['Pages opened on roarstars.com', v.shop.open], ['A product or the prices', v.shop.look], ['A buy button or the checkout', v.shop.buy], ['Sales, every product', n.sales[0]]], 'Nobody opened the shop in this week') + '<p class="note">Counted from 28 December. These are pages opened, not people: nobody is followed from page to page, so which visit became which sale is not known. RoarTransfer Pro and RoarMe Pro also sell from their own pages.</p>'
+  $('wkHome').innerHTML = steps([['Pages opened on themadlions.com', v.home.open], ['Films played', v.home.play], ['Enquiries', n.enquiries[0]]], 'Nobody opened the site in this week')
+  $('wkSites').innerHTML = v.sites.some((q) => q[1]) ? `<div class="cm hd"><span>Site</span><span class="r">Visitors</span><span class="r">Change</span><span class="r wide-only">Views</span></div>${v.sites.filter((q) => q[1] || q[2]).map(([s, k, was, views, since]) => `<div class="cm"><span class="nm"><span>${esc(s)}<span class="sub">${s1(views, 'view')}</span></span></span><span class="r">${num(k)}</span><span class="r">${fair(since) ? change(k, was) : '<span class="mut">new</span>'}</span><span class="r wide-only">${num(views)}</span></div>`).join('')}` : none
+  const L = [], down = v.falls.filter((q) => q[1]), up = v.sites.filter((q) => fair(q[4]) && q[1] + q[2] >= 20 && q[1] !== q[2]).map((q) => [q[0], q[1] - q[2]]).sort((p, q) => Math.abs(q[1]) - Math.abs(p[1]))[0]
+  if (up) L.push({ k: up[1] > 0 ? 'ok' : 'w', b: `${up[0]} ${up[1] > 0 ? 'grew' : 'fell'} the most`, s: `${s1(Math.abs(up[1]), 'visitor')} ${up[1] > 0 ? 'more' : 'fewer'} than the week before` })
+  if (v.films[0]) L.push({ k: 'ok', b: v.films[0][0], s: `The most watched film, ${s1(v.films[0][1], 'play')}` })
+  if (v.lands[0]) L.push({ k: 'ok', b: v.lands.slice(0, 3).map((q) => countryName(q[0])).join(', '), s: `Where most came from, ${s1(v.lands[0][1], 'visitor')} from the first` })
+  if (v.apps[0]) L.push({ k: 'ok', b: (APPS.find((q) => q.id === v.apps[0][0]) || { name: v.apps[0][0] }).name, s: `The most downloaded app, ${s1(v.apps[0][1], 'download')}` })
+  if (n.subs[0]) L.push({ k: 'ok', b: s1(n.subs[0], 'new subscription'), s: 'Started in this week', go: 'subs' })
+  if (v.falls.length) L.push(down.length ? { k: 'w', b: down.map((q) => (SITE_NAME[q[0]] || {}).name || q[0]).join(', '), s: `Did not open in ${s1(down.reduce((t, q) => t + q[1], 0), 'check')} of the week`, go: 'health' } : { k: 'ok', b: 'Every site opened, every time', s: `${s1(v.falls.reduce((t, q) => t + q[2], 0), 'check')} in this week`, go: 'health' })
+  $('wkOut').innerHTML = L.map(line).join('') || none
+}
+const goalSay = (n, what) => what === 'sold' ? cash(+n, 'EUR') : num(n)
+function drawGoals(v) {
+  wkGoals = v.goals
+  $('wkGoals').innerHTML = v.goals.map((g) => {
+    const from = dayOf(g.from), to = dayOf(g.to), part = Math.max(0, Math.min(1, (Date.now() - from) / (to - from))), p = g.n / g.target, over = part >= 1, days = daysBetween(today0(), to)
+    const state = p >= 1 ? ['ok', 'Reached'] : over ? ['w', 'Not reached'] : p >= part ? ['ok', 'On the way'] : ['w', 'Behind']
+    return `<div class="goal">${line({ k: state[0], b: `${GOALS[g.what]}${g.site ? `, ${g.site}` : ''}`, s: `${state[1]}${over || p >= 1 ? '' : `, ${days} day${days === 1 ? '' : 's'} left`} · ${g.every === 'week' ? sayRange(from, plusDays(to, -1)) : from.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}`, v: goalSay(g.n, g.what), vs: `of ${goalSay(g.target, g.what)}`, html: `<button class="ib" type="button" data-goal="${g.id}" title="Change" aria-label="Change the goal ${GOALS[g.what]}"><svg class="i"><use href="#i-set"/></svg></button>` })}<span class="bar"><i style="width:${Math.min(100, p * 100)}%"></i></span></div>`
+  }).join('') || '<div class="empty">No goal yet. Pick a number you want to reach and here you see how close you are.</div>'
+}
+function drawGoal() {
+  const g = editGoal, sited = ['visitors', 'views'].includes(g.what)
+  $('goWhat').innerHTML = Object.entries(GOALS).map(([k, l]) => `<button type="button" class="chip${g.what === k ? ' on' : ''}" data-v="${k}">${l}</button>`).join('')
+  $('goSiteRow').hidden = !sited
+  $('goSite').innerHTML = [['', 'All of them'], ...STAT_SITES.map((q) => [q, q])].map(([k, l]) => `<button type="button" class="chip${(g.site || '') === k ? ' on' : ''}" data-v="${k}">${l}</button>`).join('')
+  $('goUnit').textContent = g.what === 'sold' ? 'How many euros, before VAT' : 'How many'
+  $('goEvery').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.v === g.every))
+}
+function openGoal(g) {
+  editGoal = { what: 'visitors', every: 'month', site: '', ...g }
+  $('goTitle').textContent = g.id ? 'Change the goal' : 'Add a goal'; $('goDelete').hidden = !g.id
+  $('goalDrawer').elements.target.value = g.target == null ? '' : +g.target
+  drawGoal(); openDrawer($('goalDrawer'))
+}
+$('wkAdd').onclick = () => openGoal({})
+$('wkGoals').onclick = (e) => { const b = e.target.closest('[data-goal]'); if (b) openGoal(wkGoals.find((g) => g.id === b.dataset.goal)) }
+;[['goWhat', 'what'], ['goSite', 'site'], ['goEvery', 'every']].forEach(([id, k]) => { $(id).onclick = (e) => { const b = e.target.closest('button'); if (b) { editGoal[k] = b.dataset.v; drawGoal() } } })
+const forgetWeeks = () => Object.keys(kept).forEach((k) => { if (k.startsWith('week:')) delete kept[k] })
+$('goalDrawer').onsubmit = async (e) => {
+  e.preventDefault()
+  const g = editGoal, t = $('goalDrawer').elements.target.value.trim().replace(/\s/g, ''), target = Number(/[,.]\d{1,2}$/.test(t) ? `${t.slice(0, t.search(/[,.]\d{1,2}$/)).replace(/[.,]/g, '')}.${t.match(/\d{1,2}$/)[0]}` : t.replace(/[.,]/g, ''))
+  if (!(target > 0 && target < 1e9)) { toast('Give it a number above zero'); return }
+  const row = { what: g.what, site: ['visitors', 'views'].includes(g.what) && g.site || null, every: g.every, target }
+  $('goSave').disabled = true
+  try { await rest(`studio_goals${g.id ? `?id=eq.${g.id}` : ''}`, { method: g.id ? 'PATCH' : 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(row) }); forgetWeeks(); closeDrawers(); toast('Saved'); loadWeek() } catch (err) { toast(`Not saved: ${err.message}`) } finally { $('goSave').disabled = false }
+}
+$('goDelete').onclick = async () => {
+  if (!editGoal.id || !confirm('Delete this goal?')) return
+  try { await rest(`studio_goals?id=eq.${editGoal.id}`, { method: 'DELETE' }); forgetWeeks(); closeDrawers(); toast('Deleted'); loadWeek() } catch (err) { toast(err.message) }
+}
+$('wkMail').onchange = (e) => { if (e.target.checked) delete studio.nomail; else studio.nomail = true; saveStudio(e.target.checked ? 'The email comes every Monday' : 'No Monday email') }
+
 /* ---------- Services ---------- */
 const SITE_NAME = Object.fromEntries(PRODUCTS.filter((p) => p.site).map((p) => [p.site, p]))
 const DOORS = [['Paddle', 'Sales, payouts, refunds', 'https://vendors.paddle.com/'], ['Resend', 'The emails of the hub and the apps', 'https://resend.com/emails'], ['LiveKit', 'Calls in RoarMe', 'https://cloud.livekit.io/'], ['App Store Connect', 'The iPhone apps', 'https://appstoreconnect.apple.com/apps'], ['pCloud', 'Deliveries, logos, films', 'https://my.pcloud.com/'], ['Papaki', 'Domains and company email', 'https://www.papaki.com/'], ['Search Console', 'How Google shows your sites', 'https://search.google.com/search-console']]
@@ -4174,6 +4287,7 @@ async function start() {
   let t = 'overview'; try { t = sessionStorage.getItem('tml_studio_tab') || t } catch (e) {}
   await loadMenu()
   if (LEAD_LINK.test(location.hash)) t = 'leads'
+  if (location.hash === '#week') t = 'week' // from the Monday email
   if (location.hash === '#health') t = 'health' // from the "does not open" email (supabase/functions/studio-watch)
   go(document.querySelector(`[data-pane="${t}"]`) ? t : 'overview')
   if (t !== 'overview' && t !== 'leads') checkLeads()
