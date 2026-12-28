@@ -103,7 +103,7 @@ main { padding: 26px var(--pad) 90px; min-width: 0; }
 .half { grid-column: span 6; }
 .area { width: 100%; height: 220px; display: block; }
 .area .ln { fill: none; stroke: var(--red); stroke-width: 2.2; vector-effect: non-scaling-stroke; }
-.area .fl { fill: url(#redfade); }
+.area .fl {  }
 .area .gl { stroke: rgba(255,255,255,.06); vector-effect: non-scaling-stroke; }
 .area .dot { fill: var(--red); stroke: #fff; stroke-width: 2; opacity: 0; }
 .area-wrap { position: relative; }
@@ -457,6 +457,38 @@ button.chip.on { color: var(--text); background: var(--red-soft); border-color: 
 @media (max-width: 1180px) { .sts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } }
 @media (max-width: 760px) { .sts button { padding: 11px 10px; border-radius: 16px; font-size: 11.5px; } .sts b { font-size: 19px; } }
 @media (max-width: 380px) { .sts button { font-size: 10.5px; padding: 10px 8px; } }
+/* Statistics: the bar over it, the map, the week, the last half hour, side by side */
+.card .note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--dim); }
+.st-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 14px; }
+.wmap { position: relative; } .wmap svg { display: block; width: 100%; height: auto; }
+.wmap path { fill: rgba(255,255,255,.07); stroke: rgba(10,10,12,.9); stroke-width: .6; } .wmap path { vector-effect: non-scaling-stroke; } .wmap path.v { fill: var(--red); cursor: pointer; }
+.wmap .say { min-height: 18px; margin-top: 8px; font-size: 12.5px; color: var(--dim); }
+.heat { display: grid; grid-template-columns: 34px repeat(24, minmax(0, 1fr)); gap: 2px; font-size: 11px; color: var(--dim); align-items: center; }
+.heat i { display: block; aspect-ratio: 1; min-height: 9px; border-radius: 3px; background: rgba(255,255,255,.05); }
+.heat span.h { grid-column: span 6; }
+.lv { display: grid; gap: 12px; } .lv .n { font-size: 40px; font-weight: 600; letter-spacing: -.04em; line-height: 1; display: flex; align-items: center; gap: 12px; }
+.lv .n i { width: 9px; height: 9px; border-radius: 50%; background: #34d399; animation: lvp 2s infinite; } .lv .n i.o { background: rgba(255,255,255,.2); animation: none; }
+@keyframes lvp { 0% { box-shadow: 0 0 0 0 rgba(52,211,153,.5); } 70%, 100% { box-shadow: 0 0 0 9px rgba(52,211,153,0); } }
+@media (prefers-reduced-motion: reduce) { .lv .n i { animation: none; } }
+.lv .hrs { height: 46px; gap: 2px; }
+.lv-r { display: grid; gap: 2px; font-size: 13.5px; min-width: 0; } .lv-r b { font-weight: 500; overflow-wrap: anywhere; } .lv-r small { color: var(--dim); font-size: 12px; }
+.area .old { fill: none; stroke: rgba(255,255,255,.35); stroke-width: 1.5; stroke-dasharray: 5 5; vector-effect: non-scaling-stroke; }
+.cmp { display: grid; }
+.cm { display: grid; grid-template-columns: minmax(0, 1.5fr) 84px 84px 84px 84px minmax(0, 1.2fr) minmax(0, 1fr); gap: 12px; align-items: center; padding: 11px 12px; border: 0; border-radius: 14px; background: none; color: inherit; font: inherit; font-size: 14px; text-align: left; width: 100%; }
+button.cm { cursor: pointer; } button.cm:hover { background: rgba(255,255,255,.045); } button.cm:active { background: rgba(255,255,255,.08); }
+.cm.hd { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.cm > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cm .r { text-align: right; } .cm .nm { display: flex; align-items: center; gap: 11px; font-weight: 500; } .cm .nm > span { overflow: hidden; text-overflow: ellipsis; }
+.cm .nm img { width: 30px; height: 30px; border-radius: 8px; flex: none; } .cm .pi { width: 30px; height: 30px; flex: none; font-size: 11px; }
+@media (min-width: 901px) { .cm .r + .wide-only:not(.r) { padding-left: 14px; } }
+.cm .mut { color: var(--dim); font-size: 13px; } .cm .sub { display: none; }
+@media (max-width: 900px) {
+  .cm { grid-template-columns: minmax(0, 1fr) 62px 62px; gap: 8px; padding: 11px 6px; } .cm .wide-only { display: none; }
+  .cm .sub { display: block; font-weight: 400; font-size: 12px; color: var(--dim); white-space: normal; }
+  .cm.hd { letter-spacing: 0; text-transform: none; }
+}
+.nowg { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+.nowg div { padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid var(--edge); font-size: 12.5px; color: var(--dim); overflow-wrap: anywhere; } .nowg b { display: block; font-size: 22px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; }
 .rowp { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 14px; align-items: center; font-size: 14px; }
 .rowp .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rowp small { color: var(--dim); font-size: 12px; font-variant-numeric: tabular-nums; }
@@ -955,25 +987,36 @@ input[type=date] { color-scheme: dark; }
 
     <section data-pane="visitors" hidden>
       <div class="head">
-        <div><h1>Visitors</h1><p>Everyone who opened a site of yours, for the days you pick. Tap a site to see only that one</p></div>
+        <div><h1>Statistics</h1><p id="stLine"></p></div>
         <span class="grow"></span>
         <div class="per" data-per></div>
       </div>
-      <div class="sts" id="sts" aria-label="Which site"></div>
-      <div class="bento">
-        <div class="card glass kpi" id="k1"></div><div class="card glass kpi" id="k2"></div><div class="card glass kpi tap" id="k3" role="button" tabindex="0" aria-label="Films played: see which" data-films></div><div class="card glass kpi" id="k4"></div>
-        <div class="card glass wide"><h3 id="areaTitle">Visitors per day</h3><div class="area-wrap" id="areaWrap"></div></div>
-        <div class="card glass side4"><h3>Where they come from</h3><div class="rows" id="sources"></div></div>
-        <div class="card glass half" data-who="place" hidden><h3>Where they are <span class="grow"></span><span class="seg sm"></span></h3><div class="rows who"></div></div>
-        <div class="card glass half" data-who="gear"><h3>What they use <span class="grow"></span><span class="seg sm"></span></h3><div class="rows who"></div></div>
-        <div class="card glass half" data-who="when"><h3>When they come <span class="grow"></span><span class="seg sm"></span></h3><div class="rows who"></div></div>
-        <div class="card glass half" data-who="speaks" hidden><h3>The language of their browser <span class="grow"></span><span class="seg sm"></span></h3><div class="rows who"></div></div>
-        <div class="card glass half"><h3>Most visited pages <small class="dimt" id="pagesTime"></small></h3><div class="rows" id="topPages"></div></div>
-        <div class="card glass half"><h3>Most watched</h3><div class="rows" id="topFilms"></div></div>
+      <div class="st-bar">
+        <div class="seg" id="stWhat" aria-label="Sites or apps"><button type="button" data-v="sites" class="on">Sites</button><button type="button" data-v="apps">Apps</button></div>
+        <span class="grow"></span>
+        <button class="btn" type="button" id="stCsv"><svg class="i"><use href="#i-dl"/></svg>Download as a table</button>
       </div>
-      <h2 class="sec-h">Every page <span class="hint" id="pgSum"></span></h2>
-      <div class="card glass pgs-card"><div class="pgs" id="pages"></div></div>
-      <p class="hint our" id="ourSay"></p>
+      <div id="stSites">
+        <div class="sts" id="sts" aria-label="Which site"></div>
+        <div class="bento">
+          <div class="card glass kpi" id="k1"></div><div class="card glass kpi" id="k2"></div><div class="card glass kpi tap" id="k3" role="button" tabindex="0" aria-label="Films played: see which" data-films></div><div class="card glass kpi" id="k4"></div>
+          <div class="card glass wide"><h3 id="areaTitle">Visitors per day</h3><div class="area-wrap" id="areaWrap"></div></div>
+          <div class="card glass side4"><h3>The last 30 minutes</h3><div id="live"></div></div>
+          <div class="card glass wide" id="mapCard"><h3>On the map <span class="grow"></span><span class="seg sm" id="mapSeg"></span></h3><div class="wmap" id="map"></div></div>
+          <div class="card glass side4"><h3>Where they come from</h3><div class="rows" id="sources"></div></div>
+          <div class="card glass half" data-who="place" hidden><h3>Where they are <span class="grow"></span><span class="seg sm"></span></h3><div class="rows who"></div></div>
+          <div class="card glass half" data-who="gear"><h3>What they use <span class="grow"></span><span class="seg sm"></span></h3><div class="rows who"></div></div>
+          <div class="card glass half" data-who="when"><h3>When they come <span class="grow"></span><span class="seg sm"></span></h3><div class="rows who"></div></div>
+          <div class="card glass half" data-who="speaks" hidden><h3>The language of their browser <span class="grow"></span><span class="seg sm"></span></h3><div class="rows who"></div></div>
+          <div class="card glass half"><h3>Pages <span class="grow"></span><span class="seg sm" id="pgSeg"></span></h3><div class="rows" id="topPages"></div><p class="note" id="pagesTime"></p></div>
+          <div class="card glass half"><h3>Most watched</h3><div class="rows" id="topFilms"></div></div>
+        </div>
+        <div id="cmpBox"><h2 class="sec-h">Side by side</h2><div class="card glass pgs-card"><div class="cmp" id="cmp"></div></div></div>
+        <h2 class="sec-h">Every page <span class="hint" id="pgSum"></span></h2>
+        <div class="card glass pgs-card"><div class="pgs" id="pages"></div></div>
+        <p class="hint our" id="ourSay"></p>
+      </div>
+      <div id="stApps" hidden></div>
     </section>
 
     <section data-pane="work" hidden>
@@ -1440,7 +1483,7 @@ $('signout').onclick = $('signout2').onclick = () => { saveSession(null); showDo
    second row. The tabs he switched off and their order are site_settings.studio { off, order }. A third word is the short
    name for a phone, so that the second row fits without scrolling */
 const TABS = {
-  overview: ['Overview', 'i-today'], visitors: ['Visitors', 'i-users'], leads: ['Enquiries', 'i-mail'],
+  overview: ['Overview', 'i-today'], visitors: ['Statistics', 'i-users', 'Stats'], leads: ['Enquiries', 'i-mail'],
   products: ['Products', 'i-grid', 'All'], downloads: ['Downloads', 'i-dl'], accounts: ['Accounts', 'i-key'],
   sales: ['Sales', 'i-money'], subs: ['Subscriptions', 'i-redo'], costs: ['Costs', 'i-box'],
   health: ['Health', 'i-serv'], limits: ['Limits', 'i-grid'], domains: ['Domains', 'i-globe'],
@@ -1572,7 +1615,7 @@ function renderPer() {
 }
 function setPeriod(p) {
   period = p; renderPer()
-  ;({ visitors: loadOverview, products: loadPv })[tabNow]?.()
+  ;({ visitors: () => loadOverview(), products: loadPv })[tabNow]?.()
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-per] button'); if (!b) return
@@ -1689,24 +1732,27 @@ function renderSources(views) {
   $('sources').innerHTML = !n ? '<div class="empty">No visits in these days</div>' : rows.map(([g, b]) => `<div class="rowp${g === 'Not known' ? ' unk' : ''}"><span class="nm">${g}</span><small>${Math.round(b.n / n * 100)}%</small><b>${num(b.n)}</b>${b.h.size ? `<small class="hs">${[...b.h].sort((x, y) => y[1] - x[1]).slice(0, 5).map(([h, c]) => `${esc(h)} ${num(c)}`).join(', ')}</small>` : ''}<span class="bar"><i style="width:${b.n / max * 100}%"></i></span></div>`).join('')
     + (by.has('Not known') ? '<p class="note">Not known: the browser told us nothing. A typed address, a bookmark, or a link inside WhatsApp, Viber or a mail app. Until 28 December, also a second page of the same visitor.</p>' : '')
 }
-function areaChart(points) {
-  const W = 800, H = 200, max = Math.max(1, ...points.map((p) => p.v))
+function areaChart(points, box = 'areaWrap', unit = 'visitor') {
+  const W = 800, H = 200, max = Math.max(1, ...points.map((p) => p.v), ...points.map((p) => p.b || 0))
   const x = (i) => i * W / Math.max(1, points.length - 1), y = (v) => H - 6 - v / max * (H - 26)
   let d = ''; points.forEach((p, i) => { d += `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.v).toFixed(1)}` })
+  const had = points.filter((p) => p.b != null), dash = had.length > 1 ? `<path class="old" d="${points.map((p, i) => p.b == null ? '' : `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.b).toFixed(1)}`).join('')}"/>` : ''
   const grid = [0.33, 0.66, 1].map((k) => `<line class="gl" x1="0" x2="${W}" y1="${y(max * k)}" y2="${y(max * k)}"/>`).join('')
   const lab = (i) => points[i].l
-  $('areaWrap').innerHTML = `<svg class="area" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="redfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d40000" stop-opacity=".45"/><stop offset="1" stop-color="#d40000" stop-opacity="0"/></linearGradient></defs>${grid}<path class="fl" d="${d}L${W},${H}L0,${H}Z"/><path class="ln" d="${d}"/></svg><div class="axis"><span>${lab(0)}</span><span>${lab(Math.floor((points.length - 1) / 2))}</span><span>${lab(points.length - 1)}</span></div><div class="area-tip" id="aTip"></div>`
-  const svg = $('areaWrap').querySelector('svg'), tip = $('aTip')
+  $(box).innerHTML = `<svg class="area" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="redfade-${box}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d40000" stop-opacity=".45"/><stop offset="1" stop-color="#d40000" stop-opacity="0"/></linearGradient></defs>${grid}${dash}<path class="fl" style="fill:url(#redfade-${box})" d="${d}L${W},${H}L0,${H}Z"/><path class="ln" d="${d}"/></svg><div class="axis"><span>${lab(0)}</span><span>${lab(Math.floor((points.length - 1) / 2))}</span><span>${lab(points.length - 1)}</span></div><div class="area-tip"></div>${dash ? '<p class="note">The dashed line is the same stretch before it</p>' : ''}`
+  const svg = $(box).querySelector('svg'), tip = $(box).querySelector('.area-tip')
   svg.onpointermove = svg.onpointerdown = (e) => {
     const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(points.length - 1, Math.round((e.clientX - r.left) / r.width * (points.length - 1))))
     tip.style.left = `${Math.max(64, Math.min(r.width - 64, x(i) / W * r.width))}px`; tip.style.top = `${y(points[i].v) / H * r.height}px`; tip.style.opacity = 1
-    tip.textContent = `${lab(i)} · ${points[i].v} visitor${points[i].v === 1 ? '' : 's'}`
+    tip.textContent = `${lab(i)} · ${num(points[i].v)} ${unit}${points[i].v === 1 ? '' : 's'}${points[i].b == null ? '' : `, before ${num(points[i].b)}`}`
   }
   svg.onpointerleave = () => { tip.style.opacity = 0 }
 }
 const PALETTE = ['#d40000', '#f87171', '#a78bfa', '#60a5fa', '#34d399', '#fbbf24', '#71717a']
-// Today > Visitors
+// Today > Statistics, the sites
 async function loadOverview(same) {
+  drawWhat(); if (stOn === 'apps') return loadApps(same)
+  loadLive()
   ;['k1', 'k2', 'k3', 'k4'].forEach((k) => { $(k).innerHTML = '<div class="skel" style="height:14px;width:40%"></div><div class="skel" style="height:40px;width:60%;margin-top:16px"></div>' })
   // All time (Alex, 18 Oct): from the first visit ever, nothing before it to compare with
   const r = span(), key = periodKey()
@@ -1716,12 +1762,14 @@ async function loadOverview(same) {
   if (same === true && siteEv && siteEv.key === key) ({ ev, places } = siteEv)
   else try { ev = await ask(',country,city,browser,os,speaks').catch(() => { places = false; return ask('') }) } catch (e) { toast(e.message); return }
   if (key !== periodKey()) return // other days were chosen meanwhile
+  if (same !== true) ev = await withEarlier(ev, r)
+  if (key !== periodKey() || stOn !== 'sites') return
   spanFirst(r, ev); siteEv = { key, ev, places }
   // today is compared with yesterday up to the same hour, not with the whole of it
   const live = r.n === 1 && dayKey(r.from) === dayKey(new Date()), till = live ? plusDays(r.from, -1).getTime() + (Date.now() - r.from) : +r.from
   r.live = live
   const before = ev.length; ev = withoutOurs(ev); $('ourSay').textContent = before > ev.length ? `Left out: ${num(before - ev.length)} opens by our own automatic checks of the pages, on 26 and 27 December.` : ''
-  drawSites(ev.filter((e) => new Date(e.at) >= r.from)); if (siteOn) ev = ev.filter((e) => siteOf(e.path) === siteOn)
+  drawSites(ev.filter((e) => new Date(e.at) >= r.from)); renderCmp(ev.filter((e) => new Date(e.at) >= r.from), ev.filter((e) => new Date(e.at) < till), r); if (siteOn) ev = ev.filter((e) => siteOf(e.path) === siteOn)
   const cur = ev.filter((e) => new Date(e.at) >= r.from), old = ev.filter((e) => new Date(e.at) < till)
   const vis = (rows) => new Set(rows.filter((e) => e.kind === 'view').map((e) => e.visitor)).size
   const cnt = (rows, k) => rows.filter((e) => e.kind === k).length
@@ -1743,7 +1791,9 @@ async function loadOverview(same) {
     views.forEach((e) => put(pts, Math.floor(daysBetween(r.from, plusDays(new Date(e.at), 0)) / step), e.visitor))
   }
   $('areaTitle').textContent = `Visitors per ${r.n === 1 ? 'hour' : r.n > 120 ? 'week' : 'day'}, ${sayPeriod(r)}`
-  areaChart(pts.map((p) => ({ l: p.l, v: p.s.size })))
+  const past = pts.map(() => new Set()); if (!r.all) { const f0 = plusDays(r.from, -r.n), step = r.n > 120 ? 7 : 1; ev.forEach((e) => { const d = new Date(e.at); if (e.kind !== 'view' || d >= r.from) return; const i = r.n === 1 ? d.getHours() : Math.floor(daysBetween(f0, plusDays(d, 0)) / step); if (past[i]) past[i].add(e.visitor) }) }
+  const any = past.some((x) => x.size); areaChart(pts.map((p, i) => ({ l: p.l, v: p.s.size, ...(any ? { b: past[i].size } : {}) })))
+  stRows = cur; drawMap(cur.filter((e) => e.kind === 'view'))
   renderSources(cur.filter((e) => e.kind === 'view'))
   renderPages(cur)
   renderWho(cur.filter((e) => e.kind === 'view'), places)
@@ -3146,7 +3196,7 @@ function stayOf(rows) {
 const sayTime = (s) => s < 60 ? `${s} sec` : `${Math.floor(s / 60)} min${s % 60 ? ` ${s % 60} sec` : ''}`
 /* who the visitors are (Alex, 28 Dec 2026: "from which city and country, and anything else you can add"): each card has its
    own small choice. Whether a visitor is a man or a woman no site can know, so it is not here. */
-const WHO = { place: ['Cities', 'Countries'], gear: ['Device', 'System', 'Browser'], when: ['Hours', 'Days'], speaks: [] }
+const WHO = { place: ['Cities', 'Countries'], gear: ['Device', 'System', 'Browser'], when: ['Hours', 'Days', 'Week'], speaks: [] }
 const whoOn = { place: 0, gear: 0, when: 0, speaks: 0 }
 let whoRows = [], whoPlaces = false
 const nameIn = (type) => { let d; try { d = new Intl.DisplayNames(['en'], { type }) } catch (e) {} return (c) => { try { return (d && d.of(c)) || c } catch (e) { return c } } }
@@ -3170,7 +3220,7 @@ function renderWho(views, places) {
   const show = {
     place: () => whoOn.place ? list((e) => e.country, countryName) : list((e) => e.city && `${e.city}|${e.country || ''}`, (k) => k.split('|')[0], (k) => k.split('|')[1] && countryName(k.split('|')[1])),
     gear: () => list([(e) => cap(e.device), (e) => e.os, (e) => e.browser][whoOn.gear]),
-    when: () => whoOn.when ? bars(7, (d) => (d.getDay() + 6) % 7, (i) => DAY[i], 1) : bars(24, (d) => d.getHours(), (i) => `${String(i).padStart(2, '0')}:00`, 6),
+    when: () => whoOn.when === 2 ? (whoRows.length ? heatOf(whoRows.map((e) => [new Date(e.at), 1]), 'visit') : none) : whoOn.when ? bars(7, (d) => (d.getDay() + 6) % 7, (i) => DAY[i], 1) : bars(24, (d) => d.getHours(), (i) => `${String(i).padStart(2, '0')}:00`, 6),
     speaks: () => list((e) => e.speaks, langName),
   }
   document.querySelectorAll('[data-who]').forEach((c) => {
@@ -3185,11 +3235,14 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-who] .seg button'); if (!b) return
   whoOn[b.closest('[data-who]').dataset.who] = +b.dataset.i; renderWho()
 })
+let pgOn = 0, pgCur = []
+$('pgSeg').onclick = (e) => { const b = e.target.closest('button'); if (b) { pgOn = +b.dataset.i; renderPages(pgCur) } }
 function renderPages(cur) {
-  const views = cur.filter((e) => e.kind === 'view'), by = new Map(), stays = new Map()
+  pgCur = cur; $('pgSeg').innerHTML = ['Most opened', 'First page'].map((l, i) => `<button type="button" data-i="${i}" class="${i === pgOn ? 'on' : ''}">${l}</button>`).join('')
+  const views = cur.filter((e) => e.kind === 'view' && !(pgOn && moved(e))), by = new Map(), stays = new Map()
   cur.forEach((e) => { if (e.kind === 'stay') { const k = pageName(e.path); stays.set(k, [...(stays.get(k) || []), e]) } })
   const time = stayOf(cur)
-  $('pagesTime').textContent = time ? `usually ${sayTime(time)} on a page` : ''
+  $('pagesTime').textContent = pgOn ? 'The page they arrived on. A second page of the same site is left out.' : time ? `usually ${sayTime(time)} on a page` : ''
   views.forEach((e) => { const k = pageName(e.path); if (!by.has(k)) by.set(k, { n: 0, v: new Set() }); const b = by.get(k); b.n++; b.v.add(e.visitor) })
   const rows = [...by].sort((a, b) => b[1].n - a[1].n).slice(0, 8), max = Math.max(1, ...rows.map((r) => r[1].n))
   $('topPages').innerHTML = rows.length ? rows.map(([k, b]) => `<div class="rowp"><span class="nm">${esc(k)}</span><small>${num(b.v.size)} visitor${b.v.size === 1 ? '' : 's'}${stays.has(k) ? ` · ${sayTime(stayOf(stays.get(k)))}` : ''}</small><b>${num(b.n)}</b><span class="bar"><i style="width:${b.n / max * 100}%"></i></span></div>`).join('') : '<div class="empty">No visits in these days</div>'
@@ -3782,6 +3835,203 @@ async function loadToday() {
   try { leads = await rest('site_leads?select=*&order=created_at.desc&limit=500') } catch (e) {}
   countNew(); draw()
   $('latestLeads').innerHTML = leads.length ? leads.slice(0, 5).map((l) => `<div class="rowi"><span class="av2" style="width:32px;height:32px;font-size:13px">${esc((l.name || l.email)[0].toUpperCase())}</span><span class="nm">${esc(l.name || l.email)}${l.kind ? ` <span style="color:var(--dim)">· ${esc(l.kind)}</span>` : ''}</span>${l.status === 'new' ? '<span class="chip" style="height:24px"><i></i>New</span>' : `<small style="color:var(--dim)">${esc(l.status)}</small>`}</div>`).join('') : '<div class="empty">No enquiries yet</div>'
+}
+
+/* ---------- Today > Statistics: the sites, and every app the same way (Alex, 28 Dec 2026: "the way we have the statistics
+   for themadlions.com, I want them for all our apps and sites" and "put in what big companies have") ----------
+   A site is counted by its visits (site_events). An app is counted by what is done in it, which its own database already knows:
+   studio_app_events and studio_app_now of RoarMe's database (roarme/supabase/roar_studio_apps.sql), studio_hub_events of the
+   hub's (supabase/studio_hub_events.sql). Nothing is guessed: where there is no number, it says why. */
+let stOn = 'sites', stRows = [], apOn = ''
+function drawWhat() {
+  $('stWhat').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.v === stOn))
+  $('stSites').hidden = stOn !== 'sites'; $('stApps').hidden = stOn !== 'apps'
+  $('stLine').textContent = stOn === 'sites' ? 'Everyone who opened a site of yours, for the days you pick. Tap a site to see only that one' : 'What people do in every app, for the days you pick. Tap an app to see all of it'
+}
+$('stWhat').onclick = (e) => { const b = e.target.closest('button'); if (b && b.dataset.v !== stOn) { stOn = b.dataset.v; apOn = ''; loadOverview(true) } }
+
+/* small pieces both sides use */
+const bar = (v, max) => `<span class="bar"><i style="width:${v / Math.max(1, max) * 100}%"></i></span>`
+const rowsOf = (pairs, name = (k) => k, more, top = 8) => {
+  const n = pairs.reduce((a, b) => a + b[1], 0), max = Math.max(1, ...pairs.map((x) => x[1]))
+  return pairs.slice(0, top).map(([k, v]) => `<div class="rowp"><span class="nm">${esc(name(k))}</span><small>${more ? more(k) : `${Math.round(v / n * 100)}%`}</small><b>${num(v)}</b>${bar(v, max)}</div>`).join('') + (pairs.length > top ? `<p class="note">and ${pairs.length - top} more</p>` : '')
+}
+const sums = (rows, key, val) => { const m = new Map(); rows.forEach((r) => { const k = key(r); if (k) m.set(k, (m.get(k) || 0) + val(r)) }); return [...m].sort((a, b) => b[1] - a[1]) }
+const WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+function heatOf(list, unit) {
+  const c = Array.from({ length: 7 }, () => Array(24).fill(0)); list.forEach(([d, n]) => { c[(d.getDay() + 6) % 7][d.getHours()] += n })
+  const max = Math.max(...c.flat()), at = c.flat().indexOf(max), hh = (h) => `${String(h).padStart(2, '0')}:00`
+  return `<div class="heat">${c.map((r, i) => `<span>${WEEK[i]}</span>${r.map((v, h) => `<i title="${WEEK[i]} ${hh(h)} · ${num(v)}" ${v ? `style="background:rgba(212,0,0,${(.25 + .75 * v / max).toFixed(2)})"` : ''}></i>`).join('')}`).join('')}<span></span>${[0, 6, 12, 18].map((h) => `<span class="h">${hh(h)}</span>`).join('')}</div><p class="note">Busiest: ${WEEK[Math.floor(at / 24)]} at ${hh(at % 24)}, ${num(max)} ${unit}${max === 1 ? '' : 's'}</p>`
+}
+const change = (n, was) => was && n === was ? '<span class="mut">same</span>' : was ? `<span class="delta ${n >= was ? 'up' : 'down'}">${n >= was ? '↑' : '↓'} ${Math.abs(Math.round((n - was) / was * 100))}%</span>` : '<span class="mut">–</span>'
+
+/* the world, coloured by visits (world.json: the countries' outlines, made from Natural Earth, public domain) */
+let world = null, mapOn = 0, mapViews = []
+$('mapSeg').onclick = (e) => { const b = e.target.closest('button'); if (b) { mapOn = +b.dataset.i; drawMap(mapViews) } }
+async function drawMap(views, box = 'map') {
+  mapViews = views; $('mapSeg').innerHTML = ['World', 'Europe'].map((l, i) => `<button type="button" data-i="${i}" class="${i === mapOn ? 'on' : ''}">${l}</button>`).join('')
+  const by = new Map(tally(views, (e) => e.country)), el = $(box), max = Math.max(1, ...by.values())
+  if (!by.size) { el.innerHTML = `<div class="empty">${views.length ? 'The country is counted from 28 December 2026 on' : 'No visits in these days'}</div>`; return }
+  try { world = world || await fetch('world.json').then((r) => { if (!r.ok) throw 0; return r.json() }) } catch (e) { el.innerHTML = '<div class="empty">The map did not load</div>'; return }
+  if (!el.isConnected) return
+  el.innerHTML = `<svg viewBox="${mapOn ? world.eu : `0 0 ${world.w} ${world.h}`}" role="img" aria-label="Visits by country">${Object.entries(world.c).map(([c, d]) => `<path d="${d}" ${by.has(c) ? `class="v" data-c="${c}" style="fill-opacity:${(.35 + .65 * Math.sqrt(by.get(c) / max)).toFixed(2)}"` : ''}/>`).join('')}</svg><div class="say"></div>`
+  const say = (c) => { el.querySelector('.say').textContent = c ? `${countryName(c)}: ${num(by.get(c))} visit${by.get(c) === 1 ? '' : 's'}` : `${by.size} countr${by.size === 1 ? 'y' : 'ies'}. Tap one to see its number` }
+  say(); el.querySelector('svg').onclick = el.querySelector('svg').onpointerover = (e) => say(e.target.dataset.c)
+}
+
+/* the last 30 minutes, looked at again every half minute while the page is in front of him */
+let liveTimer = 0, liveAsk = 0
+const liveOn = () => tabNow === 'visitors' && stOn === 'sites' && !document.hidden && !$('app').hidden
+async function loadLive() {
+  clearTimeout(liveTimer); if (!liveOn()) return
+  const me = ++liveAsk, now = Date.now(); let ev
+  try { ev = await eventsOf('at,path,visitor,city,country,os,browser,device,referrer', new Date(now - 30 * 6e4), new Date(now + 6e4), '&kind=eq.view') } catch (e) { ev = null }
+  if (me !== liveAsk) return
+  liveTimer = setTimeout(loadLive, 30000)
+  if (!ev) { $('live').innerHTML = '<div class="empty">Could not be read</div>'; return }
+  ev = ev.filter((e) => !siteOn || siteOf(e.path) === siteOn)
+  const n = new Set(ev.map((e) => e.visitor)).size, c = Array(30).fill(0); ev.forEach((e) => { const i = 29 - Math.floor((now - Date.parse(e.at)) / 6e4); if (i in c) c[i]++ })
+  const max = Math.max(1, ...c)
+  $('live').innerHTML = `<div class="lv"><div class="n"><i class="${n ? '' : 'o'}"></i>${num(n)}</div><div class="hrs">${c.map((v, i) => `<i class="${v ? 'v' : ''}" style="height:${v / max * 100}%" title="${29 - i} min ago · ${v}"></i>`).join('')}</div>${ev.slice(-4).reverse().map((e) => `<div class="lv-r"><b>${esc(pageName(e.path))}</b><small>${esc([e.city || (e.country && countryName(e.country)), e.os, e.browser].filter(Boolean).join(' · ') || e.device || '')}${e.city || e.os ? ', ' : ''}${ago(e.at)}</small></div>`).join('') || '<small class="dimt">Nobody has opened a page in the last half hour</small>'}</div>`
+}
+document.addEventListener('visibilitychange', () => { if (liveOn()) loadLive() })
+$('sts').addEventListener('click', loadLive)
+
+/* every site next to the others */
+function renderCmp(cur, old, r) {
+  $('cmpBox').hidden = !!siteOn; if (siteOn) return
+  const of = (rows, s) => rows.filter((e) => siteOf(e.path) === s), vis = (rows) => new Set(rows.filter((e) => e.kind === 'view').map((e) => e.visitor)).size
+  const list = STAT_SITES.map((s) => { const c = of(cur, s), v = c.filter((e) => e.kind === 'view'), from = tally(v.filter((e) => !moved(e) && sourceOf(e)[0] !== 'Not known'), (e) => sourceOf(e)[1] || sourceOf(e)[0])[0], city = tally(v, (e) => e.city)[0]; return { s, n: vis(c), was: vis(of(old, s)), views: v.length, time: stayOf(c), from: from ? from[0] : '', city: city ? city[0] : '' } }).sort((a, b) => b.n - a.n)
+  $('cmp').innerHTML = '<div class="cm hd"><span>Site</span><span class="r">Visitors</span><span class="r">Change</span><span class="r wide-only">Views</span><span class="r wide-only">On a page</span><span class="wide-only">First source</span><span class="wide-only">First city</span></div>' + list.map((x) => `<button class="cm" type="button" data-cmp="${x.s}"><span class="nm"><span>${x.s}<span class="sub">${esc([`${num(x.views)} view${x.views === 1 ? '' : 's'}`, x.from, x.city].filter(Boolean).join(' · '))}</span></span></span><span class="r">${num(x.n)}</span><span class="r">${r.all ? '<span class="mut">–</span>' : change(x.n, x.was)}</span><span class="r wide-only">${num(x.views)}</span><span class="r wide-only">${x.time ? sayTime(x.time) : '<span class="mut">–</span>'}</span><span class="wide-only mut">${esc(x.from) || '–'}</span><span class="wide-only mut">${esc(x.city) || '–'}</span></button>`).join('')
+}
+$('cmp').onclick = (e) => { const b = e.target.closest('[data-cmp]'); if (b) { siteOn = b.dataset.cmp; loadOverview(true); scrollTo({ top: 0 }) } }
+
+/* what is on the page, as a table for Excel or Numbers */
+$('stCsv').onclick = () => {
+  const cell = (v) => { v = v == null ? '' : String(v); if (/^[=+\-@\t]/.test(v)) v = `'${v}`; return /[",\n;]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v } // a cell that starts like a formula is written as text
+  const when = (d) => `${dayKey(d)} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+  const app = stOn === 'apps', rows = app ? apRows.filter((e) => !apOn || e.app === apOn) : stRows
+  if (!rows.length) { toast('Nothing to download in these days'); return }
+  const T = app ? [['When', 'App', 'Person', 'What', 'Times', 'Country', 'Device', 'Version', 'Language'], ...rows.map((e) => [when(e.d), apName(e.app), e.who || '', e.what, e.n, e.country ? countryName(e.country) : '', e.device, e.version, e.lang])]
+    : [['When', 'Site', 'Page', 'What', 'Detail', 'From', 'Country', 'City', 'Device', 'System', 'Browser', 'Language'], ...rows.map((e) => [when(new Date(e.at)), siteOf(e.path), normPath(e.path), e.kind === 'stay' ? 'seconds on the page' : e.kind, e.ref, sourceOf(e).filter(Boolean).join(': '), e.country ? countryName(e.country) : '', e.city, e.device, e.os, e.browser, e.speaks ? langName(e.speaks) : ''])]
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + T.map((r) => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' }))
+  a.download = `studio-${app ? apOn || 'apps' : siteOn || 'sites'}-${dayKey(new Date())}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast(`${num(rows.length)} rows`)
+}
+
+/* ---- the apps ---- */
+let apRows = [], apData = null, apSeq = 0
+const apName = (id) => (PRODUCTS.find((p) => p.id === id) || { name: id }).name
+const AP = () => PRODUCTS.filter((p) => p.g !== 'Sites')
+const NEWP = /^(Joined|New account|New profile|New licence)$/
+const NOTAPP = /^(A link was opened|A file was downloaded|An ordino was opened)$/ // done by whoever got the link, not by a person of ours
+// what each app cannot say yet, and why
+const APSAY = {
+  roarme: 'Openings, version and language are counted since 27 December 2026. Messages and calls from the start, only how many: never what they say.',
+  roartransfer: 'The country and the device are of those who opened or downloaded. Someone who sends without an account counts as a new person for each file.',
+  roarmail: 'It says when a mailbox is added or the AI is used. How often the app is opened is not counted yet.',
+  roarlist: 'It knows the shot lists saved in an account. A list kept only on a computer is not seen.',
+  roarwriter: 'It knows the scripts saved in an account. A script kept only on a computer is not seen.',
+  roarref: 'It knows when a sheet is made. How often the app is opened is not counted yet.',
+}
+const NOAPP = 'This app runs on its own and tells us nothing yet. Until its next version counts its openings, there are its downloads and the visits to its page.'
+async function roarRpc(fn, args) {
+  const sb = await roarClient(), { data } = await sb.auth.getSession()
+  if (!data.session) throw Object.assign(new Error('Sign in once with your Roar Account'), { code: 'door' })
+  const r = await sb.rpc(fn, args); if (r.error) throw new Error(r.error.message); return r.data
+}
+const appNow = () => keep('appNow', () => roarRpc('studio_app_now', {}))
+const toRow = (x) => ({ app: x[0], d: new Date(x[1] * 1000), who: x[2], what: x[3], n: x[4], country: x[5], device: x[6], version: x[7], lang: x[8] })
+// RoarTransfer counted its own visits before the Studio did (25 October to 28 December 2026): they belong to its statistics
+const EARLY = { iPhone: ['phone', 'iPhone'], iPad: ['tablet', 'iPad'], Android: ['phone', 'Android'], Mac: ['computer', 'Mac'], Windows: ['computer', 'Windows'] }
+async function withEarlier(ev, r) {
+  const b = roarDb || localStorage.getItem('roar-account') ? await appNow() : {}
+  if (!b.v || !b.v.before) return ev
+  const from = r.all ? 0 : +plusDays(r.from, -r.n), to = +r.to
+  const old = b.v.before.filter((x) => x[0] * 1000 >= from && x[0] * 1000 < to).map((x) => { const g = EARLY[x[6]] || ['', '']; return { at: new Date(x[0] * 1000).toISOString(), kind: 'view', visitor: x[1], path: `@roartransfer.com/${x[2] === 'home' ? '' : `${x[2]}/`}`, referrer: x[3] || '', country: x[5], device: g[0], os: g[1], speaks: x[4] } })
+  return old.length ? [...old, ...ev].sort((a, c) => a.at < c.at ? -1 : a.at > c.at ? 1 : 0) : ev
+}
+async function loadApps(same) {
+  const me = ++apSeq, r = span(), key = periodKey(), from = r.all ? new Date('2026-09-01T00:00:00Z') : plusDays(r.from, -r.n)
+  if (!(same === true && apData && apData.key === key)) {
+    $('stApps').innerHTML = '<div class="skel" style="height:320px"></div>'
+    const arg = { p_from: from.toISOString(), p_to: r.to.toISOString() }, say = (e) => ({ err: (e && e.message) || 'No answer', code: e && e.code })
+    const [roar, hub, visits, dl] = await Promise.all([
+      roarRpc('studio_app_events', arg).then((v) => ({ v: v || [] }), say),
+      rest('rpc/studio_hub_events', { method: 'POST', body: JSON.stringify(arg) }).then((v) => ({ v: v || [] }), say),
+      eventsOf('at,kind,path,visitor,referrer,ref', from, r.to, '&kind=in.(view,stay)').then((v) => ({ v: withoutOurs(v) }), say),
+      getApps().catch(() => []),
+    ])
+    if (me !== apSeq || key !== periodKey()) return
+    apData = { key, rows: [...(roar.v || []), ...(hub.v || [])].map(toRow), visits: visits.v || [], dl, roar, hub }
+  }
+  const D = apData; if (r.all) { const f = D.rows.reduce((m, e) => Math.min(m, +e.d), Date.now()); r.from = plusDays(new Date(f), 0); r.n = daysBetween(r.from, r.to) }
+  r.live = r.n === 1 && dayKey(r.from) === dayKey(new Date())
+  const till = r.live ? plusDays(r.from, -1).getTime() + (Date.now() - r.from) : +r.from
+  D.cur = D.rows.filter((e) => e.d >= r.from); D.old = r.all ? [] : D.rows.filter((e) => +e.d < till); apRows = D.cur
+  if (apOn) drawApp(r); else drawApps(r)
+}
+const people = (rows) => new Set(rows.filter((e) => e.who).map((e) => e.who)).size
+const times = (rows) => rows.reduce((a, e) => a + e.n, 0)
+const doorCard = () => { const x = apData.roar; return x.err ? `<div class="card glass full"><div class="st">${line({ k: x.code === 'door' ? 'w' : 'b', b: x.code === 'door' ? 'The Roar apps are waiting for your sign-in' : 'The Roar apps could not be read', s: x.code === 'door' ? 'Sign in once under Accounts with your Roar Account, then come back here' : x.err, go: x.code === 'door' ? 'accounts' : '', label: 'Sign in' })}</div></div>` : '' }
+function drawApps(r) {
+  const D = apData, list = AP().map((p) => { const c = D.cur.filter((e) => e.app === p.id), o = D.old.filter((e) => e.app === p.id), a = p.app && D.dl.find((x) => x.app.id === p.app), mine = c.filter((e) => !NOTAPP.test(e.what))
+    return { p, n: people(mine), was: people(o.filter((e) => !NOTAPP.test(e.what))), t: times(c), top: (sums(c, (e) => e.what, (e) => e.n)[0] || [''])[0], dl: a && a.latest ? a.total : null, v: p.path ? D.visits.filter((e) => e.kind === 'view' && new Date(e.at) >= r.from && inPath(p, e)).length : null } })
+    .sort((a, b) => b.n - a.n || b.t - a.t || (b.dl || 0) - (a.dl || 0) || (b.v || 0) - (a.v || 0))
+  const all = D.cur.filter((e) => !NOTAPP.test(e.what)), was = D.old.filter((e) => !NOTAPP.test(e.what)), nw = (x) => times(x.filter((e) => e.app === 'account'))
+  $('stApps').innerHTML = `<div class="bento">${doorCard()}<div class="card glass kpi" id="a1"></div><div class="card glass kpi" id="a2"></div><div class="card glass kpi" id="a3"></div><div class="card glass kpi" id="a4"></div>
+    <div class="card glass wide"><h3>${apTitle('People', r)}, every app together</h3><div class="area-wrap" id="apArea"></div></div>
+    <div class="card glass side4"><h3>What they do most</h3><div class="rows">${rowsOf(sums(D.cur, (e) => `${apName(e.app)}: ${e.what.toLowerCase()}`, (e) => e.n), undefined, undefined, 7) || '<div class="empty">Nothing in these days</div>'}</div></div></div>
+    <h2 class="sec-h">Every app <span class="hint">${sayPeriod(r)}</span></h2><div class="card glass pgs-card"><div class="cmp" id="apTable"><div class="cm hd"><span>App</span><span class="r">People</span><span class="r">Things done</span><span class="r wide-only">Change</span><span class="r wide-only">Page visits</span><span class="wide-only">Mostly</span><span class="r wide-only">Downloads ever</span></div>${list.map((x) => `<button class="cm" type="button" data-ap="${x.p.id}"><span class="nm">${pIcon(x.p)}<span>${esc(x.p.name)}<span class="sub">${esc([x.top, x.dl != null ? `${num(x.dl)} downloads ever` : '', x.v ? `${num(x.v)} page visit${x.v === 1 ? '' : 's'}` : ''].filter(Boolean).join(' · ') || x.p.line)}</span></span></span><span class="r">${x.n ? num(x.n) : '<span class="mut">–</span>'}</span><span class="r">${x.t ? num(x.t) : '<span class="mut">–</span>'}</span><span class="r wide-only">${change(x.n, x.was)}</span><span class="r wide-only">${x.v == null ? '<span class="mut">–</span>' : num(x.v)}</span><span class="wide-only mut">${esc(x.top) || '–'}</span><span class="r wide-only">${x.dl == null ? '<span class="mut">–</span>' : num(x.dl)}</span></button>`).join('')}</div></div>
+    <p class="hint our">A dash means the app does not tell us that yet, or nothing happened in these days. Tap the app to see which.</p>`
+  kpi($('a1'), people(all), 'People', people(was), 'i-users', r); kpi($('a2'), times(all), 'Things done', times(was), 'i-redo', r); kpi($('a3'), nw(D.cur), 'New Roar Accounts', nw(D.old), 'i-key', r)
+  tile('a4', 'Downloads', D.dl.length && D.dl.every((x) => !x.failed) ? num(D.dl.reduce((a, b) => a + b.total, 0)) : '—', 'ever, every version. GitHub gives no days', 'i-dl')
+  apChart(all, D.old.filter((e) => !NOTAPP.test(e.what)), r)
+}
+const apTitle = (w, r) => `${w} per ${r.n === 1 ? 'hour' : r.n > 120 ? 'week' : 'day'}, ${sayPeriod(r)}`
+function apChart(rows, old, r) {
+  const step = r.n > 120 ? 7 : 1, n = r.n === 1 ? r.live ? new Date().getHours() + 1 : 24 : Math.ceil(r.n / step), day = r.n === 1
+  // an opening is known by its day, not by its hour, so it is not drawn on an hour
+  const fill = (list, from) => { const c = Array.from({ length: n }, () => new Set()); list.forEach((e) => { if (day && e.what === 'Opened the app') return; const i = day ? e.d.getHours() : Math.floor(daysBetween(from, plusDays(e.d, 0)) / step); if (c[i]) c[i].add(e.who || `${+e.d}${e.what}`) }); return c }
+  const c = fill(rows, r.from), o = r.all ? [] : fill(old, plusDays(r.from, -r.n)), any = o.some((x) => x.size)
+  areaChart(c.map((x, i) => ({ l: day ? `${String(i).padStart(2, '0')}:00` : sayDay(plusDays(r.from, i * step), false), v: x.size, ...(any ? { b: o[i].size } : {}) })), 'apArea', 'person')
+}
+$('stApps').onclick = (e) => {
+  const a = e.target.closest('[data-ap]'), w = e.target.closest('[data-apw]')
+  if (a) { apOn = a.dataset.ap; loadApps(true); scrollTo({ top: 0 }) }
+  if (e.target.closest('[data-apback]')) { apOn = ''; loadApps(true); scrollTo({ top: 0 }) }
+  if (w) { apWhen = +w.dataset.apw; loadApps(true) }
+}
+let apWhen = 0
+function drawApp(r) {
+  const D = apData, p = PRODUCTS.find((x) => x.id === apOn), c = D.cur.filter((e) => e.app === apOn), o = D.old.filter((e) => e.app === apOn), mine = c.filter((e) => !NOTAPP.test(e.what)), mo = o.filter((e) => !NOTAPP.test(e.what))
+  const a = p.app && D.dl.find((x) => x.app.id === p.app), pv = p.path ? D.visits.filter((e) => e.kind === 'view' && inPath(p, e)) : [], pc = pv.filter((e) => new Date(e.at) >= r.from), pol = pv.filter((e) => +new Date(e.at) < (r.live ? plusDays(r.from, -1).getTime() + (Date.now() - r.from) : +r.from))
+  const every = D.rows.some((e) => e.app === apOn), knows = every || APSAY[apOn] || ['roardino', 'roardinoapp', 'account', 'hub', 'editpanel', 'roarfxmask'].includes(apOn), ver = c.filter((e) => e.version), dev = c.filter((e) => e.device), ctry = c.filter((e) => e.country), lang = c.filter((e) => e.lang), none = '<div class="empty">Nothing in these days</div>'
+  const timed = c.filter((e) => e.what !== 'Opened the app' && e.what !== 'Used the AI'), card = (t, body, w = 'half') => `<div class="card glass ${w}"><h3>${t}</h3><div class="rows">${body}</div></div>`
+  $('stApps').innerHTML = `<div class="st-bar"><button class="btn" type="button" data-apback><svg class="i"><use href="#i-left"/></svg>All apps</button><span class="pd-h">${pIcon(p)}<b>${esc(p.name)}</b></span><span class="grow"></span><button class="btn" type="button" data-pd="${p.id}">In Products</button></div>
+    <div class="bento">${['hub', 'editpanel', 'roarfxzoom', 'roarfxlens'].includes(apOn) ? '' : knows ? doorCard() : ''}
+    <div class="card glass kpi" id="a1"></div><div class="card glass kpi" id="a2"></div><div class="card glass kpi" id="a3"></div><div class="card glass kpi" id="a4"></div>
+    ${knows ? `<div class="card glass wide"><h3>${apTitle('People', r)}</h3><div class="area-wrap" id="apArea"></div></div>` : ''}
+    <div class="card glass ${knows ? 'side4' : 'full'}"><h3>What they do</h3><div class="rows">${knows ? rowsOf(sums(c, (e) => e.what, (e) => e.n), undefined, (k) => { const n = people(c.filter((e) => e.what === k)); return n && !NOTAPP.test(k) ? `${num(n)} ${n === 1 ? 'person' : 'people'}` : '' }, 10) || none : `<div class="empty">${NOAPP}</div>`}</div></div>
+    <div class="card glass full" id="apNowC" hidden><h3>As it stands now</h3><div class="nowg" id="apNow"></div></div>
+    ${timed.length ? `<div class="card glass half"><h3>When <span class="grow"></span><span class="seg sm">${['Hours', 'Week'].map((l, i) => `<button type="button" data-apw="${i}" class="${apWhen === i ? 'on' : ''}">${l}</button>`).join('')}</span></h3><div class="rows">${apWhen ? heatOf(timed.map((e) => [e.d, e.n]), 'time') : (() => { const h = Array(24).fill(0); timed.forEach((e) => { h[e.d.getHours()] += e.n }); return barsOf(h, (i) => `${String(i).padStart(2, '0')}:00`) })()}</div></div>` : ''}
+    ${ctry.length ? card('Where they are', rowsOf(sums(ctry, (e) => e.country, (e) => e.n), countryName)) : ''}
+    ${dev.length ? card(apOn === 'account' ? 'How they signed up' : 'What they use', rowsOf(sums(dev, (e) => e.device, (e) => e.n))) : ''}
+    ${ver.length ? card('Version', rowsOf(sums(ver, (e) => e.version, (e) => e.n))) : ''}
+    ${lang.length ? card('Language of the app', rowsOf(sums(lang, (e) => e.lang, (e) => e.n), langName)) : ''}
+    ${p.path ? card('Visits to its page', pc.length ? `${rowsOf(tally(pc.filter((e) => !moved(e)), (e) => sourceOf(e)[1] || sourceOf(e)[0]), undefined, undefined, 6)}<p class="note">${num(pc.length)} visit${pc.length === 1 ? '' : 's'}, ${sayPeriod(r)}. Where they came from</p>` : '<div class="empty">No visits in these days</div>') : ''}
+    ${a && a.latest ? card('Downloads, by computer', rowsOf(PLATS.map(([l, re]) => [l, a.rows.reduce((n, v) => n + v.assets.filter((f) => re.test(f.n)).reduce((m, f) => m + f.c, 0), 0)]).filter((x) => x[1])) + '<p class="note">Ever, every version. GitHub does not say on which day</p>') : ''}
+    ${a && a.latest ? card('Downloads, by version', rowsOf(a.rows.slice(0, 8).map((v) => [(v.name.match(VER) || [v.name])[0], v.assets.filter((f) => INSTALLER.test(f.n)).reduce((n, f) => n + f.c, 0)]).filter((x) => x[1])) || none) : ''}
+    ${p.sale ? '<div class="card glass half"><h3>Sales in these days</h3><div class="st" id="apSale"><div class="skel" style="height:60px"></div></div></div>' : ''}
+    </div>${APSAY[apOn] ? `<p class="hint our">${APSAY[apOn]}</p>` : ''}`
+  if (knows) { kpi($('a1'), people(mine), 'People', people(mo), 'i-users', r); kpi($('a2'), times(c), 'Things done', times(o), 'i-redo', r); apChart(mine, mo, r) } else { tile('a1', 'People', '—', 'the app does not count them yet', 'i-users'); tile('a2', 'Things done', '—', 'the app does not count them yet', 'i-redo') }
+  const nw = c.filter((e) => NEWP.test(e.what)), nwo = o.filter((e) => NEWP.test(e.what)), hasNew = D.rows.some((e) => e.app === apOn && NEWP.test(e.what))
+  if (hasNew) kpi($('a3'), times(nw), apOn === 'editpanel' || /roarfx/.test(apOn) ? 'New licences' : 'New people', times(nwo), 'i-key', r); else if (p.path) kpi($('a3'), new Set(pc.map((e) => e.visitor)).size, 'Visitors of its page', new Set(pol.map((e) => e.visitor)).size, 'i-eye', r); else tile('a3', 'New people', '—', 'not counted', 'i-key')
+  if (a && a.latest) tile('a4', 'Downloads', num(a.total), 'ever, every version', 'i-dl'); else if (p.path && hasNew) kpi($('a4'), new Set(pc.map((e) => e.visitor)).size, 'Visitors of its page', new Set(pol.map((e) => e.visitor)).size, 'i-eye', r); else tile('a4', 'Downloads', '—', 'it opens in the browser', 'i-dl')
+  const me = apSeq, still = () => me === apSeq && apOn === p.id
+  appNow().then((x) => { const l = x.v && x.v.apps[p.id], v = x.v && x.v.versions[p.id]; if (!still() || !l) return; $('apNowC').hidden = false; $('apNow').innerHTML = [...l, ...(v || []).map(([k, n]) => [`on ${k}`, n])].map(([k, n]) => `<div><b>${num(n)}</b>${esc(k)}</div>`).join('') })
+  if (p.sale) ask.sales().then((x) => { if (!still() || !$('apSale')) return; if (x.err) { $('apSale').innerHTML = line({ k: 'o', b: 'The sales could not be read', s: x.err }); return }
+    const s = x.v.sales.filter((s) => p.sale.test(s.product || '') && new Date(s.at) >= r.from && new Date(s.at) < r.to), on = x.v.subs.filter((s) => p.sale.test(s.product || '') && liveSub(s)).length
+    $('apSale').innerHTML = line({ k: 'ok', b: `${num(on)} active subscription${on === 1 ? '' : 's'}`, s: 'Right now', go: 'subs' }) + (s.map((q) => saleLine(q, x.v)).join('') || '<div class="empty">No sale in these days</div>') })
 }
 
 renderPer()
