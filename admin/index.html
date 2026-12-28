@@ -670,6 +670,12 @@ i.fresh { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); bo
 .head > .grow { display: none; }
 .head p { max-width: 96ch; text-wrap: pretty; }
 .empty { grid-column: 1 / -1; }
+/* Find anything */
+#findDrawer { height: 100svh; } @media (min-width: 761px) { #findDrawer { height: auto; } } /* the field stays where it is when little is found */
+#fiQ { flex: 1; min-width: 0; appearance: none; } #fiQ::-webkit-search-cancel-button { display: none; } #fiList { gap: 4px; } #fiList h3 { margin: 12px 4px 4px; font-size: 13px; font-weight: 500; color: var(--dim); } #fiList h3:first-child { margin-top: 0; }
+.fi { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 8px 14px; border: 0; border-radius: 18px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.fi:hover, .fi.on { background: rgba(255,255,255,.07); } .fi:active { transform: scale(.99); } .fi > .i { flex: none; color: var(--muted); }
+.fi span { flex: 1; min-width: 0; display: grid; } .fi b { font-weight: 500; overflow-wrap: anywhere; } .fi small { color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* a closed drawer threw its shadow over the right edge of every page */
 .drawer:not(.on) { box-shadow: none; visibility: hidden; transition: transform .32s cubic-bezier(.2,.8,.2,1), visibility 0s .32s; }
 /* one setting a line: .full (the Overview's 12 columns) had made twelve narrow columns of them */
@@ -960,14 +966,14 @@ input[type=date] { color-scheme: dark; }
       <nav class="nav" id="nav" aria-label="Studio"></nav>
       <div class="foot">
         <a class="btn sm" href="../" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>Open the site</a>
-        <button class="ib" type="button" data-menu title="Arrange the menu" aria-label="Arrange the menu"><svg class="i"><use href="#i-set"/></svg></button>
+        <button class="ib" type="button" data-find title="Find anything (Ctrl K)" aria-label="Find anything"><svg class="i"><use href="#i-search"/></svg></button><button class="ib" type="button" data-menu title="Arrange the menu" aria-label="Arrange the menu"><svg class="i"><use href="#i-set"/></svg></button>
         <div class="me"><span class="av" id="meAv">A</span><div><strong id="meName">Admin</strong><small id="meMail"></small></div><button class="ib" type="button" id="signout" title="Sign out" aria-label="Sign out"><svg class="i"><use href="#i-out"/></svg></button></div>
       </div>
     </div>
   </aside>
 
   <main>
-    <div class="mtop"><img class="wordmark" src="../wordmark.png" alt=""><span class="grow"></span><button class="ib" type="button" data-menu title="Arrange the menu" aria-label="Arrange the menu"><svg class="i"><use href="#i-set"/></svg></button><a class="ib" href="../" target="_blank" rel="noopener" title="Open the site" aria-label="Open the site"><svg class="i"><use href="#i-ext"/></svg></a><button class="ib" type="button" id="signout2" title="Sign out" aria-label="Sign out"><svg class="i"><use href="#i-out"/></svg></button></div>
+    <div class="mtop"><img class="wordmark" src="../wordmark.png" alt=""><span class="grow"></span><button class="ib" type="button" data-find title="Find anything (Ctrl K)" aria-label="Find anything"><svg class="i"><use href="#i-search"/></svg></button><button class="ib" type="button" data-menu title="Arrange the menu" aria-label="Arrange the menu"><svg class="i"><use href="#i-set"/></svg></button><a class="ib" href="../" target="_blank" rel="noopener" title="Open the site" aria-label="Open the site"><svg class="i"><use href="#i-ext"/></svg></a><button class="ib" type="button" id="signout2" title="Sign out" aria-label="Sign out"><svg class="i"><use href="#i-out"/></svg></button></div>
 
     <nav class="subnav" id="siteNav" hidden></nav>
 
@@ -1336,6 +1342,10 @@ input[type=date] { color-scheme: dark; }
 <form class="drawer glass" id="filmsDrawer" onsubmit="return false">
   <div class="dh"><h2>Films played</h2><span class="grow"></span><button class="btn ghost sm" type="button" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="db"><p class="hint" id="fpSay" style="margin:0"></p><div class="rows fp" id="fpList"></div></div>
+</form>
+<form class="drawer glass" id="findDrawer" onsubmit="return false" role="search">
+  <div class="dh"><input id="fiQ" type="search" placeholder="A film, a person, an enquiry, a sale, a page" aria-label="Find anything" autocomplete="off" spellcheck="false" enterkeyhint="go"><button class="btn ghost sm" type="button" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="db" id="fiList"></div>
 </form>
 <form class="drawer glass" id="menuDrawer" onsubmit="return false">
   <div class="dh"><h2>Arrange the menu</h2><span class="grow"></span><button class="btn ghost sm" type="button" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
@@ -3479,6 +3489,49 @@ document.addEventListener('click', (e) => {
 })
 $('nav').addEventListener('click', () => { pdOpen = null }, true)
 $('siteNav').addEventListener('click', () => { pdOpen = null }, true)
+
+/* ---------- Find anything: the pages of the Studio, every site and app, films, people, clients, enquiries, sales, costs ---------- */
+const plain = (t) => String(t == null ? '' : t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ς/g, 'σ')
+let fiAll = [], fiShown = [], fiAt = 0, fiAsk = 0, fiMiss = []
+async function openFind() {
+  if (document.querySelector('.drawer.on')) return // never over something half written
+  const me = ++fiAsk; $('fiQ').value = ''; fiMiss = []
+  // g: group, b: name, s: line under it, x: more words it is found by, f: what a tap does
+  fiAll = [...Object.entries(TABS).map(([t, [n, i]]) => ({ g: 'Pages of the Studio', i, b: n, s: (MENU.find((m) => m[2].includes(t)) || [])[1], f: () => go(t) })),
+    ...PRODUCTS.map((p) => ({ g: 'Sites and apps', i: 'i-grid', b: p.name, s: p.line, x: p.dom, f: () => { pdOpen = p.id; go('products'); if (!pdBack) { history.pushState({ pd: p.id }, ''); pdBack = true } } }))]
+  openDrawer($('findDrawer')); drawFind(); $('fiQ').focus()
+  const add = (name, ask, make) => ask.then((v) => { if (me === fiAsk) { fiAll.push(...make(v)); drawFind(true) } }).catch(() => { if (me === fiAsk) { fiMiss.push(name); drawFind(true) } })
+  add('films', rest('site_works?select=*&order=position.asc'), (v) => v.map((w) => ({ g: 'Films', i: 'i-film', b: w.title, s: [w.client, w.year].filter(Boolean).join(', '), x: (w.categories || []).join(' '), f: () => { go('work'); openWork(w) } })))
+  add('people', rest('site_team?select=*&order=position.asc'), (v) => v.map((m) => ({ g: 'People', i: 'i-user', b: m.name, s: m.role, x: m.role_el, f: () => { go('people'); openPerson(m) } })))
+  add('clients', rest('site_clients?select=*&order=position.asc'), (v) => v.map((c) => ({ g: 'Clients', i: 'i-users', b: c.name, s: 'On the site', f: () => { go('people'); openClient(c) } })))
+  add('enquiries', rest('site_leads?select=*&order=created_at.desc'), (v) => v.map((l) => ({ g: 'Enquiries', i: 'i-mail', b: l.name || l.email || 'An enquiry', s: [leadTime(l.created_at), l.message].filter(Boolean).join(' · '), x: [l.email, l.company, l.kind].join(' '), f: () => { location.hash = `enquiry=${l.id}` } })))
+  add('sales', ask.sales().then((x) => { if (x.err) throw new Error(x.err); return x.v }), (v) => v.sales.map((q) => ({ g: 'Sales', i: 'i-money', b: q.product || 'A product', s: `${sayDate(q.at)}, ${cash(q.net / 100, q.currency)}`, x: q.price, f: () => { saSpan = 'a'; go('sales') } })))
+  add('costs', ask.costs().then((x) => { if (x.err) throw new Error(x.err); return x.v }), (v) => v.map((c) => ({ g: 'Costs', i: 'i-box', b: c.name, s: `${cash(+c.amount, c.currency)}${c.every === 'once' ? ', once' : ` every ${c.every}`}`, x: c.note, f: () => go('costs') })))
+}
+function drawFind(keepAt) {
+  const words = plain($('fiQ').value).split(/\s+/).filter(Boolean), by = new Map()
+  fiAll.forEach((o) => {
+    const n = plain(o.b), all = `${n} ${plain(o.s)} ${plain(o.x)}`; if (!words.every((w) => all.includes(w))) return
+    if (!words.length && o.g !== 'Pages of the Studio') return
+    by.set(o.g, [...(by.get(o.g) || []), { o, r: words.length ? n.startsWith(words[0]) ? 0 : n.includes(words[0]) ? 1 : 2 : 0 }])
+  })
+  const groups = [...by].map(([g, l]) => [g, l.sort((a, b) => a.r - b.r)]).sort((a, b) => a[1][0].r - b[1][0].r)
+  fiShown = groups.flatMap(([, l]) => l.slice(0, words.length ? 6 : 99).map((x) => x.o)); fiAt = keepAt ? Math.min(fiAt, Math.max(0, fiShown.length - 1)) : 0
+  let i = 0
+  $('fiList').innerHTML = groups.map(([g, l]) => `<h3>${g}</h3>${l.slice(0, words.length ? 6 : 99).map(({ o }) => `<button class="fi${i === fiAt ? ' on' : ''}" type="button" data-fi="${i++}"><svg class="i"><use href="#${o.i}"/></svg><span><b>${esc(o.b)}</b>${o.s ? `<small>${esc(o.s)}</small>` : ''}</span></button>`).join('')}${words.length && l.length > 6 ? `<p class="hint">and ${l.length - 6} more, write a little more</p>` : ''}`).join('')
+    + (words.length && !fiShown.length ? '<div class="empty">Nothing with these words</div>' : '') + (fiMiss.length ? `<p class="hint">Not searched, they did not answer: ${fiMiss.join(', ')}</p>` : '')
+}
+const pickFind = (i) => { const o = fiShown[i]; if (!o) return; fiAsk++; closeDrawers(); o.f() }
+$('fiQ').oninput = () => drawFind()
+$('fiList').onclick = (e) => { const b = e.target.closest('[data-fi]'); if (b) pickFind(+b.dataset.fi) }
+$('fiQ').onkeydown = (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); pickFind(fiAt) }
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
+  e.preventDefault(); fiAt = Math.max(0, Math.min(fiShown.length - 1, fiAt + (e.key === 'ArrowDown' ? 1 : -1)))
+  $('fiList').querySelectorAll('.fi').forEach((b, i) => { b.classList.toggle('on', i === fiAt); if (i === fiAt) b.scrollIntoView({ block: 'nearest' }) })
+}
+document.querySelectorAll('[data-find]').forEach((b) => { b.onclick = openFind })
+addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k' && !$('app').hidden) { e.preventDefault(); openFind() } })
 
 /* every product, once: what it is called in /api/health (site), in site_events (path), in APPS (app) and at Paddle (sale) */
 const PRODUCTS = [
