@@ -66,6 +66,7 @@ export const SEO = {
       ['Can I step through a video frame by frame?', 'Yes. The left and right arrows move one frame, and the clock shows the timecode of the frame on the screen.'],
       ['Can I save a frame as a picture?', 'Yes. One shortcut saves the frame as a PNG at full size, from the original file, named by its timecode.'],
       ['Can it stay small over my other windows?', 'Yes. The mini player is one thin strip with play, the clock and the bar, and it stays on top. A button in the player turns it on.'],
+      ['Can I jump to a timecode?', 'Yes. Press the clock or G, type a timecode, or +10 for ten frames on, and press Enter.'],
       ['Does it open without a warning?', 'On a Mac, yes: it is signed and notarized by Apple. On Windows it is not signed yet, so Windows may ask. Press More info, then Run anyway.'],
       ['Is it free?', 'Yes. No subscription, no ads and no account. Your files are never uploaded.'],
     ] },
