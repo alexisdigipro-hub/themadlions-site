@@ -9,7 +9,7 @@ import { SEO } from './seo.mjs'
 import { GUIDES } from './guides.mjs'
 import { shop } from './shop.mjs'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 47 // raise it when anything in assets/ changes
+const V = 48 // raise it when anything in assets/ changes
 const DAY = '2026-12-28' // the day the words last changed: sitemap, guides, structured data. Change it with them.
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
@@ -116,7 +116,8 @@ ${body}
 </main>
 ${fam ? family.foot('roarstars', TML, TML) + '\n' : ''}${FOOT}
 <script src="/assets/visits.js?v=${V}" defer></script>
-<script src="/assets/site.js?v=${V}" defer></script>${fam ? `
+<script src="/assets/site.js?v=${V}" defer></script>${body.includes('data-appstore') ? `
+<script src="/assets/appstore.js?v=${V}" defer></script>` : ''}${fam ? `
 <script src="/assets/family.js?v=${V}" defer></script>` : ''}
 </body>
 </html>
@@ -163,6 +164,8 @@ ${TRUST}`, { home: 1, ld: graph({ '@type': 'CollectionPage', '@id': URL_ + '/#pa
 
 // each app's own privacy policy and terms (28 Dec 2026); what is not on sale yet has none
 const L_ = 'https://themadlions.com/legal/'
+// Apple's own badge, seen only where the iPhone app can be had: assets/appstore.js asks roartransfer.com (Alex, 28 Dec 2026)
+const APPSTORE = `<div class="appstore-row" data-appstore hidden><a class="appstore" href="https://apps.apple.com/app/id6835072370" target="_blank" rel="noopener" aria-label="Download RoarTransfer on the App Store"><img src="/assets/appstore.svg" alt="Download on the App Store" width="135" height="40"></a><p>RoarTransfer for iPhone is free.</p></div>`
 const LEGAL = { mail: L_ + 'roarmail/', play: L_ + 'roarplay/', ref: L_ + 'roarref/', edit: L_ + 'editpanel/', mask: L_ + 'roarmask/', me: 'https://roarme.app/privacy/', pro: 'https://roartransfer.com/privacy/', social: 'https://roardino.com/#/legal/privacy' }
 for (const p of Object.values(PRODUCTS)) {
   const own = ['edit', 'zoom', 'mask', 'lens', 'pro', 'me'].includes(p.k) ? page('product-' + p.k) : ''
@@ -171,7 +174,7 @@ for (const p of Object.values(PRODUCTS)) {
   const x = SEO[p.k], gs = x.guides.map((g) => GUIDES.find((y) => y.slug === g))
   if (gs.includes(undefined)) throw new Error('no such guide: ' + x.guides)
   doc(p.href, x.title, x.desc, `
-<div class="hero prod"><img src="/img/p/p-${p.img}.webp?v=${V}" alt="" width="1280" height="640" fetchpriority="high">${wm(p, 'h1')}<p>${p.one}</p><span class="pr">${p.price}<small>${p.per}</small></span><div class="acts">${buy()}${own ? link('#features', p.k === 'me' ? 'Free and Pro' : 'All features') : ''}</div><p class="msg" aria-live="polite"></p>${p.say ? `<p class="say">${p.say}</p>` : ''}</div>
+<div class="hero prod"><img src="/img/p/p-${p.img}.webp?v=${V}" alt="" width="1280" height="640" fetchpriority="high">${wm(p, 'h1')}<p>${p.one}</p><span class="pr">${p.price}<small>${p.per}</small></span><div class="acts">${buy()}${own ? link('#features', p.k === 'me' ? 'Free and Pro' : 'All features') : ''}</div>${p.k === 'pro' ? APPSTORE : ''}<p class="msg" aria-live="polite"></p>${p.say ? `<p class="say">${p.say}</p>` : ''}</div>
 <div class="body"><div class="win"><img src="/img/p/u-${p.img}.webp?v=${V}" alt="${p.title} on the screen" width="1600" height="${p.img === 'mail' ? 782 : 1000}"></div>
 <div class="u3">${p.u.map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('')}</div>
 <p class="wh">${p.where}</p>

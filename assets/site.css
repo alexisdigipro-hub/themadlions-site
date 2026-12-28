@@ -111,3 +111,6 @@ footer { max-width:none; margin-top:clamp(70px,8vw,130px); padding:26px var(--pa
 /* under the family's line (family.css, a copy of themadlions-projects/public/site/family/family.css) */
 .fam ~ .bar nav { gap:4px; } .fam ~ .bar nav + nav { margin-left:4px; } .fam ~ .bar nav a { min-height:38px; } .fam ~ main { padding-top:var(--fam-h); } .fam ~ main .tabs { top:calc(56px + var(--fam-h)); }
 .duo2 { max-width:1000px; margin-inline:auto; }
+
+/* the App Store badge (appstore.js): Apple's own artwork, never redrawn */
+.appstore-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px 16px; margin-top: 22px; } .appstore-row[hidden] { display: none; } .appstore { display: inline-flex; flex: none; border-radius: 8px; } .appstore img { display: block; width: auto; height: 46px; } .appstore-row p { margin: 0; font-size: 17px; }
