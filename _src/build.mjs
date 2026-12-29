@@ -8,6 +8,7 @@ import * as family from './family.mjs'
 import { SEO } from './seo.mjs'
 import { GUIDES } from './guides.mjs'
 import { shop } from './shop.mjs'
+import { store } from './store.mjs'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
 const V = 50 // raise it when anything in assets/ changes
 const DAY = '2026-12-29' // the day the words last changed: sitemap, guides, structured data. Change it with them.
@@ -82,8 +83,11 @@ const FOOT = `<footer><nav aria-label="Legal"><a href="/pricing/">Pricing</a><a 
 const TRUST = `<section class="trust"><div class="tr"><div><b>Secure checkout</b>Payments by Paddle</div><div><b>14-day refund</b>The full amount back</div><div><b>Two Macs</b>One licence for both</div><div><b>Real support</b>Answered by the makers</div></div><p class="note">Prices are in euro. VAT or sales tax is added at checkout where it applies. Orders are processed by Paddle.com, our reseller and Merchant of Record.</p></section>`
 // The Mad Lions family (Alex, 26 Dec 2026): its line on top and its list above the footer, on every page but the checkout
 const TML = 'https://themadlions.com/'
-const doc = (path, title, desc, body, { home, css, ld, noindex, fam = true, img = '/img/og.jpg', type = 'website' } = {}) => out(path === '/404.html' ? '404.html' : path.slice(1) + 'index.html', `<!doctype html>
-<html lang="en">
+const doc = (path, title, desc, body, { home, css, ld, noindex, fam = true, img = '/img/og.jpg', type = 'website', only } = {}) => {
+// every page twice: the theme `classic` in its place, the theme `store` (_src/store.mjs) under themes/store/; the checkout is one for both
+const file = path === '/404.html' ? '404.html' : path.slice(1) + 'index.html'
+const make = (st) => `<!doctype html>
+<html lang="en"${st ? ' class="st"' : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -108,21 +112,32 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=${V}">${fam ? `
 <link rel="stylesheet" href="/assets/family.css?v=${V}">` : ''}${css ? `
-<link rel="stylesheet" href="/assets/${css}.css?v=${V}">` : ''}
+<link rel="stylesheet" href="/assets/${css}.css?v=${V}">` : ''}${st ? `
+<link rel="stylesheet" href="/assets/store.css?v=${V}">` : ''}
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body>
-${fam ? family.top('roarstars', TML, TML) + '\n' : ''}${bar(fam)}
+${fam ? family.top('roarstars', TML, TML) + '\n' : ''}${st ? st.frame : bar(fam)}
 <main>
-${body}
+${st ? st.body : body}
 </main>
 ${fam ? family.foot('roarstars', TML, TML) + '\n' : ''}${FOOT}
 <script src="/assets/visits.js?v=${V}" defer></script>
 <script src="/assets/site.js?v=${V}" defer></script>${body.includes('data-appstore') ? `
 <script src="/assets/appstore.js?v=${V}" defer></script>` : ''}${fam ? `
-<script src="/assets/family.js?v=${V}" defer></script>` : ''}
+<script src="/assets/family.js?v=${V}" defer></script>` : ''}${st ? `
+<script src="/assets/store.js?v=${V}" defer></script>` : ''}
 </body>
 </html>
-`)
+`
+if (!only) out(file, make())
+if (fam) out('themes/store/' + file, make(STORE.view(path, body)))
+}
+const STORE = store({ PRODUCTS, BETA, V, page, STAR, URL_ })
+// what only the theme `store` has; in `classic` the address leads to its place on the first page
+for (const [path, [t, d, b, old]] of Object.entries(STORE.extra)) {
+  doc(path, t, d, b, { noindex: 1, only: 1 })
+  out(path.slice(1) + 'index.html', `<!doctype html><meta charset="utf-8"><title>${t}</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${old}"><a href="${old}">RoarStars</a>\n`)
+}
 
 // Structured data: who we are once, with an @id every page points to, then what the page is about.
 const plain = (h) => h.replace(/<[^>]+>/g, '').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim()
