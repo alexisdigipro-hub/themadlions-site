@@ -5,6 +5,7 @@
 import { SEO } from './seo.mjs'
 import { GUIDES } from './guides.mjs'
 import { SHOP } from './shop.mjs'
+import { HOW } from './how.mjs'
 import { withIcons } from './icons.mjs'
 
 export const CATS = [
@@ -88,6 +89,9 @@ ${BETA.map(([g]) => shelf(g, `<ul class="rows cols">${beta.filter((b) => b.g ===
   const plans = (p) => { const s = SHOP[p.k]; if (!s?.plans || !p.act) return ''
     const [w0, a0, per0, good0, buy0] = s.plans[0]
     return `<section class="sh" id="plans"><div class="hd"><h2>Choose a plan</h2></div><article class="plan2"><div class="l"><fieldset class="pick"><legend>Plan for ${p.title}</legend>${s.plans.map(([w, a, per, good, buy], i) => `<label><input type="radio" name="plan-${s.id}" value="${w.toLowerCase()}" data-a="${a}" data-per="${per}" data-good="${good}"${buy ? ` data-plan="${buy}"` : ''}${i ? '' : ' checked'}><span>${w}</span></label>`).join('')}</fieldset><p class="cost" aria-live="polite"><b>${a0}</b><span>${per0}</span></p><p class="good">${good0}</p>${buy0 ? `<button class="pill g" type="button" data-act="${p.k}" data-buy="${buy0}" data-app="roarfx-editing">${s.btn}</button>` : `<a class="pill g" data-act="${p.k}" href="${p.act[1]}">${s.btn}</a>`}<p class="fine">${s.fine}</p><p class="msg" aria-live="polite"></p></div><ul class="has">${s.has.map((x) => `<li>${x}</li>`).join('')}</ul></article>${p.say ? `<p class="say2">${p.say}</p>` : ''}</section>` }
+  // a small tour of the app in pictures: a row on a computer, one after the other under the thumb on a phone
+  const how = (p) => { const s = HOW[p.k]; if (!s) throw new Error(`how.mjs: no steps for ${p.k}`)
+    return `<section class="sh how" id="how"><div class="hd"><h2>How it works</h2></div><ol class="hw n${s.length}">${s.map(([h, t], i) => `<li><img src="/img/how/${p.k}-${i + 1}.webp?v=${V}" alt="${p.title}: ${h}" width="800" height="450" loading="lazy" decoding="async"><b>${h}</b><span>${t}</span></li>`).join('')}</ol></section>` }
   const product = (p, classic) => {
     const x = SEO[p.k], c = catOf(p.k), own = p.k === 'pro' || p.k === 'edit' || p.k === 'mask' || p.k === 'zoom' || p.k === 'lens' || p.k === 'me' ? page('product-' + p.k) : '', gs = x.guides.map((g) => GUIDES.find((y) => y.slug === g))
     const badge = classic.match(/<div class="appstore-row".*?<\/div>/s)?.[0] || '', legal = classic.match(/href="([^"]+)">Privacy and terms</)?.[1]
@@ -99,6 +103,7 @@ ${BETA.map(([g]) => shelf(g, `<ul class="rows cols">${beta.filter((b) => b.g ===
 <header class="phd">${icon(p.k, 'xl').replace(' loading="lazy"', '')}<div>${wm(p, 'h1')}<p data-one="${p.k}">${p.one}</p><div class="ac">${main}<span class="pz">${p.price}<small>${p.per.replace(/^a month.*/, 'a month')}</small></span><button class="shr" type="button" aria-label="Share ${p.title}" data-t="${p.title}">${IC.share}</button></div></div></header>${badge}
 <dl class="facts">${facts.map(([a, b, d]) => `<div><dt>${a}</dt><dd><b>${b}</b><span>${d}</span></dd></div>`).join('')}</dl>
 <section class="sh pv"><div class="hd"><h2>Preview</h2></div><img src="/img/p/u-${p.img}.webp?v=${V}" alt="${p.title} on the screen" width="1600" height="${p.img === 'mail' ? 782 : 1000}"></section>
+${how(p)}
 <section class="sh ab"><div class="hd"><h2>${x.what}</h2></div>${x.about ? `<p class="lo">${x.about}</p>` : ''}<ul class="u">${p.u.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('')}</ul>${p.more ? `<p class="mo"><a href="${p.more}">Everything it does</a></p>` : ''}</section>
 ${p.get ? `<section class="sh" id="get"><div class="hd"><h2>Download</h2></div><ul class="dl">${p.get.map(([a, h]) => `<li>${a}<a class="cap" data-act="${p.k}" href="${h}" aria-label="Download for ${a}">Get</a></li>`).join('')}</ul></section>` : ''}
 ${pl}${!pl && !p.act && p.say ? `<p class="say2">${p.say}</p>` : ''}
