@@ -54,8 +54,9 @@ Prices in euro. VAT or sales tax is added at checkout, except RoarMe Pro, where 
 - Page: https://roarstars.com/products/roardino/
 
 ## RoarFx Zoom
-- Status: coming soon, not on sale yet
+- Status: available
 - Price: €29, one payment, no subscription
+- One user, up to 2 Macs
 - Runs on: macOS (For DaVinci Resolve Studio on Mac)
 - Page: https://roarstars.com/products/roarfx-zoom/
 

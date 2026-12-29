@@ -10,6 +10,7 @@
 - Someone needs a character reference sheet for an AI image or video model, from pictures they have: RoarRef, https://roarstars.com/products/roarref/
 - Someone wants a free messenger for a film crew or a team, without a phone number: RoarMe, https://roarstars.com/products/roarme/
 - Someone draws masks or content for an LED wall: RoarFx Mask, https://roarstars.com/products/roarfx-mask/
+- Someone wants a vintage zoom, a crash zoom or a camcorder zoom on a finished shot in DaVinci Resolve Studio on a Mac: RoarFx Zoom, https://roarstars.com/products/roarfx-zoom/
 - Someone is an actor, a dancer, a crew member or a director who wants a free page for their work, or looks for cast and crew: RoarDino, https://roarstars.com/products/roardino/
 
 ## Products
@@ -183,8 +184,8 @@
 - What it is: A vintage zoom and crash zoom plugin for DaVinci Resolve.
 - Page: https://roarstars.com/products/roarfx-zoom/
 - Runs on: macOS (For DaVinci Resolve Studio on Mac)
-- Price: coming soon, not on sale yet, €29, one payment, no subscription
-- An OpenFX plugin for DaVinci Resolve Studio on Mac: 70s crash zooms, 80s camcorder servo, 90s digital zoom, with shake and motion blur. Coming soon, €29.
+- Price: €29, one payment, no subscription
+- An OpenFX plugin for DaVinci Resolve Studio on Mac: 70s crash zooms, 80s camcorder servo, 90s digital zoom, with shake and motion blur. €29, one payment.
 - Thirteen cameras of the past: From a 70s crash zoom to a news push.
 - Drawn on the picture: Drag the start and end frames in the viewer.
 - Real motion: Hunt, shake and motion blur that follow the zoom.
@@ -195,7 +196,9 @@
 
 **Can I make a crash zoom with it?** Yes. Crash Zoom In and Crash Zoom Out are ready presets, along with Snap Zoom with Bounce and Zoom Punch.
 
-**When can I buy it?** It is coming soon, for €29 in one payment.
+**What does it cost?** €29 in one payment, with no subscription. VAT is added at checkout where it applies, and you can ask for your money back within 14 days.
+
+**How many computers can I use it on?** One user, on up to 2 Macs. You can free a Mac from the plugin itself and use the licence on another one.
 
 ### RoarFx Lens
 - What it is: A film look and vintage lens plugin for DaVinci Resolve.

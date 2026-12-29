@@ -27,7 +27,7 @@
     f.addEventListener('change', pick); pick(); // the browser may bring back an older choice
   });
   // Paddle checkout. The token is the public client-side one. A product can be bought once its price is in prices.
-  const PADDLE = { token: 'live_06a9e27377e3b67dfc441ecab5e', prices: { 'editpanel-month': 'pri_01maserbvfekxxm0abjsamxfq6', 'editpanel-year': 'pri_01masesb6pg8jde3gmkjvjw130', 'editpanel-lifetime': 'pri_01maqpzet0pnzxqa4qcqqe47an' } };
+  const PADDLE = { token: 'live_06a9e27377e3b67dfc441ecab5e', prices: { 'editpanel-month': 'pri_01maserbvfekxxm0abjsamxfq6', 'editpanel-year': 'pri_01masesb6pg8jde3gmkjvjw130', 'editpanel-lifetime': 'pri_01maqpzet0pnzxqa4qcqqe47an', 'roarfx-zoom-lifetime': 'pri_01maseycxzqjnpspb2dzep5qt8' } };
   let ready = false;
   const load = () => new Promise((ok, no) => { if (window.Paddle) return ok(); const s = document.createElement('script');
     s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });

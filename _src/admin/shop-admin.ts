@@ -33,17 +33,18 @@ const coupon = (d: any) => ({ id: d.id, code: d.code, text: d.description, type:
 
 const COMPANY = 'MAD LIONS LTD · 22 Vasil Mechkuevski Street, 2700 Blagoevgrad, Bulgaria'
 async function resend(id: string) {
-  const { data: l } = await db.from('store_licenses').select('id,license_key,email,status,env').eq('id', id).maybeSingle()
+  const { data: l } = await db.from('store_licenses').select('id,license_key,product,email,status,env').eq('id', id).maybeSingle()
   if (!l || l.env !== 'live') return json({ error: 'not_found' }, 404)
   if (l.status !== 'active') return json({ error: 'not_active' }, 409)
   if (!l.email) return json({ error: 'no_email' }, 409)
   const dl = `${URL_}/functions/v1/store-license?action=download&key=${encodeURIComponent(l.license_key)}`
-  const line = 'Here is your EditPanel licence key again. It is the same key, and it works on up to 2 Macs.'
+  const name = ({ 'roarfx-editing': 'EditPanel', 'roarfx-zoom': 'RoarFx Zoom' } as Record<string, string>)[l.product] || 'RoarStars'
+  const line = `Here is your ${name} licence key again. It is the same key, and it works on up to 2 Macs.`
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST', headers: { Authorization: `Bearer ${Deno.env.get('RESEND_API_KEY')}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: Deno.env.get('RESEND_FROM') || 'RoarStars <noreply@themadlions.com>', to: [l.email], reply_to: 'support@roarstars.com', subject: 'Your EditPanel licence',
+    body: JSON.stringify({ from: Deno.env.get('RESEND_FROM') || 'RoarStars <noreply@themadlions.com>', to: [l.email], reply_to: 'support@roarstars.com', subject: `Your ${name} licence`,
       text: `${line}\n\nLicence key: ${l.license_key}\nDownload: ${dl}\n\nQuestions: support@roarstars.com\n${COMPANY}`,
-      html: `<!doctype html><html><body style="margin:0;background:#0f0f0f;font-family:Jost,Helvetica,Arial,sans-serif;color:#f2f0ec"><table width="100%" cellpadding="0" cellspacing="0" style="padding:40px 16px"><tr><td align="center"><table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#171717;border-radius:24px;padding:36px 28px;text-align:center"><tr><td style="font-size:26px;font-weight:700">EDITPANEL</td></tr><tr><td style="color:#b3b0a8;font-size:15px;line-height:1.6;padding:12px 0 22px">${line}</td></tr><tr><td style="font-family:Menlo,monospace;font-size:19px;letter-spacing:1px;background:#0f0f0f;border-radius:14px;padding:16px">${l.license_key}</td></tr><tr><td style="padding:26px 0 8px"><a href="${dl}" style="display:inline-block;background:#e1ae58;color:#120e07;text-decoration:none;font-weight:700;border-radius:999px;padding:13px 28px">Download for Mac</a></td></tr><tr><td style="color:#8a877f;font-size:12px;line-height:1.7;padding-top:22px">Questions: support@roarstars.com<br>${COMPANY}</td></tr></table></td></tr></table></body></html>` }),
+      html: `<!doctype html><html><body style="margin:0;background:#0f0f0f;font-family:Jost,Helvetica,Arial,sans-serif;color:#f2f0ec"><table width="100%" cellpadding="0" cellspacing="0" style="padding:40px 16px"><tr><td align="center"><table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#171717;border-radius:24px;padding:36px 28px;text-align:center"><tr><td style="font-size:26px;font-weight:700">${name.toUpperCase()}</td></tr><tr><td style="color:#b3b0a8;font-size:15px;line-height:1.6;padding:12px 0 22px">${line}</td></tr><tr><td style="font-family:Menlo,monospace;font-size:19px;letter-spacing:1px;background:#0f0f0f;border-radius:14px;padding:16px">${l.license_key}</td></tr><tr><td style="padding:26px 0 8px"><a href="${dl}" style="display:inline-block;background:#e1ae58;color:#120e07;text-decoration:none;font-weight:700;border-radius:999px;padding:13px 28px">Download for Mac</a></td></tr><tr><td style="color:#8a877f;font-size:12px;line-height:1.7;padding-top:22px">Questions: support@roarstars.com<br>${COMPANY}</td></tr></table></td></tr></table></body></html>` }),
   })
   if (!r.ok) { console.log('resend', r.status); return json({ error: 'mail_failed' }, 502) }
   await db.from('store_licenses').update({ emailed_at: new Date().toISOString() }).eq('id', l.id)

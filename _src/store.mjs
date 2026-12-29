@@ -19,7 +19,7 @@ const TODAY = [
   { list: ['mail', 'me', 'play', 'ref'], h: 'Free apps for every day', say: 'No payment', href: '/apps/' },
   { k: 'pro', wide: 1 },
   { k: 'mask', wide: 1 },
-  { list: ['zoom', 'lens'], h: 'Coming to RoarFx', say: 'Plugins on the way', href: '/plugins/', art: 'zoom' },
+  { list: ['zoom', 'lens'], h: 'Old cameras, old lenses', say: 'RoarFx for DaVinci Resolve', href: '/plugins/', art: 'zoom' },
   { k: 'social' },
   { k: 'me', wide: 1 },
 ]
@@ -88,14 +88,14 @@ ${BETA.map(([g]) => shelf(g, `<ul class="rows cols">${beta.filter((b) => b.g ===
   // a product
   const plans = (p) => { const s = SHOP[p.k]; if (!s?.plans || !p.act) return ''
     const [w0, a0, per0, good0, buy0] = s.plans[0]
-    return `<section class="sh" id="plans"><div class="hd"><h2>Choose a plan</h2></div><article class="plan2"><div class="l"><fieldset class="pick"><legend>Plan for ${p.title}</legend>${s.plans.map(([w, a, per, good, buy], i) => `<label><input type="radio" name="plan-${s.id}" value="${w.toLowerCase()}" data-a="${a}" data-per="${per}" data-good="${good}"${buy ? ` data-plan="${buy}"` : ''}${i ? '' : ' checked'}><span>${w}</span></label>`).join('')}</fieldset><p class="cost" aria-live="polite"><b>${a0}</b><span>${per0}</span></p><p class="good">${good0}</p>${buy0 ? `<button class="pill g" type="button" data-act="${p.k}" data-buy="${buy0}" data-app="roarfx-editing">${s.btn}</button>` : `<a class="pill g" data-act="${p.k}" href="${p.act[1]}">${s.btn}</a>`}<p class="fine">${s.fine}</p><p class="msg" aria-live="polite"></p></div><ul class="has">${s.has.map((x) => `<li>${x}</li>`).join('')}</ul></article>${p.say ? `<p class="say2">${p.say}</p>` : ''}</section>` }
+    return `<section class="sh" id="plans"><div class="hd"><h2>${s.plans.length < 2 ? 'Get it' : 'Choose a plan'}</h2></div><article class="plan2"><div class="l">${s.plans.length < 2 ? '' : `<fieldset class="pick"><legend>Plan for ${p.title}</legend>${s.plans.map(([w, a, per, good, buy], i) => `<label><input type="radio" name="plan-${s.id}" value="${w.toLowerCase()}" data-a="${a}" data-per="${per}" data-good="${good}"${buy ? ` data-plan="${buy}"` : ''}${i ? '' : ' checked'}><span>${w}</span></label>`).join('')}</fieldset>`}<p class="cost" aria-live="polite"><b>${a0}</b><span>${per0}</span></p><p class="good">${good0}</p>${buy0 ? `<button class="pill g" type="button" data-act="${p.k}" data-buy="${buy0}" data-app="${p.app || 'roarfx-editing'}">${s.btn}</button>` : `<a class="pill g" data-act="${p.k}" href="${p.act[1]}">${s.btn}</a>`}<p class="fine">${s.fine}</p><p class="msg" aria-live="polite"></p></div><ul class="has">${s.has.map((x) => `<li>${x}</li>`).join('')}</ul></article>${p.say ? `<p class="say2">${p.say}</p>` : ''}</section>` }
   // a small tour of the app in pictures: a row on a computer, one after the other under the thumb on a phone
   const how = (p) => { const s = HOW[p.k]; if (!s) throw new Error(`how.mjs: no steps for ${p.k}`)
     return `<section class="sh how" id="how"><div class="hd"><h2>How it works</h2></div><ol class="hw n${s.length}">${s.map(([h, t], i) => `<li><img src="/img/how/${p.k}-${i + 1}.webp?v=${V}" alt="${p.title}: ${h}" width="800" height="450" loading="lazy" decoding="async"><b>${h}</b><span>${t}</span></li>`).join('')}</ol></section>` }
   const product = (p, classic) => {
     const x = SEO[p.k], c = catOf(p.k), own = p.k === 'pro' || p.k === 'edit' || p.k === 'mask' || p.k === 'zoom' || p.k === 'lens' || p.k === 'me' ? page('product-' + p.k) : '', gs = x.guides.map((g) => GUIDES.find((y) => y.slug === g))
     const badge = classic.match(/<div class="appstore-row".*?<\/div>/s)?.[0] || '', legal = classic.match(/href="([^"]+)">Privacy and terms</)?.[1]
-    const pl = plans(p), main = !p.act ? '<span class="pill off">Coming soon</span>' : pl ? `<a class="pill g" data-act="${p.k}" href="#plans">Choose a plan</a>` : p.get ? `<a class="pill g" data-act="${p.k}" href="#get">Download</a>` : `<a class="pill g" data-act="${p.k}" href="${p.act[1]}">${p.act[0]}</a>`
+    const pl = plans(p), main = !p.act ? '<span class="pill off">Coming soon</span>' : pl ? `<a class="pill g" data-act="${p.k}" href="#plans">${SHOP[p.k].plans.length < 2 ? SHOP[p.k].btn : 'Choose a plan'}</a>` : p.get ? `<a class="pill g" data-act="${p.k}" href="#get">Download</a>` : `<a class="pill g" data-act="${p.k}" href="${p.act[1]}">${p.act[0]}</a>`
     const facts = [['Price', p.price, p.per.replace(/ or €399.*/, '')], ['Kind', IC[c.ic], c.name], ['Works on', x.os.includes(',') ? IC.any : x.os === 'macOS' ? '<em>Mac</em>' : '<em>Web</em>', p.where], ...(paid(p) ? [['Refund', '14', 'days, the full amount']] : []), ['Made by', STAR, 'The Mad Lions']]
     const more = c.ks.filter((k) => k !== p.k).concat(all.filter((k) => !c.ks.includes(k))).slice(0, 6)
     return `<div class="mini2" aria-hidden="true" inert>${icon(p.k)}${wm(p)}${main}</div>

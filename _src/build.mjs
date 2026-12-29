@@ -10,7 +10,7 @@ import { GUIDES } from './guides.mjs'
 import { shop } from './shop.mjs'
 import { store } from './store.mjs'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 56 // raise it when anything in assets/ changes
+const V = 57 // raise it when anything in assets/ changes
 const DAY = '2026-12-29' // the day the words last changed: sitemap, guides, structured data. Change it with them.
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { if (/="undefined"/.test(s)) throw new Error(`${p}: a link without its address`); mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
@@ -44,7 +44,9 @@ const PRODUCTS = {
     u: [['Every side, one sheet', 'Front, side, back, face and expressions, in nine layouts.'], ['A photo editor inside', 'Light, colour, curves and retouch that keeps the skin.'], ['Your characters in order', 'Folders, search and Recently deleted.']] },
   social: { slug: 'roardino', pre: 'ROAR', name: 'DINO', one: 'The social place for film, theatre and dance.', where: 'In the browser, on a phone or a computer', price: 'Free', per: 'no payment', act: ['Join Roardino', 'https://roardino.com/'], cat: 'SocialNetworkingApplication',
     u: [['Your work, on one page', 'Photos, videos and what you do, with a way to reach you.'], ['Find people, and be found', 'Search by craft, city and the details a casting needs.'], ['Feed, stories and chat', 'Post your work, follow the people you like, talk to them there.']] },
-  zoom: { slug: 'roarfx-zoom', pre: 'ROARFX ', name: 'ZOOM', one: 'The zoom of an old camera, on any shot.', where: 'For DaVinci Resolve Studio on Mac', price: '€29', per: 'one payment, no subscription', act: null, say: 'Not on sale yet. VAT is added at checkout where it applies.', cat: 'MultimediaApplication',
+  zoom: { slug: 'roarfx-zoom', pre: 'ROARFX ', name: 'ZOOM', one: 'The zoom of an old camera, on any shot.', where: 'For DaVinci Resolve Studio on Mac', price: '€29', per: 'one payment, no subscription',
+    act: ['Get RoarFx Zoom'], cat: 'MultimediaApplication', app: 'roarfx-zoom', buy: [['lifetime', 'Get RoarFx Zoom', '29']],
+    say: 'VAT is added at checkout where it applies. 14 days refund, no questions asked.',
     u: [['Thirteen cameras of the past', 'From a 70s crash zoom to a news push.'], ['Drawn on the picture', 'Drag the start and end frames in the viewer.'], ['Real motion', 'Hunt, shake and motion blur that follow the zoom.']] },
   lens: { slug: 'roarfx-lens', pre: 'ROARFX ', name: 'LENS', one: 'Old lenses and film looks, on any shot.', where: 'For DaVinci Resolve Studio on Mac', price: '€29', per: 'one payment, no subscription', act: null, say: 'Not on sale yet. VAT is added at checkout where it applies.', cat: 'MultimediaApplication',
     u: [['Fourteen lenses', 'Soviet swirl, 70s glow, gold anamorphic and more.'], ['Eleven film looks', 'Cinema print, night negative, 16mm, black and white.'], ['Twelve recipes', 'Lens, look, grain and glow together, in one pick.']] },
@@ -63,7 +65,7 @@ const STAR = '<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="
 const wm = (p, t = 'div') => `<${t} class="w"><i>${p.pre}</i>${p.name}</${t}>`
 const link = (href, word, cls = '', mark = '') => `<a class="pill ${cls}" href="${href}"${mark}${/\.pkg$/.test(href) ? ' download' : ''}>${word}</a>`
 // data-p (the whole of it), data-one, data-offer, data-act: what the panel at /admin/ hides, writes or pauses, through the Worker
-const act = (p) => p.act ? link(p.k === 'edit' ? p.href : p.act[1], p.act[0], 'g', ` data-act="${p.k}"`) : '<span class="pill off">Coming soon</span>'
+const act = (p) => p.act ? link(p.act[1] || p.href, p.act[0], 'g', ` data-act="${p.k}"`) : '<span class="pill off">Coming soon</span>'
 const card = (p, top) => `<article data-p="${p.k}" class="pc${top ? ' big' : ''}${top && p.k === 'edit' ? ' top' : ''}">${top ? `<span class="of" data-offer="${p.k}">${p.offer}</span>` : ''}<a class="sh" href="${p.href}" aria-label="${p.title}"><img src="/img/p/p-${p.img}.webp?v=${V}" alt="" width="1280" height="640"><img src="/img/p/u-${p.img}.webp?v=${V}" alt="${p.title} on the screen" width="1600" height="1000"></a><div class="bd">${wm(p, 'h3')}<p data-one="${p.k}">${p.one}</p><span class="pr">${p.price}<small>${p.per}</small></span>${act(p)}<small class="on">${p.where}</small></div></article>`
 
 // The menu: three each side of the mark, made from PRODUCTS and BETA, so a new product shows in it by itself.
@@ -158,7 +160,7 @@ const faq = (qs) => `<section class="feat faq"><div class="head"><h2>Good <b>que
 const guideCards = (gs) => `<div class="ft gl">${gs.map((g) => `<a href="/guides/${g.slug}/"><h3>${g.h}</h3><p>${g.d}</p></a>`).join('')}</div>`
 // An offer only for what can be had today: a coming soon product shows its price on the page, not here.
 const offer = (price, name, unit, vat = false) => ({ '@type': 'Offer', ...(name ? { name } : {}), price, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', ...(unit ? { priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'EUR', unitText: unit, valueAddedTaxIncluded: vat } } : {}), seller: { '@id': URL_ + '/#org' } })
-const OFFERS = { pro: [offer('25', 'Monthly', 'MONTH'), offer('250', 'Yearly', 'YEAR')], edit: PRODUCTS.edit.buy.map(([, t, a, u]) => offer(a, t, u)), mask: [offer('15', 'Monthly', 'MONTH'), offer('150', 'Yearly', 'YEAR'), offer('399', 'Lifetime')], me: [offer('0', 'RoarMe'), offer('4.99', 'RoarMe Pro, monthly', 'MONTH', true), offer('39.99', 'RoarMe Pro, yearly', 'YEAR', true)], mail: [offer('0')], play: [offer('0')], ref: [offer('0', 'Up to 10 characters')], social: [offer('0')] }
+const OFFERS = { pro: [offer('25', 'Monthly', 'MONTH'), offer('250', 'Yearly', 'YEAR')], edit: PRODUCTS.edit.buy.map(([, t, a, u]) => offer(a, t, u)), mask: [offer('15', 'Monthly', 'MONTH'), offer('150', 'Yearly', 'YEAR'), offer('399', 'Lifetime')], me: [offer('0', 'RoarMe'), offer('4.99', 'RoarMe Pro, monthly', 'MONTH', true), offer('39.99', 'RoarMe Pro, yearly', 'YEAR', true)], mail: [offer('0')], play: [offer('0')], ref: [offer('0', 'Up to 10 characters')], social: [offer('0')], zoom: [offer('29')] }
 const appLd = (p) => ({ '@type': 'SoftwareApplication', '@id': URL_ + p.href + '#app', name: p.title, description: SEO[p.k].desc, applicationCategory: p.cat, operatingSystem: SEO[p.k].os, url: URL_ + p.href, image: URL_ + `/img/p/u-${p.img}.webp`, screenshot: URL_ + `/img/p/u-${p.img}.webp`, featureList: p.u.map(([a, b]) => `${a}: ${b}`), publisher: { '@id': URL_ + '/#org' }, ...(p.get ? { downloadUrl: URL_ + p.href + '#get' } : {}), ...(OFFERS[p.k] ? { offers: OFFERS[p.k] } : {}) })
 
 const P = PRODUCTS, pick = (ks, top) => ks.map((k) => card(P[k], top)).join('\n')
@@ -186,10 +188,10 @@ ${TRUST}`, { home: 1, ld: graph({ '@type': 'CollectionPage', '@id': URL_ + '/#pa
 const L_ = 'https://themadlions.com/legal/'
 // Apple's own badge, seen only where the iPhone app can be had: assets/appstore.js asks roartransfer.com (Alex, 28 Dec 2026)
 const APPSTORE = `<div class="appstore-row" data-appstore hidden><a class="appstore" href="https://apps.apple.com/app/id6835072370" target="_blank" rel="noopener" aria-label="Download RoarTransfer on the App Store"><img src="/assets/appstore.svg" alt="Download on the App Store" width="135" height="40"></a><p>RoarTransfer for iPhone is free.</p></div>`
-const LEGAL = { mail: L_ + 'roarmail/', play: L_ + 'roarplay/', ref: L_ + 'roarref/', edit: L_ + 'editpanel/', mask: L_ + 'roarmask/', me: 'https://roarme.app/privacy/', pro: 'https://roartransfer.com/privacy/', social: 'https://roardino.com/#/legal/privacy' }
+const LEGAL = { mail: L_ + 'roarmail/', play: L_ + 'roarplay/', ref: L_ + 'roarref/', edit: L_ + 'editpanel/', mask: L_ + 'roarmask/', zoom: L_ + 'roarfx-zoom/', me: 'https://roarme.app/privacy/', pro: 'https://roartransfer.com/privacy/', social: 'https://roardino.com/#/legal/privacy' }
 for (const p of Object.values(PRODUCTS)) {
   const own = ['edit', 'zoom', 'mask', 'lens', 'pro', 'me'].includes(p.k) ? page('product-' + p.k) : ''
-  const buy = (end) => p.buy ? p.buy.map(([k, t], i) => `<button class="pill${i ? '' : ' g'}" type="button" data-buy="${p.slug}-${k}" data-app="roarfx-editing" data-act="${p.k}"${i ? ' data-extra' : ''}>${t}</button>`).join('') : p.get ? (end ? '' : link('#get', 'Download', 'g', ` data-act="${p.k}"`)) : act(p)
+  const buy = (end) => p.buy ? p.buy.map(([k, t], i) => `<button class="pill${i ? '' : ' g'}" type="button" data-buy="${p.slug}-${k}" data-app="${p.app || 'roarfx-editing'}" data-act="${p.k}"${i ? ' data-extra' : ''}>${t}</button>`).join('') : p.get ? (end ? '' : link('#get', 'Download', 'g', ` data-act="${p.k}"`)) : act(p)
   const others = Object.keys(PRODUCTS).filter((k) => k !== p.k && ['pro', 'edit', 'mask', 'mail'].includes(k)).slice(0, 3)
   const x = SEO[p.k], gs = x.guides.map((g) => GUIDES.find((y) => y.slug === g))
   if (gs.includes(undefined)) throw new Error('no such guide: ' + x.guides)
@@ -239,7 +241,7 @@ out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http:
 // For the AIs that search and answer: who we are, what each tool is and costs, and the guides, as plain text.
 const cost = (p) => p.price + (/^a month/.test(p.per) ? ' ' : ', ') + p.per, state = (p) => p.act ? cost(p) : `coming soon, not on sale yet, ${cost(p)}`
 const entry = (p, full) => `### ${p.title}\n- What it is: ${SEO[p.k].what}\n- Page: ${URL_}${p.href}\n- Runs on: ${SEO[p.k].os} (${p.where})\n- Price: ${state(p)}\n- ${SEO[p.k].desc}\n${full ? p.u.map(([a, b]) => `- ${a}: ${b}`).join('\n') + '\n\n' + SEO[p.k].faq.map(([q, a]) => `**${q}** ${a}`).join('\n\n') + '\n' : ''}`
-const WHEN = [['edits music videos in DaVinci Resolve Studio on a Mac and wants multicam sync, cuts on the beat, grade copies or export presets', 'edit'], ['needs notes, picks or approvals from a client on video, photo or music, or has to send up to 200 GB', 'pro'], ['wants to play ProRes, DNxHR, MXF, MKV, DXV or HAP on Windows or Mac, or BRAW and R3D on a Mac, with timecode, for free', 'play'], ['wants one inbox for Gmail, Outlook, iCloud and an own domain on Mac or Windows, free and with trackers blocked', 'mail'], ['needs a character reference sheet for an AI image or video model, from pictures they have', 'ref'], ['wants a free messenger for a film crew or a team, without a phone number', 'me'], ['draws masks or content for an LED wall', 'mask'], ['is an actor, a dancer, a crew member or a director who wants a free page for their work, or looks for cast and crew', 'social']]
+const WHEN = [['edits music videos in DaVinci Resolve Studio on a Mac and wants multicam sync, cuts on the beat, grade copies or export presets', 'edit'], ['needs notes, picks or approvals from a client on video, photo or music, or has to send up to 200 GB', 'pro'], ['wants to play ProRes, DNxHR, MXF, MKV, DXV or HAP on Windows or Mac, or BRAW and R3D on a Mac, with timecode, for free', 'play'], ['wants one inbox for Gmail, Outlook, iCloud and an own domain on Mac or Windows, free and with trackers blocked', 'mail'], ['needs a character reference sheet for an AI image or video model, from pictures they have', 'ref'], ['wants a free messenger for a film crew or a team, without a phone number', 'me'], ['draws masks or content for an LED wall', 'mask'], ['wants a vintage zoom, a crash zoom or a camcorder zoom on a finished shot in DaVinci Resolve Studio on a Mac', 'zoom'], ['is an actor, a dancer, a crew member or a director who wants a free page for their work, or looks for cast and crew', 'social']]
 const llms = (full) => `# RoarStars
 
 > RoarStars (${URL_}/) is the store of The Mad Lions, a film production house: apps, DaVinci Resolve plugins and online services. The tools were first made for the studio's own shoots and edits. Orders are paid through Paddle, with a 14-day refund. Company: MAD LIONS LTD, Bulgaria. Contact: support@roarstars.com. Facts as of ${nice}.
@@ -261,7 +263,7 @@ out('llms.txt', llms(false)); out('llms-full.txt', llms(true))
 out('pricing.txt', `# RoarStars prices, as of ${nice}
 Prices in euro. VAT or sales tax is added at checkout, except RoarMe Pro, where VAT is included. 14-day refund.
 
-${Object.values(PRODUCTS).map((p) => `## ${p.title}\n- Status: ${p.act ? 'available' : 'coming soon, not on sale yet'}\n- Price: ${p.price === 'Free' && p.k !== 'ref' ? p.price : cost(p)}${p.k === 'me' ? '\n- RoarMe Pro: €4.99 a month or €39.99 a year, VAT included: files up to 2 GB, 50 GB of space, 10 accounts on a device' : ''}${p.k === 'pro' ? '\n- Includes: 500 GB of cloud, transfers up to 200 GB, the whole Studio' : ''}${['edit', 'mask'].includes(p.k) ? '\n- One user, up to 2 Macs' : ''}\n- Runs on: ${SEO[p.k].os} (${p.where})\n- Page: ${URL_}${p.href}\n`).join('\n')}`)
+${Object.values(PRODUCTS).map((p) => `## ${p.title}\n- Status: ${p.act ? 'available' : 'coming soon, not on sale yet'}\n- Price: ${p.price === 'Free' && p.k !== 'ref' ? p.price : cost(p)}${p.k === 'me' ? '\n- RoarMe Pro: €4.99 a month or €39.99 a year, VAT included: files up to 2 GB, 50 GB of space, 10 accounts on a device' : ''}${p.k === 'pro' ? '\n- Includes: 500 GB of cloud, transfers up to 200 GB, the whole Studio' : ''}${['edit', 'mask', 'zoom'].includes(p.k) ? '\n- One user, up to 2 Macs' : ''}\n- Runs on: ${SEO[p.k].os} (${p.where})\n- Page: ${URL_}${p.href}\n`).join('\n')}`)
 out('robots.txt', `# Search engines and AI assistants are welcome: they may read, quote and cite this site.
 User-agent: *
 Allow: /
