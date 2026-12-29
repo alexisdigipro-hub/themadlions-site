@@ -12,18 +12,18 @@ a { color:var(--gold); } button,input,textarea,select { font:inherit; color:inhe
 .mark { display:flex; align-items:center; gap:8px; font:700 20px/1 Jost,sans-serif; } .mark i { font-style:normal; font-weight:200; } .mark svg { width:20px; height:20px; fill:var(--gold); }
 
 .door { min-height:100dvh; display:grid; place-items:center; padding:24px 18px; } .door > div { width:100%; max-width:380px; display:grid; gap:22px; }
-.door form { display:grid; gap:14px; } .door p { color:var(--muted); }
+.door form { display:grid; gap:14px; } .door p { margin-top:6px; color:var(--muted); }
 label { display:grid; gap:6px; font-size:15px; color:var(--muted); }
 input:not([type=checkbox]),textarea,select { width:100%; min-height:48px; padding:11px 14px; border:1px solid var(--line); border-radius:12px; background:var(--in); font-size:16px; color:var(--text); }
 textarea { resize:vertical; min-height:76px; }
-.b { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 18px; border:0; border-radius:12px; background:#ffffff17; font-weight:550; text-decoration:none; color:var(--text); cursor:pointer; }
+.b { flex:none; max-width:100%; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 18px; border:0; border-radius:12px; background:#ffffff17; font-weight:550; text-decoration:none; color:var(--text); cursor:pointer; }
 .b.g { background:var(--gold); color:#140f06; } .b.bad { color:var(--bad); } .b:disabled { opacity:.5; cursor:default; } .b:active { transform:scale(.98); }
 .err { color:var(--bad); } .err:empty { display:none; }
 
 .app { padding:0 16px calc(96px + env(safe-area-inset-bottom)); max-width:1080px; margin:0 auto; }
 .top { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:calc(14px + env(safe-area-inset-top)) 0 10px; }
 .nav { position:fixed; z-index:5; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(5,1fr); padding:6px 6px calc(6px + env(safe-area-inset-bottom)); background:#161616; border-top:1px solid var(--line); }
-.nav button { display:grid; justify-items:center; gap:3px; min-height:52px; padding:6px 2px; border:0; border-radius:12px; background:none; color:var(--muted); font-size:12px; cursor:pointer; }
+.nav button { display:grid; justify-items:center; gap:3px; min-height:52px; padding:6px 2px; border:0; border-radius:12px; background:none; color:var(--muted); font-size:12px; white-space:nowrap; cursor:pointer; }
 .nav button[aria-current] { color:var(--gold); }
 main { display:grid; gap:16px; padding-top:8px; } .say { color:var(--muted); font-size:15px; }
 .card { background:var(--card); border-radius:18px; padding:16px; display:grid; gap:12px; }
@@ -43,7 +43,7 @@ main { display:grid; gap:16px; padding-top:8px; } .say { color:var(--muted); fon
 dialog { width:100%; max-width:560px; max-height:92dvh; margin:auto auto 0; padding:18px 18px calc(22px + env(safe-area-inset-bottom)); border:0; border-radius:22px 22px 0 0; background:var(--card); color:var(--text); overflow-y:auto; overscroll-behavior:contain; } dialog::backdrop { background:#000a; }
 dialog > div,dialog form { display:grid; gap:14px; } .x { width:44px; min-height:44px; padding:0; border-radius:50%; }
 dl { display:grid; grid-template-columns:auto minmax(0,1fr); gap:9px 16px; margin:0; } dt { color:var(--muted); } dd { margin:0; text-align:right; } .key { font:15px/1.5 ui-monospace,Menlo,monospace; user-select:all; }
-.toast { position:fixed; z-index:20; left:50%; bottom:calc(88px + env(safe-area-inset-bottom)); translate:-50% 0; width:max-content; max-width:calc(100% - 32px); margin:0; padding:12px 18px; border:0; border-radius:14px; background:var(--text); color:#111; }
+.toast { position:fixed; z-index:20; inset:auto; left:50%; bottom:calc(88px + env(safe-area-inset-bottom)); translate:-50% 0; width:max-content; max-width:calc(100% - 32px); margin:0; padding:12px 18px; border:0; border-radius:14px; background:var(--text); color:#111; }
 @media (min-width:800px) {
   .nav { position:static; display:flex; gap:4px; padding:0 0 10px; background:none; border:0; border-bottom:1px solid var(--line); } .nav button { display:flex; gap:8px; min-height:44px; padding:0 15px; font-size:15px; }
   .app { padding-bottom:40px; } main { padding-top:18px; } .nums { grid-template-columns:repeat(4,1fr); } .themes,.two { grid-template-columns:1fr 1fr; } .two { display:grid; gap:16px; align-items:start; } dialog { margin:auto; border-radius:22px; }
