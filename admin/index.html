@@ -2710,7 +2710,7 @@ $('hmReset').onclick = () => setHome(FIRST_HOME, 'The order of 27 December, ever
 
 /* Look > Lab order (Alex, 25 Oct): the Lab page's betas dragged into order, kept in site_settings.lab_order. The finished
    ones stand in RoarStars' frame and do not follow it. One the saved order does not know comes first, as on the Lab */
-const LAB_APPS = [['roarwriter', 'RoarWriter'], ['roarlist', 'RoarList'], ['roardino', 'Roardino App'], ['roar3d', 'Roar3D'], ['roarloop', 'RoarLoop'], ['roarverter', 'RoarMorph'], ['roartwin', 'RoarKit'], ['roarphotos', 'RoarPhotos'], ['roarcast', 'RoarCast'], ['airemover', 'AI Remover']]
+const LAB_APPS = [['roarwriter', 'RoarWriter'], ['roarlist', 'RoarList'], ['roardino', 'Roardino App'], ['roar3d', 'Roar3D'], ['roarloop', 'RoarLoop'], ['roarverter', 'RoarMorph'], ['roartwin', 'RoarKit'], ['roarphotos', 'RoarPhotos'], ['roarcast', 'RoarCast']]
 let labOrder = []
 const labList = () => { const known = LAB_APPS.map((x) => x[0]); return [...known.filter((id) => !labOrder.includes(id)), ...labOrder.filter((id) => known.includes(id))] }
 function renderLab() {
@@ -3626,7 +3626,7 @@ const PRODUCTS = [
   { id: 'roarfxmask', name: 'RoarFx Mask', icon: '../roarmask/icon.png', g: 'Plugins', line: 'Masks for LED screens, online and plugin', path: '/lab/roarmask/', open: 'https://roarstars.com/products/roarfx-mask/', web: 'https://themadlions.com/lab/roarmask/', sale: /Mask/i, on: ['paddle', 'roardb'] },
   { id: 'roarfxzoom', name: 'RoarFx Zoom', icon: 'roarfx-zoom.png', g: 'Plugins', line: 'Camera moves for DaVinci Resolve', open: 'https://roarstars.com/products/roarfx-zoom/', sale: /Zoom/i, on: ['paddle'] },
   { id: 'roarfxlens', name: 'RoarFx Lens', icon: 'roarfx-lens.svg', g: 'Plugins', line: 'Lens looks for DaVinci Resolve', open: 'https://roarstars.com/products/roarfx-lens/', sale: /Lens/i, on: ['paddle'] },
-  { id: 'airemover', name: 'AI Remover', icon: 'airemover.svg', g: 'Plugins', line: 'Takes things out of a shot', open: 'https://themadlions.com/lab/#airemover', on: [] },
+  { id: 'aifix', name: 'AiFix', icon: 'airemover.svg', g: 'Plugins', line: 'Real skin and film texture for AI video, in DaVinci Resolve', open: 'https://roarstars.com/products/aifix/', sale: /AiFix/i, on: [] },
 ]
 const ON = { pages: ['GitHub Pages', 'github'], releases: ['GitHub releases', 'github'], cf: ['Cloudflare', 'cloudflare'], hubdb: ['Supabase · Hub', 'supabase'], roardb: ['Supabase · Roar', 'supabase'], qubidb: ['Supabase · qubi', 'supabase'], paddle: ['Paddle'], resend: ['Resend'], livekit: ['LiveKit'], anthropic: ['Anthropic', 'anthropic'], own: ['Its own server and database'] }
 const pIcon = (p) => `<span class="pi">${p.icon ? `<img src="../lab/icons/${p.icon}" alt="">` : esc(p.lg)}</span>`
