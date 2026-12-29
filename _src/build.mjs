@@ -10,10 +10,10 @@ import { GUIDES } from './guides.mjs'
 import { shop } from './shop.mjs'
 import { store } from './store.mjs'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 53 // raise it when anything in assets/ changes
+const V = 54 // raise it when anything in assets/ changes
 const DAY = '2026-12-29' // the day the words last changed: sitemap, guides, structured data. Change it with them.
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
-const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
+const out = (p, s) => { if (/="undefined"/.test(s)) throw new Error(`${p}: a link without its address`); mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
 
 const MAIL = 'https://github.com/alexisdigipro-hub/roarmail/releases/latest/download/RoarMail-', PLAY = 'https://github.com/alexisdigipro-hub/roarplay/releases/latest/download/RoarPlay-'
 // price: what the big figure says; per: the small line under it; offer: the badge in the collection on top
@@ -79,7 +79,11 @@ const X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L
 // the pill in the middle on every page, a full width bar once it scrolls (family.css); the checkout keeps the mark and nothing over it
 const bar = (fam, NAV = MENU, extra = '') => `<header class="bar${fam ? ' c fam-menu' : ''}"><nav aria-label="Store">${NAV.slice(0, NAV.length / 2).map(nl).join('')}</nav>${fam ? '' : LOGO}<nav aria-label="More">${NAV.slice(NAV.length / 2).map(nl).join('')}</nav>${extra}<button class="mb" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false">${BURGER}</button></header>
 <dialog class="mp" id="menu" aria-label="Menu"><div class="mt">${LOGO}<button class="mb" type="button" aria-label="Close the menu">${X}</button></div>${NAV.map(([h, t, xs]) => xs ? `<section><a class="mh" href="${h}">${t}</a><div class="ml">${xs.join('')}</div></section>` : '').join('')}<div class="acts">${NAV.filter((n) => !n[2]).map(([h, t]) => link(h, t)).join('')}</div></dialog>`
-const FOOT = `<footer><nav aria-label="Legal"><a href="/pricing/">Pricing</a><a href="/guides/">Guides</a><a href="/support/">Support</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a><a href="/privacy/">Privacy</a></nav><div>RoarStars is a store of MAD LIONS LTD (МАД ЛАЙЪНС ЕООД), 22 Vasil Mechkuevski Street, 2700 Blagoevgrad, Bulgaria</div><div>EIK 203955731, VAT BG203955731, <a href="mailto:support@roarstars.com">support@roarstars.com</a></div><div>Orders are processed by Paddle.com, our reseller and Merchant of Record.</div><div>© 2026 MAD LIONS LTD</div></footer>`
+// what RoarStars is, in one line (Alex, 29 Dec 2026: it must say that it is an e-shop; other goods come later, so only the list changes)
+const WHAT = 'The e-shop of The Mad Lions. Apps, plugins and online services.'
+// a link under the pointer is fetched before the press (Chrome, Edge); never the checkout
+const AHEAD = '<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/checkout/*","/admin/*","/*.pkg*","/*\\\\?*"]}}]},"eagerness":"moderate"}]}</script>'
+const FOOT = `<footer><nav aria-label="Legal"><a href="/pricing/">Pricing</a><a href="/guides/">Guides</a><a href="/support/">Support</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a><a href="/privacy/">Privacy</a></nav><div>RoarStars is the e-shop of MAD LIONS LTD (МАД ЛАЙЪНС ЕООД), 22 Vasil Mechkuevski Street, 2700 Blagoevgrad, Bulgaria</div><div>EIK 203955731, VAT BG203955731, <a href="mailto:support@roarstars.com">support@roarstars.com</a></div><div>Orders are processed by Paddle.com, our reseller and Merchant of Record.</div><div>© 2026 MAD LIONS LTD</div></footer>`
 const TRUST = `<section class="trust"><div class="tr"><div><b>Secure checkout</b>Payments by Paddle</div><div><b>14-day refund</b>The full amount back</div><div><b>Two Macs</b>One licence for both</div><div><b>Real support</b>Answered by the makers</div></div><p class="note">Prices are in euro. VAT or sales tax is added at checkout where it applies. Orders are processed by Paddle.com, our reseller and Merchant of Record.</p></section>`
 // The Mad Lions family (Alex, 26 Dec 2026): its line on top and its list above the footer, on every page but the checkout
 const TML = 'https://themadlions.com/'
@@ -126,13 +130,13 @@ ${fam ? family.foot('roarstars', TML, TML) + '\n' : ''}${FOOT}
 <script src="/assets/appstore.js?v=${V}" defer></script>` : ''}${fam ? `
 <script src="/assets/family.js?v=${V}" defer></script>` : ''}${st ? `
 <script src="/assets/store.js?v=${V}" defer></script>` : ''}
-</body>
+${fam ? AHEAD + '\n' : ''}</body>
 </html>
 `
 if (!only) out(file, make())
 if (fam) out('themes/store/' + file, make(STORE.view(path, body)))
 }
-const STORE = store({ PRODUCTS, BETA, V, page, STAR, URL_, MENU, bar })
+const STORE = store({ PRODUCTS, BETA, V, page, STAR, URL_, MENU, bar, WHAT })
 // what only the theme `store` has; in `classic` the address leads to its place on the first page
 for (const [path, [t, d, b, old]] of Object.entries(STORE.extra)) {
   doc(path, t, d, b, { noindex: 1, only: 1 })
@@ -158,8 +162,8 @@ const OFFERS = { pro: [offer('25', 'Monthly', 'MONTH'), offer('250', 'Yearly', '
 const appLd = (p) => ({ '@type': 'SoftwareApplication', '@id': URL_ + p.href + '#app', name: p.title, description: SEO[p.k].desc, applicationCategory: p.cat, operatingSystem: SEO[p.k].os, url: URL_ + p.href, image: URL_ + `/img/p/u-${p.img}.webp`, screenshot: URL_ + `/img/p/u-${p.img}.webp`, featureList: p.u.map(([a, b]) => `${a}: ${b}`), publisher: { '@id': URL_ + '/#org' }, ...(p.get ? { downloadUrl: URL_ + p.href + '#get' } : {}), ...(OFFERS[p.k] ? { offers: OFFERS[p.k] } : {}) })
 
 const P = PRODUCTS, pick = (ks, top) => ks.map((k) => card(P[k], top)).join('\n')
-doc('/', 'RoarStars: Apps, DaVinci Resolve Plugins and Online Services', 'A free private email app, a free messenger, a player for every video file, DaVinci Resolve plugins, AI character sheets and transfers up to 200 GB.', `
-<div class="hero home"><img src="/img/p/h-lion2.webp" alt="A lion in profile, black and white, under a crown of melting gold" width="2400" height="1343" fetchpriority="high"><h1 class="w">${STAR}<span><i>ROAR</i>STARS</span></h1><p>Apps, plugins and online services.</p></div>
+doc('/', 'RoarStars e-shop: Apps, DaVinci Resolve Plugins and Online Services', 'The e-shop of The Mad Lions: a free private email app, a free messenger, a player for every video file, DaVinci Resolve plugins, AI character sheets and transfers up to 200 GB.', `
+<div class="hero home"><img src="/img/p/h-lion2.webp" alt="A lion in profile, black and white, under a crown of melting gold" width="2400" height="1343" fetchpriority="high"><h1 class="w">${STAR}<span><i>ROAR</i>STARS</span></h1><p>${WHAT}</p></div>
 <section class="s1"><div class="gr g3 row1">
 ${pick(['pro', 'edit', 'mask'], 1)}
 </div>

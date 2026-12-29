@@ -1,4 +1,4 @@
-// The theme `store`: the day over Today, Search, Share, the small bar of a product, and the card that opens into its page.
+// The theme `store`: the day over Today, Search, Share and the small bar of a product.
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const day = $('[data-day]'); if (day) day.textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -27,8 +27,4 @@
 
   // on a phone the features open at their first group, not all at once
   const tab = $$('.own .tabs button')[1]; if (tab && innerWidth <= 700) tab.click();
-
-  // the picture that was pressed is the picture on top of the next page
-  document.addEventListener('click', (e) => { const a = e.target.closest('.ov,.la,.ft2'), i = a && $('.art', a); if (i) { $$('.art').forEach((x) => { x.style.viewTransitionName = ''; }); i.style.viewTransitionName = 'art'; } });
-  const ban = $('.ban .art'); if (ban) ban.style.viewTransitionName = 'art';
 })();

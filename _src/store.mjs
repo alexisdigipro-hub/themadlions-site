@@ -37,7 +37,7 @@ const IC = {
   any: svg('<rect x="2.500" y="4" width="15" height="11" rx="2"/><path d="M7 19h6M10 15v4"/><rect x="15.500" y="9" width="6" height="11" rx="1.500"/>'),
 }
 
-export function store({ PRODUCTS: P, BETA, V, page, STAR, URL_, MENU, bar }) {
+export function store({ PRODUCTS: P, BETA, V, page, STAR, URL_, MENU, bar, WHAT }) {
   const all = Object.keys(P)
   // a product nobody has put on a shelf still has a place
   const lost = all.filter((k) => !CATS.some((c) => c.ks.includes(k)))
@@ -63,7 +63,7 @@ export function store({ PRODUCTS: P, BETA, V, page, STAR, URL_, MENU, bar }) {
     return `<article class="card st${t.wide ? ' wide' : ''}" data-p="${t.k}"><a class="ov" href="${p.href}">${photo(p, i === 0)}<span class="tt"><small>${catOf(t.k).name}</small><h2 data-one="${t.k}">${p.one}</h2></span></a>${rows([t.k], 'ft1')}</article>`
   }
   const today = () => `<header class="hdr"><p class="day" data-day></p><p class="big">Today</p></header>
-<div class="today"><article class="card lion wide"><img src="/img/p/h-lion2.webp" alt="A lion in profile, black and white, under a crown of melting gold" width="2400" height="1343" fetchpriority="high"><div class="tt"><h1 class="w">${STAR}<span><i>ROAR</i>STARS</span></h1><p>Apps, plugins and online services.</p></div></article>
+<div class="today"><article class="card lion wide"><img src="/img/p/h-lion2-s.webp" alt="A lion in profile, black and white, under a crown of melting gold" width="1600" height="895" fetchpriority="high"><div class="tt"><h1 class="w">${STAR}<span><i>ROAR</i>STARS</span></h1><p>${WHAT}</p></div></article>
 ${TODAY.map(story).join('\n')}</div>
 ${shelf('In beta', `<ul class="rows cols">${beta.slice(0, 6).map(brow).join('')}</ul>`, '/beta/')}
 ${guideShelf(GUIDES.slice(0, 8))}`
