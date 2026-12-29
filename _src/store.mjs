@@ -95,7 +95,7 @@ ${BETA.map(([g]) => shelf(g, `<ul class="rows cols">${beta.filter((b) => b.g ===
     const more = c.ks.filter((k) => k !== p.k).concat(all.filter((k) => !c.ks.includes(k))).slice(0, 6)
     return `<div class="mini2" aria-hidden="true" inert>${icon(p.k)}${wm(p)}${main}</div>
 <div class="pp"><div class="ban">${photo(p, 1)}</div>
-<header class="phd">${icon(p.k, 'xl').replace(' loading="lazy"', '')}<div>${wm(p, 'h1')}<p data-one="${p.k}">${p.one}</p><div class="ac">${main}<span class="pz">${p.price}<small>${p.per}</small></span><button class="shr" type="button" aria-label="Share ${p.title}" data-t="${p.title}">${IC.share}</button></div></div></header>${badge}
+<header class="phd">${icon(p.k, 'xl').replace(' loading="lazy"', '')}<div>${wm(p, 'h1')}<p data-one="${p.k}">${p.one}</p><div class="ac">${main}<span class="pz">${p.price}<small>${p.per.replace(/^a month.*/, 'a month')}</small></span><button class="shr" type="button" aria-label="Share ${p.title}" data-t="${p.title}">${IC.share}</button></div></div></header>${badge}
 <dl class="facts">${facts.map(([a, b, d]) => `<div><dt>${a}</dt><dd><b>${b}</b><span>${d}</span></dd></div>`).join('')}</dl>
 <section class="sh pv"><div class="hd"><h2>Preview</h2></div><img src="/img/p/u-${p.img}.webp?v=${V}" alt="${p.title} on the screen" width="1600" height="${p.img === 'mail' ? 782 : 1000}"></section>
 <section class="sh ab"><div class="hd"><h2>${x.what}</h2></div>${x.about ? `<p class="lo">${x.about}</p>` : ''}<ul class="u">${p.u.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('')}</ul>${p.more ? `<p class="mo"><a href="${p.more}">Everything it does</a></p>` : ''}</section>

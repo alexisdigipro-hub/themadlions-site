@@ -106,3 +106,4 @@ main .sf { max-width:640px; } main .sf input { height:48px; font-size:18px; bord
 @media (max-width:700px) { .card .ft1 .w { font-size:min(4vw,18px); } .card .ft1 .go { gap:12px; } }
 .st .shop .pick { margin-top:16px; } .st .shop .pic { justify-self:stretch; width:auto; } .st .shop .has { margin-top:18px; }
 .cp .pill.off + small { display:none; }
+@media (max-width:700px) { .phd p { min-height:2.6em; } }
