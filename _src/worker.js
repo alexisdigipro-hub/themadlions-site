@@ -10,9 +10,20 @@ const TYPES = { html: "text/html; charset=utf-8", css: "text/css; charset=utf-8"
 // old names of the products: a real redirect, so search engines move with them
 const MOVED = { "/products/roarfx-editing": "/products/editpanel/", "/products/roarlens": "/products/roarfx-lens/", "/products/roarmask": "/products/roarfx-mask/", "/products/roartransfer": "/products/roartransfer-pro/" };
 const ext = (p) => (p.split("/").pop().includes(".") ? p.split(".").pop().toLowerCase() : "");
+// null: GitHub says that there is no such file. Any other failure is tried once more and then thrown, so that a short trouble there
+// never becomes a "not found" for a page that exists. Only good answers are kept for long, failures not at all.
+const KEEP = { cacheEverything: true, cacheTtlByStatus: { "200-299": 86400, "404": 60, "300-403": -1, "405-599": -1 } };
 async function get(path) {
-  const r = await fetch(BASE + path, { cf: { cacheTtl: 86400, cacheEverything: true } });
-  return r.ok ? r : null;
+  for (let i = 0; ; i++) {
+    let r = null, why = "";
+    try { r = await fetch(BASE + path, { cf: KEEP }); } catch (e) { why = String(e); }
+    if (r && r.ok) return r;
+    if (r && (r.status === 404 || r.status === 400)) return null; // 400: an address no file can have
+    why = why || "status " + r.status;
+    if (r && r.body) await r.body.cancel();
+    if (i) throw new Error("GitHub did not give " + path + ": " + why);
+    await new Promise((go) => setTimeout(go, 150));
+  }
 }
 // The settings come from the database in 0.1 to 0.3 s, so no visitor waits for them when a copy of the last two minutes exists: the page
 // goes out with the copy, and one older than 10 s is renewed behind it. The copy is in this Worker's memory and in Cloudflare's cache of
@@ -71,10 +82,13 @@ function aifixPage(v) {
 }
 function aifix(rw, p, now) {
   const v = aifixView(now), lab = 'a[href="https://themadlions.com/lab/#airemover"]';
+  const row = `<li class="row" data-p="aifix"><a class="go" href="/products/aifix/"><img class="ic " src="/img/p/p-airemover.webp?v=58" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="tx"><span class="w"><i>AI</i>FIX</span><small>${AIFIX_ONE}</small></span></a><span class="cp"><a class="cap" href="/products/aifix/#plans" aria-label="AiFix 1.0, ${v.price}, ${v.small}">${v.cap}</a><small>${v.capSmall}</small></span></li>`;
+  // two categories where it belongs without RoarFx Mask beside it: For AI, and Free for as long as it is free
+  if (p === "/category/ai/" || (p === "/category/free/" && v.free)) rw.on('li.row[data-p="ref"]', { element(e) { e.after(row, { html: true }); } });
   rw.on(lab, { element(e) { e.remove(); } })
     .on('.dd a[data-p="mask"], .ml a[data-p="mask"]', { element(e) { e.after(`<a href="/products/aifix/" data-p="aifix"><span class="w"><i>AI</i>FIX</span><small>${v.free ? "Free until 20 May" : "€" + AIFIX.price}</small></a>`, { html: true }); } })
     .on('#plugins article.pc[data-p="mask"]', { element(e) { if (!p.startsWith("/products/")) e.after(`<article data-p="aifix" class="pc"><a class="sh" href="/products/aifix/" aria-label="AiFix"><img src="/img/p/p-airemover.webp?v=58" alt="" width="1280" height="640"></a><div class="bd"><h3 class="w"><i>AI</i>FIX</h3><p>${AIFIX_ONE}</p><span class="pr">${v.price}<small>${v.small}</small></span><a class="pill g" href="/products/aifix/">Get AiFix</a><small class="on">Version 1.0, for DaVinci Resolve Studio on Mac</small></div></article>`, { html: true }); } })
-    .on('li.row[data-p="mask"]', { element(e) { e.after(`<li class="row" data-p="aifix"><a class="go" href="/products/aifix/"><img class="ic " src="/img/p/p-airemover.webp?v=58" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="tx"><span class="w"><i>AI</i>FIX</span><small>${AIFIX_ONE}</small></span></a><span class="cp"><a class="cap" href="/products/aifix/#plans" aria-label="AiFix 1.0, ${v.price}, ${v.small}">${v.cap}</a><small>${v.capSmall}</small></span></li>`, { html: true }); } })
+    .on('li.row[data-p="mask"]', { element(e) { e.after(row, { html: true }); } })
     .on('a.ft2[data-p="mask"]', { element(e) { e.after(`<a class="ft2" data-p="aifix" href="/products/aifix/"><small>${v.free ? "Free, limited, until 20 May 2027" : "€" + AIFIX.price + " once"}</small><b class="w"><i>AI</i>FIX</b><span class="on2">${AIFIX_ONE}</span><span class="sc"><img class="art" src="/img/p/p-airemover.webp?v=58" alt="" loading="lazy" decoding="async"></span></a>`, { html: true }); } });
   if (p === "/products/aifix/") rw.on("main", { element(e) { e.setInnerContent(aifixPage(v), { html: true }); } })
     .on("title", { element(e) { e.setInnerContent("AiFix 1.0: Real Skin and Film Texture for AI Video in DaVinci Resolve"); } })
@@ -103,43 +117,51 @@ function dress(res, set, look, p) {
 // The panel: never in a frame, never in a search engine, talks only to the database.
 const PANEL = { "cache-control": "no-store", "x-robots-tag": "noindex, nofollow", "x-frame-options": "DENY", "referrer-policy": "no-referrer",
   "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://naibamqexcqnqhbbqafa.supabase.co; base-uri 'none'; form-action 'self'; frame-ancestors 'none'" };
+// what a visitor sees when the files cannot be fetched: not a 404, and the page tries again by itself
+const BUSY = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="3"><title>One moment · RoarStars</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0f0f0f;color:#f2f0ec;font:400 20px system-ui,sans-serif;text-align:center"><p>One moment, the page is on its way.</p></body></html>';
 export default {
   async fetch(req, env, ctx) {
-    const url = new URL(req.url);
-    if (url.hostname === "www.roarstars.com" || (url.protocol === "http:" && url.hostname === "roarstars.com")) { url.hostname = "roarstars.com"; url.protocol = "https:"; return Response.redirect(url.toString(), 301); }
-    if (req.method !== "GET" && req.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
-    let p; try { p = decodeURIComponent(url.pathname); } catch (e) { p = "/404.html"; }
-    if (p.includes("..") || p.startsWith("/README") || p.startsWith("/_src") || p.startsWith("/themes/")) p = "/404.html";
-    const moved = MOVED[p.replace(/\/$/, "")];
-    if (moved) return Response.redirect(url.origin + moved + url.search, 301);
-    const panel = p === "/admin/" || p.startsWith("/admin/");
-    if (p === "/products/aifix") return Response.redirect(url.origin + "/products/aifix/" + url.search, 301);
-    let key = p === "/products/aifix/" ? "/products/roarfx-zoom/index.html" : p.endsWith("/") ? p + "index.html" : p, set = {}, theme = "classic", asked = "", look = "", askedLook = "", guess = "", ahead = null;
-    const page = ext(key) === "html" || !ext(key);
-    if (page && !panel) {
-      asked = [url.searchParams.get("theme"), cookie(req, "rs_theme")].find((t) => THEMES.includes(t)) || "";
-      // the file is asked for together with the settings, for the theme that they said last
-      guess = asked || known.theme || "store";
-      if (guess !== "classic" && THEMES.includes(guess)) ahead = get(`/themes/${guess}${key}`).catch(() => null);
-      set = await settings(ctx, cookie(req, "rs_fresh"));
-      theme = asked || (THEMES.includes(set.theme) ? set.theme : "classic");
-      askedLook = [url.searchParams.get("look"), cookie(req, "rs_look")].find((t) => LOOKS.includes(t)) || "";
-      if (theme === "store") look = askedLook || (LOOKS.includes(set.products?._look) ? set.products._look : "dark");
+    try { return await serve(req, ctx); } catch (e) {
+      console.error(String(e && e.stack || e));
+      return new Response(req.method === "HEAD" ? null : BUSY, { status: 503, headers: { "content-type": TYPES.html, "cache-control": "no-store", "retry-after": "3" } });
     }
-    const find = async (k) => (theme !== "classic" && await (ahead && theme === guess && k === key ? ahead : get(`/themes/${theme}${k}`))) || get(k);
-    if (ahead && theme !== guess) ctx.waitUntil(ahead.then((x) => x && x.body && x.body.cancel()));
-    let r = await find(key), status = 200;
-    if (!r && !ext(p)) { const r2 = await get(p + "/index.html"); if (r2) return Response.redirect(url.origin + p + "/" + url.search, 301); }
-    if (!r || p === "/404.html") { key = "/404.html"; r = r && p === key ? r : await find(key); status = 404; }
-    const e = ext(key), html = e === "html";
-    const h = new Headers({ "content-type": TYPES[e] || "application/octet-stream", "cache-control": html ? "no-cache" : "public, max-age=86400", "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin" });
-    if (html) h.set("vary", "cookie");
-    if (askedLook && url.searchParams.get("look") === askedLook) h.append("set-cookie", `rs_look=${askedLook}; Path=/; Secure; SameSite=Lax`);
-    if (asked || askedLook) { h.set("x-robots-tag", "noindex"); h.set("cache-control", "private, no-store"); if (asked && url.searchParams.get("theme") === asked) h.append("set-cookie", `rs_theme=${asked}; Path=/; Secure; SameSite=Lax`); }
-    if (panel) for (const [k, v] of Object.entries(PANEL)) h.set(k, v);
-    if (e === "pkg") h.set("content-disposition", 'attachment; filename="' + key.split("/").pop() + '"');
-    if (req.method === "HEAD") return new Response(null, { status, headers: h });
-    const res = new Response(r.body, { status, headers: h });
-    return html && !panel ? dress(res, set, look, p) : res;
   }
 };
+async function serve(req, ctx) {
+  const url = new URL(req.url);
+  if (url.hostname === "www.roarstars.com" || (url.protocol === "http:" && url.hostname === "roarstars.com")) { url.hostname = "roarstars.com"; url.protocol = "https:"; return Response.redirect(url.toString(), 301); }
+  if (req.method !== "GET" && req.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
+  let p; try { p = decodeURIComponent(url.pathname); } catch (e) { p = "/404.html"; }
+  if (p.includes("..") || p.startsWith("/README") || p.startsWith("/_src") || p.startsWith("/themes/")) p = "/404.html";
+  const moved = MOVED[p.replace(/\/$/, "")];
+  if (moved) return Response.redirect(url.origin + moved + url.search, 301);
+  const panel = p === "/admin/" || p.startsWith("/admin/");
+  if (p === "/products/aifix") return Response.redirect(url.origin + "/products/aifix/" + url.search, 301);
+  let key = p === "/products/aifix/" ? "/products/roarfx-zoom/index.html" : p.endsWith("/") ? p + "index.html" : p, set = {}, theme = "classic", asked = "", look = "", askedLook = "", guess = "", ahead = null;
+  const page = ext(key) === "html" || !ext(key);
+  if (page && !panel) {
+    asked = [url.searchParams.get("theme"), cookie(req, "rs_theme")].find((t) => THEMES.includes(t)) || "";
+    // the file is asked for together with the settings, for the theme that they said last
+    guess = asked || known.theme || "store";
+    if (guess !== "classic" && THEMES.includes(guess)) { ahead = get(`/themes/${guess}${key}`); ahead.catch(() => {}); } // a failure is met where the file is used
+    set = await settings(ctx, cookie(req, "rs_fresh"));
+    theme = asked || (THEMES.includes(set.theme) ? set.theme : "classic");
+    askedLook = [url.searchParams.get("look"), cookie(req, "rs_look")].find((t) => LOOKS.includes(t)) || "";
+    if (theme === "store") look = askedLook || (LOOKS.includes(set.products?._look) ? set.products._look : "dark");
+  }
+  const find = async (k) => (theme !== "classic" && await (ahead && theme === guess && k === key ? ahead : get(`/themes/${theme}${k}`))) || get(k);
+  if (ahead && theme !== guess) ctx.waitUntil(ahead.then((x) => x && x.body && x.body.cancel()).catch(() => {}));
+  let r = await find(key), status = 200;
+  if (!r && !ext(p)) { const r2 = await get(p + "/index.html"); if (r2) return Response.redirect(url.origin + p + "/" + url.search, 301); }
+  if (!r || p === "/404.html") { key = "/404.html"; r = r && p === key ? r : await find(key); status = 404; }
+  const e = ext(key), html = e === "html";
+  const h = new Headers({ "content-type": TYPES[e] || "application/octet-stream", "cache-control": html ? "no-cache" : "public, max-age=86400", "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin" });
+  if (html) h.set("vary", "cookie");
+  if (askedLook && url.searchParams.get("look") === askedLook) h.append("set-cookie", `rs_look=${askedLook}; Path=/; Secure; SameSite=Lax`);
+  if (asked || askedLook) { h.set("x-robots-tag", "noindex"); h.set("cache-control", "private, no-store"); if (asked && url.searchParams.get("theme") === asked) h.append("set-cookie", `rs_theme=${asked}; Path=/; Secure; SameSite=Lax`); }
+  if (panel) for (const [k, v] of Object.entries(PANEL)) h.set(k, v);
+  if (e === "pkg") h.set("content-disposition", 'attachment; filename="' + key.split("/").pop() + '"');
+  if (req.method === "HEAD") return new Response(null, { status, headers: h });
+  const res = new Response(r.body, { status, headers: h });
+  return html && !panel ? dress(res, set, look, p) : res;
+}

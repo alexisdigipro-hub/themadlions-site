@@ -15,14 +15,15 @@ export const CATS = [
 ]
 // The categories (Alex, 29 Dec 2026: "maybe it should have categories too, like in the App Store"): what a thing is for, across the
 // shelves, so one product may stand in two. ks: products, bs: apps in beta. Goods that are not apps get a line of their own here,
-// the day there are any. A product with no category, or a category with fewer than three things in it, stops the build.
+// the day there are any. A product with no category, or a category with fewer than two things in it, stops the build.
+// AiFix is put in by the Worker (_src/worker.js), also in video, ai and free.
 const TOPICS = [
-  { slug: 'video', name: 'Video', say: 'Cut it, grade it, play it.', ks: ['edit', 'zoom', 'lens', 'mask', 'play'], bs: ['loop', '3d', 'airemover'], ic: 'video', art: 'edit' },
+  { slug: 'video', name: 'Video', say: 'Cut it, grade it, play it.', ks: ['edit', 'zoom', 'lens', 'mask', 'play'], bs: ['loop', '3d'], ic: 'video', art: 'edit' },
   { slug: 'photo', name: 'Photo', say: 'Show pictures, pick them, put them in order.', ks: ['pro', 'ref'], bs: ['photos', 'morph'], ic: 'photo', art: 'photos' },
   { slug: 'music', name: 'Music and sound', say: 'Hear every version, and send it.', ks: ['play', 'pro'], bs: ['cast'], ic: 'music', art: 'play' },
   { slug: 'people', name: 'Mail and people', say: 'Write, talk, find each other.', ks: ['mail', 'me', 'social'], bs: [], ic: 'people', art: 'me' },
   { slug: 'work', name: 'Plan and share', say: 'The plan, the files and the answers in one place.', ks: ['me', 'pro'], bs: ['writer', 'list', 'ordino', 'kit'], ic: 'work', art: 'ordino' },
-  { slug: 'ai', name: 'For AI', say: 'Get a character or a shot ready for AI models.', ks: ['ref'], bs: ['3d', 'airemover'], ic: 'ai', art: 'ref' },
+  { slug: 'ai', name: 'For AI', say: 'Get a character or a shot ready for AI models.', ks: ['ref'], bs: ['3d'], ic: 'ai', art: 'ref' },
   { slug: 'free', name: 'Free', say: 'No payment to start.', ks: ['mail', 'me', 'play', 'ref', 'social'], bs: [], ic: 'free', art: 'mail' },
 ]
 // Today, from the top: a card of one product (k), or a card with a list (list). wide: the bigger of the two in a row on a computer.
@@ -80,7 +81,7 @@ export function store({ PRODUCTS: P, BETA, V, page, STAR, URL_, MENU, bar, WHAT 
   // the categories in one line, on Today, on the shelves and on their own pages
   const chips = (now, home) => `<nav class="chips${home ? ' mid' : ''}" aria-label="Categories">${TOPICS.map((t) => `<a href="/category/${t.slug}/"${t.slug === now ? ' class="on" aria-current="page"' : ''}>${IC[t.ic]}${t.name}</a>`).join('')}</nav>`
   const topicPage = (t) => { const gs = GUIDES.filter((g) => t.ks.includes(g.k[0])).slice(0, 8), bs = t.bs.map((k) => { const b = beta.find((x) => x.k === k); if (!b) throw new Error(`store.mjs: ${k} of ${t.slug} is not in beta`); return b })
-    if (t.ks.length + bs.length < 3) throw new Error(`store.mjs: the category ${t.slug} is almost empty`)
+    if (t.ks.length + bs.length < 2) throw new Error(`store.mjs: the category ${t.slug} is almost empty`)
     return `<header class="hdr"><p class="day">Category</p><h1 class="big">${t.name}</h1><p class="sub">${t.say}</p></header>
 ${chips(t.slug)}
 <div class="rail fts${t.ks.length === 1 ? ' one' : ''}">${t.ks.map(feat).join('')}</div>
