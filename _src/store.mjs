@@ -5,6 +5,7 @@
 import { SEO } from './seo.mjs'
 import { GUIDES } from './guides.mjs'
 import { SHOP } from './shop.mjs'
+import { withIcons } from './icons.mjs'
 
 export const CATS = [
   { slug: 'apps', name: 'Apps', say: 'For every day, on your computer and in the browser.', ks: ['mail', 'me', 'play', 'ref'], ic: 'apps', tab: 1, face: 'me' },
@@ -36,7 +37,7 @@ const IC = {
   any: svg('<rect x="2.500" y="4" width="15" height="11" rx="2"/><path d="M7 19h6M10 15v4"/><rect x="15.500" y="9" width="6" height="11" rx="1.500"/>'),
 }
 
-export function store({ PRODUCTS: P, BETA, V, page, STAR, URL_ }) {
+export function store({ PRODUCTS: P, BETA, V, page, STAR, URL_, MENU, bar }) {
   const all = Object.keys(P)
   // a product nobody has put on a shelf still has a place
   const lost = all.filter((k) => !CATS.some((c) => c.ks.includes(k)))
@@ -101,18 +102,22 @@ ${BETA.map(([g]) => shelf(g, `<ul class="rows cols">${beta.filter((b) => b.g ===
 <section class="sh ab"><div class="hd"><h2>${x.what}</h2></div>${x.about ? `<p class="lo">${x.about}</p>` : ''}<ul class="u">${p.u.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('')}</ul>${p.more ? `<p class="mo"><a href="${p.more}">Everything it does</a></p>` : ''}</section>
 ${p.get ? `<section class="sh" id="get"><div class="hd"><h2>Download</h2></div><ul class="dl">${p.get.map(([a, h]) => `<li>${a}<a class="cap" data-act="${p.k}" href="${h}" aria-label="Download for ${a}">Get</a></li>`).join('')}</ul></section>` : ''}
 ${pl}${!pl && !p.act && p.say ? `<p class="say2">${p.say}</p>` : ''}
-${own ? `<div class="own">${own}</div>` : ''}
+${own ? `<div class="own">${withIcons(p.k, own)}</div>` : ''}
 ${shelf('Questions', `<div class="qa">${x.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`)}
 ${shelf('Information', `<dl class="inf">${[['Seller', 'MAD LIONS LTD'], ['Kind', `<a href="/${c.slug}/">${c.name}</a>`], ['Works on', x.os], ["Price", p.price + (/^a month/.test(p.per) ? " " : ", ") + p.per], ...(paid(p) ? [['Refunds', '<a href="/refunds/">14 days, no questions asked</a>']] : []), ['Support', '<a href="/support/">support@roarstars.com</a>'], ...(legal ? [['Legal', `<a href="${legal}">Privacy and terms</a>`]] : [])].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`)}
 ${gs.length ? guideShelf(gs) : ''}
 ${shelf('You might also like', rows(more, 'cols'))}</div>` }
 
-  // the frame: a list of places at the side on a computer, tabs under the thumb on a phone
-  const NAV = [['/', 'Today', 'today'], ...cats.map((c) => [`/${c.slug}/`, c.name, c.ic, c.tab]), ['/beta/', 'Beta', 'beta'], ['/pricing/', 'Prices', 'price'], ['/guides/', 'Guides', 'book'], ['/support/', 'Support', 'help']]
+  // the frame: the menu both themes share (Alex, 29 Dec 2026: "leave the menu as it is and add to it what is needed"), with Today,
+  // Guides and Search added and its groups opening this theme's own pages; tabs under the thumb on a phone
+  const own = { '/#apps': '/apps/', '/#service': '/online/', '/#plugins': '/plugins/', '/#beta': '/beta/' }
+  const menu = [['/', 'Today'], ...MENU.map(([h, ...r]) => [own[h] || h, ...r])]; menu.splice(menu.findIndex((m) => m[0] === '/support/'), 0, ['/guides/', 'Guides'])
+  const find = `<a class="fi" href="/search/" aria-label="Search">${IC.search}</a>`
+  const NAV = [['/', 'Today', 'today'], ...cats.map((c) => [`/${c.slug}/`, c.name, c.ic, c.tab])]
   const here = (path) => { const p = Object.values(P).find((y) => y.href === path); return p ? `/${catOf(p.k).slug}/` : path.startsWith('/guides/') ? '/guides/' : path }
   const frame = (path) => { const at = here(path), a = ([h, t, i]) => `<a href="${h}"${h === at ? ` class="on"${h === path ? ' aria-current="page"' : ''}` : ''}>${IC[i]}<span>${t}</span></a>`
     const tabs = [NAV[0], ...NAV.filter((n) => n[3]).slice(0, 3), ['/search/', 'Search', 'search']]
-    return `<aside class="side"><a class="logo" href="/" aria-label="RoarStars home">${STAR}<span class="w"><i>ROAR</i>STARS</span></a><form class="sf" action="/search/" role="search">${IC.search}<input type="search" name="q" placeholder="Search" aria-label="Search the store" autocomplete="off"></form><nav aria-label="Store">${NAV.map(a).join('')}</nav></aside>
+    return `${bar(1, menu, find).replaceAll(`<div class="mi"><a href="${at}"`, `<div class="mi"><a class="on" href="${at}"`)}
 <nav class="tabs2" aria-label="Store tabs">${tabs.map(a).join('')}</nav>` }
 
   const view = (path, body) => {

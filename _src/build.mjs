@@ -10,7 +10,7 @@ import { GUIDES } from './guides.mjs'
 import { shop } from './shop.mjs'
 import { store } from './store.mjs'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 51 // raise it when anything in assets/ changes
+const V = 52 // raise it when anything in assets/ changes
 const DAY = '2026-12-29' // the day the words last changed: sitemap, guides, structured data. Change it with them.
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
@@ -69,7 +69,7 @@ const card = (p, top) => `<article data-p="${p.k}" class="pc${top ? ' big' : ''}
 // The menu: three each side of the mark, made from PRODUCTS and BETA, so a new product shows in it by itself.
 const sm = (href, pre, name, say, k) => `<a href="${href}"${k ? ` data-p="${k}"` : ''}><span class="w"><i>${pre}</i>${name}</span>${say ? `<small>${say}</small>` : ''}</a>`
 const inMenu = (ks) => ks.map((k) => PRODUCTS[k]).map((p) => sm(p.href, p.pre, p.name, p.act ? p.price + (['pro', 'edit', 'mask'].includes(p.k) ? ' a month' : '') : p.price + ', coming soon', p.k))
-const NAV = [
+const MENU = [
   ['/#apps', 'Apps', inMenu(APPS)], ['/#service', 'Online', inMenu(ONLINE)], ['/#plugins', 'RoarFx', inMenu(PLUGINS)],
   ['/#beta', 'Beta', BETA.flatMap(([, xs]) => xs.map(([, n, , h, pre = 'ROAR']) => sm(h, pre, n)))], ['/pricing/', 'Pricing'], ['/support/', 'Support'],
 ]
@@ -77,7 +77,7 @@ const nl = ([h, t, xs]) => `<div class="mi"><a href="${h}">${t}</a>${xs ? `<div 
 const LOGO = `<a class="logo" href="/" aria-label="RoarStars home">${STAR}<span class="w"><i>ROAR</i>STARS</span></a>`
 const X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>', BURGER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>'
 // the pill in the middle on every page, a full width bar once it scrolls (family.css); the checkout keeps the mark and nothing over it
-const bar = (fam) => `<header class="bar${fam ? ' c fam-menu' : ''}"><nav aria-label="Store">${NAV.slice(0, 3).map(nl).join('')}</nav>${fam ? '' : LOGO}<nav aria-label="More">${NAV.slice(3).map(nl).join('')}</nav><button class="mb" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false">${BURGER}</button></header>
+const bar = (fam, NAV = MENU, extra = '') => `<header class="bar${fam ? ' c fam-menu' : ''}"><nav aria-label="Store">${NAV.slice(0, NAV.length / 2).map(nl).join('')}</nav>${fam ? '' : LOGO}<nav aria-label="More">${NAV.slice(NAV.length / 2).map(nl).join('')}</nav>${extra}<button class="mb" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false">${BURGER}</button></header>
 <dialog class="mp" id="menu" aria-label="Menu"><div class="mt">${LOGO}<button class="mb" type="button" aria-label="Close the menu">${X}</button></div>${NAV.map(([h, t, xs]) => xs ? `<section><a class="mh" href="${h}">${t}</a><div class="ml">${xs.join('')}</div></section>` : '').join('')}<div class="acts">${NAV.filter((n) => !n[2]).map(([h, t]) => link(h, t)).join('')}</div></dialog>`
 const FOOT = `<footer><nav aria-label="Legal"><a href="/pricing/">Pricing</a><a href="/guides/">Guides</a><a href="/support/">Support</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a><a href="/privacy/">Privacy</a></nav><div>RoarStars is a store of MAD LIONS LTD (МАД ЛАЙЪНС ЕООД), 22 Vasil Mechkuevski Street, 2700 Blagoevgrad, Bulgaria</div><div>EIK 203955731, VAT BG203955731, <a href="mailto:support@roarstars.com">support@roarstars.com</a></div><div>Orders are processed by Paddle.com, our reseller and Merchant of Record.</div><div>© 2026 MAD LIONS LTD</div></footer>`
 const TRUST = `<section class="trust"><div class="tr"><div><b>Secure checkout</b>Payments by Paddle</div><div><b>14-day refund</b>The full amount back</div><div><b>Two Macs</b>One licence for both</div><div><b>Real support</b>Answered by the makers</div></div><p class="note">Prices are in euro. VAT or sales tax is added at checkout where it applies. Orders are processed by Paddle.com, our reseller and Merchant of Record.</p></section>`
@@ -132,7 +132,7 @@ ${fam ? family.foot('roarstars', TML, TML) + '\n' : ''}${FOOT}
 if (!only) out(file, make())
 if (fam) out('themes/store/' + file, make(STORE.view(path, body)))
 }
-const STORE = store({ PRODUCTS, BETA, V, page, STAR, URL_ })
+const STORE = store({ PRODUCTS, BETA, V, page, STAR, URL_, MENU, bar })
 // what only the theme `store` has; in `classic` the address leads to its place on the first page
 for (const [path, [t, d, b, old]] of Object.entries(STORE.extra)) {
   doc(path, t, d, b, { noindex: 1, only: 1 })
