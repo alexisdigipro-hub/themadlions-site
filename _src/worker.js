@@ -5,6 +5,7 @@ const BASE = "https://raw.githubusercontent.com/alexisdigipro-hub/themadlions-si
 const SETTINGS = "https://naibamqexcqnqhbbqafa.supabase.co/rest/v1/shop_settings?select=key,value";
 const PUBLIC_KEY = "sb_publishable_o1OB_ohozPq1Xr2jg2ZSHA_3GsusXFL"; // the public one, made to be seen
 const THEMES = ["classic", "store"];
+const LOOKS = ["dark", "light", "auto"]; // of the theme store; kept in products._look, so the database needed no change
 const TYPES = { html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8", svg: "image/svg+xml", txt: "text/plain; charset=utf-8", xml: "application/xml", webp: "image/webp", jpg: "image/jpeg", png: "image/png", woff2: "font/woff2", pkg: "application/octet-stream" };
 // old names of the products: a real redirect, so search engines move with them
 const MOVED = { "/products/roarfx-editing": "/products/editpanel/", "/products/roarlens": "/products/roarfx-lens/", "/products/roarmask": "/products/roarfx-mask/", "/products/roartransfer": "/products/roartransfer-pro/" };
@@ -23,15 +24,17 @@ async function settings() {
   readAt = Date.now(); // also after a failure: a slow database must not hold every visitor
   return known;
 }
-const cookie = (req) => ((req.headers.get("cookie") || "").match(/(?:^|;\s*)rs_theme=(\w+)/) || [])[1];
+const cookie = (req, n) => ((req.headers.get("cookie") || "").match(new RegExp("(?:^|;\\s*)" + n + "=(\\w+)")) || [])[1];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-function dress(res, set) {
+function dress(res, set, look) {
   const products = set.products || {}, n = set.notice || {}, of = (e, a) => products[e.getAttribute(a)] || {};
   const rw = new HTMLRewriter()
     .on("[data-p]", { element(e) { if (of(e, "data-p").hidden) e.remove(); } })
     .on("[data-one]", { element(e) { const t = of(e, "data-one").one; if (t) e.setInnerContent(t); } })
     .on("[data-offer]", { element(e) { const t = of(e, "data-offer").offer; if (t) e.setInnerContent(t); } })
     .on("[data-act]", { element(e) { if (!of(e, "data-act").paused) return; if (e.hasAttribute("data-extra")) e.remove(); else e.replace('<span class="pill off">Not available right now</span>', { html: true }); } });
+  if (look) rw.on("html", { element(e) { e.setAttribute("data-look", look); } })
+    .on('meta[name="theme-color"]', { element(e) { if (look === "light") e.setAttribute("content", "#ffffff"); else if (look === "auto") { e.setAttribute("media", "(prefers-color-scheme: dark)"); e.before('<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">', { html: true }); } } });
   if (n.on && n.text) {
     const link = /^(https:\/\/|\/(?!\/))/.test(n.link || "") ? n.link : "";
     rw.on("main", { element(e) { e.prepend(`<div class="annc"><p>${link ? `<a href="${esc(link)}">${esc(n.text)}</a>` : esc(n.text)}</p></div>`, { html: true }); } });
@@ -51,12 +54,14 @@ export default {
     const moved = MOVED[p.replace(/\/$/, "")];
     if (moved) return Response.redirect(url.origin + moved + url.search, 301);
     const panel = p === "/admin/" || p.startsWith("/admin/");
-    let key = p.endsWith("/") ? p + "index.html" : p, set = {}, theme = "classic", asked = "";
+    let key = p.endsWith("/") ? p + "index.html" : p, set = {}, theme = "classic", asked = "", look = "", askedLook = "";
     const page = ext(key) === "html" || !ext(key);
     if (page && !panel) {
       set = await settings();
-      asked = [url.searchParams.get("theme"), cookie(req)].find((t) => THEMES.includes(t)) || "";
+      asked = [url.searchParams.get("theme"), cookie(req, "rs_theme")].find((t) => THEMES.includes(t)) || "";
       theme = asked || (THEMES.includes(set.theme) ? set.theme : "classic");
+      askedLook = [url.searchParams.get("look"), cookie(req, "rs_look")].find((t) => LOOKS.includes(t)) || "";
+      if (theme === "store") look = askedLook || (LOOKS.includes(set.products?._look) ? set.products._look : "dark");
     }
     const find = async (k) => (theme !== "classic" && await get(`/themes/${theme}${k}`)) || get(k);
     let r = await find(key), status = 200;
@@ -65,11 +70,12 @@ export default {
     const e = ext(key), html = e === "html";
     const h = new Headers({ "content-type": TYPES[e] || "application/octet-stream", "cache-control": html ? "no-cache" : "public, max-age=86400", "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin" });
     if (html) h.set("vary", "cookie");
-    if (asked) { h.set("x-robots-tag", "noindex"); h.set("cache-control", "private, no-store"); if (url.searchParams.get("theme") === asked) h.append("set-cookie", `rs_theme=${asked}; Path=/; Secure; SameSite=Lax`); }
+    if (askedLook && url.searchParams.get("look") === askedLook) h.append("set-cookie", `rs_look=${askedLook}; Path=/; Secure; SameSite=Lax`);
+    if (asked || askedLook) { h.set("x-robots-tag", "noindex"); h.set("cache-control", "private, no-store"); if (asked && url.searchParams.get("theme") === asked) h.append("set-cookie", `rs_theme=${asked}; Path=/; Secure; SameSite=Lax`); }
     if (panel) for (const [k, v] of Object.entries(PANEL)) h.set(k, v);
     if (e === "pkg") h.set("content-disposition", 'attachment; filename="' + key.split("/").pop() + '"');
     if (req.method === "HEAD") return new Response(null, { status, headers: h });
     const res = new Response(r.body, { status, headers: h });
-    return html && !panel ? dress(res, set) : res;
+    return html && !panel ? dress(res, set, look) : res;
   }
 };

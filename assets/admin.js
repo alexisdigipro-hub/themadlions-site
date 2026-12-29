@@ -120,8 +120,10 @@
     }],
     look: ['Εμφάνιση', 'i-look', () => {
       const now = data.set.theme || 'classic', n = data.set.notice || {};
+      const lk = (data.set.products || {})._look || 'dark', LOOKS = [['dark', 'Σκούρο', 'Μαύρο φόντο, για όλους.'], ['light', 'Φωτεινό', 'Λευκό φόντο, για όλους.'], ['auto', 'Αυτόματο', 'Όπως έχει ο επισκέπτης το κινητό ή τον υπολογιστή του.']];
       const one = (k, t, d) => `<div class="theme${now === k ? ' on' : ''}"><div class="mini ${k}" aria-hidden="true"><i></i><i></i><i></i><i class="au"></i></div><div><h2>${t}</h2><p class="say">${d}</p></div><div class="acts">${now === k ? '<span class="b" role="status">Αυτό φαίνεται τώρα</span>' : `<button class="b g" data-theme="${k}">Βάλε αυτό</button>`}<a class="b" href="/?theme=${k}" target="_blank" rel="noopener">Δες το πρώτα</a></div></div>`;
-      return `<h1>Εμφάνιση</h1><p class="say">Η αλλαγή φαίνεται σε όλους μέσα σε περίπου 10 δευτερόλεπτα. Το «Δες το πρώτα» το δείχνει μόνο σε σένα.</p><div class="themes">${one('classic', 'Κλασικό', 'Το λιοντάρι και οι μεγάλες κάρτες, όπως είναι σήμερα.')}${one('store', 'App Store', 'Ίδια χρώματα, στήσιμο σαν το App Store της Apple.')}</div>
+      return `<h1>Εμφάνιση</h1><p class="say">Η αλλαγή φαίνεται σε όλους μέσα σε περίπου 10 δευτερόλεπτα. Το «Δες το πρώτα» το δείχνει μόνο σε σένα.</p><div class="themes">${one('classic', 'Κλασικό', 'Το λιοντάρι και οι μεγάλες κάρτες, το πρώτο θέμα του site.')}${one('store', 'App Store', 'Ίδια χρώματα, στήσιμο σαν το App Store της Apple.')}</div>
+<section class="card"><h2>Χρώμα του App Store</h2>${now === 'store' ? '' : '<p class="say">Φαίνεται μόνο όταν είναι ενεργό το θέμα App Store.</p>'}<div class="list">${LOOKS.map(([k, t, d]) => `<div class="lk"><span>${t}<br><small>${d}</small></span><span class="acts">${lk === k ? '<span class="tag good">Ενεργό</span>' : `<button class="b" data-look="${k}">Βάλε αυτό</button>`}</span><a href="/?theme=store&look=${k}" target="_blank" rel="noopener">Δες το πρώτα</a></div>`).join('')}</div></section>
 <section class="card"><h2>Ανακοίνωση</h2><p class="say">Μια γραμμή στην κορυφή κάθε σελίδας.</p><form id="notice"><label class="sw"><span>Να φαίνεται στο site</span><input type="checkbox" name="on"${n.on ? ' checked' : ''}></label><label>Κείμενο, στα αγγλικά όπως το site<textarea name="text" maxlength="160">${esc(n.text)}</textarea></label><label>Link, αν θέλεις<input name="link" placeholder="/products/editpanel/" value="${esc(n.link)}"></label><p class="err" role="alert"></p><button class="b g">Αποθήκευση</button></form></section>`;
     }],
   };
@@ -141,10 +143,14 @@
     $('door').hidden = true; $('app').hidden = false; $('main').innerHTML = none('Φορτώνει…');
     try { await load(); const h = location.hash.slice(1); go(h); } catch (e) { if (ses) $('main').innerHTML = `<section class="card"><h2>Δεν άνοιξε</h2><p>${esc(why(e))}</p><button class="b g" id="again">Ξανά</button></section>`; }
   };
+  // a look seen first stays in this browser until it closes: once something is chosen, or the site is opened from here, it must show what everybody sees
+  const live = () => ['rs_theme', 'rs_look'].forEach((n) => { document.cookie = `${n}=; Max-Age=0; Path=/; Secure; SameSite=Lax`; });
+  document.querySelector('.top a').addEventListener('click', live);
   const put = async (key, value) => {
     const r = await call('rest/v1/shop_settings?on_conflict=key', { key, value, updated_at: new Date().toISOString() }, 'POST', { Prefer: 'resolution=merge-duplicates,return=representation' });
     if (!r || !r.length) throw new Error('Δεν αποθηκεύτηκε.');
     data.set[key] = r[0].value;
+    if (key !== 'notice') live();
   };
 
   /* the sheet: one order, one customer, one licence, one product, a new coupon */
@@ -195,6 +201,7 @@
     else if (d.order) show.order(d.order); else if (d.person) show.person(d.person); else if (d.lic) show.lic(d.lic); else if (d.good) show.good(d.good);
     else if (b.id === 'csv') csv(); else if (b.id === 'addCoupon') newCoupon(); else if (b.id === 'again') start();
     else if (d.theme) act(b, async () => { await put('theme', d.theme); draw(); toast('Έγινε. Σε περίπου 10 δευτερόλεπτα το βλέπουν όλοι.'); });
+    else if (d.look) act(b, async () => { await put('products', { ...(data.set.products || {}), _look: d.look }); draw(); toast('Έγινε. Σε περίπου 10 δευτερόλεπτα το βλέπουν όλοι.'); });
     else if (d.off) { if (sure(b, 'Σίγουρα;')) act(b, async () => { const { discount } = await fn({ action: 'discount_off', id: d.off }); data.coupons = data.coupons.map((c) => c.id === discount.id ? discount : c); coupons(); toast('Το κουπόνι σταμάτησε.'); }); }
     else if (d.resend) { if (sure(b, 'Να σταλεί;')) act(b, async () => { const r = await fn({ action: 'resend', licence: d.resend }); toast(`Στάλθηκε στο ${r.to}`); }); }
     else if (d.free) { if (sure(b, 'Σίγουρα;')) act(b, async () => { await rpc('shop_free_macs', { p_licence: d.free }); data.lic.find((l) => l.id === d.free).macs = []; draw(); show.lic(d.free); toast('Τα Mac ελευθερώθηκαν. Το κλειδί ισχύει.'); }); }

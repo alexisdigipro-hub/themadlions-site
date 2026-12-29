@@ -49,3 +49,4 @@ dl { display:grid; grid-template-columns:auto minmax(0,1fr); gap:9px 16px; margi
   .app { padding-bottom:40px; } main { padding-top:18px; } .nums { grid-template-columns:repeat(4,1fr); } .themes,.two { grid-template-columns:1fr 1fr; } .two { display:grid; gap:16px; align-items:start; } dialog { margin:auto; border-radius:22px; }
 }
 @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+.lk a { font-size:15px; } .lk .acts { align-items:center; }
