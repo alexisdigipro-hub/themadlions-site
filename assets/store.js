@@ -1,7 +1,8 @@
-// The theme `store`: the day over Today, Search, Share and the small bar of a product.
+// The theme `store`: the line of categories, Search, Share and the small bar of a product.
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const day = $('[data-day]'); if (day) day.textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  // the category that is open stands in sight, also when the line of them is longer than the phone
+  const on = $('.chips .on'); if (on) on.parentNode.scrollLeft = on.offsetLeft - (on.parentNode.clientWidth - on.offsetWidth) / 2;
 
   const q = $('main .sf input'), res = $('.res');
   if (q && res) {

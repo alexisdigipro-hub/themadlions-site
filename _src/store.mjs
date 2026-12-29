@@ -13,6 +13,18 @@ export const CATS = [
   { slug: 'plugins', name: 'Plugins', say: 'RoarFx, for DaVinci Resolve.', ks: ['edit', 'mask', 'zoom', 'lens'], ic: 'plug', tab: 1, face: 'lens' },
   { slug: 'online', name: 'Online', say: 'In the browser, nothing to install.', ks: ['pro', 'social'], ic: 'globe', tab: 1, face: 'social' },
 ]
+// The categories (Alex, 29 Dec 2026: "maybe it should have categories too, like in the App Store"): what a thing is for, across the
+// shelves, so one product may stand in two. ks: products, bs: apps in beta. Goods that are not apps get a line of their own here,
+// the day there are any. A product with no category, or a category with fewer than three things in it, stops the build.
+const TOPICS = [
+  { slug: 'video', name: 'Video', say: 'Cut it, grade it, play it.', ks: ['edit', 'zoom', 'lens', 'mask', 'play'], bs: ['loop', '3d', 'airemover'], ic: 'video', art: 'edit' },
+  { slug: 'photo', name: 'Photo', say: 'Show pictures, pick them, put them in order.', ks: ['pro', 'ref'], bs: ['photos', 'morph'], ic: 'photo', art: 'photos' },
+  { slug: 'music', name: 'Music and sound', say: 'Hear every version, and send it.', ks: ['play', 'pro'], bs: ['cast'], ic: 'music', art: 'play' },
+  { slug: 'people', name: 'Mail and people', say: 'Write, talk, find each other.', ks: ['mail', 'me', 'social'], bs: [], ic: 'people', art: 'me' },
+  { slug: 'work', name: 'Plan and share', say: 'The plan, the files and the answers in one place.', ks: ['me', 'pro'], bs: ['writer', 'list', 'ordino', 'kit'], ic: 'work', art: 'ordino' },
+  { slug: 'ai', name: 'For AI', say: 'Get a character or a shot ready for AI models.', ks: ['ref'], bs: ['3d', 'airemover'], ic: 'ai', art: 'ref' },
+  { slug: 'free', name: 'Free', say: 'No payment to start.', ks: ['mail', 'me', 'play', 'ref', 'social'], bs: [], ic: 'free', art: 'mail' },
+]
 // Today, from the top: a card of one product (k), or a card with a list (list). wide: the bigger of the two in a row on a computer.
 const TODAY = [
   { k: 'edit' },
@@ -25,7 +37,7 @@ const TODAY = [
 ]
 const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`
 const IC = {
-  today: svg('<rect x="4.5" y="3" width="15" height="18" rx="3"/><path d="M8 7h8M8 11h8M8 15h4"/>'),
+  home: svg('<path d="M3.500 11.500L12 4l8.500 7.500M6 9.500V20h12V9.500M10 20v-5.500h4V20"/>'),
   apps: svg('<path d="M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 16.800l9 5 9-5"/>'),
   plug: svg('<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0zM12 17v4"/>'),
   globe: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>'),
@@ -34,6 +46,13 @@ const IC = {
   price: svg('<path d="M3 12V4a1 1 0 011-1h8l9 9-9 9zM7.500 7.500h.01"/>'),
   book: svg('<path d="M12 6c-2-1.700-5-2-8.500-2v14c3.500 0 6.500.3 8.500 2 2-1.700 5-2 8.500-2V4C17 4 14 4.300 12 6zM12 6v14"/>'),
   help: svg('<path d="M4 4h16v12h-9l-5 4v-4H4zM8 8.500h8M8 12h5"/>'),
+  video: svg('<rect x="2.500" y="6" width="13" height="12" rx="2.500"/><path d="M15.500 10.500l6-3.500v10l-6-3.500"/>'),
+  photo: svg('<rect x="3" y="4.500" width="18" height="15" rx="2.500"/><circle cx="8.500" cy="9.500" r="1.700"/><path d="M3.500 17l5-4.500 3.500 3 3.500-4 5 5"/>'),
+  music: svg('<path d="M9 17.500V5.500l11-2v12"/><circle cx="6.500" cy="17.500" r="2.500"/><circle cx="17.500" cy="15.500" r="2.500"/>'),
+  people: svg('<circle cx="9" cy="8.500" r="3.500"/><path d="M2.500 20c.3-4 2.800-6 6.500-6s6.200 2 6.500 6M15.500 5.300a3.500 3.500 0 010 6.400M17.500 14.300c2.400.7 3.800 2.600 4 5.700"/>'),
+  work: svg('<rect x="4" y="4.500" width="16" height="16.500" rx="2.500"/><path d="M9 3v3M15 3v3M8 13l2.700 2.700L16 10.500"/>'),
+  ai: svg('<path d="M11 4l1.900 5.100L18 11l-5.100 1.900L11 18l-1.900-5.100L4 11l5.100-1.900zM18.500 15.500v5M16 18h5"/>'),
+  free: svg('<path d="M4 11h16v9.500H4zM3 7h18v4H3zM12 7v13.500M12 7C9 7 7 6 7 4.500S8.700 2.500 10 3.500 12 7 12 7s.7-2.500 2-3.500 3-.5 3 1S15 7 12 7"/>'),
   share: svg('<path d="M12 15V3M8 6.500L12 3l4 3.500M7 10H5v11h14V10h-2"/>'),
   any: svg('<rect x="2.500" y="4" width="15" height="11" rx="2"/><path d="M7 19h6M10 15v4"/><rect x="15.500" y="9" width="6" height="11" rx="1.500"/>'),
 }
@@ -44,6 +63,7 @@ export function store({ PRODUCTS: P, BETA, V, page, STAR, URL_, MENU, bar, WHAT 
   const lost = all.filter((k) => !CATS.some((c) => c.ks.includes(k)))
   const cats = lost.length ? [...CATS, { slug: 'more', name: 'More', say: 'Everything else in the store.', ks: lost, ic: 'any', face: lost[0] }] : CATS
   const catOf = (k) => cats.find((c) => c.ks.includes(k))
+  for (const k of all) if (!TOPICS.some((t) => t.ks.includes(k))) throw new Error(`store.mjs: ${k} is in no category`)
   const beta = BETA.flatMap(([g, xs]) => xs.map(([k, n, d, h, pre = 'ROAR']) => ({ k, pre, name: n, one: d, href: h, g })))
   const wm = (p, t = 'span') => `<${t} class="w"><i>${p.pre}</i>${p.name}</${t}>`
   const icon = (k, cls = '') => `<img class="ic ${cls}" src="/img/i/${k}.webp?v=${V}" alt="" width="360" height="360" loading="lazy" decoding="async">`
@@ -57,13 +77,24 @@ export function store({ PRODUCTS: P, BETA, V, page, STAR, URL_, MENU, bar, WHAT 
   const shelf = (h, body, href, id) => `<section class="sh"${id ? ` id="${id}"` : ''}><div class="hd"><h2>${h}</h2>${href ? `<a href="${href}">See all</a>` : ''}</div>${body}</section>`
   const guideShelf = (gs, h = 'How to') => shelf(h, `<div class="rail gds">${gs.map((g) => `<a class="gd2" href="/guides/${g.slug}/">${icon(g.k[0])}<b>${g.h}</b></a>`).join('')}</div>`, '/guides/')
 
+  // the categories in one line, on Today, on the shelves and on their own pages
+  const chips = (now, home) => `<nav class="chips${home ? ' mid' : ''}" aria-label="Categories">${TOPICS.map((t) => `<a href="/category/${t.slug}/"${t.slug === now ? ' class="on" aria-current="page"' : ''}>${IC[t.ic]}${t.name}</a>`).join('')}</nav>`
+  const topicPage = (t) => { const gs = GUIDES.filter((g) => t.ks.includes(g.k[0])).slice(0, 8), bs = t.bs.map((k) => { const b = beta.find((x) => x.k === k); if (!b) throw new Error(`store.mjs: ${k} of ${t.slug} is not in beta`); return b })
+    if (t.ks.length + bs.length < 3) throw new Error(`store.mjs: the category ${t.slug} is almost empty`)
+    return `<header class="hdr"><p class="day">Category</p><h1 class="big">${t.name}</h1><p class="sub">${t.say}</p></header>
+${chips(t.slug)}
+<div class="rail fts${t.ks.length === 1 ? ' one' : ''}">${t.ks.map(feat).join('')}</div>
+${shelf('In the shop', rows(t.ks, 'cols'))}
+${bs.length ? shelf('In beta', `<ul class="rows cols">${bs.map(brow).join('')}</ul>`, '/beta/') : ''}
+${gs.length ? guideShelf(gs) : ''}` }
+
   // Today
   const story = (t, i) => {
     if (t.list) return `<article class="card lst${t.wide ? ' wide' : ''}"><a class="lh" href="${t.href}"><small>${t.say}</small><h2>${t.h}</h2></a>${rows(t.list)}${t.art ? `<a class="la" href="${P[t.art].href}" data-p="${t.art}" aria-label="${P[t.art].title}">${photo(P[t.art])}</a>` : ''}</article>`
     const p = P[t.k]
     return `<article class="card st${t.wide ? ' wide' : ''}" data-p="${t.k}"><a class="ov" href="${p.href}">${photo(p, i === 0)}<span class="tt"><small>${catOf(t.k).name}</small><h2 data-one="${t.k}">${p.one}</h2></span></a>${rows([t.k], 'ft1')}</article>`
   }
-  const today = () => `<header class="hdr"><p class="day" data-day></p><p class="big">Today</p></header>
+  const today = () => `${chips(0, 1)}
 <div class="today"><article class="card lion wide"><img src="/img/p/h-lion2-s.webp" alt="A lion in profile, black and white, under a crown of melting gold" width="1600" height="895" fetchpriority="high"><div class="tt"><h1 class="w">${STAR}<span><i>ROAR</i>STARS</span></h1><p>${WHAT}</p></div></article>
 ${TODAY.map(story).join('\n')}</div>
 ${shelf('In beta', `<ul class="rows cols">${beta.slice(0, 6).map(brow).join('')}</ul>`, '/beta/')}
@@ -72,6 +103,7 @@ ${guideShelf(GUIDES.slice(0, 8))}`
   // a shelf's own page
   const feat = (k, i) => { const p = P[k]; return `<a class="ft2" data-p="${k}" href="${p.href}"><small>${p.act ? p.offer ? `<span data-offer="${k}">${p.offer}</span>` : paid(p) ? `${p.price} ${p.per}` : 'Free' : 'Coming soon'}</small>${wm(p, 'b')}<span class="on2" data-one="${k}">${p.one}</span><span class="sc">${photo(p, i === 0)}<img class="ui" src="/img/p/u-${p.img}.webp?v=${V}" alt="${p.title} on the screen" loading="lazy" decoding="async"></span></a>` }
   const catPage = (c) => { const gs = GUIDES.filter((g) => g.k.some((k) => c.ks.includes(k))); return `<header class="hdr"><h1 class="big">${c.name}</h1><p class="sub">${c.say}</p></header>
+${chips()}
 <div class="rail fts">${c.ks.map(feat).join('')}</div>
 ${shelf(`All ${c.name === 'Online' ? 'online services' : c.name.toLowerCase()}`, rows(c.ks, 'cols'))}
 ${gs.length ? guideShelf(gs) : ''}` }
@@ -81,8 +113,8 @@ ${BETA.map(([g]) => shelf(g, `<ul class="rows cols">${beta.filter((b) => b.g ===
   const words = (...x) => x.join(' ').toLowerCase().replace(/<[^>]+>/g, '').replace(/"/g, '')
   const searchPage = () => `<header class="hdr"><h1 class="big">Search</h1></header>
 <form class="sf" action="/search/" role="search">${IC.search}<input type="search" name="q" placeholder="Apps, plugins and more" aria-label="Search the store" autocomplete="off" enterkeyhint="search"></form>
-<div class="br"><h2>Browse</h2><div class="tiles">${[...cats.map((c) => [`/${c.slug}/`, c.name, P[c.face]?.img || c.ks[0]]), ['/beta/', 'Beta', 'cast'], ['/guides/', 'Guides', 'writer'], ['/pricing/', 'Prices', 'kit']].map(([h, n, i]) => `<a href="${h}"><img src="/img/p/p-${i}.webp?v=${V}" alt="" loading="lazy"><b>${n}</b></a>`).join('')}</div></div>
-<div class="res"><h2>Everything</h2><ul class="rows cols">${all.map((k) => row(k).replace('<li ', `<li data-s="${words(P[k].title, P[k].one, P[k].where, catOf(k).name, SEO[k].desc, paid(P[k]) ? '' : 'free')}" `)).join('')}${beta.map((b) => brow(b).replace('<li ', `<li data-s="${words(b.pre + b.name, b.one, b.g, 'beta')}" `)).join('')}</ul>
+<div class="br"><h2>Categories</h2><div class="tiles">${TOPICS.map((t) => `<a href="/category/${t.slug}/"><img src="/img/p/p-${P[t.art]?.img || t.art}.webp?v=${V}" alt="" loading="lazy" decoding="async"><b>${t.name}</b></a>`).join('')}</div><h2>Shelves</h2><div class="tiles">${[...cats.map((c) => [`/${c.slug}/`, c.name, P[c.face]?.img || c.ks[0]]), ['/beta/', 'Beta', 'cast'], ['/guides/', 'Guides', 'writer'], ['/pricing/', 'Prices', 'kit']].map(([h, n, i]) => `<a href="${h}"><img src="/img/p/p-${i}.webp?v=${V}" alt="" loading="lazy"><b>${n}</b></a>`).join('')}</div></div>
+<div class="res"><h2>Everything</h2><ul class="rows cols">${all.map((k) => row(k).replace('<li ', `<li data-s="${words(P[k].title, P[k].one, P[k].where, catOf(k).name, ...TOPICS.filter((t) => t.ks.includes(k)).map((t) => t.name), SEO[k].desc, paid(P[k]) ? '' : 'free')}" `)).join('')}${beta.map((b) => brow(b).replace('<li ', `<li data-s="${words(b.pre + b.name, b.one, b.g, ...TOPICS.filter((t) => t.bs.includes(b.k)).map((t) => t.name), 'beta')}" `)).join('')}</ul>
 <div class="gr2">${GUIDES.map((g) => `<a class="gl2" hidden data-s="${words(g.h, g.d)}" href="/guides/${g.slug}/">${icon(g.k[0])}<span>${g.h}</span></a>`).join('')}</div><p class="none" hidden aria-live="polite">Nothing matches. Try a shorter word, or <a href="/support/">ask us</a>.</p></div>`
 
   // a product
@@ -109,16 +141,16 @@ ${p.get ? `<section class="sh" id="get"><div class="hd"><h2>Download</h2></div><
 ${pl}${!pl && !p.act && p.say ? `<p class="say2">${p.say}</p>` : ''}
 ${own ? `<div class="own">${withIcons(p.k, own)}</div>` : ''}
 ${shelf('Questions', `<div class="qa">${x.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`)}
-${shelf('Information', `<dl class="inf">${[['Seller', 'MAD LIONS LTD'], ['Kind', `<a href="/${c.slug}/">${c.name}</a>`], ['Works on', x.os], ["Price", p.price + (/^a month/.test(p.per) ? " " : ", ") + p.per], ...(paid(p) ? [['Refunds', '<a href="/refunds/">14 days, no questions asked</a>']] : []), ['Support', '<a href="/support/">support@roarstars.com</a>'], ...(legal ? [['Legal', `<a href="${legal}">Privacy and terms</a>`]] : [])].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`)}
+${shelf('Information', `<dl class="inf">${[['Seller', 'MAD LIONS LTD'], ['Kind', `<a href="/${c.slug}/">${c.name}</a>`], ['Category', TOPICS.filter((t) => t.ks.includes(p.k)).map((t) => `<a href="/category/${t.slug}/">${t.name}</a>`).join(', ')], ['Works on', x.os], ["Price", p.price + (/^a month/.test(p.per) ? " " : ", ") + p.per], ...(paid(p) ? [['Refunds', '<a href="/refunds/">14 days, no questions asked</a>']] : []), ['Support', '<a href="/support/">support@roarstars.com</a>'], ...(legal ? [['Legal', `<a href="${legal}">Privacy and terms</a>`]] : [])].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`)}
 ${gs.length ? guideShelf(gs) : ''}
 ${shelf('You might also like', rows(more, 'cols'))}</div>` }
 
   // the frame: the menu both themes share (Alex, 29 Dec 2026: "leave the menu as it is and add to it what is needed"), with Today,
   // Guides and Search added and its groups opening this theme's own pages; tabs under the thumb on a phone
   const own = { '/#apps': '/apps/', '/#service': '/online/', '/#plugins': '/plugins/', '/#beta': '/beta/' }
-  const menu = [['/', 'Today'], ...MENU.map(([h, ...r]) => [own[h] || h, ...r])]; menu.splice(menu.findIndex((m) => m[0] === '/support/'), 0, ['/guides/', 'Guides'])
+  const menu = [['/', 'Home'], ...MENU.map(([h, ...r]) => [own[h] || h, ...r])]; menu.splice(menu.findIndex((m) => m[0] === '/support/'), 0, ['/guides/', 'Guides'])
   const find = `<a class="fi" href="/search/" aria-label="Search">${IC.search}</a>`
-  const NAV = [['/', 'Today', 'today'], ...cats.map((c) => [`/${c.slug}/`, c.name, c.ic, c.tab])]
+  const NAV = [['/', 'Home', 'home'], ...cats.map((c) => [`/${c.slug}/`, c.name, c.ic, c.tab])]
   const here = (path) => { const p = Object.values(P).find((y) => y.href === path); return p ? `/${catOf(p.k).slug}/` : path.startsWith('/guides/') ? '/guides/' : path }
   const frame = (path) => { const at = here(path), a = ([h, t, i]) => `<a href="${h}"${h === at ? ` class="on"${h === path ? ' aria-current="page"' : ''}` : ''}>${IC[i]}<span>${t}</span></a>`
     const tabs = [NAV[0], ...NAV.filter((n) => n[3]).slice(0, 3), ['/search/', 'Search', 'search']]
@@ -139,6 +171,6 @@ ${shelf('You might also like', rows(more, 'cols'))}</div>` }
     return { frame: frame(path), body: `<div class="${cls}">${b}</div>` }
   }
   // pages only this theme has: path → title, description, body
-  const extra = Object.fromEntries([...cats.map((c) => [`/${c.slug}/`, [`${c.name} · RoarStars`, c.say, catPage(c), '/#' + ({ online: 'service' }[c.slug] || c.slug)]]), ['/beta/', ['Beta · RoarStars', 'Free to try while we finish them.', betaPage(), '/#beta']], ['/search/', ['Search · RoarStars', 'Find an app, a plugin or a guide.', searchPage(), '/']]])
+  const extra = Object.fromEntries([...TOPICS.map((t) => [`/category/${t.slug}/`, [`${t.name} · RoarStars`, t.say, topicPage(t), '/']]), ...cats.map((c) => [`/${c.slug}/`, [`${c.name} · RoarStars`, c.say, catPage(c), '/#' + ({ online: 'service' }[c.slug] || c.slug)]]), ['/beta/', ['Beta · RoarStars', 'Free to try while we finish them.', betaPage(), '/#beta']], ['/search/', ['Search · RoarStars', 'Find an app, a plugin or a guide.', searchPage(), '/']]])
   return { view, extra }
 }
