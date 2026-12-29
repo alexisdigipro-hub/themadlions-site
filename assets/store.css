@@ -80,7 +80,7 @@ main .sf { max-width:640px; } main .sf input { height:48px; font-size:18px; bord
 /* a word from the shop, on top of every page (the admin panel writes it) */
 .st .annc { margin-bottom:22px; padding:13px 18px; border-radius:14px; background:var(--gold); color:#120e07; font-size:17px; font-weight:500; line-height:1.35; } .st .annc p { margin:0; } .st .annc a { text-decoration:underline; }
 
-.st .famfoot { margin-top:70px; } .st .famfoot > div { text-align:left; } .st footer { margin-top:0; padding-top:20px; } .st footer nav { justify-content:flex-start; margin-left:-14px; }
+.st .famfoot { margin-top:70px; } .st footer { margin-top:0; padding-top:20px; text-align:center; text-wrap:balance; }
 
 @media (min-width:1001px) and (max-width:1180px) { .st .fam a { letter-spacing:0; } }
 @media (min-width:701px) and (max-width:1000px) { .card,.card.wide { grid-column:span 6; } .card.lion { grid-column:1/-1; } }
