@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Built by _src/build.mjs from _src/admin/panel.html. Edit that, not this file. -->
+<title>RoarStars · Διαχείριση</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f0f0f">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/admin.css?v=__V__">
+</head>
+<body>
+<svg hidden>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+<symbol id="i-orders" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9.5 8h5M9.5 12h5"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 2.5-6 6-6s6 2 6 6M16 5a3.5 3.5 0 010 6.500M17.5 14.500c2.3.7 3.5 2.6 3.5 5.5"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></symbol>
+<symbol id="i-look" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+</svg>
+<div class="door" id="door" hidden><div>
+<div class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l2.9 6.6 7.2.7-5.4 4.8 1.6 7.100L12 17.3 5.7 21l1.6-7.100L1.9 9.100l7.2-.700z"/></svg><span><i>ROAR</i>STARS</span></div>
+<div><h1>Διαχείριση</h1><p>Μπες με τον λογαριασμό που έχεις στο Hub των Mad Lions.</p></div>
+<form id="login"><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Κωδικός<input name="password" type="password" autocomplete="current-password" required></label><p class="err" role="alert"></p><button class="b g">Είσοδος</button></form>
+<form id="code" hidden><label>Ο εξαψήφιος κωδικός από το κινητό σου<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label><p class="err" role="alert"></p><button class="b g">Συνέχεια</button><button class="b" type="button" id="back">Πίσω</button></form>
+</div></div>
+<div class="app" id="app" hidden>
+<header class="top"><div class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l2.9 6.6 7.2.7-5.4 4.8 1.6 7.100L12 17.3 5.7 21l1.6-7.100L1.9 9.100l7.2-.700z"/></svg><span><i>ROAR</i>STARS</span></div><div class="acts"><a class="b" href="/" target="_blank" rel="noopener">Το site</a><button class="b" id="out">Έξοδος</button></div></header>
+<nav class="nav" id="nav" aria-label="Διαχείριση"></nav>
+<main id="main"></main>
+</div>
+<dialog id="sheet"><div id="in"></div></dialog>
+<div class="toast" id="toast" role="status" popover="manual"></div>
+<script type="application/json" id="catalog">__CATALOG__</script>
+<script src="/assets/admin.js?v=__V__" defer></script>
+</body>
+</html>

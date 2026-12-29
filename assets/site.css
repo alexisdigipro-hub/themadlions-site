@@ -114,3 +114,6 @@ footer { max-width:none; margin-top:clamp(70px,8vw,130px); padding:26px var(--pa
 
 /* the App Store badge (appstore.js): Apple's own artwork, never redrawn */
 .appstore-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px 16px; margin-top: 22px; } .appstore-row[hidden] { display: none; } .appstore { display: inline-flex; flex: none; border-radius: 8px; } .appstore img { display: block; width: auto; height: 46px; } .appstore-row p { margin: 0; font-size: 17px; }
+
+/* the announcement the panel puts on every page, first in main */
+.annc { padding:80px var(--pad) 14px; background:#171717; color:var(--gold); font-size:16px; font-weight:500; line-height:1.35; } .annc a { text-decoration:underline; text-underline-offset:3px; }

@@ -1,0 +1,75 @@
+// The Cloudflare Worker `roarstars`. It serves one commit of this branch (BASE) and puts on it what the panel at /admin/ says:
+// the theme, the announcement, and per product the words, the pause and the hiding. If the settings cannot be read, the last
+// ones known are used, and with none the site is as it was built. Source of the live Worker: change it here first.
+const BASE = "https://raw.githubusercontent.com/alexisdigipro-hub/themadlions-site/__SHA__";
+const SETTINGS = "https://naibamqexcqnqhbbqafa.supabase.co/rest/v1/shop_settings?select=key,value";
+const PUBLIC_KEY = "sb_publishable_o1OB_ohozPq1Xr2jg2ZSHA_3GsusXFL"; // the public one, made to be seen
+const THEMES = ["classic", "store"];
+const TYPES = { html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8", svg: "image/svg+xml", txt: "text/plain; charset=utf-8", xml: "application/xml", webp: "image/webp", jpg: "image/jpeg", png: "image/png", woff2: "font/woff2", pkg: "application/octet-stream" };
+// old names of the products: a real redirect, so search engines move with them
+const MOVED = { "/products/roarfx-editing": "/products/editpanel/", "/products/roarlens": "/products/roarfx-lens/", "/products/roarmask": "/products/roarfx-mask/", "/products/roartransfer": "/products/roartransfer-pro/" };
+const ext = (p) => (p.split("/").pop().includes(".") ? p.split(".").pop().toLowerCase() : "");
+async function get(path) {
+  const r = await fetch(BASE + path, { cf: { cacheTtl: 86400, cacheEverything: true } });
+  return r.ok ? r : null;
+}
+let known = {}, readAt = 0;
+async function settings() {
+  if (Date.now() - readAt < 10000) return known;
+  try {
+    const r = await fetch(SETTINGS, { headers: { apikey: PUBLIC_KEY }, signal: AbortSignal.timeout(1500) });
+    if (r.ok) known = Object.fromEntries((await r.json()).map((x) => [x.key, x.value]));
+  } catch (e) {}
+  readAt = Date.now(); // also after a failure: a slow database must not hold every visitor
+  return known;
+}
+const cookie = (req) => ((req.headers.get("cookie") || "").match(/(?:^|;\s*)rs_theme=(\w+)/) || [])[1];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+function dress(res, set) {
+  const products = set.products || {}, n = set.notice || {}, of = (e, a) => products[e.getAttribute(a)] || {};
+  const rw = new HTMLRewriter()
+    .on("[data-p]", { element(e) { if (of(e, "data-p").hidden) e.remove(); } })
+    .on("[data-one]", { element(e) { const t = of(e, "data-one").one; if (t) e.setInnerContent(t); } })
+    .on("[data-offer]", { element(e) { const t = of(e, "data-offer").offer; if (t) e.setInnerContent(t); } })
+    .on("[data-act]", { element(e) { if (!of(e, "data-act").paused) return; if (e.hasAttribute("data-extra")) e.remove(); else e.replace('<span class="pill off">Not available right now</span>', { html: true }); } });
+  if (n.on && n.text) {
+    const link = /^(https:\/\/|\/(?!\/))/.test(n.link || "") ? n.link : "";
+    rw.on("main", { element(e) { e.prepend(`<div class="annc"><p>${link ? `<a href="${esc(link)}">${esc(n.text)}</a>` : esc(n.text)}</p></div>`, { html: true }); } });
+  }
+  return rw.transform(res);
+}
+// The panel: never in a frame, never in a search engine, talks only to the database.
+const PANEL = { "cache-control": "no-store", "x-robots-tag": "noindex, nofollow", "x-frame-options": "DENY", "referrer-policy": "no-referrer",
+  "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://naibamqexcqnqhbbqafa.supabase.co; base-uri 'none'; form-action 'self'; frame-ancestors 'none'" };
+export default {
+  async fetch(req) {
+    const url = new URL(req.url);
+    if (url.hostname === "www.roarstars.com" || (url.protocol === "http:" && url.hostname === "roarstars.com")) { url.hostname = "roarstars.com"; url.protocol = "https:"; return Response.redirect(url.toString(), 301); }
+    if (req.method !== "GET" && req.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
+    let p; try { p = decodeURIComponent(url.pathname); } catch (e) { p = "/404.html"; }
+    if (p.includes("..") || p.startsWith("/README") || p.startsWith("/_src") || p.startsWith("/themes/")) p = "/404.html";
+    const moved = MOVED[p.replace(/\/$/, "")];
+    if (moved) return Response.redirect(url.origin + moved + url.search, 301);
+    const panel = p === "/admin/" || p.startsWith("/admin/");
+    let key = p.endsWith("/") ? p + "index.html" : p, set = {}, theme = "classic", asked = "";
+    const page = ext(key) === "html" || !ext(key);
+    if (page && !panel) {
+      set = await settings();
+      asked = [url.searchParams.get("theme"), cookie(req)].find((t) => THEMES.includes(t)) || "";
+      theme = asked || (THEMES.includes(set.theme) ? set.theme : "classic");
+    }
+    const find = async (k) => (theme !== "classic" && await get(`/themes/${theme}${k}`)) || get(k);
+    let r = await find(key), status = 200;
+    if (!r && !ext(p)) { const r2 = await get(p + "/index.html"); if (r2) return Response.redirect(url.origin + p + "/" + url.search, 301); }
+    if (!r || p === "/404.html") { key = "/404.html"; r = r && p === key ? r : await find(key); status = 404; }
+    const e = ext(key), html = e === "html";
+    const h = new Headers({ "content-type": TYPES[e] || "application/octet-stream", "cache-control": html ? "no-cache" : "public, max-age=86400", "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin" });
+    if (html) h.set("vary", "cookie");
+    if (asked) { h.set("x-robots-tag", "noindex"); h.set("cache-control", "private, no-store"); if (url.searchParams.get("theme") === asked) h.append("set-cookie", `rs_theme=${asked}; Path=/; Secure; SameSite=Lax`); }
+    if (panel) for (const [k, v] of Object.entries(PANEL)) h.set(k, v);
+    if (e === "pkg") h.set("content-disposition", 'attachment; filename="' + key.split("/").pop() + '"');
+    if (req.method === "HEAD") return new Response(null, { status, headers: h });
+    const res = new Response(r.body, { status, headers: h });
+    return html && !panel ? dress(res, set) : res;
+  }
+};

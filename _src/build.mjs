@@ -9,7 +9,7 @@ import { SEO } from './seo.mjs'
 import { GUIDES } from './guides.mjs'
 import { shop } from './shop.mjs'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 49 // raise it when anything in assets/ changes
+const V = 50 // raise it when anything in assets/ changes
 const DAY = '2026-12-29' // the day the words last changed: sitemap, guides, structured data. Change it with them.
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
@@ -60,13 +60,14 @@ for (const [k, p] of Object.entries(PRODUCTS)) { p.k = k; p.img ||= k; p.href = 
 
 const STAR = '<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z"/></svg>'
 const wm = (p, t = 'div') => `<${t} class="w"><i>${p.pre}</i>${p.name}</${t}>`
-const link = (href, word, cls = '') => `<a class="pill ${cls}" href="${href}"${/\.pkg$/.test(href) ? ' download' : ''}>${word}</a>`
-const act = (p) => p.act ? link(p.k === 'edit' ? p.href : p.act[1], p.act[0], 'g') : '<span class="pill off">Coming soon</span>'
-const card = (p, top) => `<article class="pc${top ? ' big' : ''}${top && p.k === 'edit' ? ' top' : ''}">${top ? `<span class="of">${p.offer}</span>` : ''}<a class="sh" href="${p.href}" aria-label="${p.title}"><img src="/img/p/p-${p.img}.webp?v=${V}" alt="" width="1280" height="640"><img src="/img/p/u-${p.img}.webp?v=${V}" alt="${p.title} on the screen" width="1600" height="1000"></a><div class="bd">${wm(p, 'h3')}<p>${p.one}</p><span class="pr">${p.price}<small>${p.per}</small></span>${act(p)}<small class="on">${p.where}</small></div></article>`
+const link = (href, word, cls = '', mark = '') => `<a class="pill ${cls}" href="${href}"${mark}${/\.pkg$/.test(href) ? ' download' : ''}>${word}</a>`
+// data-p (the whole of it), data-one, data-offer, data-act: what the panel at /admin/ hides, writes or pauses, through the Worker
+const act = (p) => p.act ? link(p.k === 'edit' ? p.href : p.act[1], p.act[0], 'g', ` data-act="${p.k}"`) : '<span class="pill off">Coming soon</span>'
+const card = (p, top) => `<article data-p="${p.k}" class="pc${top ? ' big' : ''}${top && p.k === 'edit' ? ' top' : ''}">${top ? `<span class="of" data-offer="${p.k}">${p.offer}</span>` : ''}<a class="sh" href="${p.href}" aria-label="${p.title}"><img src="/img/p/p-${p.img}.webp?v=${V}" alt="" width="1280" height="640"><img src="/img/p/u-${p.img}.webp?v=${V}" alt="${p.title} on the screen" width="1600" height="1000"></a><div class="bd">${wm(p, 'h3')}<p data-one="${p.k}">${p.one}</p><span class="pr">${p.price}<small>${p.per}</small></span>${act(p)}<small class="on">${p.where}</small></div></article>`
 
 // The menu: three each side of the mark, made from PRODUCTS and BETA, so a new product shows in it by itself.
-const sm = (href, pre, name, say) => `<a href="${href}"><span class="w"><i>${pre}</i>${name}</span>${say ? `<small>${say}</small>` : ''}</a>`
-const inMenu = (ks) => ks.map((k) => PRODUCTS[k]).map((p) => sm(p.href, p.pre, p.name, p.act ? p.price + (['pro', 'edit', 'mask'].includes(p.k) ? ' a month' : '') : p.price + ', coming soon'))
+const sm = (href, pre, name, say, k) => `<a href="${href}"${k ? ` data-p="${k}"` : ''}><span class="w"><i>${pre}</i>${name}</span>${say ? `<small>${say}</small>` : ''}</a>`
+const inMenu = (ks) => ks.map((k) => PRODUCTS[k]).map((p) => sm(p.href, p.pre, p.name, p.act ? p.price + (['pro', 'edit', 'mask'].includes(p.k) ? ' a month' : '') : p.price + ', coming soon', p.k))
 const NAV = [
   ['/#apps', 'Apps', inMenu(APPS)], ['/#service', 'Online', inMenu(ONLINE)], ['/#plugins', 'RoarFx', inMenu(PLUGINS)],
   ['/#beta', 'Beta', BETA.flatMap(([, xs]) => xs.map(([, n, , h, pre = 'ROAR']) => sm(h, pre, n)))], ['/pricing/', 'Pricing'], ['/support/', 'Support'],
@@ -169,17 +170,17 @@ const APPSTORE = `<div class="appstore-row" data-appstore hidden><a class="appst
 const LEGAL = { mail: L_ + 'roarmail/', play: L_ + 'roarplay/', ref: L_ + 'roarref/', edit: L_ + 'editpanel/', mask: L_ + 'roarmask/', me: 'https://roarme.app/privacy/', pro: 'https://roartransfer.com/privacy/', social: 'https://roardino.com/#/legal/privacy' }
 for (const p of Object.values(PRODUCTS)) {
   const own = ['edit', 'zoom', 'mask', 'lens', 'pro', 'me'].includes(p.k) ? page('product-' + p.k) : ''
-  const buy = (end) => p.buy ? p.buy.map(([k, t], i) => `<button class="pill${i ? '' : ' g'}" type="button" data-buy="${p.slug}-${k}" data-app="roarfx-editing">${t}</button>`).join('') : p.get ? (end ? '' : link('#get', 'Download', 'g')) : act(p)
+  const buy = (end) => p.buy ? p.buy.map(([k, t], i) => `<button class="pill${i ? '' : ' g'}" type="button" data-buy="${p.slug}-${k}" data-app="roarfx-editing" data-act="${p.k}"${i ? ' data-extra' : ''}>${t}</button>`).join('') : p.get ? (end ? '' : link('#get', 'Download', 'g', ` data-act="${p.k}"`)) : act(p)
   const others = Object.keys(PRODUCTS).filter((k) => k !== p.k && ['pro', 'edit', 'mask', 'mail'].includes(k)).slice(0, 3)
   const x = SEO[p.k], gs = x.guides.map((g) => GUIDES.find((y) => y.slug === g))
   if (gs.includes(undefined)) throw new Error('no such guide: ' + x.guides)
   doc(p.href, x.title, x.desc, `
-<div class="hero prod"><img src="/img/p/p-${p.img}.webp?v=${V}" alt="" width="1280" height="640" fetchpriority="high">${wm(p, 'h1')}<p>${p.one}</p><span class="pr">${p.price}<small>${p.per}</small></span><div class="acts">${buy()}${own ? link('#features', p.k === 'me' ? 'Free and Pro' : 'All features') : ''}</div>${p.k === 'pro' ? APPSTORE : ''}<p class="msg" aria-live="polite"></p>${p.say ? `<p class="say">${p.say}</p>` : ''}</div>
+<div class="hero prod"><img src="/img/p/p-${p.img}.webp?v=${V}" alt="" width="1280" height="640" fetchpriority="high">${wm(p, 'h1')}<p data-one="${p.k}">${p.one}</p><span class="pr">${p.price}<small>${p.per}</small></span><div class="acts">${buy()}${own ? link('#features', p.k === 'me' ? 'Free and Pro' : 'All features') : ''}</div>${p.k === 'pro' ? APPSTORE : ''}<p class="msg" aria-live="polite"></p>${p.say ? `<p class="say">${p.say}</p>` : ''}</div>
 <div class="body"><div class="win"><img src="/img/p/u-${p.img}.webp?v=${V}" alt="${p.title} on the screen" width="1600" height="${p.img === 'mail' ? 782 : 1000}"></div>
 <div class="u3">${p.u.map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('')}</div>
 <p class="wh">${p.where}</p>
 <h2 class="what">${x.what}</h2>${x.about ? `<p class="long">${x.about}</p>` : ''}
-${p.get ? `<section class="get" id="get"><h2><b>Download</b></h2><div class="acts">${p.get.map(([a, h]) => link(h, a, 'g')).join('')}</div></section>` : ''}${p.more ? `<div class="acts">${link(p.more, 'Everything it does')}</div>` : ''}
+${p.get ? `<section class="get" id="get"><h2><b>Download</b></h2><div class="acts">${p.get.map(([a, h], i) => link(h, a, 'g', ` data-act="${p.k}"${i ? ' data-extra' : ''}`)).join('')}</div></section>` : ''}${p.more ? `<div class="acts">${link(p.more, 'Everything it does')}</div>` : ''}
 ${own}
 ${faq(x.faq)}${gs.length ? `<section class="feat"><div class="head"><h2>How <b>to.</b></h2></div>${guideCards(gs)}</section>` : ''}
 ${own ? `<div class="end">${wm(p, 'h2')}<span class="pr">${p.price}<small>${p.per}</small></span><div class="acts">${buy(1)}</div><p class="msg" aria-live="polite"></p></div>` : ''}</div>
@@ -193,6 +194,9 @@ for (const n of ['pricing', 'privacy', 'support', 'terms', 'refunds', 'thanks', 
   if (n === 'pricing') { doc('/pricing/', title, desc, t.replace(/<!--(title|desc) .*?-->\n/g, '').replace('<!--shop-->', shop(P, V)).replace('<!--trust-->', TRUST.match(/<div class="tr">.*<\/div><\/div>/)[0]), { css: 'shop' }); continue }
   doc(n === '404' ? '/404.html' : `/${n}/`, title, desc, `<div class="text">${t.replace(/<!--(title|desc) .*?-->\n/g, '')}</div>`, { noindex: n === '404' || n === 'thanks' || n === 'checkout', fam: n !== 'checkout' })
 }
+// The panel, /admin/ (29 Dec 2026): what it knows about each product. Its page has no secret, the database decides who reads.
+const catalog = [...Object.values(PRODUCTS).map((p) => ({ k: p.k, title: p.title, one: p.one, price: p.price, per: p.per, soon: !p.act, offer: ['pro', 'edit', 'mask'].includes(p.k) ? p.offer : undefined, away: /^https/.test(p.act?.[1] || '') ? new URL(p.act[1]).host : undefined })), { k: 'mepro', title: 'RoarMe Pro', one: 'Bigger files and more room.', price: '€4.99', per: 'a month, or €39.99 a year', away: 'roarme.app' }]
+out('admin/index.html', readFileSync(join(SRC, 'admin/panel.html'), 'utf8').replaceAll('__V__', V).replace('__CATALOG__', () => JSON.stringify(catalog).replace(/</g, '\\u003c')))
 // Guides
 const nice = new Date(DAY + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 for (const g of GUIDES) {
