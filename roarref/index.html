@@ -1154,13 +1154,19 @@ const lay = () => S.layout==='custom' && S.custom ? {id:'custom', name:'Your lay
 /* your own layout (Alex, 6 Nov: "or let me add"): a tree of windows. A box {d:'x'|'y', k:[...], f:[...]} lays its children
    side by side (x) or one under the other (y), f their shares; a leaf {label} is one window. Windows are numbered in reading
    order of the tree, which is the order of photos[]. */
-function toTree(L){ // a preset as a tree: its columns, each one its rows (or the turned way round)
-  const byCol = {}; L.cells.forEach(([c,r,cs,rs,label]) => { (byCol[c] = byCol[c] || []).push({r, rs, label}); });
-  const cols = Object.keys(byCol).map(Number).sort((a,b)=>a-b), Z = sizesOf(L);
-  const kid = c => { const cells = byCol[c].sort((a,b)=>a.r-b.r);
-    if(cells.length===1) return {label:cells[0].label};
-    return {d:'y', k:cells.map(x=>({label:x.label})), f:cells.map(x=>Z.rows.slice(x.r,x.r+x.rs).reduce((a,b)=>a+b,0))}; };
-  return {d:'x', k:cols.map(kid), f:cols.map(c=>Z.cols[c])};
+function toTree(L, order){ // a preset as a tree that looks exactly like it, stacked ones and tall windows too; order gets, window by window, which one it was
+  const R = rects(L, S.gap, pad());
+  const build = (cells, d) => { // cells: [column, row, columns, rows, index]; cut where no window crosses, side by side first
+    if(cells.length === 1){ order.push(cells[0][4]); return {label:R[cells[0][4]].label}; }
+    for(const ax of d === 'x' ? [0, 1] : [1, 0]){
+      const at = [...new Set(cells.map(c => c[ax]))].sort((a, b) => a - b).filter(v => cells.every(c => c[ax] >= v || c[ax] + c[ax+2] <= v));
+      if(at.length < 2) continue;
+      const parts = at.map((v, n) => cells.filter(c => c[ax] >= v && (n === at.length - 1 || c[ax] < at[n+1]))), P = ax ? 'y' : 'x', Q = ax ? 'h' : 'w';
+      return {d:P, k:parts.map(p => build(p, ax ? 'x' : 'y')), f:parts.map(p => Math.max(...p.map(c => R[c[4]][P] + R[c[4]][Q])) - Math.min(...p.map(c => R[c[4]][P])))};
+    }
+    return {d:'x', k:cells.map(c => { order.push(c[4]); return {label:R[c[4]].label}; }), f:cells.map(() => 1)};
+  };
+  return build(L.cells.map(([c, r, cs, rs], n) => [c, r, cs, rs, n]), 'x');
 }
 function leaves(n, out=[]){ if(n.k) n.k.forEach(c=>leaves(c,out)); else out.push(n); return out; }
 function treeRects(n, x, y, w, h, out=[], gap=S.gap){
@@ -1181,9 +1187,12 @@ function treeCuts(n, x, y, w, h, out=[]){ // every line inside the tree, with wh
   return out;
 }
 function parentOf(n, target){ if(!n.k) return null; for(const c of n.k){ if(c===target) return n; const p = parentOf(c, target); if(p) return p; } return null; }
-function makeCustom(){ if(S.layout!=='custom' || !S.custom){ S.custom = toTree(lay()); S.layout = 'custom'; } }
+function makeCustom(i){ // gives back where window i is now: the photos follow the tree's reading order (30 Dec: they used to land in other windows)
+  if(S.layout==='custom' && S.custom) return i;
+  const order = []; S.custom = toTree(lay(), order); S.layout = 'custom';
+  const was = photos; photos = order.map(j => was[j] || null).concat(was.slice(order.length)); return order.indexOf(i); }
 function splitWindow(i, d){ // d 'x' side by side, 'y' one under the other
-  makeCustom();
+  i = makeCustom(i);
   const n0 = leaves(S.custom).length; while(photos.length < n0) photos.push(null);
   const leaf = leaves(S.custom)[i], par = parentOf(S.custom, leaf), fresh = {label:'View'};
   if(par && par.d===d){ const j = par.k.indexOf(leaf), half = par.f[j]/2; par.k.splice(j+1,0,fresh); par.f.splice(j,1,half,half); }
@@ -1192,7 +1201,7 @@ function splitWindow(i, d){ // d 'x' side by side, 'y' one under the other
   photos.splice(i+1, 0, null); sel = i; render(); save();
 }
 function removeWindow(i){
-  makeCustom();
+  i = makeCustom(i);
   const all = leaves(S.custom); if(all.length < 2) return;
   while(photos.length < all.length) photos.push(null);
   const leaf = all[i], par = parentOf(S.custom, leaf), j = par.k.indexOf(leaf);
@@ -1329,7 +1338,7 @@ function render(){
     const p = photos[i];
     if(p){
       f.classList.add('has');
-      const gpu = G && hasAdj(p.adj), b = imgBox(p, r), im = document.createElement(gpu ? 'canvas' : 'img');
+      const gpu = G && hasAdj(p.adj) && !p.lost, b = imgBox(p, r), im = document.createElement(gpu ? 'canvas' : 'img');
       if(gpu){ im.className = 'ph'; im.setAttribute('aria-label', r.label); } else { im.src = p.url; im.alt = r.label; im.draggable = false; }
       Object.assign(im.style, {left:pct(b.x,r.w), top:pct(b.y,r.h), width:pct(b.w,r.w), height:pct(b.h,r.h),
         transform: tf(p)});
@@ -1386,15 +1395,15 @@ function splitters(L, R){
     d.onpointerdown = e => {
       e.stopPropagation(); e.preventDefault(); d.setPointerCapture(e.pointerId); d.classList.add('on');
       const start = c.axis==='cols' ? e.clientX : e.clientY, arr = sizesOf(L)[c.axis].slice(), tot = sum(arr), a0 = arr[c.k], b0 = arr[c.k+1];
-      const min = tot*0.06;
+      const min = tot*0.06; let moved = false; // a press with no move redraws nothing, so the line is still there for its double click
       const move = ev => {
         const dpx = ((c.axis==='cols' ? ev.clientX : ev.clientY) - start) * unit();
         let df = dpx / c.inner * tot; df = Math.max(min - a0, Math.min(b0 - min, df));
         arr[c.k] = a0 + df; arr[c.k+1] = b0 - df;
         S.sizes = S.sizes || {}; S.sizes[L.id] = Object.assign({}, S.sizes[L.id], {[c.axis]: arr.slice()});
-        relayout(d, c);
+        relayout(d, c); moved = true;
       };
-      const up = () => { d.removeEventListener('pointermove', move); d.removeEventListener('pointerup', up); d.removeEventListener('pointercancel', up); render(); save(); };
+      const up = () => { d.removeEventListener('pointermove', move); d.removeEventListener('pointerup', up); d.removeEventListener('pointercancel', up); d.classList.remove('on'); if(moved){ render(); save(); } };
       d.addEventListener('pointermove', move); d.addEventListener('pointerup', up); d.addEventListener('pointercancel', up);
     };
     d.ondblclick = e => { e.stopPropagation(); if(S.sizes && S.sizes[L.id]){ delete S.sizes[L.id][c.axis]; render(); save(); } };
@@ -1410,7 +1419,7 @@ function treeSplitters(L){
     else Object.assign(d.style, {top:pct(c.at,BH), left:pct(c.from,BW), width:pct(c.to-c.from,BW)});
     d.onpointerdown = e => {
       e.stopPropagation(); e.preventDefault(); d.setPointerCapture(e.pointerId); d.classList.add('on');
-      const start = c.axis==='cols' ? e.clientX : e.clientY, f = c.node.f, tot = f.reduce((a,b)=>a+b,0), a0 = f[c.j], b0 = f[c.j+1], min = tot*0.04;
+      const start = c.axis==='cols' ? e.clientX : e.clientY, f = c.node.f, tot = f.reduce((a,b)=>a+b,0), a0 = f[c.j], b0 = f[c.j+1], min = tot*0.04; let moved = false;
       const move = ev => {
         let df = ((c.axis==='cols' ? ev.clientX : ev.clientY) - start) * unit() / c.inner * tot;
         df = Math.max(min - a0, Math.min(b0 - min, df)); f[c.j] = a0 + df; f[c.j+1] = b0 - df;
@@ -1418,9 +1427,9 @@ function treeSplitters(L){
         R.forEach((r,i) => { const fr = frameEl(i); if(!fr) return;
           Object.assign(fr.style, {left:pct(r.x,BW), top:pct(r.y,BH), width:pct(r.w,BW), height:pct(r.h,BH)}); if(photos[i]) place(i); });
         const at = c.at + (f[c.j]-a0)/tot*c.inner;
-        if(c.axis==='cols') d.style.left = pct(at,BW); else d.style.top = pct(at,BH);
+        if(c.axis==='cols') d.style.left = pct(at,BW); else d.style.top = pct(at,BH); moved = true;
       };
-      const up = () => { d.removeEventListener('pointermove', move); d.removeEventListener('pointerup', up); d.removeEventListener('pointercancel', up); render(); save(); };
+      const up = () => { d.removeEventListener('pointermove', move); d.removeEventListener('pointerup', up); d.removeEventListener('pointercancel', up); d.classList.remove('on'); if(moved){ render(); save(); } };
       d.addEventListener('pointermove', move); d.addEventListener('pointerup', up); d.addEventListener('pointercancel', up);
     };
     d.ondblclick = e => { e.stopPropagation(); c.node.f = c.node.f.map(()=>1); render(); save(); };
@@ -1831,7 +1840,7 @@ async function renderAdj(p, full){
 }
 async function applyFx(p){
   if(G){ const i = photos.indexOf(p), f = i >= 0 ? frameEl(i) : null, el = f && f.querySelector('img, canvas.ph');
-    if(el && (el.tagName === 'CANVAS') !== hasAdj(p.adj)) render(); else if(el && el.tagName === 'CANVAS') paintSoon(i);
+    if(p.lost) return; if(el && (el.tagName === 'CANVAS') !== hasAdj(p.adj)) render(); else if(el && el.tagName === 'CANVAS') paintSoon(i);
     saveSoon(); return; }
   if(p._fxBusy){ p._fxAgain = true; return; }
   p._fxBusy = true;
@@ -1855,7 +1864,7 @@ async function applyFxNow(p){
    screen's pixel ratio, never more than the photo), straight into a canvas: no JPEG in between. The export runs the same
    shaders at the photo's full size. Light and colour are worked in linear light (as Lightroom). Without WebGL2 the older
    in-browser path (renderAdj / applyFxNow) is used. ---------- */
-const G = (() => {
+let G = null; const makeG = () => {
   const c = document.createElement('canvas'), gl = c.getContext('webgl2', {premultipliedAlpha:false, preserveDrawingBuffer:true, antialias:false});
   if(!gl) return null;
   const half = !!gl.getExtension('EXT_color_buffer_float'); gl.getExtension('OES_texture_float_linear');
@@ -2004,11 +2013,18 @@ void main(){
     bind(0, a.t); gl.uniform2f(U(P.blur, 'dir'), 0, st/H); draw(b.f, w, h);
     return b.t; };
   const MAX = gl.getParameter(gl.MAX_TEXTURE_SIZE);
-  return {gl, c, P, U, upload, bind, draw, target, blur, MAX};
-})();
+  const none = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, none); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+  // a phone may take the graphics card back while the app is behind: it is set up again and the photos are drawn anew (30 Dec)
+  c.addEventListener('webglcontextlost', () => setTimeout(() => { if(G && G.c === c && gpuBack()) render(); }, 400));
+  return {gl, c, P, U, upload, bind, draw, target, blur, MAX, none};
+};
+G = makeG();
+function gpuBack(){ if(!G.gl.isContextLost()) return true; let g = null; try{ g = makeG(); }catch{} if(g && !g.gl.isContextLost()){ G = g; return true; } return false; }
+document.addEventListener('visibilitychange', () => { if(!document.hidden && G && G.gl.isContextLost() && gpuBack()) render(); });
 // the photo's texture (and its hair mask), kept on the card while the photo is the same
 async function gpuSource(p, full){
   const use = full ? await needFull(p) : srcOf(p);
+  if(p._ge !== G){ p._ge = G; p._gt = p._gh2 = p._lipT = p._fmT = p._gtBlob = null; } // textures of a card that is gone
   if(p._gt && p._gtBlob === use) return p._gt;
   if(p._gt) G.gl.deleteTexture(p._gt);
   let bm = await createImageBitmap(use);
@@ -2019,15 +2035,16 @@ async function gpuSource(p, full){
 }
 // draws photo p with all its settings at W x H on the shared WebGL canvas, and gives that canvas back
 async function gpuRender(p, W, H, full){
-  const a = p._cmp ? {} : adjOf(p), gl = G.gl;
+  gpuBack(); const a = p._cmp ? {} : adjOf(p);
   if(FACE_KEYS.some(k => a[k]) || a.lips || a.eyeB || a.teeth || a.contour || a.under) await ensureLM(p, 'face').catch(() => {});
   if(BODY_KEYS.some(k => a[k])) await ensureLM(p, 'pose').catch(() => {});
   if(a.hairAmt) await ensureHair(p).catch(() => {});
-  const src = await gpuSource(p, full);
+  const src = await gpuSource(p, full), gl = G.gl;
   if(G.c.width !== W || G.c.height !== H){ G.c.width = W; G.c.height = H; }
   const v = k => (+a[k] || 0), S0 = Math.min(W, H);
   // 1. shape (face / body) and hair colour
   const A = G.target('A', W, H), wp = G.P.warp; gl.useProgram(wp);
+  for(let u = 1; u < 6; u++) G.bind(u, G.none); // the last photo's own result must not sit on a unit this pass reads: the card then draws nothing and the picture before stays (30 Dec)
   const warps = shapeWarps(p, W, H).slice(0, 12), wa = new Float32Array(48), wb = new Float32Array(48);
   warps.forEach((w, k) => { const T = {s:0, h:1, m:2, y:3}[w.t];
     wa.set(w.t === 'y' ? [0, w.y0, 1, 1] : [w.cx, w.cy, w.rx, w.ry], k*4); wb.set([T, w.a || 0, w.mx || 0, w.my || 0], k*4); });
@@ -2389,7 +2406,6 @@ function buildAdjust(){
     applyFx(p); syncAdj(); };
   hs.appendChild(sw);
   row(hs, 'hairAmt', 'Amount', 0, 100); row(hs, 'hairL', 'Lightness'); row(hs, 'hairH', 'Hue', 0, 360);
-  const ai = document.createElement('p'); ai.className = 'astat'; ai.textContent = 'New clothes and new hairstyles with AI come next.'; pane.body.appendChild(ai.cloneNode(true)); pane.hair.appendChild(ai);
   return box;
 }
 // the histogram of the picked photo as it is shown (brightness in white, the three colours under it)
@@ -2598,7 +2614,7 @@ function renameWindow(i){
   const m = document.createElement('div'); m.className='modal';
   m.innerHTML = `<form class="card" style="max-width:420px"><h2>Name this window</h2>
     <input id="winName" class="field" maxlength="40" autocomplete="off" aria-label="Window name">
-    <p>The name goes on the sheet when the T (names) button is on.</p>
+    <p>The name goes on the sheet when Names (in Look) is on.</p>
     <div class="row"><span style="flex:1"></span><button type="button" class="pill" id="nNo">Cancel</button><button type="submit" class="pill main">Save</button></div></form>`;
   const inp = m.querySelector('#winName'); inp.value = cur;
   const close = () => m.remove();
@@ -2618,7 +2634,7 @@ function toolbar(i){
   if(many) t.append(pbtn('minusw','Remove this window', ()=>removeWindow(i)));
   t.append(pbtn('pen','Name this window', ()=>renameWindow(i)));
   if(!photos[i]){ t.append(pbtn('plus','Add a photo', ()=>{ pickTarget=i; $('file').click(); })); return t; }
-  const mv = pbtn('move','Drag onto another window to swap the photos', ()=>{}); mv.style.cursor='grab';
+  const mv = pbtn('move','Drag onto another window to swap the photos', ()=>{}); mv.style.cursor='grab'; mv.style.touchAction = 'none'; // without it a phone takes the drag for a scroll and nothing is swapped (30 Dec)
   mv.onpointerdown = e => { e.stopPropagation(); e.preventDefault(); startSwap(i, e); }; t.append(mv);
   const sp = document.createElement('span'); sp.style.cssText='width:1px;background:rgba(255,255,255,.18);margin:4px 2px'; t.append(sp);
   t.append(
@@ -2669,10 +2685,13 @@ function localPt(i, e){ // pointer relative to the window centre, in sheet units
   const b = frameEl(i).getBoundingClientRect(), k = unit();
   return {x:(e.clientX-b.left-b.width/2)*k, y:(e.clientY-b.top-b.height/2)*k};
 }
+let downAt = -1, pickTap = -1; // the window last pressed with the mouse; the empty window to fill when the finger lifts (a phone opens its photos only then)
+stage.addEventListener('click', () => { if(pickTap < 0) return; pickTarget = pickTap; pickTap = -1; $('file').click(); });
 stage.addEventListener('pointerdown', e => {
+  pickTap = -1; downAt = -1;
   const f = e.target.closest('.frame'); if(!f) return;
-  const i = +f.dataset.i; selCover = -1;
-  if(!photos[i]){ if(sel===i){ pickTarget=i; $('file').click(); } else { sel=i; if(isPhone() && mTab === 'look'){ mTab = 'photo'; placeControls(); } else if(isPhone()) placeControls(); else if(!isPhone() && (railTab === 'layout' || railTab === 'look')){ railTab = 'frame'; placeControls(); } render(); } return; }
+  const i = +f.dataset.i; selCover = -1; if(e.pointerType === 'mouse') downAt = i;
+  if(!photos[i]){ if(sel===i){ if(e.pointerType !== 'mouse'){ pickTap = i; return; } pickTarget=i; $('file').click(); } else { sel=i; if(isPhone() && mTab === 'look'){ mTab = 'photo'; placeControls(); } else if(isPhone()) placeControls(); else if(!isPhone() && (railTab === 'layout' || railTab === 'look')){ railTab = 'frame'; placeControls(); } render(); } return; }
   if(isPhone() && mTab === 'pool'){ sel = i; render(); }
   else if(isPhone() && mTab === 'look'){ mTab = 'photo'; sel = i; placeControls(); render(); }
   else if(isPhone() && sel !== i){ sel = i; placeControls(); render(); }
@@ -2714,12 +2733,14 @@ stage.addEventListener('wheel', e => {
   zoomBy(i, Math.exp(-e.deltaY*(e.ctrlKey?0.01:0.0015)), c.x, c.y);
 }, {passive:false});
 stage.addEventListener('dblclick', e => {
-  const f = e.target.closest('.frame'); if(!f) return; const i=+f.dataset.i;
+  const i = downAt; if(i < 0) return; // the press holds the pointer for the whole sheet, so the click does not say which window
   if(photos[i]){ reset(photos[i]); place(i); save(); }
 });
-document.addEventListener('pointerdown', e => { if(!e.target.isConnected) return; if(sel>=0 && !e.target.closest('.stage, .modal, .lq, .gd, .bar, .panel, .side, .rail, .mpane, .mtabs, .tools, .ghost')){ sel=-1; render(); } });
+document.addEventListener('pointerdown', e => { if(!e.target.isConnected) return; if(sel>=0 && !e.target.closest('.stage, .modal, .lq, .gd, .bar, .panel, .side, .rail, .mpane, .mtabs, .tools, .ghost, .pmenu, .pscrim, .poolview, .cdock, .sgrip, .spage')){ sel=-1; render(); } });
+const overSheet = () => !!document.querySelector('.spage, .modal, .lq, .gd, .poolview, .pmenu:not(.ios-ghost)');
 document.addEventListener('keydown', e => {
-  if(e.target.closest && e.target.closest('input')) return;
+  if(e.target.closest && e.target.closest('input, textarea, select')) return;
+  if(e.metaKey || e.ctrlKey || overSheet()) return; // the keys are the sheet's only while it is what you see (30 Dec: Backspace in the notes took the photo off)
   if(e.key==='Escape' && (sel>=0 || selCover>=0)){ sel=-1; selCover=-1; render(); return; }
 
   if(selCover>=0 && (e.key==='Delete'||e.key==='Backspace')){ e.preventDefault(); S.covers.splice(selCover,1); selCover=-1; render(); save(); return; }
@@ -2827,7 +2848,7 @@ function poolView(it){
     try{ const b = x.view || await getBlob(x.ppath || x.path); if(cur !== x) return; if(url) URL.revokeObjectURL(url); url = URL.createObjectURL(b); img.src = url; }catch{} };
   const step = d => { const list = pool.filter(q => q.path || q.turl), i = list.indexOf(cur); const n = list[(i + d + list.length) % list.length]; if(n && n !== cur) show(n); };
   const close = () => { v.remove(); if(url) URL.revokeObjectURL(url); document.removeEventListener('keydown', key, true); };
-  const key = e => { if(e.key === 'Escape'){ e.stopPropagation(); close(); } else if(e.key === 'ArrowRight') step(1); else if(e.key === 'ArrowLeft') step(-1); };
+  const key = e => { if(e.key === 'Escape'){ e.stopPropagation(); close(); } else if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ e.stopPropagation(); step(e.key === 'ArrowRight' ? 1 : -1); } };
   document.addEventListener('keydown', key, true);
   v.querySelector('.pvx').onclick = close; v.querySelector('.pvp').onclick = () => step(-1); v.querySelector('.pvnx').onclick = () => step(1);
   let sx = 0, sy = 0;
@@ -2857,11 +2878,12 @@ window.addEventListener('drop', e => {
   e.preventDefault(); const f = e.target.closest?.('.frame'); setOver(null);
   const pb = $('poolBox'); if(pb) pb.classList.remove('over');
   if(dragPool){ const it = pool.find(x => x.id === dragPool); dragPool = null; if(f) placeFromPool(it, +f.dataset.i); return; } // a photo of the pool, dragged onto a window
+  if(overSheet()) return; // nothing lands in a sheet that is not on the screen
   if(e.target.closest?.('#poolBox')){ addToPool([...e.dataTransfer.files]); return; } // files dropped on the pool stay in the pool
   addFiles([...e.dataTransfer.files], f ? +f.dataset.i : -1);
 });
 window.addEventListener('paste', e => {
-  const files = [...(e.clipboardData?.files||[])]; if(!files.length) return;
+  const files = [...(e.clipboardData?.files||[])]; if(!files.length || overSheet()) return;
   e.preventDefault(); addFiles(files, sel >= 0 ? sel : -1);
 });
 
@@ -2879,7 +2901,9 @@ async function drawSheet(W, type='image/png', small){ // small: from the photos'
     if(p){
       // an export is made from the whole photos, fetched now if they are not here yet
       if(!small) await needFull(p);
-      const sw = small ? Math.min(p.w, 700) : Math.min(p.w, G ? G.MAX : p.w);
+      // the whole photo, as far as the card (and a phone's largest canvas) can hold it, on both its sides
+      const lim = Math.min(1, G ? G.MAX/Math.max(p.w, p.h) : 1, matchMedia('(pointer:coarse)').matches ? Math.sqrt(16.7e6/(p.w*p.h)) : 1);
+      const sw = small ? Math.min(p.w, 700) : Math.floor(p.w*lim);
       let im, tmp = ''; if(hasAdj(p.adj)){ try{ im = G ? await gpuRender(p, sw, Math.round(sw*p.h/p.w), !small) : await renderAdj(p, !small); }catch{ im = null; } }
       if(!im){ im = new Image(); if(small) im.src = p.base || p.url; else { tmp = URL.createObjectURL(p.blob); im.src = tmp; } await im.decode(); }
       if(tmp) setTimeout(() => URL.revokeObjectURL(tmp), 20000);
@@ -2964,8 +2988,21 @@ function exportPng(){
   };
   document.body.appendChild(m);
 }
+/* the phone's Share sheet opens only right after a tap; a big sheet or a zip takes longer than that, and then nothing was saved
+   (30 Dec). The file then waits in a small window with a Save button. true: done, or the person closed it */
+async function shareFile(file){
+  try{ await navigator.share({files:[file]}); return true; }catch(e){ if(e && e.name === 'AbortError') return true; if(!e || e.name !== 'NotAllowedError') return false; }
+  return new Promise(res => { const m = document.createElement('div'); m.className = 'modal';
+    m.innerHTML = `<div class="card" style="max-width:420px"><div class="row whead"><button type="button" class="pill round" data-close aria-label="Close" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Your file is ready</h2><i></i></div>
+      <p style="overflow-wrap:anywhere">${esc(file.name)}</p><div class="row"><span style="flex:1"></span><button type="button" class="pill main" data-save><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Save</button></div></div>`;
+    const end = v => { m.remove(); res(v); };
+    m.onclick = async e => { if(e.target === m || e.target.closest('[data-close]')) return end(true); if(!e.target.closest('[data-save]')) return;
+      try{ await navigator.share({files:[file]}); end(true); }catch(x){ if(!x || (x.name !== 'AbortError' && x.name !== 'InvalidStateError')) end(false); } };
+    document.body.appendChild(m); });
+}
 async function runExport(W, fmt){
   const btn = $('export'); btn.disabled = true; toast('Making the sheet…');
+  try{ if(W > 800) await Promise.all(photos.map(p => p && needFull(p))); }catch{ btn.disabled = false; toast('A photo could not be fetched. Check the connection and export again.'); return; }
   try{
     const type = fmt==='jpg' ? 'image/jpeg' : 'image/png';
     let blob = await drawSheet(W, type, W <= 800); if((S.export || {}).notes && hasNotes()) blob = await withNotes(blob, type);
@@ -2975,7 +3012,7 @@ async function runExport(W, fmt){
     const name = `CS-${pn || 'character-sheet-' + new Date().toISOString().slice(0,10)}.${fmt}`; // CS- before every sheet's name (Alex, 30 Nov)
     const file = new File([blob], name, {type});
     if(matchMedia('(pointer:coarse)').matches && navigator.canShare?.({files:[file]})){
-      try{ await navigator.share({files:[file]}); return; }catch(e){ if(e.name==='AbortError') return; }
+      if(await shareFile(file)) return;
     }
     const url = URL.createObjectURL(blob), a = document.createElement('a');
     a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
@@ -3009,7 +3046,7 @@ async function withNotes(blob, type){
       const w = Math.max(g.measureText(v).width, 120*k); x += w + 56*k; });
     y += 64*k; }
   g.font = font(400, 22); g.fillStyle = ink; noteLines.forEach(l => { y += 32*k; g.fillText(l, pad, y - 6*k); });
-  return new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(), type, type === 'image/jpeg' ? .92 : undefined));
+  return new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(), type, type === 'image/jpeg' ? 1 : undefined));
 }
 const freeFull = () => photos.forEach(q => { if(q && q.view && q.path && q.blob !== q.view){ if(q._gt && q._gtBlob === q.blob){ G.gl.deleteTexture(q._gt); q._gt = null; } q.blob = null; } });
 // 5. Copy prompt: the sheet in words, for Higgsfield, Midjourney and the rest
@@ -3031,7 +3068,8 @@ async function copyText(s){
 let templates = null;
 async function listTemplates(){ try{ const { data, error } = await sb.from('roarref_templates').select('id,name,data,created_at').order('created_at'); return error ? null : (data || []); }catch{ return null; } }
 const tplLook = () => { const o = {layout:S.layout, ratio:S.ratio, stack:S.stack, gap:S.gap, rad:S.rad, sheet:S.sheet, fill:S.fill, labels:S.labels};
-  if(S.custom) o.custom = JSON.parse(JSON.stringify(S.custom)); if(S.covers && S.covers.length) o.covers = JSON.parse(JSON.stringify(S.covers)); return o; };
+  if(S.custom) o.custom = JSON.parse(JSON.stringify(S.custom)); if(S.covers && S.covers.length) o.covers = JSON.parse(JSON.stringify(S.covers));
+  ['names','sizes'].forEach(k => { if(S[k] && Object.keys(S[k]).length) o[k] = JSON.parse(JSON.stringify(S[k])); }); return o; };
 async function saveTemplate(name){
   const { data, error } = await sb.from('roarref_templates').insert({name, data:tplLook()}).select('id,name,data,created_at').single();
   if(error || !data){ toast('The template could not be saved. Check the connection.'); return null; }
@@ -3227,7 +3265,7 @@ function poolName(it, blob){
 // on a phone (and inside the iPhone app, where a link cannot save a file) the file goes through the phone's own Share sheet
 async function giveFile(blob, name){
   if(matchMedia('(pointer:coarse)').matches){ try{ const file = new File([blob], name, {type:blob.type || 'application/octet-stream'});
-      if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file]}); return; } }catch(e){ if(e && e.name === 'AbortError') return; } }
+      if(navigator.canShare && navigator.canShare({files:[file]}) && await shareFile(file)) return; }catch{} }
   const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 8000); }
 async function downloadPoolOne(it){
   if(!it || !it.path){ toast('This photo is still going up: a moment'); return; }
@@ -3336,9 +3374,11 @@ async function getBlob(path){
 const packPhotos = () => photos.map(p => p && p.path ? {path:p.path,ppath:p.ppath || undefined,w:p.w,h:p.h,s:p.s,ox:p.ox,oy:p.oy,flip:p.flip,rot:p.rot||0,pw:p.pw||1,ph:p.ph||1,adj:hasAdj(p.adj) ? p.adj : undefined, lm:p.lm, orig:p.orig && p.orig.path ? {path:p.orig.path} : undefined} : null);
 async function save(){
   if(!me || !sheets.cur) return;
+  if(loading){ clearTimeout(st); st = setTimeout(save, 700); return; }
   histSoon();
   const id = sheets.cur;
   if(pending.size) await Promise.allSettled([...pending]);
+  if(sheets.cur !== id || loading) return; // another sheet is open by now: this one was saved before it was left
   const { error } = await sb.from('roarref_sheets').update({ data:{S, photos:packPhotos(), pool:packPool()}, updated_at:new Date().toISOString() }).eq('id', id);
   if(error){ if(!saveErr) toast('Not saved: check the connection. RoarRef tries again with your next change.'); saveErr = true; return; }
   saveErr = false; thumbStale = true; const c = curSheet(); if(c) c.updated_at = new Date().toISOString();
@@ -3351,7 +3391,12 @@ let st; function saveSoon(){ clearTimeout(st); st = setTimeout(save, 700); histS
    Taken a moment after each change settles; the pixels of a Liquify are not part of it (that has its own way back). */
 const HKEYS = ['s','ox','oy','flip','rot','pw','ph'];
 let hist = [], hi = -1, histT = null, histLock = false;
-const snap = () => ({S:JSON.stringify(S), ph:photos.map(p => p ? {p, v:JSON.stringify([HKEYS.map(k => p[k]), p.adj || {}])} : null)});
+// what is not a step: which picture Home has, the share link, the export's choices, the notes. A new picture for Home a few seconds after a
+// change used to count as one, so the first Undo seemed to do nothing and Redo was lost (30 Dec)
+// (and a window skipped while filling the sheet is a hole in photos: Array.from sees it, map does not, and Undo then missed what was put there)
+const HMETA = ['tv','share','pick','autoThumb','export','notes'];
+const histS = () => { const o = Object.assign({}, S); HMETA.forEach(k => delete o[k]); return JSON.stringify(o); };
+const snap = () => ({S:histS(), ph:Array.from(photos, p => p ? {p, v:JSON.stringify([HKEYS.map(k => p[k]), p.adj || {}])} : null)});
 const sameSnap = (a, b) => a.S === b.S && a.ph.length === b.ph.length && a.ph.every((x, i) => (!x && !b.ph[i]) || (x && b.ph[i] && x.p === b.ph[i].p && x.v === b.ph[i].v));
 function histBtns(){ const u = $('undo'), r = $('redo'); if(u) u.disabled = hi <= 0; if(r) r.disabled = hi >= hist.length - 1; }
 function histReset(){ clearTimeout(histT); hist = [snap()]; hi = 0; histBtns(); }
@@ -3359,27 +3404,28 @@ function histTake(){ if(histLock || !sheets.cur) return; const n = snap(); if(hi
   hist = hist.slice(0, hi + 1); hist.push(n); if(hist.length > 60) hist.shift(); hi = hist.length - 1; histBtns(); }
 function histSoon(){ if(histLock) return; clearTimeout(histT); histT = setTimeout(histTake, 350); }
 function histGo(d){
-  if(document.querySelector('.lq, .spage')) return; clearTimeout(histT); histTake();
+  if(loading || document.querySelector('.lq, .spage, .modal, .gd, .poolview')) return; clearTimeout(histT); histTake();
   const n = hist[hi + d]; if(!n) return; hi += d; histLock = true;
   const before = new Set(photos.filter(Boolean));
-  S = JSON.parse(n.S);
+  { const now = S; S = JSON.parse(n.S); HMETA.forEach(k => { if(now[k] !== undefined) S[k] = now[k]; }); }
   photos = n.ph.map(x => { if(!x) return null; const p = x.p, [vals, adj] = JSON.parse(x.v); HKEYS.forEach((k, i) => { if(vals[i] == null) delete p[k]; else p[k] = vals[i]; }); p.adj = adj; p._cmp = false;
-    if(!before.has(p) && !pending.size){ const sid = sheets.cur; needFull(p).then(() => { if(sheets.cur === sid){ p.path = null; p.ppath = null; upload(p, sid); } }).catch(() => {}); } return p; });
+    // brought back: its files may have been cleaned, so it goes up again; one that is in the pool still has its files there
+    if(!before.has(p) && !pool.some(x => x.path === p.path)){ const sid = sheets.cur; Promise.allSettled([...pending]).then(() => needFull(p)).then(() => { if(sheets.cur === sid && photos.includes(p)){ p.path = null; p.ppath = null; upload(p, sid); } }).catch(() => {}); } return p; });
   if(sel >= photos.length || !photos[sel]) sel = -1; selCover = -1;
   try{ setShape(); }catch{} render(); syncPanel(); placeControls(); histLock = false; histBtns(); save();
 }
 document.addEventListener('keydown', e => { if(!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== 'z' && e.key.toLowerCase() !== 'y') return;
   if(e.target.closest && e.target.closest('input:not([type=range]), textarea')) return; e.preventDefault(); histGo(e.key.toLowerCase() === 'y' || e.shiftKey ? 1 : -1); });
 async function cleanFiles(id){ // photos taken off the sheet leave the account too
-  try{ if(moving) return; const all = await store.list(`${me.id}/${id}`); if(!all.length) return;
+  try{ if(moving || loading) return; const all = await store.list(`${me.id}/${id}`); if(!all.length) return;
     const c = curSheet();
     const keep = new Set(photos.filter(p => p && p.path).map(p => p.path).concat(photos.filter(p => p && p.orig && p.orig.path).map(p => p.orig.path), photos.filter(p => p && p.ppath).map(p => p.ppath), pool.flatMap(x => [x.path, x.tpath, x.ppath]).filter(Boolean), c && c.thumb ? [c.thumb] : [], [S.pick, S.autoThumb].filter(Boolean)));
     const gone = all.filter(x => !keep.has(x));
-    if(gone.length && id === sheets.cur && !pending.size && !moving) await store.remove(gone);
+    if(gone.length && id === sheets.cur && !pending.size && !moving && !loading) await store.remove(gone);
   }catch{}
 }
 async function saveThumb(){
-  if(!me || !sheets.cur) return;
+  if(!me || !sheets.cur || loading || photos.some(p => p && p.lost)) return;
   if(!thumbStale && (curSheet() || {}).thumb) return;
   if(S.pick && (curSheet() || {}).thumb === S.pick) return; // a picture picked for Home stays (Alex, 20 Nov)
   const id = sheets.cur;
@@ -3390,6 +3436,21 @@ async function saveThumb(){
       await sb.from('roarref_sheets').update({thumb:path, data:{S, photos:packPhotos(), pool:packPool()}}).eq('id', id); }
   }catch{}
 }
+let loading = 0; // while a sheet's photos are on their way nothing is saved or cleaned: half a sheet must never replace a whole one
+const LOST_PIC = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -24 72 72" fill="none" stroke="#8b8b88" stroke-width="1.2" stroke-linecap="round"><path d="M9 14.5a4 4 0 0 1 6 0M12 17.5h.01M6.5 11.5a8 8 0 0 1 3-1.8M14.5 9.7a8 8 0 0 1 3 1.8M5 5l14 14"/></svg>');
+async function fetchPhoto(p){
+  let view = null, blob = null;
+  if(p.ppath){ try{ view = await getBlob(p.ppath); }catch{} }  // the small copy alone: the project opens fast
+  if(!view) blob = await getBlob(p.path);
+  Object.assign(p, {blob, view, url:URL.createObjectURL(view || blob), lost:false}); migrateAdj(p); if(hasAdj(p.adj)) await applyFx(p);
+}
+let lostT = null;
+function findLost(id, n){ clearTimeout(lostT); lostT = setTimeout(async () => {
+  if(sheets.cur !== id) return; const list = photos.filter(p => p && p.lost); if(!list.length) return;
+  await Promise.all(list.map(p => fetchPhoto(p).catch(() => {}))); if(sheets.cur !== id) return;
+  if(list.some(p => !p.lost)) render();
+  if(photos.some(p => p && p.lost)) findLost(id, n + 1); else toast('All the photos are here'); }, Math.min(60000, 4000 * Math.pow(2, n))); }
+addEventListener('online', () => { if(photos.some(p => p && p.lost)) findLost(sheets.cur, 0); });
 async function loadSheet(row){
   poolFilter = 0;
   photos.forEach(p => { if(p && p.url) URL.revokeObjectURL(p.url); });
@@ -3400,12 +3461,13 @@ async function loadSheet(row){
   photos = list.map(() => null);
   pool.forEach(x => { if(x.turl) URL.revokeObjectURL(x.turl); }); pool = (d.pool || []).filter(q => q && q.path).map(q => ({id:q.path.split('/').pop().replace(/\.jpg$/, ''), path:q.path, tpath:q.tpath, ppath:q.ppath, w:q.w, h:q.h, name:q.name || '', mark:[1,2,3].includes(q.mark) ? q.mark : undefined})); drawPool();
   render();
+  loading++; try{
   await Promise.all(list.map(async (q, i) => { if(!q || !q.path) return;
-    try{ let view = null, blob = null;
-      if(q.ppath){ try{ view = await getBlob(q.ppath); }catch{} }  // the small copy alone: the project opens fast
-      if(!view) blob = await getBlob(q.path);
-      photos[i] = Object.assign({rot:0}, q, {blob, view, url:URL.createObjectURL(view || blob)}); migrateAdj(photos[i]); if(hasAdj(photos[i].adj)) await applyFx(photos[i]); }catch{} }));
-  render(); histReset(); moveToR2();
+    // a photo that cannot be fetched now keeps its place, its settings and its files, and is asked for again (30 Dec: it used to be dropped from the sheet, and its files with it)
+    const p = photos[i] = Object.assign({rot:0}, q, {blob:null, view:null, url:LOST_PIC, lost:true});
+    try{ await fetchPhoto(p); }catch{} }));
+  } finally { loading--; }
+  render(); histReset(); moveToR2(); if(photos.some(p => p && p.lost)){ toast('Some photos could not be fetched. Trying again…'); findLost(sheets.cur, 0); }
   { const sid = sheets.cur; (async () => { for(const p of photos){ if(p && !p.ppath && p.blob && sheets.cur === sid) await ensureView(p, sid); } })(); }
 }
 async function listSheets(){
@@ -3492,12 +3554,13 @@ async function newSheet(copy, folder, tpl){
   if(sheets.list.length >= MAX_SHEETS){ toast(`Up to ${MAX_SHEETS} sheets: delete one to make room.`); return; }
   clearTimeout(st); await save(); await saveThumb();
   if(copy){
-    const from = curSheet(), row = await insertSheet((from ? from.name : 'Character') + ' copy', {S, photos:[]}, from && from.folder); if(!row) return;
-    const ph = [];
+    const cS = JSON.parse(JSON.stringify(S)); ['share','pick','autoThumb','tv'].forEach(k => delete cS[k]); // the link and Home's picture stay with the first one
+    const from = curSheet(), row = await insertSheet((from ? from.name : 'Character').slice(0, 55) + ' copy', {S:cS, photos:[]}, from && from.folder); if(!row) return;
+    const ph = []; let bad = 0;
     for(const p of photos){ if(!p || !p.path){ ph.push(null); continue; }
-      let to = '', error = null; try{ const r = await store.put(`${me.id}/${row.id}/${newId()}.jpg`, p.blob || await getBlob(p.path), (p.blob || {}).type); to = r.path; error = r.error; }catch(e){ error = e; }
+      let to = '', error = null; try{ const r = await store.put(`${me.id}/${row.id}/${newId()}.jpg`, p.blob || await getBlob(p.path), (p.blob || {}).type); to = r.path; error = r.error; }catch(e){ error = e; } if(error) bad++;
       ph.push(error ? null : {path:to, w:p.w, h:p.h, s:p.s, ox:p.ox, oy:p.oy, flip:p.flip, rot:p.rot||0, pw:p.pw||1, ph:p.ph||1, adj:hasAdj(p.adj) ? JSON.parse(JSON.stringify(p.adj)) : undefined, lm:p.lm}); }
-    await sb.from('roarref_sheets').update({data:{S, photos:ph}}).eq('id', row.id);
+    await sb.from('roarref_sheets').update({data:{S:cS, photos:ph}}).eq('id', row.id); if(bad) toast('Some photos could not be copied. Check the connection.');
     sheets.list = await listSheets(); await openSheet(row.id); await saveThumb();
   } else {
     const look = tpl ? JSON.parse(JSON.stringify(tpl.data || {})) : {layout:S.layout, ratio:S.ratio, stack:S.stack, gap:S.gap, rad:S.rad, sheet:S.sheet, fill:S.fill};
@@ -3513,10 +3576,11 @@ async function purgeSheet(id){ // for good: its files and its row
 async function deleteSheet(id){ // into the bin for 30 days; for good only where the database has no bin yet
   if(id === sheets.cur){ clearTimeout(st); await save(); }
   const { error } = await sb.from('roarref_sheets').update({deleted_at:new Date().toISOString()}).eq('id', id);
-  if(error) await purgeSheet(id);
+  if(error){ toast('It could not be deleted. Check the connection.'); return false; } // never for good on a bad connection (30 Dec)
   sheets.list = await listSheets();
-  if(!sheets.list.length){ const row = await insertSheet('Character 1', {S:JSON.parse(DEF), photos:[]}); sheets.list = await listSheets(); if(row) await openSheet(row.id); return; }
+  if(!sheets.list.length){ const row = await insertSheet('Character 1', {S:JSON.parse(DEF), photos:[]}); sheets.list = await listSheets(); if(row) await openSheet(row.id); return true; }
   if(sheets.cur === id) await openSheet(sheets.list[0].id);
+  return true;
 }
 /* the window with every sheet: open one, rename, duplicate, delete (asks first), new; who is signed in, and Sign out */
 // the pictures of the projects page stay between visits, so Home opens at once with what it showed last
@@ -3779,7 +3843,7 @@ async function openSheets(first){
     const keyOf = n => n.dataset && n.dataset.id ? 'i' + n.dataset.id : n.dataset && n.dataset.fid ? 'f' + n.dataset.fid : n.id ? '#' + n.id : '';
     const old = new Map(); [...box.children].forEach(n => { const k = keyOf(n); if(k) old.set(k, n); });
     const want = [...tp.content.children].map(n => { const h = n.outerHTML, k = keyOf(n), o = k && old.get(k);
-      if(o && o._h === h) return o;
+      if(o && o._h === h && !o.querySelector('.sh-meta input, [data-keep]')) return o; // one left at its name or its question is drawn again
       if(o){ const pics = new Map([...o.querySelectorAll('img')].map(i => [i.getAttribute('src'), i]));
         n.querySelectorAll('img').forEach(i => { const was = pics.get(i.getAttribute('src')); if(was){ pics.delete(i.getAttribute('src')); i.replaceWith(was); } });
         n.style.animation = 'none'; }
@@ -4248,7 +4312,7 @@ async function openSheets(first){
       if(k === 'dup'){ busy(true); const back = sheets.cur; for(const id of ids){ if(sheets.list.length >= MAX_SHEETS) break; if(id !== sheets.cur) await switchSheet(id); await newSheet(true); }
         if(back && sheets.list.some(x => x.id === back) && sheets.cur !== back) await switchSheet(back); busy(false); toast(`${ids.length} cop${ids.length === 1 ? 'y' : 'ies'} made`); selSet(false); await draw(); return; }
       if(k === 'del'){ if(!t.classList.contains('sure')){ t.classList.add('sure'); t.lastChild.textContent = `Delete ${ids.length}?`; setTimeout(() => { if(t.isConnected){ t.classList.remove('sure'); t.lastChild.textContent = 'Delete'; } }, 3000); return; }
-        busy(true); for(const id of ids) await deleteSheet(id); busy(false); toast(`${ids.length} in the bin for 30 days`); selSet(false); await draw(); syncPanel(); return; }
+        busy(true); let gone = 0; for(const id of ids) if(await deleteSheet(id)) gone++; busy(false); if(gone) toast(`${gone} in the bin for 30 days`); selSet(false); await draw(); syncPanel(); return; }
       return; }
     if(t.dataset.sto != null){ const ids = [...picked]; shutMenu(); let to = t.dataset.sto; busy(true);
       if(to === 'new'){ const f = await makeFolder(freshName()); to = f ? f.id : null; }
@@ -4326,7 +4390,7 @@ async function openSheets(first){
         const now = sheets.list.find(z => z.id === x.id) || x;
         if(v && v !== now.name){ now.name = v; x.name = v; rows.forEach(r => { if(r.x.id === x.id) r.x.name = v; }); sb.from('roarref_sheets').update({name:v}).eq('id', x.id).then(({error}) => { if(error) toast('The name could not be saved. Check the connection.'); }); }
         paintList(); syncPanel(); };
-      inp.onkeydown = ev => { if(ev.key==='Enter'){ ev.preventDefault(); finish(); } if(ev.key==='Escape'){ done = true; paintList(); } }; inp.onblur = finish; return; }
+      inp.onkeydown = ev => { if(ev.key==='Enter'){ ev.preventDefault(); finish(); } if(ev.key==='Escape'){ ev.stopPropagation(); done = true; paintList(); } }; inp.onblur = finish; return; }
     if(t.dataset.del){ const row = t.closest('.sh');
       row.querySelector('.sh-acts').innerHTML = `<button type="button" class="pill" data-keep="1">Keep</button><button type="button" class="pill main" data-sure="${t.dataset.del}">Delete</button>`; return; }
     if(t.dataset.keep) return paintList();
@@ -4425,9 +4489,9 @@ function openProject(){
   };
   const close = () => { m.remove(); document.removeEventListener('keydown', esc3); };
   const saveName = async shut => { const inp = m.querySelector('#pmName'), v = inp ? inp.value.trim() : '';
-    putNotes();
+    putNotes(); const fresh = v && v !== c.name; if(fresh){ c.name = v; syncPanel(); }
     { const fs = m.querySelector('#pmFolder'); if(fs && fs.value !== (c.folder || '')) await setFolder(c.id, fs.value); }
-    if(v && v !== c.name){ c.name = v; syncPanel(); const { error } = await sb.from('roarref_sheets').update({name:v}).eq('id', c.id); if(error) toast('The name could not be saved. Check the connection.'); }
+    if(fresh){ const { error } = await sb.from('roarref_sheets').update({name:v}).eq('id', c.id); if(error) toast('The name could not be saved. Check the connection.'); }
     if(shut) close(); };
   const busy = on => m.classList.toggle('busy', on);
   m.onclick = async e => {
@@ -4437,10 +4501,10 @@ function openProject(){
     if(t.id === 'pmDel'){ await saveName(false); return draw('del'); }
     if(t.id === 'pmKeep') return draw('');
     if(t.id === 'pmDup'){ if(sheets.list.length >= MAX_SHEETS) return; busy(true); await saveName(false); await newSheet(true); close(); toast('A copy was made: you are in it now'); return; }
-    if(t.id === 'pmSure'){ busy(true); await deleteSheet(c.id); close(); syncPanel(); openSheets(); return; }
+    if(t.id === 'pmSure'){ busy(true); if(!await deleteSheet(c.id)) return busy(false); close(); syncPanel(); openSheets(); return; }
     const k = t.dataset.pm; if(!k) return;
     if(k === 'back') return draw('');
-    if(k === 'prompt'){ await saveName(false); toast(await copyText(promptText()) ? 'Prompt copied: paste it into Higgsfield, Midjourney or any AI' : 'The prompt could not be copied in this browser'); return; }
+    if(k === 'prompt'){ const job = saveName(false), ok = await copyText(promptText()); await job; toast(ok ? 'Prompt copied: paste it into Higgsfield, Midjourney or any AI' : 'The prompt could not be copied in this browser'); return; }
     if(k === 'tpl') return draw(mode === 'tpl' ? '' : 'tpl');
     if(k === 'tplgo'){ const nm = (m.querySelector('#pmTplName').value || '').trim() || 'My layout'; busy(true); const r = await saveTemplate(nm); busy(false); if(r){ draw(''); toast(`Template saved: pick it under New character`); } return; }
     if(k === 'share'){ if(mode === 'share') return draw(''); await saveName(false);
