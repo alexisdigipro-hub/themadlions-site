@@ -7,6 +7,7 @@ const me = s => DB.user?.pic ? `<img class="face ${s}" src="${esc(DB.user.pic)}"
 const dot = id => `<i class="dot" style="background:${P(id)?.color || '#889'}"></i>`
 const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`
 const G = {
+  profile: '<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="10" r="2.800"/><path d="M6.700 18.400c.8-2.500 2.800-3.700 5.300-3.700s4.500 1.200 5.300 3.700"/>',
   tasks: '<path d="M4 6.5l1.5 1.5L8 5M4 15.500l1.5 1.5L8 14M12 7h8M12 16h8"/>',
   people: '<circle cx="12" cy="9" r="3.600"/><path d="M4.500 20c.8-3.800 3.800-5.600 7.500-5.600s6.700 1.800 7.500 5.600"/>',
   projects: '<path d="M3.500 7.500a2 2 0 012-2h4l2 2.300h7a2 2 0 012 2V17a2 2 0 01-2 2h-13a2 2 0 01-2-2z"/>',
@@ -61,7 +62,7 @@ const APPS = {
   news: { n: 'Ειδοποιήσεις', sys: 1, w: 500, h: 560, badge: () => DB.news.filter(n => !n.read).length, draw: () => `<div class="pg">${DB.news.some(n => !n.read) ? '<button class="btn alt" data-readall>Όλα διαβασμένα</button><p></p>' : ''}${newsList(DB.news)}</div>` },
   settings: { n: 'Ρυθμίσεις', sys: 1, w: 800, h: 580, draw(s) {
       const T = [['Εμφάνιση', () => `<h2>Φόντο</h2><div class="walls">${WALLS.map(w => `<button data-wall="${w.id}" class="${w.id === OS.wall ? 'on' : ''}"><img src="${w.src}" alt=""><span>${w.n}</span></button>`).join('')}</div><h2>Όψη</h2><div class="seg">${[['light', 'Φωτεινή'], ['dark', 'Σκούρα'], ['', 'Αυτόματη']].map(([k, n]) => `<button data-look="${k}" class="${OS.look === k ? 'on' : ''}">${n}</button>`).join('')}</div>`],
-        ['Προφίλ', () => `<div class="card">${me('big')}<h2>${esc(DB.user.name)}</h2>${none(esc(DB.user.email))}</div><form data-form="profile" class="stack"><label>Όνομα<input name="n" id="prn" value="${esc(DB.user.display)}" maxlength="60" autocomplete="name"></label><label>Username<input name="u" id="pru" value="${esc(DB.user.handle)}" maxlength="24" autocapitalize="off"></label><button class="btn">Αποθήκευση</button></form>`],
+        ['Προφίλ', () => `<div class="card">${me('big')}<h2>${esc(DB.user.name)}</h2>${none(esc(DB.user.email))}<button class="btn" data-open="profile">Άλλαξε το προφίλ σου</button></div>`],
         ['Ασφάλεια', () => `<h2>Αλλαγή κωδικού</h2><form data-form="pass" class="stack"><label>Νέος κωδικός<input name="p" id="npw" type="password" autocomplete="new-password"></label><button class="btn">Άλλαξέ τον</button></form><h2>Επαλήθευση δύο βημάτων</h2><p>${DB.mfa == null ? 'Φορτώνει…' : DB.mfa ? 'Είναι ενεργή.' : 'Δεν είναι ενεργή.'}</p><p></p>${link(ACC + '#me', 'Ρύθμισέ την στο account')}`],
         ['Συσκευές', () => `<h2>Συνδεδεμένο σε</h2>${DB.sessions ? `<div class="rows">${DB.sessions.map(x => `<div class="row"><span><b>${esc(agent(x.user_agent))}</b><small>${x.current ? 'Αυτή η συσκευή' : when(new Date(x.last_active)) + ', ' + hm(new Date(x.last_active))}</small></span>${x.current ? '' : `<button class="btn alt" data-end="${x.id}">Αποσύνδεση</button>`}</div>`).join('')}</div>` : none('Φορτώνει…')}`]]
       return split(s, T.map((t, i) => `<button class="it ${i === (s.i || 0) ? 'on' : ''}" data-pick="${i}"><b>${t[0]}</b></button>`).join(''), `<div class="pg">${T[s.i || 0][1]()}</div>`) } }

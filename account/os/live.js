@@ -31,10 +31,6 @@ const LIVE = {
   },
   // RoarList's own session goes too, so nothing stays open on a shared computer
   async signOut() { await ONE.close().catch(() => {}); await sb.auth.signOut({ scope: 'local' }); DB = EMPTY() },
-  async profile() {
-    const p = ok(await sb.from('roar_people').select('username, display_name, avatar_url').eq('id', DB.user.id).maybeSingle()); DB.user.has = !!p
-    if (p) Object.assign(DB.user, { name: p.display_name || p.username || DB.user.email, display: p.display_name || '', handle: p.username || '', pic: web(p.avatar_url) })
-  },
   async projects() {
     const [ps, ms, its] = (await Promise.all([sb.from('roar_projects').select('*').order('updated_at', { ascending: false }), sb.from('roar_project_members').select('*'), sb.from('roar_project_items').select('*').order('created_at')])).map(ok)
     DB.projects = ps.filter(p => !p.archived).map(p => ({ id: p.id, owner: p.owner, name: p.name, color: hex(p.color, COLORS[0]), people: [...new Set([p.owner, ...ms.filter(m => m.project_id === p.id).map(m => m.user_id)])], items: its.filter(i => i.project_id === p.id) }))
@@ -88,13 +84,6 @@ const LIVE = {
   dropEvent: async id => ok(await sb.from('roar_calendar_events').update({ deleted_at: new Date().toISOString() }).eq('id', id)),
   addProject: async name => ok(await sb.from('roar_projects').insert({ name, color: COLORS[DB.projects.length % COLORS.length] }).select('id').single()).id,
   read: async id => { const q = sb.from('roar_notifications').update({ read_at: new Date().toISOString() }); ok(await (id ? q.eq('id', id) : q.is('read_at', null))) },
-  async saveProfile(display_name, u) {
-    const username = u.trim().toLowerCase().replace(/[\s.-]+/g, '_').replace(/[^a-z0-9_]/g, '').slice(0, 24)
-    if (username.length < 3) throw new Error('Το username θέλει 3 έως 24 λατινικά γράμματα, αριθμούς ή _.')
-    const row = { display_name: display_name.trim().slice(0, 60), username }
-    const { error } = await (DB.user.has ? sb.from('roar_profiles').update(row).eq('id', DB.user.id) : sb.from('roar_profiles').insert({ id: DB.user.id, ...row }))
-    if (error) throw new Error(/roar_profiles_username/i.test(error.message) ? 'Αυτό το username υπάρχει ήδη.' : error.message)
-  },
   async password(p) { if (p.length < 8) throw new Error('Ο κωδικός θέλει τουλάχιστον 8 χαρακτήρες.'); ok(await sb.auth.updateUser({ password: p })) },
   endSession: async sid => ok(await sb.rpc('roar_end_session', { sid }))
 }
