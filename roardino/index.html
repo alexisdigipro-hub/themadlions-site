@@ -423,7 +423,7 @@ input.input,select.input{height:42px}
 </head>
 <body>
 <div id="app"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -887,6 +887,7 @@ async function route(){
   if (!sb){ app.innerHTML = '<div class="v-error"><div><h2>Δεν φόρτωσε</h2><p>Έλεγξε τη σύνδεση στο internet και ανανέωσε τη σελίδα.</p></div></div>'; return; }
   if (EMBED && !session){ app.replaceChildren(h('div', { class: 'center-note' }, SUITE ? 'Σύνδεση…' : 'Σύνδεση με το RoarMe…')); return; }
   if (SUITE) window.parent.postMessage({ type: 'roardino:at', id: hash.startsWith('#edit/') ? hash.slice(6) : null }, location.origin);
+  if (halfIn) return viewCode();
   if (!session) return viewAuth();
   if (hash.startsWith('#edit/')){
     app.replaceChildren(h('div', { class: 'center-note' }, 'Φόρτωση…'));
@@ -898,6 +899,39 @@ async function route(){
 window.addEventListener('hashchange', route);
 
 let booted = false;
+// Two-step verification (30 Dec 2026): an account with a verified authenticator gets nothing from the database until its
+// 6-digit code is typed (roar_aal_ok), so the page asks for it before anything loads.
+let halfIn = null, recovering = false; // recovering: came from the email for a new password
+function lacksCode(s){
+  if (!s || !s.user || !(s.user.factors || []).some(x => x.status === 'verified')) return false;
+  try { return JSON.parse(atob(s.access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).aal !== 'aal2'; } catch { return true; }
+}
+// turned on from another device: this one's copy of the account does not know yet, so it is asked once at the start
+async function freshFactors(){
+  const { data } = await sb.auth.getUser().catch(() => ({}));
+  if (data && data.user && session && session.user.id === data.user.id && lacksCode({ ...session, user: data.user })){ halfIn = { ...session, user: data.user }; session = null; profile = null; route(); }
+}
+function viewCode(){
+  document.title = 'Roardino · Επαλήθευση';
+  const msg = h('p', { class: 'msg' });
+  const say = (t, kind = '') => { msg.textContent = t; msg.className = 'msg' + (kind ? ' ' + kind : ''); };
+  const box = h('input', { class: 'input', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: '8', placeholder: '123 456', 'aria-label': '6ψήφιος κωδικός' });
+  const card = h('form', { class: 'auth-card', novalidate: true, onsubmit: async e => {
+    e.preventDefault();
+    const code = box.value.replace(/\D/g, '');
+    if (code.length !== 6) return say('Γράψε τον 6ψήφιο κωδικό.', 'err');
+    say('Σύνδεση…');
+    const { data, error } = await sb.auth.mfa.listFactors();
+    const f = data && data.totp && data.totp.find(x => x.status === 'verified');
+    if (error || !f) return say(authErr(error), 'err');
+    const r = await sb.auth.mfa.challengeAndVerify({ factorId: f.id, code });
+    if (r.error) return say(/invalid|expired|code/i.test(r.error.message || '') ? 'Λάθος κωδικός. Δοκίμασε τον επόμενο.' : authErr(r.error), 'err');
+    say(''); // onAuthStateChange takes it from here, with the full session
+  } }, h('h2', {}, 'Επαλήθευση δύο βημάτων'), h('p', { class: 'hint' }, 'Γράψε τον 6ψήφιο κωδικό από την εφαρμογή επαλήθευσης.'), box,
+    h('button', { class: 'btn primary', type: 'submit' }, 'Επαλήθευση'), msg,
+    h('button', { class: 'btn', type: 'button', onclick: () => sb.auth.signOut({ scope: 'local' }) }, 'Αποσύνδεση'));
+  app.replaceChildren(h('header', { class: 'topbar' }, brandMark()), h('main', { class: 'auth' }, h('div', { class: 'auth-in' }, card)));
+}
 async function onSignedIn(inRoarMe){
   try { await loadProfile(); } catch {}
   if (inRoarMe) return; // drafts saved in a normal browser tab are not this frame's to move
@@ -905,11 +939,15 @@ async function onSignedIn(inRoarMe){
 }
 if (sb && !EMBED){
   sb.auth.onAuthStateChange((event, s) => {
+    if (halfIn && s && s.user.id === halfIn.user.id && lacksCode({ ...s, user: halfIn.user })) return; // the code is being typed
+    const half = halfIn; halfIn = lacksCode(s) ? s : null;
+    if (halfIn && event === 'PASSWORD_RECOVERY') recovering = true;
+    if (halfIn || (half && !s)){ session = null; profile = null; if (booted) setTimeout(route, 0); return; }
     const was = session && session.user.id;
     session = s;
     // Supabase advises against awaiting its own calls inside this callback, so the work runs on the next tick.
     setTimeout(async () => {
-      if (event === 'PASSWORD_RECOVERY') openPassword(true);
+      if (event === 'PASSWORD_RECOVERY' || (recovering && s)){ recovering = false; openPassword(true); }
       if (!booted) return;
       const now = s && s.user.id;
       if (now && now !== was){ await onSignedIn(); if (location.hash.startsWith('#access_token') || location.hash.startsWith('#error')) history.replaceState(null, '', location.pathname); route(); }
@@ -942,7 +980,8 @@ async function boot(){
   if (EMBED) return bootEmbed();
   if (sb){
     try { const { data } = await sb.auth.getSession(); session = data.session; } catch {}
-    if (session) await onSignedIn();
+    if (lacksCode(session)){ halfIn = session; session = null; }
+    if (session){ freshFactors(); await onSignedIn(); }
   }
   booted = true;
   route();

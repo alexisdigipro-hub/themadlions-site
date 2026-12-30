@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- never inside a page of another site: a hidden frame could make someone press Allow without knowing (30 Dec 2026) -->
+<script>if (window.top !== window) { let own = false; try { own = window.top.location.origin === location.origin } catch (e) {} if (!own) { document.documentElement.innerHTML = ''; window.stop(); throw new Error('framed') } }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- The Roar Account (Alex, 3 Nov 2026): one account for every Roar app, "like iCloud". It is RoarMe's sign-in
      (Supabase project bzmjhbnwhdwmncxkqkdl, the publishable key is public by design). Everything here goes through the
@@ -405,7 +407,7 @@ footer a { color:var(--dim); }
 </main>
 <footer><span>© The Mad Lions</span><a href="../legal/">Privacy and Terms</a><a href="../lab/">The Lab</a></footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
 <script>
 (function () {
   const URL = 'https://bzmjhbnwhdwmncxkqkdl.supabase.co'

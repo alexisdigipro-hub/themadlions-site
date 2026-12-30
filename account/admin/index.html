@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- never inside a page of another site: a hidden frame could make someone press Allow without knowing (30 Dec 2026) -->
+<script>if (window.top !== window) { let own = false; try { own = window.top.location.origin === location.origin } catch (e) {} if (!own) { document.documentElement.innerHTML = ''; window.stop(); throw new Error('framed') } }</script>
 <script>if (window.top !== window) document.documentElement.classList.add('embed')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- The Roar Account's admin page (Alex, 3 Nov 2026: every account, statistics, what goes on). Only a Roar Account in
@@ -150,7 +152,7 @@ html.embed main { max-width:none; padding:4px 4px 30px; }
     </section>
   </div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
 <script>
 (function () {
   const sb = window.supabase.createClient('https://bzmjhbnwhdwmncxkqkdl.supabase.co', 'sb_publishable_7mQ3e0NH5lCmdoIKx2-FUA_EgCoXx9X',

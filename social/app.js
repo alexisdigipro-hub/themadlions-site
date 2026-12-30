@@ -1004,6 +1004,7 @@ const removeFiles = (paths) => { const p = paths.filter(Boolean); return p.lengt
 
 /* ---------- state ---------- */
 let session = null;
+let halfIn = null; // signed in with the password, the 6-digit code still missing (two-step verification, 30 Dec 2026)
 let mine = [];          // my profiles
 let isAdmin = false;
 let follows = new Set();
@@ -1397,6 +1398,17 @@ async function viewFront() {
   };
   const pill = (label, fn, ic) => h('button', { type: 'button', class: 'auth-pill', onclick: fn }, ic ? h('span', { html: ICON[ic] }) : null, label);
   const draw = () => {
+    if (halfIn) {
+      f.code = '';
+      put(card, ...[
+        h('h2', { class: 'auth-title' }, t('Two-step verification')),
+        h('p', { class: 'auth-legal' }, t('Type the 6-digit code from your authenticator app.')),
+        input('', { class: 'input auth-in', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: 8, placeholder: '123 456', 'aria-label': t('6-digit code'), oninput: (e) => { f.code = e.target.value; } }),
+        h('button', { type: 'submit', class: 'auth-go' }, t('Verify')),
+        msg,
+        h('div', { class: 'auth-pills' }, pill(t('Sign out'), () => sb.auth.signOut({ scope: 'local' })))]);
+      return;
+    }
     const up = mode === 'up';
     put(card, ...[
       h('h2', { class: 'auth-title' }, up ? t('New account') : t('Sign in')),
@@ -1422,6 +1434,18 @@ async function viewFront() {
   }
   card.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (halfIn) {
+      const code = (f.code || '').replace(/\D/g, '');
+      if (code.length !== 6) return say(t('Type the 6-digit code from your authenticator app.'), 'err');
+      say(t('Signing in…'));
+      const { data, error } = await sb.auth.mfa.listFactors();
+      const app1 = data?.totp?.find((x) => x.status === 'verified');
+      if (error || !app1) return say(errText(error || new Error('')), 'err');
+      const r = await sb.auth.mfa.challengeAndVerify({ factorId: app1.id, code });
+      if (r.error) return say(/invalid|expired|code/i.test(r.error.message || '') ? t('Wrong code. Try the next one.') : errText(r.error), 'err');
+      const now = await sb.auth.getSession();
+      return enter(now.data.session);
+    }
     const email = f.email.trim();
     if (!email || !f.password) return say(t('Fill in email and password.'), 'err');
     if (mode === 'up') {
@@ -5636,8 +5660,21 @@ function hideSplash() {
   requestAnimationFrame(() => { sp.classList.add('out'); setTimeout(() => sp.remove(), 600); });
 }
 setTimeout(hideSplash, 8000);
+// an account with a verified authenticator gets nothing from the database until its code is typed (roar_aal_ok), so ask for it
+const lacksCode = (s) => {
+  if (!s?.user?.factors?.some((x) => x.status === 'verified')) return false;
+  try { return JSON.parse(atob(s.access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).aal !== 'aal2'; } catch { return true; }
+};
+// two-step turned on from another device: this one's copy of the account does not know yet, so it is asked once at the start
+const freshFactors = (s) => setTimeout(async () => {
+  const { data } = await sb.auth.getUser().catch(() => ({}));
+  if (data?.user && session?.user?.id === data.user.id && lacksCode({ ...session, user: data.user })) enter({ ...session, user: data.user });
+});
 async function enter(s) {
+  halfIn = lacksCode(s) ? s : null;
+  if (halfIn) { session = null; mine = []; isAdmin = false; stopNotes(); return route(); }
   session = s;
+  if (s) freshFactors(s);
   if (!s) { mine = []; isAdmin = false; stopNotes(); return route(); }
   const savedSeen = s.user?.user_metadata?.roardino_show_seen;
   if (typeof savedSeen === 'boolean' && savedSeen !== prefs.showSeen) setPref('showSeen', savedSeen);
@@ -5661,6 +5698,7 @@ sb.auth.onAuthStateChange((ev, s) => {
   crumb('auth ' + ev);
   if (ev === 'INITIAL_SESSION') { started = true; Promise.resolve(enter(s)).catch(() => {}).finally(hideSplash); return; }
   if (!started) return;
+  if (halfIn && s?.user?.id === halfIn.user.id && lacksCode({ ...s, user: halfIn.user })) return; // the code is being typed
   if (ev === 'SIGNED_IN' && session?.user?.id === s?.user?.id) { session = s; return; } // a token refresh on focus
   if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT') enter(s);
   if (ev === 'TOKEN_REFRESHED') session = s;
