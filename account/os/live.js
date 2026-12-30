@@ -21,7 +21,7 @@ const LIVE = {
     const { data: { session } } = await sb.auth.getSession(); if (!session) return 'out'
     const { data: a } = await sb.auth.mfa.getAuthenticatorAssuranceLevel()
     if (a && a.nextLevel === 'aal2' && a.currentLevel !== 'aal2') return 'mfa'
-    DB.user = { id: session.user.id, email: session.user.email, name: session.user.email, handle: '' }
+    if (DB.user?.id !== session.user.id) DB.user = { id: session.user.id, email: session.user.email, name: session.user.email, handle: '' }
     return 'in'
   },
   async signIn(email, password) { const { error } = await sb.auth.signInWithPassword({ email, password }); if (error) throw new Error(/invalid/i.test(error.message) ? 'Λάθος email ή κωδικός.' : error.message) },
@@ -104,7 +104,7 @@ const LIVE = {
 const ONE = {
   WRITER: 'https://alexisdigipro-hub.github.io',
   async hand(id, win) {
-    const { data: { session: s } } = await sb.auth.getSession(); if (!s || !win) return
+    const { data: { session: s } } = await sb.auth.getSession(); if (!s || !win || await LIVE.session() !== 'in') return // not before the two-step code
     if (id === 'roarwriter') win.postMessage({ rs: 1, type: 'session', session: { access_token: s.access_token, expires_at: s.expires_at, user: s.user } }, ONE.WRITER)
     if (id === 'roardino') win.postMessage({ type: 'roardino:session', access_token: s.access_token }, location.origin)
   },
@@ -117,6 +117,7 @@ const ONE = {
     if (had) return had.user.id === DB.user.id ? 'ok' : 'other'
     const { data: { session: s } } = await sb.auth.getSession()
     const call = async (body, token) => { const r = await fetch(SB_URL + '/functions/v1/roar-connect', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY, ...(token ? { Authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify(body) }), j = await r.json().catch(() => ({})); if (!r.ok || j.error) throw new Error(j.error || 'HTTP ' + r.status); return j }
+    if (await LIVE.session() !== 'in') throw new Error('two-step')
     const a = await call({ do: 'start', app: 'roarlist' })
     await call({ do: 'allow', code: a.code }, s.access_token)
     const t = await call({ do: 'poll', code: a.code, secret: a.secret }); if (!t.token_hash) throw new Error('no sign-in')

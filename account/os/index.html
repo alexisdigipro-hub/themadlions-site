@@ -1,5 +1,9 @@
 <!DOCTYPE html>
 <html lang="el"><head><meta charset="utf-8"><title>Roar Account</title>
+<script>
+// never inside a page of another site: it would be a way to have someone press things here without knowing
+(() => { let ok = window.top === window.self; if (!ok) try { ok = window.top.location.origin === location.origin } catch {} if (!ok) { document.documentElement.hidden = true; window.stop(); throw new Error('framed') } })()
+</script>
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="../../favicon.svg"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -15,6 +19,7 @@
   <div id="lock"></div>
 </div>
 <div id="toast" role="status" hidden></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<!-- the package's own file, not jsDelivr's .min.js: that one is made by them and may change, so it cannot carry an integrity -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
 <script src="live.js"></script><script src="apps.js"></script><script src="os.js"></script>
 </body></html>
