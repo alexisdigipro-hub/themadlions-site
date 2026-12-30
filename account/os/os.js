@@ -5,7 +5,8 @@ let keep = {}; try { keep = JSON.parse(localStorage.getItem('roar-os') || '{}') 
 window.OS = { wall: WALLS.some(w => w.id === keep.wall) ? keep.wall : 'desert', look: keep.look || '' }
 const save = () => { try { localStorage.setItem('roar-os', JSON.stringify({ wall: OS.wall, look: OS.look })) } catch {} }
 const DOCK = ['all', 'roarmail', 'roarme', 'roarwriter', 'roarlist', 'roartransfer', '|', 'cal', 'tasks', 'people', 'projects', 'settings']
-const HOME = [['cal', 'tasks', 'people', 'projects', 'roartransfer', 'roardino', 'profile', 'settings'], ['news', 'roardino-social', 'roarref', 'roarmask', 'roar3d']], PDOCK = ['roarmail', 'roarme', 'roarwriter', 'roarlist']
+// the phone has no bar at the foot: every app is on the one screen (Alex, 30 Dec 2026)
+const HOME = ['roarmail', 'roarme', 'roarwriter', 'roarlist', 'cal', 'tasks', 'people', 'projects', 'roartransfer', 'roardino', 'profile', 'settings', 'news', 'roardino-social', 'roarref', 'roarmask', 'roar3d']
 const W = {}; let z = 1, front = null, phone = null, timer = 0
 const badge = id => { const n = APPS[id]?.badge?.(); return n ? `<em class="bdg">${n}</em>` : '' }
 const btn = (id, label) => `<button class="app" data-open="${id}" aria-label="${id === 'all' ? 'Όλα τα apps' : APPS[id].n}">${ico(id)}${badge(id)}${label ? `<span>${APPS[id].n}</span>` : ''}</button>`
@@ -23,9 +24,9 @@ function widgets() {
 function paint() { // everything outside the windows
   $('desk').innerHTML = `<div class="wdgs">${widgets()}</div><div class="folders">${DB.projects.slice(0, 5).map((p, i) => `<button data-open="projects" data-at="${i}"><svg viewBox="0 0 64 52" aria-hidden="true"><path d="M2 9a6 6 0 016-6h15l6 6h27a6 6 0 016 6v29a6 6 0 01-6 6H8a6 6 0 01-6-6z" fill="${p.color}"/><path d="M2 18h60v26a6 6 0 01-6 6H8a6 6 0 01-6-6z" fill="#fff" fill-opacity=".28"/></svg><span>${esc(p.name)}</span></button>`).join('')}</div>`
   $('dock').innerHTML = DOCK.map(id => id === '|' ? '<hr>' : `<div class="slot ${W[id] ? 'run' : ''}" data-tip="${id === 'all' ? 'Όλα τα apps' : APPS[id].n}">${btn(id)}</div>`).join('') + Object.keys(W).filter(id => !DOCK.includes(id)).map((id, i) => `${i ? '' : '<hr>'}<div class="slot run" data-tip="${APPS[id].n}">${btn(id)}</div>`).join('')
-  const sc = $('home').querySelector('.pages')?.scrollLeft || 0
-  $('home').innerHTML = `<div class="pages">${HOME.map((g, i) => `<div class="hp">${i ? '' : `<div class="wdgs">${widgets()}</div>`}<div class="grid">${g.map(a => btn(a, 1)).join('')}</div></div>`).join('')}</div><button class="find" data-do="spot">${svg(G.search)}Αναζήτηση</button><div class="pdock">${PDOCK.map(a => btn(a)).join('')}</div>`
-  $('home').querySelector('.pages').scrollLeft = sc
+  const sc = $('home').querySelector('.hp')?.scrollTop || 0
+  $('home').innerHTML = `<div class="hp"><div class="wdgs">${widgets()}</div><div class="grid">${HOME.map(a => btn(a, 1)).join('')}</div></div><button class="find" data-do="spot">${svg(G.search)}Αναζήτηση</button>`
+  $('home').querySelector('.hp').scrollTop = sc
   bar()
 }
 function bar() {
