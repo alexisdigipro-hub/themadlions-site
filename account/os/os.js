@@ -60,8 +60,12 @@ async function act(write, ...again) { try { const r = await write(); await Promi
 const closeAll = () => ['pad', 'spot', 'panel', 'menu'].forEach(i => $(i).hidden = true)
 
 // ---- windows ----
-const inner = id => `<div class="body">${APPS[id].frame ? `<iframe src="${APPS[id].frame}" title="${APPS[id].n}" allow="clipboard-write; fullscreen"></iframe>` : APPS[id].draw(W[id].s)}</div>`
-function draw(id) { const w = W[id]; if (!w || (APPS[id].frame && w.on)) return; w.on = 1; const c = w.el.querySelector('.in'), y = [...c.querySelectorAll('aside,section,.pg')].map(e => e.scrollTop); c.innerHTML = inner(id); c.querySelectorAll('aside,section,.pg').forEach((e, i) => e.scrollTop = y[i] || 0); c.querySelectorAll('[data-end]').forEach(e => e.scrollTop = 1e6) }
+const inner = id => `<div class="body">${APPS[id].before && !W[id].ready ? '<b class="spin"></b>' : APPS[id].frame ? `<iframe src="${APPS[id].frame}" title="${APPS[id].n}" allow="clipboard-read; clipboard-write; microphone; fullscreen"></iframe>` : APPS[id].draw(W[id].s)}</div>`
+function draw(id) { const w = W[id]; if (!w || (APPS[id].frame && w.on)) return
+  if (APPS[id].before && !w.ready) { // its own sign-in first, then its page; if that fails, the app asks by itself
+    if (!w.wait) w.wait = APPS[id].before().then(r => { if (r === 'other') toast(`Το ${APPS[id].n} είναι συνδεδεμένο με άλλο λογαριασμό. Αποσυνδέσου μέσα από αυτό για να πάρει τον δικό σου.`) }, () => {}).then(() => { if (W[id] === w) { w.ready = 1; draw(id) } })
+  } else w.on = 1
+  const c = w.el.querySelector('.in'), y = [...c.querySelectorAll('aside,section,.pg')].map(e => e.scrollTop); c.innerHTML = inner(id); c.querySelectorAll('aside,section,.pg').forEach((e, i) => e.scrollTop = y[i] || 0); c.querySelectorAll('[data-end]').forEach(e => e.scrollTop = 1e6) }
 const redraw = () => { paint(); Object.keys(W).forEach(draw) }
 function from(id, el) { // start the zoom at the icon that was pressed
   const a = [...os.querySelectorAll(`${phone ? '#home' : '#dock'} [data-open="${id}"] .ic`)].find(x => { const r = x.getBoundingClientRect(), o = os.getBoundingClientRect(); return r.width && r.left >= o.left && r.right <= o.right }), r = el.getBoundingClientRect()
@@ -176,5 +180,13 @@ $('dock').addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' |
 $('dock').addEventListener('pointerleave', () => $('dock').querySelectorAll('.slot').forEach(s => s.style.setProperty('--k', 0)))
 addEventListener('resize', mode); setInterval(tick, 5000)
 mode(); lock('wait'); enter()
-sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT' && !os.classList.contains('locked')) { shutAll(); DB = EMPTY(); lock('out'); paint() } })
+const frameOf = id => W[id]?.el.querySelector('iframe')?.contentWindow
+addEventListener('message', e => {
+  const d = e.data; if (!d || os.classList.contains('locked')) return
+  if (d.rs === 1 && e.origin === ONE.WRITER && e.source === frameOf('roarwriter')) { if (d.type === 'hello' || d.type === 'need-session') ONE.hand('roarwriter', e.source); if (d.type === 'signout') leave() }
+  if (d.type === 'roardino:ready' && e.origin === location.origin && e.source === frameOf('roardino')) ONE.hand('roardino', e.source)
+})
+sb.auth.onAuthStateChange(ev => {
+  if (ev === 'TOKEN_REFRESHED') setTimeout(() => ['roarwriter', 'roardino'].forEach(id => frameOf(id) && ONE.hand(id, frameOf(id))), 0)
+  if (ev === 'SIGNED_OUT' && !os.classList.contains('locked')) { shutAll(); DB = EMPTY(); lock('out'); paint() } })
 }

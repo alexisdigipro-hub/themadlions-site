@@ -26,15 +26,14 @@ const none = t => `<p class="mut">${t}</p>`
 const ACC = '../', SITE = '../../'
 const itemUrl = i => web(i.url) || { roarwriter: 'https://alexisdigipro-hub.github.io/roarwriter/', roarlist: SITE + 'roarlist/', roardino: SITE + 'roardino/' }[i.app] || ''
 const KIND = { roarwriter: 'Σενάριο', roarlist: 'Shot list', roardino: 'Ordino', link: 'Σύνδεσμος' }
-const fileList = (l, u, app) => l.length ? `<div class="rows">${l.map(x => `<a class="row" href="${u}" target="_blank" rel="noopener"><span><b>${esc(x.title || 'Χωρίς τίτλο')}</b><small>Αλλαγή: ${when(new Date(x.updated_at))}</small></span></a>`).join('')}</div>${link(u, 'Άνοιγμα του ' + app)}` : none('Κανένα αρχείο ακόμα.') + `<p></p>${link(u, 'Άνοιγμα του ' + app)}`
 
 const APPS = {
   roarmail: { n: 'RoarMail', u: SITE + 'lab/roarmail/' },
   roarme: { n: 'RoarMe', u: 'https://roarme.app/app/' },
-  roarwriter: { n: 'RoarWriter', w: 620, h: 520, draw: () => `<div class="pg"><h2>Τα σενάριά σου</h2>${fileList(DB.scripts, 'https://alexisdigipro-hub.github.io/roarwriter/', 'RoarWriter')}</div>` },
-  roarlist: { n: 'RoarList', w: 1180, h: 720, frame: SITE + 'roarlist/' },
+  roarwriter: { n: 'RoarWriter', w: 1180, h: 720, frame: ONE.WRITER + '/roarwriter/?suite=1' },
+  roarlist: { n: 'RoarList', w: 1180, h: 720, frame: SITE + 'roarlist/', before: ONE.open },
   roartransfer: { n: 'RoarTransfer', u: 'https://roartransfer.com/' },
-  roardino: { n: 'Roardino App', w: 1080, h: 700, frame: SITE + 'roardino/' },
+  roardino: { n: 'Roardino App', w: 1080, h: 700, frame: SITE + 'roardino/?embed=1&suite=1' },
   'roardino-social': { n: 'Roardino', u: 'https://roardino.com/' },
   roarref: { n: 'RoarRef', w: 1180, h: 720, frame: SITE + 'roarref/' },
   roarmask: { n: 'RoarFx Mask', w: 1080, h: 700, frame: SITE + 'lab/roarmask/' },

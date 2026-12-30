@@ -1,5 +1,6 @@
 // The person's own data, read and written with their session. The queries are the ones ../index.html uses.
-const sb = window.supabase.createClient('https://bzmjhbnwhdwmncxkqkdl.supabase.co', 'sb_publishable_7mQ3e0NH5lCmdoIKx2-FUA_EgCoXx9X', { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'roar-account' } })
+const SB_URL = 'https://bzmjhbnwhdwmncxkqkdl.supabase.co', SB_KEY = 'sb_publishable_7mQ3e0NH5lCmdoIKx2-FUA_EgCoXx9X'
+const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'roar-account' } })
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';')
 const day = (n, h = 0) => { const d = new Date(); d.setHours(h, 0, 0, 0); d.setDate(d.getDate() + n); return d }
 const two = n => String(n).padStart(2, '0')
@@ -28,7 +29,8 @@ const LIVE = {
     const f = (ok(await sb.auth.mfa.listFactors()).totp || []).find(x => x.status === 'verified')
     const { error } = await sb.auth.mfa.challengeAndVerify({ factorId: f.id, code: v.replace(/\s/g, '') }); if (error) throw new Error('Λάθος κωδικός. Δοκίμασε τον επόμενο.')
   },
-  async signOut() { await sb.auth.signOut({ scope: 'local' }); DB = EMPTY() },
+  // RoarList's own session goes too, so nothing stays open on a shared computer
+  async signOut() { await ONE.close().catch(() => {}); await sb.auth.signOut({ scope: 'local' }); DB = EMPTY() },
   async profile() {
     const p = ok(await sb.from('roar_people').select('username, display_name, avatar_url').eq('id', DB.user.id).maybeSingle()); DB.user.has = !!p
     if (p) Object.assign(DB.user, { name: p.display_name || p.username || DB.user.email, display: p.display_name || '', handle: p.username || '', pic: web(p.avatar_url) })
@@ -95,5 +97,31 @@ const LIVE = {
   },
   async password(p) { if (p.length < 8) throw new Error('Ο κωδικός θέλει τουλάχιστον 8 χαρακτήρες.'); ok(await sb.auth.updateUser({ password: p })) },
   endSession: async sid => ok(await sb.rpc('roar_end_session', { sid }))
+}
+// One sign-in: the apps that open in a window take it from here (Alex, 30 Dec 2026).
+// RoarWriter and Roardino App are handed the short-lived access token, never the refresh token, as RoarSet does.
+// RoarList keeps a session of its own (its key, its refresh token), made through roar-connect with nothing to press.
+const ONE = {
+  WRITER: 'https://alexisdigipro-hub.github.io',
+  async hand(id, win) {
+    const { data: { session: s } } = await sb.auth.getSession(); if (!s || !win) return
+    if (id === 'roarwriter') win.postMessage({ rs: 1, type: 'session', session: { access_token: s.access_token, expires_at: s.expires_at, user: s.user } }, ONE.WRITER)
+    if (id === 'roardino') win.postMessage({ type: 'roardino:session', access_token: s.access_token }, location.origin)
+  },
+  client: null, busy: null,
+  list() { return ONE.client ||= window.supabase.createClient(SB_URL, SB_KEY, { auth: { storageKey: 'roarlist-auth', persistSession: true, autoRefreshToken: false, detectSessionInUrl: false } }) },
+  // 'ok', or 'other' when RoarList is signed in as someone else: that one is left as it is
+  open() { return ONE.busy ||= ONE.make().finally(() => { ONE.busy = null }) },
+  async make() {
+    const c = ONE.list(), { data: { session: had } } = await c.auth.getSession()
+    if (had) return had.user.id === DB.user.id ? 'ok' : 'other'
+    const { data: { session: s } } = await sb.auth.getSession()
+    const call = async (body, token) => { const r = await fetch(SB_URL + '/functions/v1/roar-connect', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY, ...(token ? { Authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify(body) }), j = await r.json().catch(() => ({})); if (!r.ok || j.error) throw new Error(j.error || 'HTTP ' + r.status); return j }
+    const a = await call({ do: 'start', app: 'roarlist' })
+    await call({ do: 'allow', code: a.code }, s.access_token)
+    const t = await call({ do: 'poll', code: a.code, secret: a.secret }); if (!t.token_hash) throw new Error('no sign-in')
+    ok(await c.auth.verifyOtp({ type: 'magiclink', token_hash: t.token_hash })); return 'ok'
+  },
+  async close() { const c = ONE.list(), { data: { session: s } } = await c.auth.getSession(); if (s && s.user.id === DB.user?.id) await c.auth.signOut({ scope: 'local' }) }
 }
 const WALLS = [['desert', 'writer-slide', 'Έρημος', '18% 50%'], ['salt', 'ordino-slide', 'Αλυκή', '45% 50%'], ['house', '3d', 'Σπίτι στη θάλασσα', '66% 50%'], ['sea', 'photos-slide', 'Φωτογραφίες', '75% 50%'], ['balconies', 'list-slide', 'Μπαλκόνια', '35% 50%'], ['night', 'me-slide', 'Νύχτα', '45% 50%'], ['cats', 'morph-slide', 'Γάτες', '12% 50%']].map(([id, f, n, pos]) => ({ id, src: `../../lab/photos/${f}.webp`, n, pos }))

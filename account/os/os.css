@@ -83,3 +83,5 @@ img.face{object-fit:cover}.nt a,.nt .nb{display:flex;align-items:center;gap:12px
 .phone .lu>*{display:block}.phone .lu>form{display:grid}.phone .lu{margin:auto 0 0;gap:9px}.phone #lock{touch-action:auto;overflow:auto}.spin{width:30px;height:30px;border:3px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite}@keyframes sp{to{rotate:1turn}}
 #toast{position:fixed;left:50%;bottom:110px;translate:-50%;z-index:99;max-width:min(480px,92vw);padding:12px 20px;border-radius:16px;background:#17181a;color:#fff;box-shadow:0 8px 30px #0006}
 .two input[type=time]{padding-inline:8px;font-size:15px}
+.in .spin{display:block;margin:80px auto;border-color:var(--line);border-top-color:var(--sel)}
+.wdg>small{display:block}
