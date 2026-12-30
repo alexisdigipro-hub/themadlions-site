@@ -29,10 +29,10 @@ const KIND = { roarwriter: 'Σενάριο', roarlist: 'Shot list', roardino: 'O
 
 const APPS = {
   roarmail: { n: 'RoarMail', u: SITE + 'lab/roarmail/' },
-  roarme: { n: 'RoarMe', u: 'https://roarme.app/app/' },
+  roarme: { n: 'RoarMe', u: 'https://roarme.app/app/#roar-in' },
   roarwriter: { n: 'RoarWriter', w: 1180, h: 720, frame: ONE.WRITER + '/roarwriter/?suite=1' },
   roarlist: { n: 'RoarList', w: 1180, h: 720, frame: SITE + 'roarlist/', before: ONE.open },
-  roartransfer: { n: 'RoarTransfer', u: 'https://roartransfer.com/' },
+  roartransfer: { n: 'RoarTransfer', u: 'https://roartransfer.com/#roar-in' },
   roardino: { n: 'Roardino App', w: 1080, h: 700, frame: SITE + 'roardino/?embed=1&suite=1' },
   'roardino-social': { n: 'Roardino', u: 'https://roardino.com/' },
   roarref: { n: 'RoarRef', w: 1180, h: 720, frame: SITE + 'roarref/' },

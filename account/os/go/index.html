@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Roar Account</title>
+<style>html{background:#0c0d12;color-scheme:dark}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
+</head>
+<body>
+<script>
+/* The way from the account to an app on another address (roar-connect, "the web way"). The app sent the browser here with
+   #app.code; whoever is signed in to the Roar Account goes back to the app with a one-time ticket, anyone else goes back
+   without one and the app shows its own sign-in. The way back is the server's answer, checked against the list here. */
+'use strict';
+(async () => {
+  if (window.top !== window.self) return // inside another page nothing is given
+  const BACK = { roarme: 'https://roarme.app/app/', roartransfer: 'https://roartransfer.com/', roardino: 'https://roardino.com/' }
+  const m = /^#([a-z]+)\.([a-f0-9]{32})$/.exec(location.hash)
+  history.replaceState(null, '', location.pathname)
+  if (!m || !Object.hasOwn(BACK, m[1])) return location.replace('/account/os/')
+  const back = BACK[m[1]]
+  let to = back + '#roar-none'
+  try {
+    const late = new Promise((_, no) => setTimeout(no, 9000, new Error('slow')))
+    const URL_ = 'https://bzmjhbnwhdwmncxkqkdl.supabase.co', KEY = 'sb_publishable_7mQ3e0NH5lCmdoIKx2-FUA_EgCoXx9X'
+    const sb = window.supabase.createClient(URL_, KEY, { auth: { storageKey: 'roar-account', autoRefreshToken: false, detectSessionInUrl: false } })
+    to = await Promise.race([late, (async () => {
+      const { data: { session } } = await sb.auth.getSession()
+      if (!session) return to
+      const r = await fetch(URL_ + '/functions/v1/roar-connect', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + session.access_token }, body: JSON.stringify({ do: 'web-allow', code: m[2] }) })
+      const d = await r.json()
+      return typeof d.to === 'string' && d.to.startsWith(back + '#roar-ticket=') ? d.to : to
+    })()])
+  } catch { /* the app's own sign-in */ }
+  location.replace(to)
+})()
+</script>
+</body>
+</html>
