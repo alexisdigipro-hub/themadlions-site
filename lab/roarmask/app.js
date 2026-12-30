@@ -21,6 +21,51 @@ function loadSb() {
   }).then(ok => { if (ok) sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'roar-account' } }); return !!sb; });
 }
 let me = null, cloudState = '';
+/* the panel in DaVinci Resolve (Alex, 31 Dec 2026: "let it load from the web, but it must look like one tool"): its Draw tab
+   is this page. The panel puts window.roarfxPanel here; in a browser it is not there and none of this runs. The mask open here is
+   the mask of its Videos tab, at every change; the licence goes over by itself after the sign-in. */
+const PANEL = window.roarfxPanel && window.roarfxPanel.v === 1 ? window.roarfxPanel : null;
+let panelT = 0, panelWant = '', panelPick = false; // panelPick: he opened or made this mask himself, so the Videos tab goes to it
+function panelSend(now) {
+  if (!PANEL || S.ghost || !S.doc) return;
+  clearTimeout(panelT);
+  const go = () => { if (!S.ghost && S.doc) PANEL.mask(JSON.parse(JSON.stringify({ id: S.doc.id, name: S.doc.name, t: S.loadedT || Date.now(), pick: panelPick || hi > 0, doc: S.doc, shapes: S.shapes }))); };
+  if (now) go(); else panelT = setTimeout(go, 120);
+}
+// a mask chosen in the Videos tab opens here too; before the sign-in it waits
+function panelOpen(id) {
+  if (!me) { panelWant = id; return; }
+  panelWant = '';
+  if (!S.ghost && S.doc.id === id) { const h = $('.home'); if (h) { h.remove(); draw(); } return; }
+  const p = libRead()[id];
+  if (!p) { cloudSync().then(() => { const q = libRead()[id]; if (q && S.doc.id !== id) panelShow(q); }); return; }
+  panelShow(p);
+}
+function panelShow(p) {
+  if (!S.ghost) saveThumbNow();
+  panelPick = true; S.ghost = false; loadProject({ doc: p.doc, shapes: p.shapes }, true); S.loadedT = p.t || 0;
+  closeModal(); const h = $('.home'); if (h) h.remove(); draw();
+}
+// 'ask': he pressed Sign in or buy in the panel, so without an order the prices open
+async function panelLicence(ask) {
+  if (!PANEL || !me || !(await PANEL.needsKey())) return;
+  const p = await planLoad();
+  if (p && p.may && (p.sale || p.member)) { const k = await keyAsk('mine'); if (k && k.key) { const r = await PANEL.key(k.key); toast(r && r.ok ? 'The Videos tab is on' : (r && r.error) || 'The licence did not go on. Try again in a minute.'); return; } }
+  if (ask && p && p.sale && !p.may) showPlans();
+}
+if (PANEL) {
+  document.documentElement.classList.add('in-panel');
+  // the panel's own head has the name, the tabs and the mask; one column of panels leaves the drawing more room
+  const side = document.querySelector('.side'), left = document.querySelector('.lpanel');
+  ['layers', 'history'].forEach(k => { const b = left.querySelector(`.ptab[data-pane=${k}]`), p = left.querySelector(`.pane[data-pane=${k}]`); side.querySelector('.ptabs').append(b); side.append(p); });
+  left.remove();
+  PANEL.onOpen(id => panelOpen(String(id)));
+  PANEL.onHome(() => { if (me) { const h = $('.home'); if (h && !S.ghost) { h.remove(); draw(); } else openHome(); } });
+  PANEL.onLicence(() => { if (me) panelLicence(true); });
+  PANEL.onFlush(async () => { for (let i = 0; me && i < 3 && Object.keys(dirtyRead()).length; i++) await cloudFlush(); });  // again when a change came in while the one before was on its way
+}
+// a page of the checkout: in the panel it opens in the browser, here in this tab
+function goTo(url) { if (PANEL) { window.open(url, '_blank', 'noopener'); return; } location.href = url; }
 
 const PRESETS = [
   ['1920 × 1080 · Full HD', 1920, 1080], ['3840 × 2160 · 4K UHD', 3840, 2160], ['1280 × 720 · HD', 1280, 720],
@@ -161,7 +206,7 @@ function persist() {
   try { localStorage.setItem(CUR, S.doc.id); } catch (e) {}
   clearTimeout(thumbT);
   thumbT = setTimeout(saveThumbNow, 1200);
-  cloudSoon();
+  cloudSoon(); panelSend();
 }
 
 /* ---------- history ---------- */
@@ -179,7 +224,7 @@ function commit(label) {
 function restore(h) {
   const o = JSON.parse(h.s); S.doc = o.doc; S.shapes = o.shapes;
   S.sel = S.sel.filter(id => S.shapes.some(x => x.id === id));
-  persist(); renderDoc(); renderAll();
+  persist(); renderDoc(); renderAll(); draw();
 }
 function undo() { if (hi > 0) { hi--; restore(hist[hi]); refreshUndo(); } }
 function redo() { if (hi < hist.length - 1) { hi++; restore(hist[hi]); refreshUndo(); } }
@@ -420,7 +465,7 @@ function draw() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; drawNow
 function drawNow() {
   const d = S.doc, z = S.z;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.fillStyle = '#0a0b0d'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#0d0e11'; ctx.fillRect(0, 0, W, H);
   const X = sx(0), Y = sy(0), DW = d.w * z, DH = d.h * z;
   ctx.save(); ctx.beginPath(); ctx.rect(X, Y, DW, DH); ctx.clip();
   if (!d.bgOn) { ctx.fillStyle = checker; ctx.fillRect(X, Y, DW, DH); }
@@ -447,7 +492,7 @@ function drawNow() {
   if (d.showGrid && g > 0) {
     const maj = gs >= g * 10 ? gs * 5 : g * 10;
     for (const major of [false, true]) {
-      ctx.strokeStyle = major ? 'rgba(58,167,232,.6)' : 'rgba(58,167,232,.3)'; ctx.beginPath();
+      ctx.strokeStyle = major ? 'rgba(150,154,162,.5)' : 'rgba(150,154,162,.24)'; ctx.beginPath();
       const step = major ? maj : gs;
       for (let x = Math.floor(x0 / step) * step; x <= x1; x += step) { if (!major && x % maj === 0) continue; const v = px(sx(x)); ctx.moveTo(v, Y); ctx.lineTo(v, Y + DH); }
       for (let y = Math.floor(y0 / step) * step; y <= y1; y += step) { if (!major && y % maj === 0) continue; const v = px(sy(y)); ctx.moveTo(X, v); ctx.lineTo(X + DW, v); }
@@ -462,7 +507,7 @@ function drawNow() {
     for (let y = 0; y <= d.h; y += cb.h) { const v = px(sy(y)); ctx.moveTo(X, v); ctx.lineTo(X + DW, v); }
     ctx.stroke();
     if (cb.labels && cb.w * z >= 34 && cb.h * z >= 20) {
-      ctx.font = '600 10.5px ui-monospace, "SF Mono", Menlo, Consolas, monospace'; ctx.textBaseline = 'top'; ctx.textAlign = 'left';
+      ctx.font = '600 10.5px Jost, system-ui, sans-serif'; ctx.textBaseline = 'top'; ctx.textAlign = 'left';
       const c0 = Math.max(0, Math.floor(x0 / cb.w)), c1 = Math.ceil(x1 / cb.w), r0 = Math.max(0, Math.floor(y0 / cb.h)), r1 = Math.ceil(y1 / cb.h);
       for (let r = r0; r < r1; r++) for (let cc = c0; cc < c1; cc++) {
         const t = colName(cc) + (r + 1), tx = sx(cc * cb.w) + 4, ty = sy(r * cb.h) + 4, tw = ctx.measureText(t).width + 8;
@@ -480,29 +525,29 @@ function drawNow() {
   d.guides.h.forEach(y => { const v = px(sy(y)); ctx.moveTo(0, v); ctx.lineTo(W, v); });
   ctx.stroke();
   // hover
-  if (S.hover && !S.sel.includes(S.hover) && byId(S.hover)) outline(byId(S.hover), 'rgba(58,167,232,.7)');
+  if (S.hover && !S.sel.includes(S.hover) && byId(S.hover)) outline(byId(S.hover), 'rgba(235,89,72,.7)');
   // selection
-  const ss = selShapes();
-  ss.forEach(s => outline(s, '#3aa7e8'));
+  const ss = selShapes(); selGlow(ss);
+  ss.forEach(s => outline(s, '#eb5948'));
   if (ss.length) {
     const hs = handles();
-    if (ss.length > 1) { const b = groupBox(ss); ctx.setLineDash([4, 3]); ctx.strokeStyle = '#3aa7e8'; ctx.strokeRect(px(sx(b.x)), px(sy(b.y)), b.w * z, b.h * z); ctx.setLineDash([]); }
+    if (ss.length > 1) { const b = groupBox(ss); ctx.setLineDash([4, 3]); ctx.strokeStyle = '#eb5948'; ctx.strokeRect(px(sx(b.x)), px(sy(b.y)), b.w * z, b.h * z); ctx.setLineDash([]); }
     hs.forEach(h => {
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#3aa7e8'; ctx.lineWidth = 1.5; ctx.beginPath();
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#eb5948'; ctx.lineWidth = 1.5; ctx.beginPath();
       if (h.k === 'rot') { ctx.moveTo(h.from.x, h.from.y); ctx.lineTo(h.x, h.y); ctx.stroke(); ctx.beginPath(); ctx.arc(h.x, h.y, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); return; }
       ctx.rect(Math.round(h.x) - 4, Math.round(h.y) - 4, 8, 8); ctx.fill(); ctx.stroke();
     });
     // size chip
     const b = groupBox(ss); const one = ss.length === 1 ? ss[0] : null;
     const txt = one && one.type === 'line' ? `${Math.round(Math.hypot(one.w, one.h))} px` : D && D.mode === 'rotate' && one ? `${Math.round(one.rot || 0)}°` : one && isRot(one) ? `${one.w} × ${one.h} · ${Math.round(one.rot)}°` : `${b.w} × ${b.h}`;
-    ctx.font = '500 11px ui-monospace, "SF Mono", Menlo, Consolas, monospace';
+    ctx.font = '500 11px Jost, system-ui, sans-serif';
     const tw = ctx.measureText(txt).width + 12, cx = sx(b.x + b.w / 2), cy = sy(b.y + b.h) + 18;
-    ctx.fillStyle = '#3aa7e8'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(cx - tw / 2, cy - 9, tw, 18, 9) : ctx.rect(cx - tw / 2, cy - 9, tw, 18); ctx.fill();
+    ctx.fillStyle = '#eb5948'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(cx - tw / 2, cy - 9, tw, 18, 9) : ctx.rect(cx - tw / 2, cy - 9, tw, 18); ctx.fill();
     ctx.fillStyle = '#04131d'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, cx, cy + .5);
   }
   // distances to the neighbours while moving
   if (S.dist && S.dist.length) {
-    ctx.save(); ctx.strokeStyle = '#ff4fd8'; ctx.fillStyle = '#ff4fd8'; ctx.lineWidth = 1; ctx.font = '600 10.5px ui-monospace, "SF Mono", Menlo, Consolas, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.save(); ctx.strokeStyle = '#ff4fd8'; ctx.fillStyle = '#ff4fd8'; ctx.lineWidth = 1; ctx.font = '600 10.5px Jost, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     S.dist.forEach(q => {
       const a = { x: sx(q.x1), y: sy(q.y1) }, b2 = { x: sx(q.x2), y: sy(q.y2) };
       ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b2.x, b2.y); ctx.stroke();
@@ -517,11 +562,11 @@ function drawNow() {
   }
   // the pen's points
   if (S.pen && S.pen.pts.length) {
-    ctx.save(); ctx.strokeStyle = '#3aa7e8'; ctx.lineWidth = 1.5; ctx.beginPath();
+    ctx.save(); ctx.strokeStyle = '#eb5948'; ctx.lineWidth = 1.5; ctx.beginPath();
     S.pen.pts.forEach(([x, y], i) => i ? ctx.lineTo(sx(x), sy(y)) : ctx.moveTo(sx(x), sy(y)));
     if (S.pen.hover) ctx.lineTo(sx(S.pen.hover.x), sy(S.pen.hover.y));
     ctx.stroke();
-    S.pen.pts.forEach(([x, y], i) => { ctx.fillStyle = i ? '#fff' : '#3aa7e8'; ctx.strokeStyle = '#3aa7e8'; ctx.beginPath(); ctx.arc(sx(x), sy(y), i ? 4 : 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); });
+    S.pen.pts.forEach(([x, y], i) => { ctx.fillStyle = i ? '#fff' : '#eb5948'; ctx.strokeStyle = '#eb5948'; ctx.beginPath(); ctx.arc(sx(x), sy(y), i ? 4 : 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); });
     ctx.restore();
   }
   // the eyedropper's colour
@@ -534,12 +579,19 @@ function drawNow() {
   S.guidesSnap.forEach(gd => { if (gd.axis === 'x') { const v = px(sx(gd.t)); ctx.moveTo(v, 0); ctx.lineTo(v, H); } else { const v = px(sy(gd.t)); ctx.moveTo(0, v); ctx.lineTo(W, v); } });
   ctx.stroke();
   // marquee
-  if (D && D.mode === 'marquee' && D.r) { const r = D.r; ctx.fillStyle = 'rgba(58,167,232,.12)'; ctx.strokeStyle = '#3aa7e8'; ctx.fillRect(sx(r.x), sy(r.y), r.w * z, r.h * z); ctx.strokeRect(px(sx(r.x)), px(sy(r.y)), r.w * z, r.h * z); }
+  if (D && D.mode === 'marquee' && D.r) { const r = D.r; ctx.fillStyle = 'rgba(235,89,72,.12)'; ctx.strokeStyle = '#eb5948'; ctx.fillRect(sx(r.x), sy(r.y), r.w * z, r.h * z); ctx.strokeRect(px(sx(r.x)), px(sy(r.y)), r.w * z, r.h * z); }
   drawRulers();
   status();
 }
 /* the grid as drawn: the grid's own step, or a multiple of it while zoomed out, so it never disappears (Alex, 24 Nov) */
 function gridShown() { const g = S.doc.grid; if (!(g > 0)) return 0; for (const k of [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000]) if (g * k * S.z >= 6) return g * k; return g * 1000; }
+/* GLASS GLOW: the picked shapes breathe a soft light, in the page over the canvas so the canvas is not redrawn for it */
+function selGlow(ss) {
+  const host = $('#selGlow'), list = ss.filter(s => s.type === 'rect' || s.type === 'ellipse').slice(0, 24);
+  while (host.children.length > list.length) host.lastChild.remove();
+  while (host.children.length < list.length) host.appendChild(document.createElement('i'));
+  list.forEach((s, i) => { const z = S.z; Object.assign(host.children[i].style, { left: sx(s.x) + 'px', top: sy(s.y) + 'px', width: s.w * z + 'px', height: s.h * z + 'px', rotate: (s.rot || 0) + 'deg', borderRadius: s.type === 'ellipse' ? '50%' : Math.min(s.r, s.w / 2, s.h / 2) * z + 'px' }); });
+}
 function outline(s, col) {
   const z = S.z; ctx.strokeStyle = col; ctx.lineWidth = 1 / dpr;
   if (s.type === 'poly' || isRot(s)) {
@@ -581,19 +633,19 @@ function drawRulers() {
     // doc extent band
     c.fillStyle = 'rgba(255,255,255,.035)'; const a = o, e = o + dmax * z;
     horiz ? c.fillRect(a, 0, e - a, 24) : c.fillRect(0, a, 24, e - a);
-    if (b) { c.fillStyle = 'rgba(58,167,232,.22)'; const s0 = o + (horiz ? b.x : b.y) * z, s1 = o + (horiz ? b.x + b.w : b.y + b.h) * z; horiz ? c.fillRect(s0, 0, Math.max(1, s1 - s0), 24) : c.fillRect(0, s0, 24, Math.max(1, s1 - s0)); }
+    if (b) { c.fillStyle = 'rgba(235,89,72,.22)'; const s0 = o + (horiz ? b.x : b.y) * z, s1 = o + (horiz ? b.x + b.w : b.y + b.h) * z; horiz ? c.fillRect(s0, 0, Math.max(1, s1 - s0), 24) : c.fillRect(0, s0, 24, Math.max(1, s1 - s0)); }
     c.strokeStyle = 'rgba(200,205,215,.45)'; c.lineWidth = 1 / dpr; c.beginPath();
     const v0 = Math.floor((-o / z) / maj) * maj, v1 = (len - o) / z;
     if (minor) for (let v = v0; v <= v1; v += minor) { if (v % maj === 0) continue; const p = px(o + v * z); horiz ? (c.moveTo(p, 18), c.lineTo(p, 24)) : (c.moveTo(18, p), c.lineTo(24, p)); }
     for (let v = v0; v <= v1; v += maj) { const p = px(o + v * z); horiz ? (c.moveTo(p, 8), c.lineTo(p, 24)) : (c.moveTo(8, p), c.lineTo(24, p)); }
     c.stroke();
-    c.fillStyle = '#9aa0aa'; c.font = '500 9.5px ui-monospace, "SF Mono", Menlo, Consolas, monospace'; c.textBaseline = 'top'; c.textAlign = 'left';
+    c.fillStyle = '#9aa0aa'; c.font = '500 9.5px Jost, system-ui, sans-serif'; c.textBaseline = 'top'; c.textAlign = 'left';
     for (let v = v0; v <= v1; v += maj) {
       const p = o + v * z;
       if (horiz) c.fillText(String(v), p + 3, 3);
       else { c.save(); c.translate(3, p + 3); c.rotate(Math.PI / 2); c.fillText(String(v), 0, -9); c.restore(); }
     }
-    if (S.cursor) { c.strokeStyle = '#3aa7e8'; c.lineWidth = 1; c.beginPath(); const p = px(o + (horiz ? S.cursor.x : S.cursor.y) * z); horiz ? (c.moveTo(p, 0), c.lineTo(p, 24)) : (c.moveTo(0, p), c.lineTo(24, p)); c.stroke(); }
+    if (S.cursor) { c.strokeStyle = '#eb5948'; c.lineWidth = 1; c.beginPath(); const p = px(o + (horiz ? S.cursor.x : S.cursor.y) * z); horiz ? (c.moveTo(p, 0), c.lineTo(p, 24)) : (c.moveTo(0, p), c.lineTo(24, p)); c.stroke(); }
   }
 }
 function status() {
@@ -1063,16 +1115,16 @@ let folds = {}; try { folds = JSON.parse(localStorage.getItem(FOLD) || '{}') || 
 const saveFolds = () => { try { localStorage.setItem(FOLD, JSON.stringify(folds)); } catch (e) {} };
 const CHEV = '<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
 const SUBI = {
-  geo: ['<path d="M5 9V5h4M15 5h4v4M19 15v4h-4M9 19H5v-4"/>', 'rgba(58,167,232,.16)', '#3aa7e8'],
+  geo: ['<path d="M5 9V5h4M15 5h4v4M19 15v4h-4M9 19H5v-4"/>', 'rgba(235,89,72,.16)', '#eb5948'],
   fill: ['<path d="M12 3.5s6 6.4 6 10.5a6 6 0 0 1-12 0c0-4.1 6-10.5 6-10.5z"/>', 'rgba(255,255,255,.1)', '#e8eaee'],
   outline: ['<rect x="4" y="4" width="16" height="16" rx="3"/>', 'rgba(255,255,255,.1)', '#e8eaee'],
   combine: ['<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>', 'rgba(191,90,242,.18)', '#c98cf5'],
   arrange: ['<path d="M4 6h16M4 12h10M4 18h6"/>', 'rgba(50,215,75,.15)', '#5bd47a'],
   repeat: ['<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>', 'rgba(255,178,36,.16)', '#ffb224'],
-  size: ['<rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M8 21h8M12 17v4"/>', 'rgba(58,167,232,.16)', '#3aa7e8'],
+  size: ['<rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M8 21h8M12 17v4"/>', 'rgba(235,89,72,.16)', '#eb5948'],
   bg: ['<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 15l5-5 4 4 2-2 5 5"/>', 'rgba(255,255,255,.1)', '#e8eaee'],
   cab: ['<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M9 5v14M15 5v14M3 12h18"/>', 'rgba(255,159,10,.16)', '#ffa31a'],
-  grid: ['<path d="M4 9h16M4 15h16M9 4v16M15 4v16"/>', 'rgba(58,167,232,.16)', '#3aa7e8'],
+  grid: ['<path d="M4 9h16M4 15h16M9 4v16M15 4v16"/>', 'rgba(235,89,72,.16)', '#eb5948'],
   ref: ['<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>', 'rgba(255,79,216,.15)', '#ff6fe0'],
   out: ['<path d="M12 4v11M7 10l5 5 5-5M5 19h14"/>', 'rgba(50,215,75,.15)', '#5bd47a']
 };
@@ -1510,7 +1562,7 @@ function exportMap() {
   for (let X = 0; X <= d.w; X += cb.w) { const v = Math.min(d.w - lw / 2, Math.max(lw / 2, X)); x.moveTo(v, 0); x.lineTo(v, d.h); }
   for (let Y = 0; Y <= d.h; Y += cb.h) { const v = Math.min(d.h - lw / 2, Math.max(lw / 2, Y)); x.moveTo(0, v); x.lineTo(d.w, v); }
   x.stroke();
-  x.font = `700 ${fs}px ui-monospace, "SF Mono", Menlo, Consolas, monospace`; x.textBaseline = 'top';
+  x.font = `700 ${fs}px Jost, system-ui, sans-serif`; x.textBaseline = 'top';
   for (let r = 0; r * cb.h < d.h; r++) for (let k = 0; k * cb.w < d.w; k++) {
     const t = colName(k) + (r + 1), tw = x.measureText(t).width, px0 = k * cb.w + lw * 2, py0 = r * cb.h + lw * 2;
     x.fillStyle = 'rgba(0,0,0,.6)'; x.fillRect(px0, py0, tw + fs * .5, fs * 1.25); x.fillStyle = '#ffb224'; x.fillText(t, px0 + fs * .25, py0 + fs * .12);
@@ -1592,7 +1644,7 @@ function showPlans() {
     all.forEach(x => { x.disabled = true; }); say('Opening the checkout.');
     await cloudFlush();
     const r = await planAsk({ action: 'checkout', billing: b.dataset.b });
-    if (r && r.url) { location.href = r.url + (r.url.includes('?') ? '&' : '?') + 'for=mask'; return; }
+    if (r && r.url) { goTo(r.url + (r.url.includes('?') ? '&' : '?') + 'for=mask'); if (PANEL) { all.forEach(x => { x.disabled = false; }); say('The checkout is open in your browser. Come back here when it is done.'); plan = null; } return; }
     all.forEach(x => { x.disabled = false; });
     if (r && r.error === 'already') { await planLoad(); say('This account already has an order. Open your account to see or change it.'); return; }
     say((r && r.error) || 'The checkout could not open. Check the connection and try again.');
@@ -1600,7 +1652,7 @@ function showPlans() {
 }
 async function openPortal(b) {
   b.disabled = true; const r = await planAsk({ action: 'portal' }); b.disabled = false;
-  if (r && r.url) location.href = r.url; else toast((r && r.error) || 'The page could not open. Try again in a minute.');
+  if (r && r.url) goTo(r.url); else toast((r && r.error) || 'The page could not open. Try again in a minute.');
 }
 // back from the checkout, or from Paddle's page, in this same tab
 window.addEventListener('pageshow', e => { if (e.persisted) { closeModal(); planLoad(); } });
@@ -1629,6 +1681,7 @@ function keyBox(box, k) {
   });
 }
 async function showResolve() {
+  if (PANEL) { panelSend(true); PANEL.videos(); return; }
   S.sel = []; renderAll(); draw();
   if (!plan || !plan.may) await planLoad();
   const d = S.doc, n = S.shapes.filter(x => ['rect', 'ellipse', 'poly', 'combo'].includes(x.type) && x.vis !== false && x.fill && x.fill.m !== 'none').length;
@@ -1689,10 +1742,11 @@ function openHome() {
   const close = () => { m.remove(); draw(); };
   m.innerHTML = `<header class="hhead">
       <div class="hl">${S.ghost ? '' : `<button class="pill" id="hBack" title="Back to the mask you were on"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="w">Back</span></button>`}</div>
-      <a class="brand" href="../" title="The Mad Lions Lab" style="color:inherit;text-decoration:none">ROARFX <b>MASK</b></a>
+      <a class="brand" href="../" title="The Mad Lions Lab" style="color:inherit;text-decoration:none">Roar<b>Fx</b>Mask</a>
       <div class="hr">${me ? `<button class="acct" id="hAcct" title="${esc(me.email || '')}" aria-label="Your Roar Account">${esc((me.email || '?')[0].toUpperCase())}</button>` : ''}<button class="round" id="hOpen" title="Open a project file (.json)"><svg class="i" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg></button></div>
     </header>
     <div class="hwrap">
+      <h1 class="htitle">Your masks</h1><p class="hsubt" id="hCount"></p>
       <div class="htools">
         <label class="hsearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="hQ" placeholder="Search your masks" aria-label="Search" autocomplete="off"></label>
         <div class="seg" data-k="sort">${['recent', 'name', 'size'].map(v => `<button type="button" data-v="${v}" class="${pv.sort === v ? 'on' : ''}">${{ recent: 'Recent', name: 'Name', size: 'Size' }[v]}</button>`).join('')}</div>
@@ -1700,12 +1754,14 @@ function openHome() {
         <button class="pill main" id="hNew"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="w">New mask</span></button>
       </div>
       <div id="hList"></div>
-    </div>`;
+    </div>
+    <footer class="hfoot"><a href="https://themadlions.com/" target="_blank" rel="noopener">BY THE<b>MAD</b>LIONS</a></footer>`;
   let painted = '';
   const paint = force => {
     const lib = libRead(), qq = q.trim().toLowerCase();
     const sig = JSON.stringify([qq, pv, Object.values(lib).map(p => p && p.doc ? [p.doc.id, p.doc.name, p.t, (p.thumb || '').length] : 0)]);
     if (!force && sig === painted) return; painted = sig;
+    { const n = Object.keys(lib).length; m.querySelector('#hCount').textContent = n ? n + (n === 1 ? ' mask' : ' masks') : 'Make the first one'; }
     let list = Object.values(lib).filter(p => p && p.doc && (!qq || (p.doc.name || '').toLowerCase().includes(qq)));
     if (pv.sort === 'name') list.sort((a, b) => (a.doc.name || '').localeCompare(b.doc.name || '', undefined, { numeric: true, sensitivity: 'base' }));
     else if (pv.sort === 'size') list.sort((a, b) => b.doc.w * b.doc.h - a.doc.w * a.doc.h);
@@ -1735,11 +1791,12 @@ function openHome() {
         if (a === 'dup') { const o = JSON.parse(JSON.stringify(p)); o.doc.id = uid(); o.doc.name = (o.doc.name || 'Mask') + ' copy'; o.t = Date.now(); libSet(o.doc.id, o); try { const rs = localStorage.getItem(refKey(p.doc.id)); if (rs) localStorage.setItem(refKey(o.doc.id), rs); } catch (er) {} cloudMark(o.doc.id, true); paint(); toast('Duplicated'); return; }
         if (a === 'del') {
           if (!btn.dataset.sure) { btn.dataset.sure = '1'; btn.title = 'Tap again to delete'; btn.style.opacity = 1; btn.style.background = 'rgba(255,95,87,.18)'; toast('Tap the bin again to delete'); setTimeout(() => { if (btn.isConnected) { delete btn.dataset.sure; btn.style.background = ''; btn.style.opacity = ''; } }, 3000); return; }
-          libDel(p.doc.id); try { localStorage.removeItem(refKey(p.doc.id)); } catch (er) {} cloudDelete(p.doc.id);
+          libDel(p.doc.id); try { localStorage.removeItem(refKey(p.doc.id)); } catch (er) {} cloudDelete(p.doc.id); if (PANEL) PANEL.gone(p.doc.id);
           if (isCur) { const b = blank(); S.ghost = true; loadProject(b, true); try { localStorage.removeItem(CUR); } catch (er) {} }
           m.remove(); openHome(); return;
         }
-        if (isCur) { close(); return; }
+        panelPick = true;
+        if (isCur) { close(); panelSend(); return; }
         S.ghost = false; loadProject({ doc: p.doc, shapes: p.shapes }, true); S.loadedT = p.t || 0; close();
       });
       c.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target === c) c.click(); });
@@ -1803,7 +1860,7 @@ function newMaskWindow() {
   q('nGo').addEventListener('click', () => {
     const w = clamp(Math.round(+q('nW').value) || 1920, 1, 16384), h = clamp(Math.round(+q('nH').value) || 1080, 1, 16384);
     if (!S.ghost) { persist(); saveThumbNow(); }
-    S.ghost = false;
+    panelPick = true; S.ghost = false;
     S.doc = newDoc(q('nName').value.trim() || 'LED mask', w, h, bg); S.shapes = []; S.sel = []; hist = []; hi = -1;
     renderDoc(); commit(); renderAll(); closeModal(); const hm = $('.home'); if (hm) hm.remove(); fit(); saveThumbNow();
   });
@@ -1886,7 +1943,7 @@ function phoneCard() {
   const g = $('#gate'); g.hidden = false;
   g.innerHTML = `<div class="gate-card phone-card">
     <svg class="pc-art" viewBox="0 0 220 150" aria-hidden="true">
-      <rect x="62" y="14" width="146" height="94" rx="9" fill="#1d1f24" stroke="#3aa7e8" stroke-width="3"/>
+      <rect x="62" y="14" width="146" height="94" rx="9" fill="#1d1f24" stroke="#eb5948" stroke-width="3"/>
       <rect x="74" y="26" width="122" height="70" rx="3" fill="#000"/>
       <rect x="84" y="36" width="10" height="50" rx="5" fill="#fff"/><rect x="99" y="36" width="10" height="50" rx="5" fill="#fff"/><circle cx="135" cy="61" r="19" fill="#fff"/><rect x="116" y="59" width="38" height="4" fill="#000"/><rect x="161" y="36" width="10" height="50" rx="5" fill="#fff"/><rect x="176" y="36" width="10" height="50" rx="5" fill="#fff"/>
       <path d="M120 108h30l6 18h-42z" fill="#2a2d33"/><rect x="104" y="126" width="62" height="6" rx="3" fill="#2a2d33"/>
@@ -1894,9 +1951,9 @@ function phoneCard() {
       <rect x="25" y="64" width="14" height="3" rx="1.5" fill="#e9ebef"/>
       <circle cx="25" cy="96" r="3.2" fill="#e9ebef"/><circle cx="39" cy="96" r="3.2" fill="#e9ebef"/>
       <path d="M24 112q8-7 16 0" fill="none" stroke="#e9ebef" stroke-width="3" stroke-linecap="round"/>
-      <path d="M33 80l-2 5" stroke="#3aa7e8" stroke-width="2.5" stroke-linecap="round" class="pc-drop"/></g>
+      <path d="M33 80l-2 5" stroke="#eb5948" stroke-width="2.5" stroke-linecap="round" class="pc-drop"/></g>
     </svg>
-    <div class="brand">ROARFX <b>MASK</b></div>
+    <div class="brand">Roar<b>Fx</b>Mask</div>
     <h2>This one needs a big screen</h2>
     <p>LED masks are drawn to the exact pixel, with a mouse, a keyboard, rulers and a lot of room. Your phone is great at many things; this is not one of them. It tried, it really did.</p>
     <p class="pc-note">Open RoarFx Mask on a computer and everything is waiting for you there, your masks included.</p>
@@ -1916,7 +1973,7 @@ function drawGate(msg, err) {
   const keep = $('#gEmail') ? $('#gEmail').value : '';
   const T = { in: ['Sign in to RoarFx Mask', 'Use your Roar Account: the same one as RoarMe, RoarRef and every Roar app. Your masks wait for you on any computer.'], up: ['Create your Roar Account', 'Free. One account for RoarFx Mask and every Roar app.'], mfa: ['One more step', 'Type the 6-digit code from your authenticator app.'] }[gateMode];
   g.innerHTML = `<form class="gate-card" id="gateForm" novalidate>
-    <div class="brand">ROARFX <b>MASK</b></div><h2>${T[0]}</h2><p>${T[1]}</p>
+    <div class="brand">Roar<b>Fx</b>Mask</div><h2>${T[0]}</h2><p>${T[1]}</p>
     ${gateMode === 'mfa' ? `<input class="field" id="gCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="123 456" aria-label="Code">`
       : `<input class="field" id="gEmail" type="email" autocomplete="email" placeholder="Email" aria-label="Email">
          <input class="field" id="gPass" type="password" autocomplete="${gateMode === 'up' ? 'new-password' : 'current-password'}" placeholder="Password${gateMode === 'up' ? ' (at least 8 characters)' : ''}" aria-label="Password">`}
@@ -1964,6 +2021,7 @@ async function afterSignIn2() {
   $('#gate').hidden = true; $('#gate').innerHTML = '';
   const asked = planLoad(); await cloudSync();
   openStart();
+  if (PANEL) { if (panelWant) panelOpen(panelWant); panelLicence(false); }
   // from RoarStars' Buy button: straight to the prices
   if (/[?&]order=1/.test(location.search)) asked.then(p => { if (p && !p.sub && (p.open ? !p.may || p.member : p.member)) showPlans(); });
   // from the panel in Resolve: its key, or the account
@@ -2017,6 +2075,10 @@ $('#btnProjects').addEventListener('click', openHome);
 $('#docName').addEventListener('input', e => { S.doc.name = e.target.value; });
 $('#docName').addEventListener('change', () => commit('Rename mask'));
 
+if (PANEL) $('#rbName').textContent = 'Videos';
+// back from paying in the browser: the licence is looked for again
+if (PANEL) window.addEventListener('focus', () => { if (me && !plan) panelLicence(false); });
+
 /* ---------- boot ---------- */
 (function boot() {
   try { const lib = libRead(); Object.keys(lib).forEach(k => { if (lib[k] && lib[k].doc && lib[k].doc.name === 'Sample · Stage mask') libDel(k); }); } catch (e) {}
@@ -2028,11 +2090,11 @@ $('#docName').addEventListener('change', () => commit('Rename mask'));
   if (onPhone()) { phoneCard(); return; }
   if (!CLOUD) { openStart(); return; }
   // never inside someone else's frame (a sign-in page must not be clickjacked)
-  if (window.top !== window.self) { booted(); const g = $('#gate'); g.hidden = false; g.innerHTML = '<div class="gate-card"><div class="brand">ROARFX <b>MASK</b></div><h2>Open RoarFx Mask in its own tab</h2><p><a class="pill main" href="https://themadlions.com/lab/roarmask/" target="_blank" rel="noopener" style="text-decoration:none">Open RoarFx Mask</a></p></div>'; return; }
+  if (window.top !== window.self) { booted(); const g = $('#gate'); g.hidden = false; g.innerHTML = '<div class="gate-card"><div class="brand">Roar<b>Fx</b>Mask</div><h2>Open RoarFx Mask in its own tab</h2><p><a class="pill main" href="https://themadlions.com/lab/roarmask/" target="_blank" rel="noopener" style="text-decoration:none">Open RoarFx Mask</a></p></div>'; return; }
   loadSb().then(startCloud);
 })();
 function startCloud() {
-  if (!sb) { booted(); const g = $('#gate'); g.hidden = false; g.innerHTML = '<div class="gate-card"><div class="brand">ROARFX <b>MASK</b></div><h2>RoarFx Mask could not start</h2><p>The sign-in could not load. Check the connection and reload the page.</p></div>'; return; }
+  if (!sb) { booted(); const g = $('#gate'); g.hidden = false; g.innerHTML = '<div class="gate-card"><div class="brand">Roar<b>Fx</b>Mask</div><h2>RoarFx Mask could not start</h2><p>The sign-in could not load. Check the connection and reload the page.</p></div>'; return; }
   sb.auth.getSession().then(({ data }) => { if (data && data.session) afterSignIn(); else drawGate(); }).catch(() => drawGate('No connection. Check the internet and try again.', true));
   sb.auth.onAuthStateChange(ev => {
     if (ev === 'SIGNED_OUT') { me = null; plan = null; LIB = OLD_LIB; CUR = 'roarmask-cur'; cloudState = ''; const hm = $('.home'); if (hm) hm.remove(); closeModal(); S.ghost = true; loadProject(blank(), true); gateMode = 'in'; drawGate(); }
