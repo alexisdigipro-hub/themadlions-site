@@ -571,12 +571,13 @@ async function importLocalDrafts(){
 async function loadProfile(){
   const u = session.user;
   try { isAdmin = !!(await rpc('roar_is_admin')); } catch { isAdmin = false; }
-  try { const r = await sb.from('roar_profiles').select('username,display_name,avatar_url').eq('id', u.id).maybeSingle(); roarMe = r.data || null; } catch { roarMe = null; }
+  try { const r = await sb.from('roar_people').select('username,display_name,avatar_url').eq('id', u.id).maybeSingle(); roarMe = r.data || null; } catch { roarMe = null; }
   const { data } = await sb.from('roardino_profiles').select('name,company,role,phone').eq('id', u.id).maybeSingle();
-  if (data){ profile = data; if (!profile.name && roarMe && roarMe.display_name) profile.name = roarMe.display_name; return; }
+  // one profile for every Roar app: the name and the photo are the Roar Account's own, company, role and phone are here
+  if (data){ profile = data; if (roarMe && roarMe.display_name) profile.name = roarMe.display_name; return; }
   // first visit: the name comes from sign-up, or from RoarMe for someone who already has RoarMe
   const meta = u.user_metadata || {};
-  profile = { name: meta.name || (roarMe && (roarMe.display_name || roarMe.username)) || '', company: meta.company || '', role: '', phone: '' };
+  profile = { name: (roarMe && (roarMe.display_name || roarMe.username)) || meta.name || '', company: meta.company || '', role: '', phone: '' };
   await sb.from('roardino_profiles').insert({ id: u.id, ...profile });
 }
 
@@ -1233,7 +1234,10 @@ function openAccount(){
       msg,
       h('button', { class: 'btn primary', onclick: async () => {
         const { error } = await sb.from('roardino_profiles').update({ name: p.name, company: p.company, role: p.role, phone: p.phone, updated_at: new Date().toISOString() }).eq('id', session.user.id);
-        if (error){ msg.textContent = 'Δεν αποθηκεύτηκε. Δοκίμασε ξανά.'; msg.className = 'msg err'; return; }
+        // the name belongs to the Roar Account, so it changes in every Roar app
+        const nm = p.name.trim().slice(0, 64), who = !error && roarMe && nm && nm !== roarMe.display_name ? await sb.from('roar_profiles').update({ display_name: nm }).eq('id', session.user.id) : {};
+        if (error || who.error){ msg.textContent = 'Δεν αποθηκεύτηκε. Δοκίμασε ξανά.'; msg.className = 'msg err'; return; }
+        if (roarMe && nm) roarMe.display_name = nm;
         profile = p; close(); toast('Αποθηκεύτηκε'); if (!location.hash.startsWith('#edit/')) viewHome();
       } }, 'Αποθήκευση'),
       h('div', { class: 'linkbox' },

@@ -5,7 +5,7 @@ let keep = {}; try { keep = JSON.parse(localStorage.getItem('roar-os') || '{}') 
 window.OS = { wall: WALLS.some(w => w.id === keep.wall) ? keep.wall : 'desert', look: keep.look || '' }
 const save = () => { try { localStorage.setItem('roar-os', JSON.stringify({ wall: OS.wall, look: OS.look })) } catch {} }
 const DOCK = ['all', 'roarmail', 'roarme', 'roarwriter', 'roarlist', 'roartransfer', '|', 'cal', 'tasks', 'people', 'projects', 'settings']
-const HOME = [['cal', 'tasks', 'people', 'projects', 'roartransfer', 'roardino', 'news', 'settings'], ['roardino-social', 'roarref', 'roarmask', 'roar3d']], PDOCK = ['roarmail', 'roarme', 'roarwriter', 'roarlist']
+const HOME = [['cal', 'tasks', 'people', 'projects', 'roartransfer', 'roardino', 'profile', 'settings'], ['news', 'roardino-social', 'roarref', 'roarmask', 'roar3d']], PDOCK = ['roarmail', 'roarme', 'roarwriter', 'roarlist']
 const W = {}; let z = 1, front = null, phone = null, timer = 0
 const badge = id => { const n = APPS[id]?.badge?.(); return n ? `<em class="bdg">${n}</em>` : '' }
 const btn = (id, label) => `<button class="app" data-open="${id}" aria-label="${id === 'all' ? 'Όλα τα apps' : APPS[id].n}">${ico(id)}${badge(id)}${label ? `<span>${APPS[id].n}</span>` : ''}</button>`
@@ -29,7 +29,7 @@ function paint() { // everything outside the windows
   bar()
 }
 function bar() {
-  $('bar').innerHTML = `<button data-menu="roar" aria-label="Roar">${mark}</button><b>${front ? APPS[front].n : 'Roar'}</b><button data-menu="win">Παράθυρο</button><button data-menu="go">Μετάβαση</button><span class="sp"></span><button data-do="spot" aria-label="Αναζήτηση">${svg(G.search)}</button><button data-do="news" class="bell" aria-label="Ειδοποιήσεις">${svg(G.news)}${DB.news.some(n => !n.read) ? '<i></i>' : ''}</button><button data-do="news" class="clk"></button>`; tick()
+  $('bar').innerHTML = `<button data-menu="roar" aria-label="Roar">${mark}</button><b>${front ? APPS[front].n : 'Roar'}</b><button data-menu="win">Παράθυρο</button><button data-menu="go">Μετάβαση</button><span class="sp"></span><button data-do="spot" aria-label="Αναζήτηση">${svg(G.search)}</button><button data-do="news" class="bell" aria-label="Ειδοποιήσεις">${svg(G.news)}${DB.news.some(n => !n.read) ? '<i></i>' : ''}</button><button data-do="news" class="clk"></button>${DB.user ? `<button data-open="profile" class="prf-me" aria-label="Το προφίλ σου">${me('')}</button>` : ''}`; tick()
 }
 function tick() {
   const d = new Date(), t = hm(d)
@@ -85,6 +85,7 @@ function open(id, at) {
   el.style.cssText = `width:${ww}px;height:${wh}px;left:${Math.max(12, Math.min(r.width - ww - 12, (r.width - ww) / 2 + n % 5 * 34))}px;top:${Math.max(6, Math.min(r.height - wh - 6, (r.height - wh) / 2 - 10 + n % 5 * 26))}px`
   el.innerHTML = `<header class="tb"><span class="tl"><button data-w="x" aria-label="Κλείσιμο"></button><button data-w="m" aria-label="Ελαχιστοποίηση"></button><button data-w="f" aria-label="Μεγιστοποίηση"></button></span><b>${a.n}</b></header><div class="in"></div><i class="rz"></i><button class="hb" data-w="x" aria-label="Στην αρχική"><i></i></button>`
   $('wins').append(el); draw(id); focus(id); zoom(id, el); paint()
+  if (id === 'profile') PROFILE.fresh()
   if (id === 'settings') LIVE.security().then(() => { if (!W.settings?.el.contains(document.activeElement) || document.activeElement.tagName !== 'INPUT') draw('settings') }).catch(x => toast(x.message))
 }
 function focus(id) { front = id; W[id].el.style.zIndex = ++z; Object.entries(W).forEach(([k, w]) => w.el.classList.toggle('front', k === id)); os.classList.toggle('inapp', !!phone); bar() }
@@ -102,7 +103,7 @@ function find(q) {
 }
 function news() { const p = $('panel'), o = p.hidden; closeAll(); p.innerHTML = newsList(DB.news.filter(n => !n.read).slice(0, 8)) + `<div class="wdgs">${widgets()}</div>`; p.hidden = !o }
 function menu(k, b) {
-  const M = { roar: [['open', 'settings', 'Ρυθμίσεις'], ['open', 'news', 'Ειδοποιήσεις'], ['link', ACC, 'Το παλιό account'], 0, ['do', 'leave', 'Αποσύνδεση']], win: [...(front ? [['w', 'm', 'Ελαχιστοποίηση'], ['w', 'f', 'Μεγιστοποίηση'], ['w', 'x', 'Κλείσιμο']] : [['do', 'none', 'Κανένα ανοιχτό παράθυρο']]), ...(Object.keys(W).length ? [0] : []), ...Object.keys(W).map(id => ['open', id, APPS[id].n])], go: [['open', 'all', 'Όλα τα apps'], ['do', 'spot', 'Αναζήτηση  ⌘K'], 0, ...DB.projects.map((p, i) => ['open', 'projects', p.name, i])] }[k]
+  const M = { roar: [['open', 'profile', 'Το προφίλ σου'], ['open', 'settings', 'Ρυθμίσεις'], ['open', 'news', 'Ειδοποιήσεις'], ['link', ACC, 'Το παλιό account'], 0, ['do', 'leave', 'Αποσύνδεση']], win: [...(front ? [['w', 'm', 'Ελαχιστοποίηση'], ['w', 'f', 'Μεγιστοποίηση'], ['w', 'x', 'Κλείσιμο']] : [['do', 'none', 'Κανένα ανοιχτό παράθυρο']]), ...(Object.keys(W).length ? [0] : []), ...Object.keys(W).map(id => ['open', id, APPS[id].n])], go: [['open', 'all', 'Όλα τα apps'], ['do', 'spot', 'Αναζήτηση  ⌘K'], 0, ...DB.projects.map((p, i) => ['open', 'projects', p.name, i])] }[k]
   const same = !$('menu').hidden && $('menu').dataset.k === k; closeAll(); if (same) return
   $('menu').dataset.k = k; $('menu').innerHTML = M.map(m => m ? `<button data-${m[0]}="${m[1]}" ${m[3] != null ? `data-at="${m[3]}"` : ''}>${esc(m[2])}</button>` : '<hr>').join('')
   $('menu').style.left = b.getBoundingClientRect().left - os.getBoundingClientRect().left + 'px'; $('menu').hidden = false
@@ -145,7 +146,7 @@ document.addEventListener('submit', async e => {
   if (k === 'task' && v('t')) { await act(() => LIVE.addTask(v('t'), v('d'), v('p')), LIVE.tasks); W.tasks?.el.querySelector('#tkv').focus(); return }
   if (k === 'project' && v('t')) { const id = await act(() => LIVE.addProject(v('t')), LIVE.projects); if (id && W.projects) { W.projects.s.i = Math.max(0, DB.projects.findIndex(p => p.id === id)); W.projects.s.det = 1; draw('projects') } return }
   if (k === 'ev' && v('t') && v('d')) { const s = W.cal.s, x = Object.fromEntries(['t', 'd', 'all', 'from', 'to', 'where', 'p'].map(n => [n, v(n)])), id = s.ev === 'new' ? null : s.ev; try { await LIVE.saveEvent(id, x); s.ev = ''; s.sel = new Date(x.d + 'T00:00:00'); s.m = new Date(s.sel.getFullYear(), s.sel.getMonth(), 1); await LIVE.events(s.m); redraw() } catch (y) { toast('Δεν αποθηκεύτηκε: ' + y.message); b.disabled = false } return }
-  if (k === 'profile') { try { await LIVE.saveProfile(v('n'), v('u')); await LIVE.profile(); redraw(); toast('Αποθηκεύτηκε.') } catch (x) { toast(x.message); b.disabled = false } return }
+  if (k === 'profile') { try { await PROFILE.save(); await LIVE.profile(); redraw(); toast('Αποθηκεύτηκε.') } catch (x) { toast(x.message); b.disabled = false } return }
   if (k === 'pass') { try { await LIVE.password(f.elements.p.value); f.reset(); toast('Ο κωδικός άλλαξε.') } catch (x) { toast(x.message) } }
   b.disabled = false
 })
@@ -179,7 +180,7 @@ document.addEventListener('dblclick', e => { const b = e.target.closest('.tb'); 
 $('dock').addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || rm.matches) return; $('dock').querySelectorAll('.slot').forEach(s => { const r = s.getBoundingClientRect(), d = Math.abs(e.clientX - r.left - r.width / 2); s.style.setProperty('--k', Math.max(0, 1 - d / 120).toFixed(3)) }) })
 $('dock').addEventListener('pointerleave', () => $('dock').querySelectorAll('.slot').forEach(s => s.style.setProperty('--k', 0)))
 addEventListener('resize', mode); setInterval(tick, 5000)
-mode(); lock('wait'); enter()
+PROFILE.wire(toast, redraw); mode(); lock('wait'); enter()
 const frameOf = id => W[id]?.el.querySelector('iframe')?.contentWindow
 addEventListener('message', e => {
   const d = e.data; if (!d || os.classList.contains('locked')) return
