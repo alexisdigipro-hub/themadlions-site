@@ -15,6 +15,9 @@ const SB_URL = 'https://bzmjhbnwhdwmncxkqkdl.supabase.co';
 const SB_KEY = 'sb_publishable_7mQ3e0NH5lCmdoIKx2-FUA_EgCoXx9X'; // public by design
 const BUCKET = 'roardino-people';
 const MAX_VIDEO = 200 * 1024 * 1024;
+// opened from the Roar Account's home (oneIn, at Start): out of the address at once, before anything reads or keeps it
+const oneHash = /^#roar-(in|none|ticket=([a-f0-9]{32})\.([a-f0-9]{64}))$/.exec(location.hash);
+if (oneHash) try { history.replaceState(null, '', location.pathname + location.search); } catch { /* fine */ }
 const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { storageKey: 'roardino-social-auth', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
 
 /* ---------- the look of the letters for everyone (Alex, 5 Nov: "fonts from Google Fonts, the boldness and the thickness", only he
@@ -5694,8 +5697,36 @@ async function enter(s) {
   setTimeout(() => document.documentElement.classList.remove('booting'), 450);
   startNotes();
 }
+/* One sign-in (Alex, 30 Dec 2026: "once you are in there, you should not have to sign in to the apps again"). The Roar
+   Account's home opens this page with #roar-in. With nobody signed in here, it asks roar-connect for a code, keeps its
+   secret in this tab alone and passes by the account's page, which comes back with a one-time ticket (#roar-ticket) or
+   without one (#roar-none). A ticket this tab did not ask for is thrown away; whoever is signed in here is never changed. */
+async function oneIn() {
+  const call = async (body) => (await fetch(SB_URL + '/functions/v1/roar-connect', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY }, body: JSON.stringify(body) })).json();
+  let kept = null;
+  try { kept = JSON.parse(sessionStorage.getItem('roar-one')); sessionStorage.removeItem('roar-one'); } catch { /* no storage: the usual sign-in */ }
+  if (oneHash[1] === 'none' || window.top !== window.self) return;
+  const { data } = await sb.auth.getSession();
+  if (data.session) return;
+  if (oneHash[1] === 'in') {
+    const d = await call({ do: 'web-start', app: 'roardino' });
+    if (!d.code || !d.secret) return;
+    sessionStorage.setItem('roar-one', JSON.stringify({ code: d.code, secret: d.secret }));
+    location.replace('https://themadlions.com/account/os/go/#roardino.' + d.code);
+    await new Promise(() => {}); // the page is leaving
+  }
+  if (!kept || kept.code !== oneHash[2]) return;
+  const d = await call({ do: 'web-trade', code: oneHash[2], secret: kept.secret, ticket: oneHash[3] });
+  if (d.token_hash) await sb.auth.verifyOtp({ type: 'magiclink', token_hash: d.token_hash });
+}
+const oneWait = oneHash ? Promise.race([oneIn().catch(() => {}), new Promise((r) => setTimeout(r, 8000))]) : null;
 sb.auth.onAuthStateChange((ev, s) => {
   crumb('auth ' + ev);
+  // nobody signed in yet, but the account's home sent us: the first page waits for that
+  if (ev === 'INITIAL_SESSION' && !s && oneWait) {
+    oneWait.then(() => sb.auth.getSession()).then(({ data }) => { started = true; return enter(data.session); }).catch(() => {}).finally(hideSplash);
+    return;
+  }
   if (ev === 'INITIAL_SESSION') { started = true; Promise.resolve(enter(s)).catch(() => {}).finally(hideSplash); return; }
   if (!started) return;
   if (halfIn && s?.user?.id === halfIn.user.id && lacksCode({ ...s, user: halfIn.user })) return; // the code is being typed

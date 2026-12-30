@@ -34,7 +34,7 @@ const APPS = {
   roarlist: { n: 'RoarList', w: 1180, h: 720, frame: SITE + 'roarlist/', before: ONE.open },
   roartransfer: { n: 'RoarTransfer', u: 'https://roartransfer.com/#roar-in' },
   roardino: { n: 'Roardino App', w: 1080, h: 700, frame: SITE + 'roardino/?embed=1&suite=1' },
-  'roardino-social': { n: 'Roardino', u: 'https://roardino.com/' },
+  'roardino-social': { n: 'Roardino', u: 'https://roardino.com/#roar-in' },
   roarref: { n: 'RoarRef', w: 1180, h: 720, frame: SITE + 'roarref/' },
   roarmask: { n: 'RoarFx Mask', w: 1080, h: 700, frame: SITE + 'lab/roarmask/' },
   roar3d: { n: 'Roar3D', u: 'https://hub.themadlions.com/previz/' },
