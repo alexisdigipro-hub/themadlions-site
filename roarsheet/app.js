@@ -27,7 +27,7 @@ let leaveEditor = null; // set while the editor is open: saves what is waiting, 
 let sbReady = null;
 function needSb(){
   return sbReady ||= new Promise((ok, no) => {
-    const s = h('script', { src: 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js', integrity: 'sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o', crossorigin: 'anonymous' });
+    const s = h('script', { src: 'supabase.js?v=2.45.4' });
     s.onload = () => {
       sb = EMBED ? window.supabase.createClient(SB_URL, SB_KEY, { accessToken: async () => embedToken })
         : window.supabase.createClient(SB_URL, SB_KEY, { auth: { storageKey: 'roardino-auth', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
