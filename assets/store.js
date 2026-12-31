@@ -96,7 +96,11 @@
       on = 0; t0 = t0 || now;
       const w = st.clientWidth, h = st.clientHeight, ih = Math.max(h, w * 1084 / 1920), i = calm ? 1 : Math.min(1, (now - t0) / 1800);
       const s = Math.min(1, Math.max(0, (st.getBoundingClientRect().top - bm.getBoundingClientRect().top) / Math.max(1, bm.offsetHeight - h)));
-      st.style.setProperty('--y', 50 - 18.5 * ih / h + '%'); st.style.setProperty('--r', (1 - (1 - i) ** 3) * 34 + s * 110 + '%');
+      const y = 50 - 18.5 * ih / h, r = (1 - (1 - i) ** 3) * 34 + s * 110;
+      // once the circle covers the farthest corner it is taken off: a clipped picture costs a slow browser twice the time per frame
+      const full = r / 100 * Math.hypot(w, h) / Math.SQRT2 >= Math.hypot(w / 2, Math.max(y, 100 - y) / 100 * h);
+      lit.style.clipPath = full ? 'none' : '';
+      if (!full) { st.style.setProperty('--y', y + '%'); st.style.setProperty('--r', r + '%'); }
       if (i < 1) ask();
     };
     const ask = () => { if (!on) on = requestAnimationFrame(draw); };
