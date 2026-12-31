@@ -75,6 +75,7 @@
   }
 
   // before and after: the line follows the finger, the mouse or the arrow keys
+  $$('.fx input').forEach((r) => { const [c, l] = [$('.fc', r.parentNode), $('i', r.parentNode)], m = $('img', c); let q = 0; const f = () => { q = 0; const x = r.value; c.style.transform = l.style.transform = `translateX(${x}%)`; m.style.transform = `translateX(${-x}%)`; }; r.addEventListener('input', () => { if (!q) q = requestAnimationFrame(f); }); f(); });
   $$('.bx input').forEach((r) => { const f = () => r.parentNode.style.setProperty('--p', r.value + '%'); r.addEventListener('input', f); f(); });
 
   const sh = $('.shr');

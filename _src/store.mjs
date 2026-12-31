@@ -27,14 +27,24 @@ const TOPICS = [
   { slug: 'ai', name: 'For AI', say: 'Get a character or a shot ready for AI models.', ks: ['ref'], ic: 'ai', art: 'ref' },
   { slug: 'free', name: 'Free', say: 'No payment to start.', ks: ['mail', 'me', 'play', 'ref', 'social', 'ordino'], ic: 'free', art: 'mail' },
 ]
-// The first page (Alex, 31 Dec 2026: "I get a little lost", then "focus on the products, the beta low and small"): two columns of
-// cards, one for a category, and in them every product once. The pictures of the shorter column grow, so both end on one line; on a
-// phone the cards stand one under the other in this order. RoarAiLookFixer comes from the Worker, after RoarRef. A product missing
-// here, or here twice, stops the build. The slider has the same order, without what is not out yet.
+// The first page (Alex, 31 Dec 2026: no row of category buttons; "more open and more commercial"): under the slider the same three
+// shelves as in the menu, every product a large photograph, what it does for you, its price and a button. The paid ones get the most
+// room: `wide` takes the whole width, `n` is how many stand in a row. A product missing here, or here twice, stops the build; what is
+// not out yet is only named under its shelf. RoarAiLookFixer comes from the Worker, after RoarZoom, and in the slider after RoarRef.
 const FIRST = [
-  [{ t: 'video', ks: ['edit', 'mask', 'zoom', 'lens'] }, { t: 'ai', ks: ['ref'] }],
-  [{ t: 'people', ks: ['mail', 'me', 'social'] }, { t: 'work', ks: ['pro', 'ordino'] }, { t: 'music', ks: ['play'] }],
+  { c: 'plugins', h: 'For DaVinci Resolve', say: 'Press a button, get your evening back.', n: 2, ks: ['edit', 'mask', 'zoom', 'lens'] },
+  { c: 'online', h: 'Online', say: 'Open it in the browser. Nothing to install.', n: 2, wide: 'pro', ks: ['pro', 'social', 'ordino'] },
+  { c: 'apps', h: 'Apps', say: 'Good every day, and free to start.', n: 4, ks: ['mail', 'me', 'play', 'ref'] },
 ]
+// what a product does for you, on the first page only
+const WHY = {
+  edit: 'Sync, cut and match your colours, one press each.', mask: 'Your video in the shape of every LED screen.', zoom: 'Zooms that feel shot by hand, on any clip.',
+  pro: 'Send the big files. Get the notes on the exact frame.', social: 'Show your work and find your next crew.', ordino: 'Where, when and with whom, in one link.',
+  mail: 'All your mail in one calm, private place.', me: 'Chats, calls and whole projects together.', play: 'Drop in a video or a song, and it plays.', ref: 'One character, every angle, ready for AI.',
+}
+const SLIDES = ['edit', 'mask', 'zoom', 'ref', 'mail', 'me', 'social', 'pro', 'ordino', 'play']
+// The band of RoarFilm, before and after over the whole width (Alex, 31 Dec 2026). It goes on with the day RoarFilm goes on sale: true.
+const FILM = process.env.FILM === '1' || false
 const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`
 const IC = {
   home: svg('<path d="M3.500 11.500L12 4l8.500 7.500M6 9.500V20h12V9.500M10 20v-5.500h4V20"/>'),
@@ -78,7 +88,7 @@ export function store({ PRODUCTS: P, BETA, V, page, STAR, URL_, MENU, bar }) {
   const guideShelf = (gs, h = 'How to') => shelf(h, `<div class="rail gds">${gs.map((g) => `<a class="gd2" href="/guides/${g.slug}/">${icon(g.k[0])}<b>${g.h}</b></a>`).join('')}</div>`, '/guides/')
 
   // the categories in one line, on Today, on the shelves and on their own pages
-  const chips = (now, home) => `<nav class="chips${home ? ' mid' : ''}" aria-label="Categories">${TOPICS.map((t) => `<a href="/category/${t.slug}/"${t.slug === now ? ' class="on" aria-current="page"' : ''}>${IC[t.ic]}${t.name}</a>`).join('')}</nav>`
+  const chips = (now) => `<nav class="chips" aria-label="Categories">${TOPICS.map((t) => `<a href="/category/${t.slug}/"${t.slug === now ? ' class="on" aria-current="page"' : ''}>${IC[t.ic]}${t.name}</a>`).join('')}</nav>`
   const topicPage = (t) => { const gs = GUIDES.filter((g) => t.ks.includes(g.k[0])).slice(0, 8)
     if (t.ks.length + (t.slug === 'ai') < 2) throw new Error(`store.mjs: the category ${t.slug} is almost empty`)
     return `<header class="hdr"><p class="day">Category</p><h1 class="big">${t.name}</h1><p class="sub">${t.say}</p></header>
@@ -88,19 +98,24 @@ ${shelf('In the shop', rows(t.ks, 'cols'))}
 ${gs.length ? guideShelf(gs) : ''}` }
 
   // the first page
-  const stand = FIRST.flat().flatMap((f) => f.ks)
+  const stand = FIRST.flatMap((f) => f.ks)
   for (const k of all) if (stand.filter((x) => x === k).length !== 1) throw new Error(`store.mjs: ${k} must stand once on the first page (FIRST)`)
-  const group = (f) => { const t = TOPICS.find((x) => x.slug === f.t)
-    return `<article class="card cg"><a class="gh" href="/category/${t.slug}/"><img class="art" src="/img/p/p-${P[t.art]?.img || t.art}.webp?v=${V}" alt="" loading="lazy" decoding="async"><span class="tt"><h2>${t.name}</h2><small>${t.say}</small></span></a>${rows(f.ks)}</article>` }
+  for (const k of all) if (P[k].act && !(SLIDES.includes(k) && WHY[k])) throw new Error(`store.mjs: ${k} is on sale and needs a place in SLIDES and a line in WHY`)
+  const tile = (k, w) => { const p = P[k]; return `<li class="til${w ? ' wide' : ''}" data-p="${k}"><a class="go" href="${p.href}"><span class="im"><img src="/img/h/${k}.webp?v=${V}" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>${wm(p)}<span class="wy">${WHY[k]}</span></a><span class="cp">${cap(p).replace('>Get</a>', '>Get it free</a>')}${paid(p) ? `<small>${/^a month/.test(p.per) ? 'a month' : 'once, yours to keep'}</small>` : `<small>${k === 'me' ? 'Pro €4.99 a month' : k === 'ref' ? 'up to 10 characters' : 'no payment'}</small>`}</span></li>` }
+  const shop3 = (f) => { const c = cats.find((x) => x.slug === f.c || x.name.toLowerCase() === f.c) || CATS.find((x) => x.slug === f.c), soon = f.ks.filter((k) => !P[k].act)
+    return `<section class="g3" id="${f.c}"><h2><a href="/${c.slug}/">${f.h}</a></h2><p>${f.say}</p><ul class="tls n${f.n}">${f.ks.filter((k) => P[k].act).map((k) => tile(k, k === f.wide)).join('\n')}</ul>${soon.length ? `<p class="sn">Coming soon: ${soon.map((k) => `<a href="${P[k].href}">${P[k].title}</a>`).join(', ')}</p>` : ''}</section>` }
+  const film = () => !FILM ? '' : `<section class="fb"><h2 class="w"><i>ROAR</i>FILM</h2><p>Your digital footage, on film.</p><span class="cp"><a class="cap" href="/products/roarfilm/">See RoarFilm</a><small>from €35 a month</small></span>
+<div class="fx"><img src="/img/h/film-b.webp?v=${V}" alt="A couple by a car at sunset, as the camera shot it" width="1920" height="1084" loading="lazy" decoding="async"><div class="fc"><img src="/img/h/film-a.webp?v=${V}" alt="The same shot with a look of RoarFilm" width="1920" height="1084" loading="lazy" decoding="async"></div><i></i><span>Before</span><span>After</span><input type="range" min="0" max="100" step=".1" value="50" aria-label="Before and after, RoarFilm"></div></section>`
   // the top (Alex, 31 Dec 2026): the lion without its background (img/p/lion-cut*.webp), fading out behind the menu and under the
   // slider; then the finished products in depth, each with its own screen (img/s/l-<key>.webp 1600x1000 and m-<key>.webp 900, with
   // their round corners in the picture itself: Safari then moves them without painting). --d is how many places a
   // product stands from the middle; store.js moves it and builds the row of icons.
   const slide = (p, i) => `<li class="sd" data-p="${p.k}" style="--d:${i}"><a class="sx" href="${p.href}" tabindex="-1" aria-hidden="true"><img class="su" src="/img/s/l-${p.k}.webp?v=${V}" srcset="/img/s/m-${p.k}.webp?v=${V} 900w, /img/s/l-${p.k}.webp?v=${V} 1600w" sizes="(max-width:1000px) 78vw, 920px" alt="" width="1600" height="1000" decoding="async"${i ? ' fetchpriority="low"' : ''}></a><div class="cx"><a class="nm" href="${p.href}">${wm(p)}</a><span class="o" data-one="${p.k}">${p.one}</span>${row(p.k).match(/<span class="cp">.*(?=<\/li>)/s)[0].replace('</a></span>', '</a><small>free</small></span>')}</div></li>`
   const today = () => `<section class="sl"><img class="lb" src="/img/p/lion-cut.webp?v=${V}" srcset="/img/p/lion-cut-s.webp?v=${V} 900w, /img/p/lion-cut.webp?v=${V} 1800w" sizes="(max-width:700px) 540px, 1200px" alt="" width="1800" height="1119" fetchpriority="high"><div class="lt"><h1 class="w">${STAR}<span><i>ROAR</i>STARS</span></h1><p>Shop the stars. Some shine for free.</p></div></section>
-<section class="sw" aria-roledescription="carousel" aria-label="The products, one by one"><ul class="sr" tabindex="0">${(() => { const on = stand.map((k) => P[k]).filter((p) => p.act); return on.map((p, i) => slide(p, i > on.length / 2 ? i - on.length : i)).join('\n') })()}</ul><div class="dk"></div></section>
-${chips(0, 1)}
-<div class="today">${FIRST.map((c) => `<div class="col">${c.map(group).join('\n')}</div>`).join('\n')}</div>
+<section class="sw" aria-roledescription="carousel" aria-label="The products, one by one"><ul class="sr" tabindex="0">${(() => { const on = SLIDES.map((k) => P[k]).filter((p) => p.act); return on.map((p, i) => slide(p, i > on.length / 2 ? i - on.length : i)).join('\n') })()}</ul><div class="dk"></div></section>
+${FIRST.map(shop3).join('\n')}
+<p class="fre"><a href="/category/free/">See everything free</a></p>
+${film()}
 ${guideShelf(GUIDES.slice(0, 8))}
 ${shelf('Still in beta', `<div class="bt">${beta.map((b) => `<a href="${b.href}">${icon(b.k)}${wm(b)}</a>`).join('')}</div>`, '/beta/')}`
 
