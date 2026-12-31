@@ -198,7 +198,7 @@ async function route(){
   if (leaveEditor){ const f = leaveEditor; leaveEditor = null; if (!await f()) toast(T('Δεν αποθηκεύτηκε ακόμα. Ξαναδοκιμάζω, μην κλείσεις τη σελίδα.')); if (me !== turn) return; }
   if (t && !hash.startsWith('#edit/') && hash !== '#home') return viewToken(t, me);
   if (hash.startsWith('#o=')) return viewPacked(hash.slice(3), me);
-  if (hash === '#demo') return viewCrew(demoOrdino());
+  if (hash === '#demo'){ viewCrew(demoOrdino()); if (window.top === window) app.append(h('a', { class: 'pill round demo-back', href: BASE + '#home', title: T('Πίσω'), 'aria-label': T('Πίσω') }, icon('back'))); return; }
   if (framed) return view('', note('RoarSheet', T('Άνοιξέ το στη δική του σελίδα.'), extLink(BASE, T('Άνοιγμα'), 'pill main')));
   try { await needSb(); } catch { return view('', note(T('Δεν φόρτωσε'), T('Έλεγξε τη σύνδεση στο internet και ανανέωσε τη σελίδα.'))); }
   if (!booted) await start();
@@ -532,7 +532,7 @@ const keep = (k, v) => { try { localStorage.setItem('roarsheet-' + k, v); } catc
 async function viewHome(){
   document.title = 'RoarSheet';
   const me = turn;
-  let list = null, query = '', sort = kept('sort', 'day'), shape = kept('shape', 'tiles');
+  let list = null, query = '', sort = kept('sort', 'day'), shape = kept('shape', innerWidth < 700 ? 'rows' : 'tiles');
   const body = h('div', { class: 'pbody-list' }, loading());
   const reload = async () => {
     try { list = await listOrdinos(); } catch { if (me === turn) body.replaceChildren(note('', T('Δεν φόρτωσαν τα ordino σου. Έλεγξε τη σύνδεση και ανανέωσε.'), btn(T('Ανανέωση'), reload, { main: true }))); return; }
@@ -547,40 +547,55 @@ async function viewHome(){
   const send = async (r, e) => { const b = e.currentTarget; b.disabled = true; try { await sendToChat(await getOrdino(r.id)); r.token = r.token || true; } catch { toast(T('Δεν στάλθηκε. Δοκίμασε ξανά.')); } b.disabled = false; };
   const acts = r => h('div', { class: 'acts' }, CHAT ? btn(T('Στείλε'), e => send(r, e), { main: true, cls: 'small' }) : null,
     btn(T('Αντίγραφο'), () => copy(r), { ic: 'dup', round: true }), btn(T('Διαγραφή'), () => remove(r), { ic: 'trash', round: true, danger: true }));
-  const thumb = r => {
+  const far = d => { const n = Math.round((new Date(d + 'T12:00') - new Date(isoDay() + 'T12:00')) / 864e5); return n === 0 ? T('Σήμερα') : n === 1 ? T('Αύριο') : T('Σε {n} μέρες').replace('{n}', () => n); };
+  const thumb = (r, big) => {
     const el = h('button', { type: 'button', class: 'thumb', style: `--acc:${r.accent}`, 'aria-label': T('Άνοιγμα') + ': ' + (r.title || T('Χωρίς τίτλο')), onclick: () => open(r) });
     const pic = src => { el.style.backgroundImage = `url("${src}")`; el.classList.add('pic'); };
     if (r.thumb) pic(r.thumb); else if (r.seen === undefined) coverOf(r.id).then(c => { r.seen = c; if (c){ r.thumb = c; pic(c); } }).catch(() => {});
-    el.append(h('span', { class: 'when' }, h('small', {}, 'Call'), str(r.call) || '--:--'));
-    if (r.token) el.append(h('span', { class: 'sent' }, T('Σε link')));
+    el.append(h('span', { class: 'when' }, big ? h('em', {}, far(r.date)) : null, h('small', {}, 'Call'), str(r.call) || '--:--'));
     return el;
   };
-  const words = r => h('div', { class: 'meta' }, h('b', {}, str(r.title) || T('Χωρίς τίτλο')), h('small', {}, [fmtDate(r.date), str(r.place) || str(r.artist)].filter(Boolean).join(' · ')));
+  const sent = r => h('span', { class: 'sent' + (r.token ? '' : ' no') }, r.token ? T('Στάλθηκε') : T('Δεν στάλθηκε'));
+  const words = r => h('div', { class: 'meta' }, h('b', {}, str(r.title) || T('Χωρίς τίτλο')), h('small', {}, [r.date && fmtDate(r.date), str(r.place) || str(r.artist)].filter(Boolean).join(' · ') || T('Χωρίς ημερομηνία')), sent(r));
   const card = r => shape === 'tiles' ? h('article', { class: 'pcard' }, thumb(r), h('div', { class: 'pfootline' }, words(r), acts(r))) : h('article', { class: 'prow' }, thumb(r), words(r), acts(r));
-  const group = (title, rows) => rows.length ? h('section', { class: 'pgroup' }, title ? h('h2', {}, title, h('span', {}, rows.length)) : null, h('div', { class: shape === 'tiles' ? 'pgrid' : 'plist' }, rows.map(card))) : null;
+  // the next shoot stands alone and first, with its buttons in words
+  const next = r => h('article', { class: 'pnext' }, thumb(r, true), words(r), h('div', { class: 'three' },
+    CHAT ? btn(T('Στείλε'), e => send(r, e), { main: true, ic: 'share' }) : btn(T('Άνοιγμα'), () => open(r), { ic: 'pen' }), btn(T('Αντίγραφο'), () => copy(r), { ic: 'dup' }), btn(T('Διαγραφή'), () => remove(r), { ic: 'trash', danger: true })));
+  const part = (title, n, body) => h('section', { class: 'pgroup' }, h('h2', {}, title, n ? h('span', {}, n) : null), body);
+  const group = (title, rows) => rows.length ? part(title, rows.length, h('div', { class: shape === 'tiles' ? 'pgrid' : 'plist' }, rows.map(card))) : null;
   const draw = first => {
     if (!list) return;
-    const q = query.trim().toLocaleLowerCase(), hit = list.filter(r => !q || [r.title, r.artist, r.place, r.label].some(x => String(x || '').toLocaleLowerCase().includes(q)));
-    const today = isoDay(), day = r => r.date || '9999', out = [];
-    if (sort === 'day') out.push(
-      group(T('Επόμενα γυρίσματα'), hit.filter(r => day(r) >= today).sort((a, b) => day(a) < day(b) ? -1 : 1)),
-      group(T('Περασμένα'), hit.filter(r => day(r) < today).sort((a, b) => day(a) > day(b) ? -1 : 1)));
-    else out.push(group('', sort === 'name' ? [...hit].sort((a, b) => String(a.title || '').localeCompare(String(b.title || ''), LOCALE[LANG])) : hit));
+    fresh.hidden = !list.length; tools.hidden = list.length < 4; // a few are all in front of you: nothing to search or sort
+    const q = tools.hidden ? '' : query.trim().toLocaleLowerCase(), hit = list.filter(r => !q || [r.title, r.artist, r.place, r.label].some(x => String(x || '').toLocaleLowerCase().includes(q)));
+    const today = isoDay(), out = [];
+    if (sort === 'day' || tools.hidden){
+      const soon = hit.filter(r => r.date >= today).sort((a, b) => a.date + a.call < b.date + b.call ? -1 : 1), one = q ? null : soon.shift();
+      if (one) out.push(part(T('Το επόμενο γύρισμα'), 0, next(one)));
+      out.push(group(one ? T('Μετά από αυτό') : T('Επόμενα γυρίσματα'), soon),
+        group(T('Χωρίς ημερομηνία'), hit.filter(r => !r.date)),
+        group(T('Περασμένα'), hit.filter(r => r.date && r.date < today).sort((a, b) => a.date > b.date ? -1 : 1)));
+    }
+    else out.push(group(T('Όλα τα ordino'), sort === 'name' ? [...hit].sort((a, b) => String(a.title || '').localeCompare(String(b.title || ''), LOCALE[LANG])) : hit));
     if (!list.length) out.push(h('button', { type: 'button', class: 'pnew', onclick: newOrdino }, icon('plus'), h('b', {}, T('Το πρώτο σου ordino')), h('small', {}, T('Γράψε call, τοποθεσία και πρόγραμμα, και στείλε στο συνεργείο ένα link.'))));
     else if (!hit.length) out.push(note('', T('Κανένα ordino με αυτό το όνομα.')));
+    if (!EMBED) out.push(part(T('Περισσότερα'), 0, h('div', { class: 'pmore' }, more.map(([ic, name, what, go]) => h('button', { type: 'button', class: 'pm', onclick: go }, icon(ic), h('b', {}, name), h('small', {}, what))))));
     body.replaceChildren(...out.filter(Boolean)); if (first) replay(body, 'gl-first', 1000);
   };
+  const more = [['eye', T('Παράδειγμα'), T('Ένα έτοιμο ordino'), () => { location.hash = '#demo'; }],
+    isAdmin && ['stats', T('Στατιστικά'), T('Ποιος το άνοιξε'), () => { location.hash = '#admin'; }],
+    ['people', T('Λογαριασμός'), T('Τα στοιχεία σου'), openAccount]].filter(Boolean);
   const first = profile && profile.name ? profile.name.trim().split(/\s+/)[0] : '';
+  const fresh = btn(T('Νέο ordino'), newOrdino, { ic: 'plus', main: true, cls: 'pbig' });
+  const tools = h('div', { class: 'ptools', hidden: true },
+    h('label', { class: 'psearch' }, icon('search'), h('input', { type: 'search', placeholder: T('Αναζήτηση'), 'aria-label': T('Αναζήτηση'), oninput: e => { query = e.target.value; draw(); } })),
+    seg([['day', T('Μέρα')], ['recent', T('Πρόσφατα')], ['name', T('Όνομα')]], sort, v => { sort = v; keep('sort', v); draw(); }, { label: T('Σειρά'), cls: 'fill' }),
+    seg([['tiles', T('Κάρτες')], ['rows', T('Λίστα')]], shape, v => { shape = v; keep('shape', v); draw(); }, { label: T('Εμφάνιση'), cls: 'fill' }));
   view('home-page',
-    head(EMBED ? null : langSwitch(), brand(), [isAdmin && !EMBED ? h('a', { class: 'pill round', href: '#admin', title: T('Στατιστικά'), 'aria-label': T('Στατιστικά') }, icon('stats')) : null, meButton()]),
+    head(EMBED ? null : langSwitch(), brand(), meButton()),
     h('main', { class: 'pwrap' },
-      h('div', { class: 'phero' }, CHAT || !first ? null : h('p', { class: 'pkick', lang: /[Ͱ-Ͽ]/.test(first) ? 'el' : null }, T('Γεια σου, {n}').replace('{n}', () => first)), h('h1', {}, CHAT ? T('Διάλεξε ordino για να το στείλεις') : T('Τα ordino σου'))),
-      h('div', { class: 'ptools' },
-        seg([['day', T('Μέρα')], ['recent', T('Πρόσφατα')], ['name', T('Όνομα')]], sort, v => { sort = v; keep('sort', v); draw(); }, { label: T('Σειρά') }),
-        h('label', { class: 'psearch' }, icon('search'), h('input', { type: 'search', placeholder: T('Αναζήτηση'), 'aria-label': T('Αναζήτηση'), oninput: e => { query = e.target.value; draw(); } })),
-        h('div', { class: 'pright' }, seg([['tiles', T('Κάρτες'), 'tiles'], ['rows', T('Λίστα'), 'rows']], shape, v => { shape = v; keep('shape', v); draw(); }, { label: T('Εμφάνιση') }),
-          btn(T('Νέο ordino'), newOrdino, { ic: 'plus', main: true, 'aria-label': T('Νέο ordino') }))),
-      body), foot());
+      h('div', { class: 'phero' }, CHAT || !first ? null : h('p', { class: 'pkick', lang: /[Ͱ-Ͽ]/.test(first) ? 'el' : null }, T('Γεια σου, {n}').replace('{n}', () => first)), h('h1', {}, CHAT ? T('Διάλεξε ordino για να το στείλεις') : T('Τα ordino σου')),
+        fresh),
+      tools, body), foot());
   reload();
 }
 

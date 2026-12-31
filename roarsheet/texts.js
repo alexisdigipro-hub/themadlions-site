@@ -337,6 +337,9 @@ const EN = {
   "Γράψε call, τοποθεσία και πρόγραμμα, και στείλε στο συνεργείο ένα link.": "Write the call, the place and the schedule, and send the crew one link.",
   "Το link δεν άνοιξε": "The link did not open",
   "Δεν αποθηκεύτηκε ακόμα. Ξαναδοκιμάζω, μην κλείσεις τη σελίδα.": "Not saved yet. Trying again, keep this page open.",
+  "Σήμερα": "Today", "Αύριο": "Tomorrow", "Σε {n} μέρες": "In {n} days", "Στάλθηκε": "Sent", "Δεν στάλθηκε": "Not sent",
+  "Χωρίς ημερομηνία": "No date", "Το επόμενο γύρισμα": "The next shoot", "Μετά από αυτό": "After that", "Όλα τα ordino": "All call sheets", "Περισσότερα": "More",
+  "Ένα έτοιμο ordino": "A finished call sheet", "Ποιος το άνοιξε": "Who opened it", "Τα στοιχεία σου": "Your details",
   "Άνοιξέ το στη δική του σελίδα.": "Open it on its own page."
 };
 const T = (x, lang = LANG) => lang === 'en' && Object.hasOwn(EN, x) ? EN[x] : x;
