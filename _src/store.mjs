@@ -128,15 +128,20 @@ ${BETA.map(([g]) => shelf(g, `<ul class="rows cols">${beta.filter((b) => b.g ===
   // a small tour of the app in pictures: a row on a computer, one after the other under the thumb on a phone
   const how = (p) => { const s = HOW[p.k]; if (!s) throw new Error(`how.mjs: no steps for ${p.k}`)
     return `<section class="sh how" id="how"><div class="hd"><h2>How it works</h2></div><ol class="hw n${s.length}">${s.map(([h, t], i) => `<li><img src="/img/how/${p.k}-${i + 1}.webp?v=${V}" alt="${p.title}: ${h}" width="800" height="450" loading="lazy" decoding="async"><b>${h}</b><span>${t}</span></li>`).join('')}</ol></section>` }
+  // RoarFilm opens in a cinema: a black and white picture, and the light of the projector brings the look. store.js moves the light
+  const LOOKS = [['02', 'Modern Night'], ['06', 'Golden Hour'], ['07', 'Cold Thriller'], ['15', 'Silent Film']]
+  const beam = (p, inside) => `<section class="bm"><div class="bs"><img src="/img/t/film-b27.webp?v=${V}" alt="A man alone in an old cinema, in black and white" width="1920" height="1084" fetchpriority="high"><img class="lit" src="/img/t/film-b${LOOKS[0][0]}.webp?v=${V}" alt="The same cinema in the light of the projector, with a film look of RoarFilm" width="1920" height="1084"><div class="bw">${inside}<div class="lk" role="group" aria-label="Looks on this picture" hidden>${LOOKS.map(([n, t], i) => `<button type="button" data-src="/img/t/film-b${n}.webp?v=${V}" aria-pressed="${!i}">${t}</button>`).join('')}</div></div></div></section>
+`
   const product = (p, classic) => {
     const x = SEO[p.k], c = catOf(p.k), tr = TOUR[p.k], own = p.k === 'pro' || p.k === 'edit' || p.k === 'mask' || p.k === 'zoom' || p.k === 'film' || p.k === 'lens' || p.k === 'me' ? page('product-' + p.k) : '', gs = x.guides.map((g) => GUIDES.find((y) => y.slug === g))
     const badge = classic.match(/<div class="appstore-row".*?<\/div>/s)?.[0] || '', legal = classic.match(/href="([^"]+)">Privacy and terms</)?.[1]
     const pl = plans(p), main = !p.act ? '<span class="pill off">Coming soon</span>' : pl ? `<a class="pill g" data-act="${p.k}" href="#plans">${SHOP[p.k].plans.length < 2 ? SHOP[p.k].btn : 'Choose a plan'}</a>` : p.get ? `<a class="pill g" data-act="${p.k}" href="#get">Download</a>` : `<a class="pill g" data-act="${p.k}" href="${p.act[1]}">${p.act[0]}</a>`
     const facts = [['Price', p.price, p.per.replace(/ or €\d+ lifetime.*/, '')], ['Kind', IC[c.ic], c.name], ['Works on', x.os.includes(',') ? IC.any : x.os === 'macOS' ? '<em>Mac</em>' : '<em>Web</em>', p.where], ...(paid(p) ? [['Refund', '14', 'days, the full amount']] : []), ['Made by', STAR, 'The Mad Lions']]
+    const words2 = `${wm(p, 'h1')}<p data-one="${p.k}">${p.one}</p><div class="ac">${main}<span class="pz">${p.price}<small>${p.per.replace(/^(a month|one payment).*/, '$1')}</small></span><button class="shr" type="button" aria-label="Share ${p.title}" data-t="${p.title}">${IC.share}</button></div>`
     const more = c.ks.filter((k) => k !== p.k).concat(all.filter((k) => !c.ks.includes(k))).slice(0, 6)
     return `<div class="mini2" aria-hidden="true" inert>${icon(p.k)}${wm(p)}${main}</div>
-<div class="pp"><div class="ban">${photo(p, 1)}</div>
-<header class="phd">${icon(p.k, 'xl').replace(' loading="lazy"', '')}<div>${wm(p, 'h1')}<p data-one="${p.k}">${p.one}</p><div class="ac">${main}<span class="pz">${p.price}<small>${p.per.replace(/^(a month|one payment).*/, '$1')}</small></span><button class="shr" type="button" aria-label="Share ${p.title}" data-t="${p.title}">${IC.share}</button></div></div></header>${badge}
+${p.k === 'film' ? beam(p, words2) : ''}<div class="pp">${p.k === 'film' ? '' : `<div class="ban">${photo(p, 1)}</div>
+<header class="phd">${icon(p.k, 'xl').replace(' loading="lazy"', '')}<div>${words2}</div></header>`}${badge}
 <dl class="facts">${facts.map(([a, b, d]) => `<div><dt>${a}</dt><dd><b>${b}</b><span>${d}</span></dd></div>`).join('')}</dl>
 <section class="sh pv"><div class="hd"><h2>Preview</h2></div><img src="/img/${tr ? `t/${p.k}-panel` : `p/u-${p.img}`}.webp?v=${V}" alt="${tr ? tr.panel : `${p.title} on the screen`}" width="1600" height="${p.img === 'mail' && !tr ? 782 : 1000}"></section>
 ${tr ? tourHtml(p, tr, V) : how(p)}
