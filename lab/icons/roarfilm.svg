@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="170 30 300 300">
+  <defs>
+    <radialGradient id="field" cx=".5" cy=".5" r=".62"><stop offset="0" stop-color="#0f4a35"/><stop offset=".55" stop-color="#0f211c"/><stop offset="1" stop-color="#0a0c12"/></radialGradient>
+    <radialGradient id="tile" cx=".5" cy=".5" r=".72"><stop offset="0" stop-color="#c9ffd9"/><stop offset=".34" stop-color="#3fdc97"/><stop offset=".7" stop-color="#0f9a6c"/><stop offset="1" stop-color="#0a4a4a"/></radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="26"/></filter>
+  </defs>
+  
+  <rect x="170" y="30" width="300" height="300" rx="66" fill="#2fe08f" opacity=".5" filter="url(#glow)"/>
+  <rect x="170" y="30" width="300" height="300" rx="66" fill="url(#tile)"/>
+  <rect x="172" y="32" width="296" height="296" rx="64" fill="none" stroke="url(#rim)" stroke-width="4"/>
+  <g fill="none" stroke="#fff" stroke-width="16" stroke-linejoin="round"><rect x="236" y="76" width="168" height="208" rx="20"/><path d="M276 76V284M364 76V284M276 180H364"/></g>
+  <g fill="#fff"><rect x="249" y="100" width="14" height="18" rx="4"/><rect x="249" y="147" width="14" height="18" rx="4"/><rect x="249" y="195" width="14" height="18" rx="4"/><rect x="249" y="242" width="14" height="18" rx="4"/><rect x="377" y="100" width="14" height="18" rx="4"/><rect x="377" y="147" width="14" height="18" rx="4"/><rect x="377" y="195" width="14" height="18" rx="4"/><rect x="377" y="242" width="14" height="18" rx="4"/></g>
+</svg>
