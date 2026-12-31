@@ -78,7 +78,7 @@ export function store({ PRODUCTS: P, BETA, V, page, STAR, URL_, MENU, bar }) {
   const guideShelf = (gs, h = 'How to') => shelf(h, `<div class="rail gds">${gs.map((g) => `<a class="gd2" href="/guides/${g.slug}/">${icon(g.k[0])}<b>${g.h}</b></a>`).join('')}</div>`, '/guides/')
 
   // the categories in one line, on Today, on the shelves and on their own pages
-  const chips = (now, home) => `<nav class="chips${home ? ' mid' : ''}" aria-label="Categories">${TOPICS.map((t) => `<a href="/category/${t.slug}/"${t.slug === now ? ' class="on" aria-current="page"' : ''}>${IC[t.ic]}${t.name}</a>`).join('')}</nav>`
+  const chips = (now) => `<nav class="chips" aria-label="Categories">${TOPICS.map((t) => `<a href="/category/${t.slug}/"${t.slug === now ? ' class="on" aria-current="page"' : ''}>${IC[t.ic]}${t.name}</a>`).join('')}</nav>`
   const topicPage = (t) => { const gs = GUIDES.filter((g) => t.ks.includes(g.k[0])).slice(0, 8)
     if (t.ks.length + (t.slug === 'ai') < 2) throw new Error(`store.mjs: the category ${t.slug} is almost empty`)
     return `<header class="hdr"><p class="day">Category</p><h1 class="big">${t.name}</h1><p class="sub">${t.say}</p></header>
@@ -99,8 +99,8 @@ ${gs.length ? guideShelf(gs) : ''}` }
   const slide = (p, i) => `<li class="sd" data-p="${p.k}" style="--d:${i}"><a class="sx" href="${p.href}" tabindex="-1" aria-hidden="true"><img class="su" src="/img/s/l-${p.k}.webp?v=${V}" srcset="/img/s/m-${p.k}.webp?v=${V} 900w, /img/s/l-${p.k}.webp?v=${V} 1600w" sizes="(max-width:1000px) 78vw, 920px" alt="" width="1600" height="1000" decoding="async"${i ? ' fetchpriority="low"' : ''}></a><div class="cx"><a class="nm" href="${p.href}">${wm(p)}</a><span class="o" data-one="${p.k}">${p.one}</span>${row(p.k).match(/<span class="cp">.*(?=<\/li>)/s)[0].replace('</a></span>', '</a><small>free</small></span>')}</div></li>`
   const today = () => `<section class="sl"><img class="lb" src="/img/p/lion-cut.webp?v=${V}" srcset="/img/p/lion-cut-s.webp?v=${V} 900w, /img/p/lion-cut.webp?v=${V} 1800w" sizes="(max-width:700px) 540px, 1200px" alt="" width="1800" height="1119" fetchpriority="high"><div class="lt"><h1 class="w">${STAR}<span><i>ROAR</i>STARS</span></h1><p>Shop the stars. Some shine for free.</p></div></section>
 <section class="sw" aria-roledescription="carousel" aria-label="The products, one by one"><ul class="sr" tabindex="0">${(() => { const on = stand.map((k) => P[k]).filter((p) => p.act); return on.map((p, i) => slide(p, i > on.length / 2 ? i - on.length : i)).join('\n') })()}</ul><div class="dk"></div></section>
-${chips(0, 1)}
 <div class="today">${FIRST.map((c) => `<div class="col">${c.map(group).join('\n')}</div>`).join('\n')}</div>
+<p class="fre"><a href="/category/free/">See everything free</a></p>
 ${guideShelf(GUIDES.slice(0, 8))}
 ${shelf('Still in beta', `<div class="bt">${beta.map((b) => `<a href="${b.href}">${icon(b.k)}${wm(b)}</a>`).join('')}</div>`, '/beta/')}`
 
