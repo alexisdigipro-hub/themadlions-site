@@ -11,7 +11,7 @@ import { shop } from './shop.mjs'
 import { store } from './store.mjs'
 import { TOUR, tourHtml } from './tour.mjs'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 89 // raise it when anything in assets/ changes
+const V = 91 // raise it when anything in assets/ changes
 const DAY = '2026-12-31' // the day the words last changed: sitemap, guides, structured data. Change it with them.
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { if (/="undefined"/.test(s)) throw new Error(`${p}: a link without its address`); mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
@@ -152,7 +152,7 @@ if (fam) out('themes/store/' + file, make(STORE.view(path, body)))
 const STORE = store({ PRODUCTS, BETA, V, page, STAR, URL_, MENU, bar })
 // what only the theme `store` has; in `classic` the address leads to its place on the first page
 for (const [path, [t, d, b, old]] of Object.entries(STORE.extra)) {
-  doc(path, t, d, b, { noindex: 1, only: 1 })
+  doc(path, t, d, b, { noindex: path !== '/plugins/', only: 1 }) // the plugins' shelf is a page people search for
   out(path.slice(1) + 'index.html', `<!doctype html><meta charset="utf-8"><title>${t}</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${old}"><a href="${old}">RoarStars</a>\n`)
 }
 
@@ -232,22 +232,22 @@ out('admin/index.html', readFileSync(join(SRC, 'admin/panel.html'), 'utf8').repl
 // Guides
 const nice = new Date(DAY + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 for (const g of GUIDES) {
-  const path = `/guides/${g.slug}/`, more = GUIDES.filter((y) => y !== g && y.k.some((k) => g.k.includes(k))).concat(GUIDES.filter((y) => y !== g && !y.k.some((k) => g.k.includes(k)))).slice(0, 3)
+  const path = `/guides/${g.slug}/`, more = GUIDES.filter((y) => y !== g && y.k.some((k) => g.k.includes(k))).concat(GUIDES.filter((y) => y !== g && !y.k.some((k) => g.k.includes(k))).sort((x, y) => (/davinci/.test(y.slug) === /davinci/.test(g.slug)) - (/davinci/.test(x.slug) === /davinci/.test(g.slug)))).slice(0, 3)
   doc(path, g.t, g.d, `<article class="text guide"><div class="head"><h1><b>${g.h}</b></h1><p class="date">By The Mad Lions, a film production house. Updated ${nice}</p></div>
 <div class="grid"><div class="tile ans"><h2>The short answer</h2><p>${g.a}</p></div>${g.s.map(([h, b]) => `<div class="tile"><h2>${h}</h2>${b}</div>`).join('\n')}</div></article>
 ${faq(g.q)}
 <section class="more"><h2>The <b>tool</b></h2><div class="gr mini${g.k.length > 1 ? ' g2' : ' solo'}">
 ${pick(g.k)}
 </div></section>
-<section class="feat"><div class="head"><h2>More <b>guides</b></h2></div>${guideCards(more)}<div class="acts">${link('/guides/', 'All guides')}</div></section>`, { type: 'article', img: `/img/og/${P[g.k[0]].slug}.jpg`, ld: graph({ '@type': 'TechArticle', headline: g.h, description: g.d, url: URL_ + path, mainEntityOfPage: URL_ + path, image: URL_ + `/img/og/${P[g.k[0]].slug}.jpg`, datePublished: '2026-12-26', dateModified: DAY, inLanguage: 'en', author: { '@type': 'Organization', '@id': 'https://themadlions.com/#org', name: 'The Mad Lions', url: 'https://themadlions.com/' }, publisher: { '@id': URL_ + '/#org' }, about: g.k.map((k) => ({ '@id': URL_ + P[k].href + '#app' })) }, crumbs(['Guides', '/guides/'], [g.h, path]), faqLd(g.q)) })
+<section class="feat"><div class="head"><h2>More <b>guides</b></h2></div>${guideCards(more)}<div class="acts">${link('/guides/', 'All guides')}</div></section>`, { type: 'article', img: `/img/og/${P[g.k[0]].slug}.jpg`, ld: graph({ '@type': 'TechArticle', headline: g.h, description: g.d, url: URL_ + path, mainEntityOfPage: URL_ + path, image: URL_ + `/img/og/${P[g.k[0]].slug}.jpg`, datePublished: g.on || '2026-12-26', dateModified: DAY, inLanguage: 'en', author: { '@type': 'Organization', '@id': 'https://themadlions.com/#org', name: 'The Mad Lions', url: 'https://themadlions.com/' }, publisher: { '@id': URL_ + '/#org' }, about: g.k.map((k) => ({ '@id': URL_ + P[k].href + '#app' })) }, crumbs(['Guides', '/guides/'], [g.h, path]), faqLd(g.q)) })
 }
-doc('/guides/', 'Guides for Editors and Filmmakers · RoarStars', 'Short, practical guides: multicam sync and beat cuts in DaVinci Resolve, playing ProRes, BRAW and R3D, sending 100 GB, AI character sheets and LED walls.', `<div class="text"><div class="head"><h1><b>Guides</b></h1><p class="date">What we learned on our own jobs, in short.</p></div></div>
+doc('/guides/', 'Guides for Editors and Filmmakers · RoarStars', 'Short, practical guides: film look, grain, multicam sync and crash zooms in DaVinci Resolve, call sheets, playing ProRes and BRAW, and sending 100 GB.', `<div class="text"><div class="head"><h1><b>Guides</b></h1><p class="date">What we learned on our own jobs, in short.</p></div></div>
 <section class="feat gls">${guideCards(GUIDES)}</section>`, { ld: graph({ '@type': 'CollectionPage', name: 'Guides', url: URL_ + '/guides/', isPartOf: { '@id': URL_ + '/#site' }, mainEntity: { '@type': 'ItemList', itemListElement: GUIDES.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.h, url: `${URL_}/guides/${g.slug}/` })) } }, crumbs(['Guides', '/guides/'])) })
 // The free RoarTransfer is not in the store (Alex, 26 Dec): its old address goes to Pro.
 out('products/roartransfer/index.html', '<!doctype html><meta charset="utf-8"><title>RoarTransfer Pro</title><meta name="robots" content="noindex"><link rel="canonical" href="' + URL_ + P.pro.href + '"><meta http-equiv="refresh" content="0;url=' + P.pro.href + '"><a href="' + P.pro.href + '">RoarTransfer Pro</a>\n')
 // Names of 26 Dec (Alex): RoarFx is the plugins' family. The old addresses go to the new ones.
 for (const [old, p] of [['roarfx-editing', P.edit], ['roarlens', P.lens], ['roarmask', P.mask], ['roardino-app', P.ordino]]) out(`products/${old}/index.html`, `<!doctype html><meta charset="utf-8"><title>${p.title}</title><meta name="robots" content="noindex"><link rel="canonical" href="${URL_}${p.href}"><meta http-equiv="refresh" content="0;url=${p.href}"><a href="${p.href}">${p.title}</a>\n`)
-const all = ['/', '/pricing/', '/support/', '/terms/', '/refunds/', '/privacy/', ...Object.values(PRODUCTS).map((p) => p.href), '/guides/', ...GUIDES.map((g) => `/guides/${g.slug}/`)]
+const all = ['/', '/pricing/', '/support/', '/terms/', '/refunds/', '/privacy/', ...Object.values(PRODUCTS).map((p) => p.href), '/plugins/', '/guides/', ...GUIDES.map((g) => `/guides/${g.slug}/`)]
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${all.map((u) => `<url><loc>${URL_}${u}</loc><lastmod>${DAY}</lastmod></url>`).join('')}</urlset>\n`)
 // For the AIs that search and answer: who we are, what each tool is and costs, and the guides, as plain text.
 const cost = (p) => p.price + (/^a month/.test(p.per) ? ' ' : ', ') + p.per, state = (p) => p.act ? cost(p) : `coming soon, not on sale yet, ${cost(p)}`

@@ -85,7 +85,7 @@ export const SEO = {
   ordino: { title: 'RoarSheet: Free Call Sheet App for Film Shoots', desc: 'Write the call, the place and the plan of the day, and send the crew one link that opens on any phone. Free, in the browser, in English and Greek.',
     what: 'A call sheet the whole crew opens from one link.', os: 'Any modern web browser',
     about: 'RoarSheet is a free call sheet maker for film shoots that runs in the browser. You write the general call, a call for each department, the place and the schedule, and send the crew one link. When something changes, you send again and the same link shows the new call sheet. The crew needs no account and installs nothing. It works in English and in Greek, and each call sheet has its own language, so a visiting crew can get it in English.',
-    guides: [],
+    guides: ['how-to-make-a-call-sheet'],
     faq: [
       ['Is RoarSheet free?', 'Yes. No subscription, no payment and no ads.'],
       ['Do I have to download something?', 'No. It runs in the browser, on a computer or a phone. You sign in with your Roar Account.'],
@@ -106,7 +106,7 @@ export const SEO = {
       ['Do I have to install something?', 'No. It runs in the browser, on a computer or a phone.'],
     ] },
   zoom: { title: 'RoarZoom: Zoom and Crash Zoom Plugin for DaVinci Resolve', desc: 'An OpenFX plugin for DaVinci Resolve Studio on Mac: 22 zoom styles, from a 70s crash zoom to our own Heartbeat, with shake and motion blur. €29, one payment.',
-    what: 'A vintage zoom and crash zoom plugin for DaVinci Resolve.', os: 'macOS', guides: [],
+    what: 'A vintage zoom and crash zoom plugin for DaVinci Resolve.', os: 'macOS', guides: ['crash-zoom-davinci-resolve'],
     faq: [
       ['What does RoarZoom do?', 'It adds a zoom with character to a finished shot in DaVinci Resolve Studio: 10 classic ones, like a 70s crash zoom, and 12 of our own, with the shake, the lens drift and the motion blur that go with them.'],
       ['How is it different from Dynamic Zoom?', 'Dynamic Zoom moves smoothly between two frames. RoarZoom also draws two frames in the viewer, and adds 22 styles, 17 zoom curves, a search before it lands, shake, chromatic aberration and blur that follow the zoom.'],
@@ -119,7 +119,7 @@ export const SEO = {
   film: { title: 'RoarFilm: Film Look Plugin for DaVinci Resolve', desc: 'A film emulation plugin for DaVinci Resolve Studio on Mac: 30 looks, 56 film stocks, prints, grain, halation, Super 8 and 16mm. From €35 a month.',
     what: 'A film look plugin for DaVinci Resolve.', os: 'macOS',
     about: 'RoarFilm is an OpenFX plugin for DaVinci Resolve Studio on Mac that makes digital video look like it was shot on film. It follows the same road as the real thing: light, a camera film, a print, then halation, bloom, grain, projector and dust. You start from one of 30 ready looks or from zero, and every part has its own controls.',
-    guides: ['film-look-davinci-resolve', 'halation-davinci-resolve', 'super-8-look-davinci-resolve'],
+    guides: ['film-look-davinci-resolve', 'halation-davinci-resolve', 'super-8-look-davinci-resolve', '16mm-look-davinci-resolve', 'film-grain-davinci-resolve'],
     faq: [
       ['What does RoarFilm do?', 'It gives digital footage the look of film inside DaVinci Resolve Studio. It models a camera film and a print, and adds grain, halation, bloom, lens softness, gate weave, dust and scratches, each with its own switch and sliders.'],
       ['Which film stocks does it have?', '56: color negative, slide and black and white, for cinema and for photography. The names say what each one is, such as Cinema 500 Tungsten, Modern or Slide 64, Heritage: the kind, the speed, the light it was made for and its character. One approximation of our own is marked in the menu. There are also five print stocks, a digital scan and a flat film scan for your own grade.'],
