@@ -11,7 +11,7 @@ import { withIcons } from './icons.mjs'
 
 export const CATS = [
   { slug: 'apps', name: 'Apps', say: 'For every day, on your computer and in the browser.', ks: ['mail', 'me', 'play', 'ref'], ic: 'apps', tab: 1, face: 'me' },
-  { slug: 'plugins', name: 'Plugins', say: 'RoarFx, for DaVinci Resolve.', ks: ['edit', 'mask', 'zoom', 'lens'], ic: 'plug', tab: 1, face: 'lens' },
+  { slug: 'plugins', name: 'Plugins', say: 'RoarFx, for DaVinci Resolve.', ks: ['edit', 'film', 'mask', 'zoom', 'lens'], ic: 'plug', tab: 1, face: 'lens' },
   { slug: 'online', name: 'Online', say: 'In the browser, nothing to install.', ks: ['pro', 'social', 'ordino'], ic: 'globe', tab: 1, face: 'social' },
 ]
 // The categories (Alex, 29 Dec 2026: "maybe it should have categories too, like in the App Store"): what a thing is for, across the
@@ -19,7 +19,7 @@ export const CATS = [
 // the day there are any. A product with no category, or a category with fewer than two things in it, stops the build.
 // RoarAiLookFixer is put in by the Worker (_src/worker.js), also in video, ai and free.
 const TOPICS = [
-  { slug: 'video', name: 'Video', say: 'Cut it, grade it, play it.', ks: ['edit', 'zoom', 'lens', 'mask', 'play'], ic: 'video', art: 'edit' },
+  { slug: 'video', name: 'Video', say: 'Cut it, grade it, play it.', ks: ['edit', 'film', 'zoom', 'lens', 'mask', 'play'], ic: 'video', art: 'edit' },
   { slug: 'photo', name: 'Photo', say: 'Show pictures, pick them, put them in order.', ks: ['pro', 'ref'], ic: 'photo', art: 'photos' },
   { slug: 'music', name: 'Music and sound', say: 'Hear every version, and send it.', ks: ['play', 'pro'], ic: 'music', art: 'play' },
   { slug: 'people', name: 'Mail and people', say: 'Write, talk, find each other.', ks: ['mail', 'me', 'social'], ic: 'people', art: 'me' },
@@ -32,7 +32,7 @@ const TOPICS = [
 // phone the cards stand one under the other in this order. RoarAiLookFixer comes from the Worker, after RoarRef. A product missing
 // here, or here twice, stops the build. The slider has the same order, without what is not out yet.
 const FIRST = [
-  [{ t: 'video', ks: ['edit', 'mask', 'zoom', 'lens'] }, { t: 'ai', ks: ['ref'] }],
+  [{ t: 'video', ks: ['edit', 'film', 'mask', 'zoom', 'lens'] }, { t: 'ai', ks: ['ref'] }],
   [{ t: 'people', ks: ['mail', 'me', 'social'] }, { t: 'work', ks: ['pro', 'ordino'] }, { t: 'music', ks: ['play'] }],
 ]
 const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`
@@ -133,10 +133,10 @@ ${BETA.map(([g]) => shelf(g, `<ul class="rows cols">${beta.filter((b) => b.g ===
 <section class="sh" id="how"><div class="hd mid"><h2>${t.job[0]}</h2></div><p class="tl">${nb(t.job[1])}</p><ol class="ts">${t.steps.map(([h, say, got], i) => `<li><div class="th"><h3>${h}</h3><p>${nb(say)}</p></div><figure>${im(`${i + 1}a`, `${p.title}: the button for “${h}”`)}<figcaption>You press</figcaption></figure><figure>${im(`${i + 1}b`, got)}<figcaption>${got}</figcaption></figure></li>`).join('')}</ol></section>
 <section class="sh"><div class="hd mid"><h2>By hand, or with ${t.swap[0]}</h2></div><table class="swp"><thead><tr><th>By hand</th><th></th><th>With ${t.swap[0]}</th></tr></thead><tbody>${t.swap[1].map(([w, a, b]) => `<tr><td>${a}</td><th scope="row">${w}</th><td>${b}</td></tr>`).join('')}</tbody></table>${t.fine ? `<p class="tf">${nb(t.fine)}</p>` : ''}</section>` }
   const product = (p, classic) => {
-    const x = SEO[p.k], c = catOf(p.k), tr = TOUR[p.k], own = p.k === 'pro' || p.k === 'edit' || p.k === 'mask' || p.k === 'zoom' || p.k === 'lens' || p.k === 'me' ? page('product-' + p.k) : '', gs = x.guides.map((g) => GUIDES.find((y) => y.slug === g))
+    const x = SEO[p.k], c = catOf(p.k), tr = TOUR[p.k], own = p.k === 'pro' || p.k === 'edit' || p.k === 'mask' || p.k === 'zoom' || p.k === 'film' || p.k === 'lens' || p.k === 'me' ? page('product-' + p.k) : '', gs = x.guides.map((g) => GUIDES.find((y) => y.slug === g))
     const badge = classic.match(/<div class="appstore-row".*?<\/div>/s)?.[0] || '', legal = classic.match(/href="([^"]+)">Privacy and terms</)?.[1]
     const pl = plans(p), main = !p.act ? '<span class="pill off">Coming soon</span>' : pl ? `<a class="pill g" data-act="${p.k}" href="#plans">${SHOP[p.k].plans.length < 2 ? SHOP[p.k].btn : 'Choose a plan'}</a>` : p.get ? `<a class="pill g" data-act="${p.k}" href="#get">Download</a>` : `<a class="pill g" data-act="${p.k}" href="${p.act[1]}">${p.act[0]}</a>`
-    const facts = [['Price', p.price, p.per.replace(/ or €399.*/, '')], ['Kind', IC[c.ic], c.name], ['Works on', x.os.includes(',') ? IC.any : x.os === 'macOS' ? '<em>Mac</em>' : '<em>Web</em>', p.where], ...(paid(p) ? [['Refund', '14', 'days, the full amount']] : []), ['Made by', STAR, 'The Mad Lions']]
+    const facts = [['Price', p.price, p.per.replace(/ or €\d+ lifetime.*/, '')], ['Kind', IC[c.ic], c.name], ['Works on', x.os.includes(',') ? IC.any : x.os === 'macOS' ? '<em>Mac</em>' : '<em>Web</em>', p.where], ...(paid(p) ? [['Refund', '14', 'days, the full amount']] : []), ['Made by', STAR, 'The Mad Lions']]
     const more = c.ks.filter((k) => k !== p.k).concat(all.filter((k) => !c.ks.includes(k))).slice(0, 6)
     return `<div class="mini2" aria-hidden="true" inert>${icon(p.k)}${wm(p)}${main}</div>
 <div class="pp"><div class="ban">${photo(p, 1)}</div>

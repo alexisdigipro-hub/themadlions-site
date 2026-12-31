@@ -18,6 +18,9 @@ export const SHOP = {
   zoom: { id: 'roarfx-zoom', btn: 'Get RoarZoom', fine: 'You pay here, through Paddle.',
     plans: [['One payment', '€29', `once, ${VAT}`, 'No subscription, no renewals', 'roarfx-zoom-lifetime']],
     has: ['Plugin for DaVinci Resolve Studio', 'Made for the Mac', 'One user, up to 2 Macs', '22 zoom styles and 17 curves', 'Updates itself'] },
+  film: { id: 'roarfilm', btn: 'Get RoarFilm', fine: 'You pay here, through Paddle.',
+    plans: [['Month', '€35', `a month, ${VAT}`, 'Cancel any time', 'roarfilm-month'], ['Year', '€350', `a year, ${VAT}`, '2 months free, you keep €70', 'roarfilm-year'], ['Lifetime', '€800', `once, ${VAT}`, 'One payment, no renewals', 'roarfilm-lifetime']],
+    has: ['Plugin for DaVinci Resolve Studio', 'Made for the Mac', 'One user, up to 2 Macs', '30 looks and 56 film stocks', 'Grain, halation, bloom and dust'] },
   lens: { id: 'roarfx-lens', price: ['€29', `one payment, ${VAT}`] },
 }
 export function shop(P, V) {
@@ -31,11 +34,11 @@ export function shop(P, V) {
   const btn = (p) => p.plans[0][4] ? `<button class="pill g" type="button" data-buy="${p.plans[0][4]}" data-app="${p.app || 'roarfx-editing'}" data-act="${p.of || p.k}">${p.btn}</button>` : `<a class="pill g" href="${p.go}" data-act="${p.k}">${p.btn}</a>`
   const has = (p) => `<ul class="has">${p.has.map((x) => `<li>${x}</li>`).join('')}</ul>`
   const free = (k) => { const p = P[k]; return { ...p, small: k === 'ref' ? 'for up to 10 characters' : k === 'me' ? 'Pro only if you want it' : 'no payment, no trial' } }
-  const now = ['pro', 'edit', 'mask', 'mepro', 'zoom'].map((k) => S[k]), soon = ['lens'].map((k) => S[k]), gifts = ['mail', 'me', 'play', 'ref', 'social', 'ordino'].map(free)
+  const now = ['pro', 'edit', 'mask', 'film', 'mepro', 'zoom'].map((k) => S[k]), soon = ['lens'].map((k) => S[k]), gifts = ['mail', 'me', 'play', 'ref', 'social', 'ordino'].map(free)
   const head = (say, links) => `<div class="shop-top"><h1>The <b>shop</b></h1><p>${say}</p><nav class="aisles" aria-label="In the shop">${links.map(([h, t, n]) => `<a href="#${h}">${t} <b>${n}</b></a>`).join('')}</nav></div>`
   const sec = (id, h, say, body) => `<section class="shelf" id="${id}"><h2>${h}</h2><p>${say}</p>${body}</section>`
   return `<div class="shop">${head('Every price in one place. Pick your plan on the card.', [['today', 'Buy today', now.length], ['soon', 'Coming soon', soon.length], ['free', 'Free', gifts.length]])}
-<section class="shelf first" id="today"><h2 class="vh">Buy today</h2><div class="gr g4 now five">${now.map((p) => `<article class="it" id="${p.id}" data-p="${p.k}"><a class="pic" href="${p.page}" aria-label="More on ${p.title}">${photo(p, 0)}${ui(p, 0)}</a>${wm(p)}<p class="does" data-one="${p.k}">${p.one}</p>${seg(p)}${cost(p)}${good(p)}${btn(p)}<p class="fine">${p.fine}</p>${has(p)}</article>`).join('')}</div><p class="msg" aria-live="polite"></p></section>
+<section class="shelf first" id="today"><h2 class="vh">Buy today</h2><div class="gr g3 now">${now.map((p) => `<article class="it" id="${p.id}" data-p="${p.k}"><a class="pic" href="${p.page}" aria-label="More on ${p.title}">${photo(p, 0)}${ui(p, 0)}</a>${wm(p)}<p class="does" data-one="${p.k}">${p.one}</p>${seg(p)}${cost(p)}${good(p)}${btn(p)}<p class="fine">${p.fine}</p>${has(p)}</article>`).join('')}</div><p class="msg" aria-live="polite"></p></section>
 ${sec('soon', 'Coming <b>soon</b>', 'The next RoarFx plugin for DaVinci Resolve, with the price it will open at.', `<div class="gr g2 next${soon.length < 2 ? ' one' : ''}">${soon.map((p) => `<article class="it" id="${p.id}" data-p="${p.k}"><a class="pic" href="${p.page}" aria-label="More on ${p.title}">${photo(p)}${ui(p)}</a>${wm(p)}<p class="does" data-one="${p.k}">${p.one}</p><p class="cost"><b>${p.price[0]}</b><span>${p.price[1]}</span></p><a class="pill" href="${p.page}">See what it does</a><p class="fine">${p.where}</p></article>`).join('')}</div>`)}
 ${sec('free', 'Yours for <b>€0</b>', 'Five apps for the crew and the desk, and a place to show your work.', `<div class="gr g4 gifts six">${gifts.map((p) => `<article class="it" data-p="${p.k}"><a class="pic" href="${p.href}" aria-label="More on ${p.title}">${photo(p)}</a>${wm(p)}<p class="does" data-one="${p.k}">${p.one}</p><p class="cost"><b>Free</b><span>${p.small}</span></p><a class="pill g" href="${p.act[1]}" data-act="${p.k}">${p.act[0]}</a><p class="fine">${p.where}</p></article>`).join('')}</div>`)}</div>`
 }
