@@ -176,3 +176,5 @@ main .sf { max-width:640px; } main .sf input { height:48px; font-size:18px; bord
 .st .famfoot > div { max-width:1600px; }
 .plain .text { max-width:1200px; margin-inline:auto; } .st .plain:has(.guide) > * { max-width:1200px; margin-inline:auto; } .plain:has(.gls) .text { max-width:none; } .plain .tile p,.plain .tile ul,.plain .tile ol { max-width:56em; }
 @media (min-width:1500px) { .tiles { grid-template-columns:repeat(4,minmax(0,1fr)); } .rows.cols { grid-template-columns:repeat(3,minmax(0,1fr)); } .gh { height:240px; } .lt p { font-size:21px; } .sx .w { font-size:40px; } .sx .o { font-size:21px; } }
+/* the feature groups of a product page: not the picture heads of the first page's cards, which share the class */
+.st .grp .gh { display:block; height:auto; overflow:visible; color:inherit; color-scheme:inherit; } .st .grp .gh::after { content:none; }
