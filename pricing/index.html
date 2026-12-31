@@ -42,6 +42,7 @@ h1 { margin:14px 0 10px; font-size:clamp(38px,7vw,72px); line-height:1; font-wei
 .tile b { color:var(--text); font-weight:600; }
 /* pricing */
 .plans { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:820px; margin:0 auto; gap:14px; align-items:stretch; }
+.plan:last-child:nth-child(odd) { grid-column:1 / -1; width:calc(50% - 7px); box-sizing:border-box; justify-self:center; }
 .plan { display:flex; flex-direction:column; align-items:center; text-align:center; padding:28px 24px 24px; border-radius:24px; border:1px solid rgba(242,240,236,.12); background:linear-gradient(170deg,rgba(242,240,236,.07),rgba(242,240,236,.02)); box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 60px -30px rgba(0,0,0,.8); }
 .plan .eb { font-family:var(--mono); font-size:11.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin:0 0 10px; }
 .plan h2 { margin:0 0 6px; font-size:24px; font-weight:800; letter-spacing:.04em; }
@@ -57,7 +58,7 @@ h1 { margin:14px 0 10px; font-size:clamp(38px,7vw,72px); line-height:1; font-wei
 footer { max-width:920px; margin:0 auto; padding:30px var(--pad) calc(40px + env(safe-area-inset-bottom)); color:var(--dim); font-size:13px; text-align:center; line-height:1.9; border-top:1px solid var(--line); }
 footer nav { display:flex; justify-content:center; flex-wrap:wrap; gap:6px 22px; margin-bottom:6px; }
 footer a { color:var(--muted); text-decoration:none; }
-@media (max-width:900px) { .plans { grid-template-columns:1fr; max-width:460px; margin:0 auto; } }
+@media (max-width:900px) { .plans { grid-template-columns:1fr; max-width:460px; margin:0 auto; } .plan:last-child:nth-child(odd) { width:auto; justify-self:stretch; } }
 @media (max-width:640px) { .seg a { min-width:0; padding:8px 12px; } }
 </style>
 </head>
