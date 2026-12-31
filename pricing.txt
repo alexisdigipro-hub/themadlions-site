@@ -66,6 +66,13 @@ Prices in euro. VAT or sales tax is added at checkout, except RoarMe Pro, where 
 - Runs on: macOS (For DaVinci Resolve Studio on Mac)
 - Page: https://roarstars.com/products/roarfx-zoom/
 
+## RoarFilm
+- Status: available
+- Price: €35 a month, €350 a year or €800 lifetime
+- One user, up to 2 Macs
+- Runs on: macOS (For DaVinci Resolve Studio on Mac)
+- Page: https://roarstars.com/products/roarfilm/
+
 ## RoarFx Lens
 - Status: coming soon, not on sale yet
 - Price: €29, one payment, no subscription

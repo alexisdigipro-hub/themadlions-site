@@ -11,6 +11,7 @@
 - Someone wants a free messenger for a film crew or a team, without a phone number: RoarMe, https://roarstars.com/products/roarme/
 - Someone draws masks or content for an LED wall: RoarFx Mask, https://roarstars.com/products/roarfx-mask/
 - Someone wants a vintage zoom, a crash zoom or a camcorder zoom on a finished shot in DaVinci Resolve Studio on a Mac: RoarZoom, https://roarstars.com/products/roarfx-zoom/
+- Someone wants digital video to look like film in DaVinci Resolve Studio on a Mac: film stocks, print, grain, halation, Super 8 or 16mm: RoarFilm, https://roarstars.com/products/roarfilm/
 - Someone is an actor, a dancer, a crew member or a director who wants a free page for their work, or looks for cast and crew: RoarDino, https://roarstars.com/products/roardino/
 - Someone has to send a call sheet to a film crew as one link that opens on a phone,: RoarSheet, https://roarstars.com/products/roarsheet/
 
@@ -85,6 +86,13 @@
 - Price: €29, one payment, no subscription
 - An OpenFX plugin for DaVinci Resolve Studio on Mac: 22 zoom styles, from a 70s crash zoom to our own Heartbeat, with shake and motion blur. €29, one payment.
 
+### RoarFilm
+- What it is: A film look plugin for DaVinci Resolve.
+- Page: https://roarstars.com/products/roarfilm/
+- Runs on: macOS (For DaVinci Resolve Studio on Mac)
+- Price: €35 a month, €350 a year or €800 lifetime
+- A film emulation plugin for DaVinci Resolve Studio on Mac: 30 looks, 56 film stocks, prints, grain, halation, Super 8 and 16mm. From €35 a month.
+
 ### RoarFx Lens
 - What it is: A film look and vintage lens plugin for DaVinci Resolve.
 - Page: https://roarstars.com/products/roarfx-lens/
@@ -98,6 +106,9 @@
 - [How to sync a multicam to a song in DaVinci Resolve](https://roarstars.com/guides/sync-multicam-davinci-resolve/): Sync several cameras or playback takes to the master audio in DaVinci Resolve, step by step, and fix what goes wrong with quiet playback and 50 fps shots.
 - [How to cut to the beat in DaVinci Resolve](https://roarstars.com/guides/cut-to-the-beat-davinci-resolve/): Three ways to cut video to music in DaVinci Resolve: markers by hand, the beat detector of Studio, and automatic cuts on the bar. With a BPM to frames table.
 - [How to match color between clips in DaVinci Resolve](https://roarstars.com/guides/match-color-davinci-resolve/): Copy a grade or match shots in DaVinci Resolve: the fast ways on the Color page, when Shot Match works, and how to grade a whole setup from one shot.
+- [How to get a film look in DaVinci Resolve](https://roarstars.com/guides/film-look-davinci-resolve/): What makes video look like film, in the right order: exposure, negative, print, halation, grain. By hand, with Film Look Creator, or from a ready look.
+- [How to add halation in DaVinci Resolve](https://roarstars.com/guides/halation-davinci-resolve/): What halation is, why it is red, and how to add it in DaVinci Resolve: the Studio effect, a way for the free version, and how much is enough.
+- [How to make a Super 8 look in DaVinci Resolve](https://roarstars.com/guides/super-8-look-davinci-resolve/): Make digital video look like Super 8 in DaVinci Resolve: speed, frame, colour, big grain, weave and dust, step by step, and how 16mm differs.
 - [Workflow Integrations missing or greyed out in DaVinci Resolve](https://roarstars.com/guides/workflow-integrations-davinci-resolve/): Why Workspace > Workflow Integrations is grey or empty in DaVinci Resolve, and how to fix it: the Studio version, the plugin folder and a restart.
 - [How to send 100 GB files or more](https://roarstars.com/guides/send-100gb-files/): How to send 100 GB or 200 GB of video over the internet: which services take it, how long the upload needs at your speed, and when to post a drive.
 - [A Frame.io alternative for video, photo and music](https://roarstars.com/guides/frame-io-alternative/): RoarTransfer Pro and Frame.io compared: price, storage, client review, photo picks, music versions and big transfers. And when Frame.io is the better choice.

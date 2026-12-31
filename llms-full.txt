@@ -11,6 +11,7 @@
 - Someone wants a free messenger for a film crew or a team, without a phone number: RoarMe, https://roarstars.com/products/roarme/
 - Someone draws masks or content for an LED wall: RoarFx Mask, https://roarstars.com/products/roarfx-mask/
 - Someone wants a vintage zoom, a crash zoom or a camcorder zoom on a finished shot in DaVinci Resolve Studio on a Mac: RoarZoom, https://roarstars.com/products/roarfx-zoom/
+- Someone wants digital video to look like film in DaVinci Resolve Studio on a Mac: film stocks, print, grain, halation, Super 8 or 16mm: RoarFilm, https://roarstars.com/products/roarfilm/
 - Someone is an actor, a dancer, a crew member or a director who wants a free page for their work, or looks for cast and crew: RoarDino, https://roarstars.com/products/roardino/
 - Someone has to send a call sheet to a film crew as one link that opens on a phone,: RoarSheet, https://roarstars.com/products/roarsheet/
 
@@ -231,6 +232,34 @@
 
 **How many computers can I use it on?** One user, on up to 2 Macs. You can free a Mac from the plugin itself and use the licence on another one.
 
+### RoarFilm
+- What it is: A film look plugin for DaVinci Resolve.
+- Page: https://roarstars.com/products/roarfilm/
+- Runs on: macOS (For DaVinci Resolve Studio on Mac)
+- Price: €35 a month, €350 a year or €800 lifetime
+- A film emulation plugin for DaVinci Resolve Studio on Mac: 30 looks, 56 film stocks, prints, grain, halation, Super 8 and 16mm. From €35 a month.
+- Thirty looks to start from: Cinema, eras, small film, photo, slide, black and white.
+- Built like real film: A negative, a print, and what light does between them.
+- Every part on its own: Grain, halation, bloom, projector and dust, each in its place.
+
+**What does RoarFilm do?** It gives digital footage the look of film inside DaVinci Resolve Studio. It models a camera film and a print, and adds grain, halation, bloom, lens softness, gate weave, dust and scratches, each with its own switch and sliders.
+
+**Which film stocks does it have?** 56: color negative, slide and black and white films by Kodak, Fujifilm and Ilford, for cinema and for photography, and one approximation of our own that is marked in the menu. There are also five print stocks, a digital scan and a flat film scan for your own grade.
+
+**How close is it to real film?** The tone curves come from the public data sheets of the makers. Where a data sheet says less, the missing part comes from a related film. Halation, bloom, weave and dust are our own models. It is made from data, not from scans of each film.
+
+**Which cameras does it work with?** It reads 29 kinds of picture, among them Rec.709, DaVinci Wide Gamut, ARRI LogC3 and LogC4, Sony S-Log2 and S-Log3, RED Log3G10, Blackmagic Gen 5, Canon Log, V-Log, N-Log, F-Log, D-Log, Apple Log and ACES. You choose what you shot in Input and what you want back in Output.
+
+**Can I make a Super 8 or 16mm look with it?** Yes. Super 8 Summer, Super 8 Negative, Super 16 Music Video and Super 16 Night are ready looks. Film size, gate, weave, dust and grain are also there one by one.
+
+**Can I take the look out as a LUT?** Yes. Export LUT writes the color part as a .cube file. Grain, halation and the rest of the texture cannot be in a LUT, so they stay in the plugin.
+
+**Does it work with the free version of DaVinci Resolve, or on Windows?** RoarFilm is made for DaVinci Resolve Studio on a Mac, and that is where we test it. There is no Windows version today.
+
+**How much does it cost?** €35 a month, €350 a year or €800 once for a lifetime licence, plus VAT where it applies. One user, up to 2 Macs, with a 14-day refund.
+
+**What if I am offline on a shoot?** The licence is checked once a day and keeps working for 7 days without internet.
+
 ### RoarFx Lens
 - What it is: A film look and vintage lens plugin for DaVinci Resolve.
 - Page: https://roarstars.com/products/roarfx-lens/
@@ -255,6 +284,9 @@
 - [How to sync a multicam to a song in DaVinci Resolve](https://roarstars.com/guides/sync-multicam-davinci-resolve/): Select the clips and the master WAV in the Media Pool, right-click, choose Create New Multicam Clip Using Selected Clips, and set Angle Sync to Sound. It works when every camera recorded the playback clearly. For music videos with many takes, EditPanel does the sync against the song and builds the multicams for you.
 - [How to cut to the beat in DaVinci Resolve](https://roarstars.com/guides/cut-to-the-beat-davinci-resolve/): In the free version, play the song and press M on each beat, then snap your cuts to the markers. In DaVinci Resolve Studio, right-click the music clip and choose the beat detection command, then snap to the lines it draws. To have the cuts made for you on a multicam, EditPanel cuts every 1, 2 or 4 bars.
 - [How to match color between clips in DaVinci Resolve](https://roarstars.com/guides/match-color-davinci-resolve/): If the shots come from the same camera and light, copy the grade: on the Color page, select the new clip and middle-click the thumbnail of the graded one. If the light changed, use Shot Match to This Clip and correct by eye. To send one grade to a whole setup at once, EditPanel does it by clip colour.
+- [How to get a film look in DaVinci Resolve](https://roarstars.com/guides/film-look-davinci-resolve/): Work in the order light meets film: fix exposure and white balance first, then the contrast and colour of a negative and a print, then halation and bloom, and grain at the end. In DaVinci Resolve Studio you can build it from the Color page and Resolve FX, start from Film Look Creator, or put RoarFilm on the clip and pick one of its 30 looks.
+- [How to add halation in DaVinci Resolve](https://roarstars.com/guides/halation-davinci-resolve/): Halation is the red and orange edge that film gives to strong light. In DaVinci Resolve Studio, add the Halation effect of Resolve FX, set its threshold so that only the lamps and the bright edges are chosen, and keep the strength low. RoarFilm has it next to the film stock and the print. In the free version you can come close with a warm Glow in Fusion.
+- [How to make a Super 8 look in DaVinci Resolve](https://roarstars.com/guides/super-8-look-davinci-resolve/): Super 8 is a very small piece of film shown very large, so everything shows: big grain, soft detail, a frame that moves and a rounded gate. Play the shot at 18 frames a second, crop it close to 4:3, warm the colour, then add grain, weave and a little dust. RoarFilm has it ready as Super 8 Summer and Super 8 Negative.
 - [Workflow Integrations missing or greyed out in DaVinci Resolve](https://roarstars.com/guides/workflow-integrations-davinci-resolve/): Workflow Integrations need DaVinci Resolve Studio. In the free version they do not run. In Studio, the menu stays empty until a panel is installed in the right folder and Resolve has been restarted.
 - [How to send 100 GB files or more](https://roarstars.com/guides/send-100gb-files/): Use a transfer service whose limit is above your files, and check your upload speed first: 100 GB needs about 4 and a half hours at 50 Mbps. RoarTransfer Pro takes up to 200 GB in one transfer, and the person who receives it needs no account.
 - [A Frame.io alternative for video, photo and music](https://roarstars.com/guides/frame-io-alternative/): RoarTransfer Pro is a Frame.io alternative for people who work alone or in a small studio and deliver more than video. It has notes on the exact second, versions and approvals, plus photo picks, level matched music and transfers up to 200 GB, for €25 a month. Frame.io is better for larger teams and for work inside Adobe apps.
