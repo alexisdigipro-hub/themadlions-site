@@ -1006,24 +1006,42 @@ async function getWeather(lat, lon, date){
       const j = await r.json(); const d = j.daily; if (!d || !d.time || !d.time.length) throw 0;
       return { code: d.weather_code[0], max: Math.round(d.temperature_2m_max[0]), min: Math.round(d.temperature_2m_min[0]), rain: d.precipitation_probability_max[0], sunrise: (d.sunrise[0] || '').slice(11, 16), sunset: (d.sunset[0] || '').slice(11, 16) };
     } catch {
-      // Forecast only reaches ~16 days ahead; fall back to sunrise/sunset from the calculator.
-      return { sunOnly: true, ...sunTimes(+lat, +lon, date) };
+      // Forecast only reaches ~16 days ahead: the sun is worked out here, in the clock of the place itself (31 Dec 2026:
+      // it used the reader's own clock, wrong for a crew in another country). With no zone, no time: never a wrong one.
+      const zone = await zoneAt(lat, lon);
+      if (!zone) wxCache.delete(key); // no signal: asked again the next time
+      return { sunOnly: true, ...(zone ? sunTimes(+lat, +lon, date, zone) : {}) };
     }
   })();
   wxCache.set(key, p);
   return p;
 }
-// NOAA-style sunrise/sunset approximation (local time of the browser's zone offset for that date).
-function sunTimes(lat, lon, dateStr){
-  const d = new Date(dateStr + 'T12:00:00');
-  const rad = Math.PI / 180, day = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5);
+// the time zone of a place, by name (Europe/Athens), so summer time is right on any date
+async function zoneAt(lat, lon){
+  try {
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=sunset&forecast_days=1&timezone=auto`);
+    const zone = r.ok ? (await r.json()).timezone : '';
+    new Intl.DateTimeFormat('en', { timeZone: zone || 'none' }); // throws for a name this browser does not know
+    return zone;
+  } catch { return ''; }
+}
+// how many minutes ahead of UTC a zone is at a moment
+function zoneMinutes(at, zone){
+  const f = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(at).map(x => [x.type, +x.value]));
+  return Math.round((Date.UTC(f.year, f.month - 1, f.day, f.hour, f.minute) - at) / 6e4);
+}
+// NOAA-style sunrise/sunset approximation, in the clock of `zone` on that date.
+function sunTimes(lat, lon, dateStr, zone){
+  const at = Date.parse(dateStr + 'T12:00:00Z');
+  if (isNaN(at)) return {};
+  const rad = Math.PI / 180, day = Math.floor((at - Date.UTC(+dateStr.slice(0, 4), 0, 0)) / 864e5);
   const g = 2 * Math.PI / 365 * (day - 1);
   const eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
   const decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
   const ha = Math.acos(Math.cos(90.833 * rad) / (Math.cos(lat * rad) * Math.cos(decl)) - Math.tan(lat * rad) * Math.tan(decl)) / rad;
   if (isNaN(ha)) return {};
-  const tz = -d.getTimezoneOffset();
-  const fmt = m => { m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(Math.round(m % 60)).padStart(2, '0').replace('60', '59'); };
+  const tz = zoneMinutes(at, zone);
+  const fmt = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
   return { sunrise: fmt(720 - 4 * (lon + ha) - eq + tz), sunset: fmt(720 - 4 * (lon - ha) - eq + tz) };
 }
 async function geocode(q){
