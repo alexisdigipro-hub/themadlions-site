@@ -2,6 +2,7 @@
 // gives back the page in this theme; it is written under /themes/store/ and the Worker serves it when the theme is `store`.
 // Products, prices and words come from build.mjs, shop.mjs, seo.mjs and guides.mjs: nothing is written twice here.
 // CATS is the list of shelves: a new kind of product is one more line, and shows in the menu, the tabs, Search and its own page.
+import { existsSync } from 'node:fs'
 import { SEO } from './seo.mjs'
 import { GUIDES } from './guides.mjs'
 import { SHOP } from './shop.mjs'
@@ -87,7 +88,9 @@ export function store({ PRODUCTS: P, BETA, V, page, STAR, URL_, MENU, bar }) {
   const big = (f, sizes) => ` srcset="/img/${f}-m.webp?v=${V} 1280w, /img/${f}.webp?v=${V} 2720w"${sizes ? ` sizes="${sizes}"` : ''}`
   const photo = (p, first) => `<img class="art" src="/img/p/p-${p.img}.webp?v=${V}" alt=""${first ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`
   const shelf = (h, body, href, id) => `<section class="sh"${id ? ` id="${id}"` : ''}><div class="hd"><h2>${h}</h2>${href ? `<a href="${href}">See all</a>` : ''}</div>${body}</section>`
-  const guideShelf = (gs, h = 'How to') => shelf(h, `<div class="rail gds">${gs.map((g) => `<a class="gd2" href="/guides/${g.slug}/">${icon(g.k[0])}<b>${g.h}</b></a>`).join('')}</div>`, '/guides/')
+  // every guide has its own picture, img/g/<slug>.webp (240x240); without one it shows its product's
+  const gpic = (g) => existsSync(new URL(`../img/g/${g.slug}.webp`, import.meta.url)) ? `<img class="ic" src="/img/g/${g.slug}.webp?v=${V}" alt="" width="240" height="240" loading="lazy" decoding="async">` : icon(g.k[0])
+  const guideShelf = (gs, h = 'How to') => shelf(h, `<div class="rail gds">${gs.map((g) => `<a class="gd2" href="/guides/${g.slug}/">${gpic(g)}<b>${g.h}</b></a>`).join('')}</div>`, '/guides/')
 
   // the categories in one line, on Today, on the shelves and on their own pages
   const chips = (now) => `<nav class="chips" aria-label="Categories">${TOPICS.map((t) => `<a href="/category/${t.slug}/"${t.slug === now ? ' class="on" aria-current="page"' : ''}>${IC[t.ic]}${t.name}</a>`).join('')}</nav>`
@@ -137,7 +140,7 @@ ${BETA.map(([g]) => shelf(g, `<ul class="rows cols">${beta.filter((b) => b.g ===
 <form class="sf" action="/search/" role="search">${IC.search}<input type="search" name="q" placeholder="Apps, plugins and more" aria-label="Search the store" autocomplete="off" enterkeyhint="search"></form>
 <div class="br"><h2>Categories</h2><div class="tiles">${TOPICS.map((t) => `<a href="/category/${t.slug}/"><img src="/img/p/p-${P[t.art]?.img || t.art}.webp?v=${V}" alt="" loading="lazy" decoding="async"><b>${t.name}</b></a>`).join('')}</div><h2>Shelves</h2><div class="tiles">${[...cats.map((c) => [`/${c.slug}/`, c.name, P[c.face]?.img || c.ks[0]]), ['/guides/', 'Guides', 'writer'], ['/pricing/', 'Prices', 'kit']].map(([h, n, i]) => `<a href="${h}"><img src="/img/p/p-${i}.webp?v=${V}" alt="" loading="lazy"><b>${n}</b></a>`).join('')}</div></div>
 <div class="res"><h2>Everything</h2><ul class="rows cols">${all.map((k) => row(k).replace('<li ', `<li data-s="${words(P[k].title, P[k].one, P[k].where, catOf(k).name, ...TOPICS.filter((t) => t.ks.includes(k)).map((t) => t.name), SEO[k].desc, paid(P[k]) ? '' : 'free')}" `)).join('')}</ul>
-<div class="gr2">${GUIDES.map((g) => `<a class="gl2" hidden data-s="${words(g.h, g.d)}" href="/guides/${g.slug}/">${icon(g.k[0])}<span>${g.h}</span></a>`).join('')}</div><p class="none" hidden aria-live="polite">Nothing matches. Try a shorter word, or <a href="/support/">ask us</a>.</p></div>`
+<div class="gr2">${GUIDES.map((g) => `<a class="gl2" hidden data-s="${words(g.h, g.d)}" href="/guides/${g.slug}/">${gpic(g)}<span>${g.h}</span></a>`).join('')}</div><p class="none" hidden aria-live="polite">Nothing matches. Try a shorter word, or <a href="/support/">ask us</a>.</p></div>`
 
   // a product
   const plans = (p) => { const s = SHOP[p.k]; if (!s?.plans || !p.act) return ''

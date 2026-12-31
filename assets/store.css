@@ -210,3 +210,13 @@ main .sf { max-width:640px; } main .sf input { height:48px; font-size:18px; bord
 .lk { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:20px; } .lk[hidden] { display:none; } .lk button { min-height:44px; padding:0 18px; border:1px solid #ffffff45; border-radius:99px; background:#0007; color:#f2f0ec; font:inherit; font-size:16px; cursor:pointer; } .lk button:hover { background:#ffffff1f; } .lk [aria-pressed=true] { border-color:#e1ae58; color:#e1ae58; }
 @media (max-width:700px) { .st main .bm { --up:80px; --bar:50px; height:150vh; height:150svh; } .bw { inset:auto 14px calc(88px + env(safe-area-inset-bottom)); } .bw .w { font-size:min(14vw,60px); } .bw .ac { margin-left:0; } .bw .pz { flex:none; } .lk { display:grid; grid-template-columns:1fr 1fr; margin-top:16px; } .lk button { padding:0 8px; } .st .bm + .pp { margin-top:0; } }
 @media (prefers-reduced-motion:reduce) { .st main .bm { height:auto; } .bs { position:relative; top:0; } }
+
+/* the shelves of guides and of large products stay inside the column on a computer: three to a row, and a last row of one or two fills the width; on a phone they are swiped */
+@media (min-width:700px) {
+  .rail.gds,.rail.fts { grid-auto-flow:row; grid-auto-columns:auto; grid-template-columns:repeat(6,minmax(0,1fr)); margin-inline:0; padding-inline:0; overflow:visible; scroll-snap-type:none; }
+  .gds > *,.fts > * { grid-column:span 2; }
+  .gds > :last-child:nth-child(3n+1),.fts > :last-child:nth-child(3n+1) { grid-column:1 / -1; }
+  .gds > :nth-last-child(2):nth-child(3n+1),.gds > :nth-last-child(2):nth-child(3n+1) + *,.fts > :nth-last-child(2):nth-child(3n+1),.fts > :nth-last-child(2):nth-child(3n+1) + * { grid-column:span 3; }
+  .gds > :first-child:nth-last-child(4),.gds > :first-child:nth-last-child(4) ~ *,.fts > :first-child:nth-last-child(4),.fts > :first-child:nth-last-child(4) ~ * { grid-column:span 3; }
+  .fts { row-gap:34px; } .fts > :only-child { width:min(100%,900px); justify-self:center; }
+}
