@@ -55,16 +55,16 @@ async function settings(ctx, fresh) {
 const cookie = (req, n) => ((req.headers.get("cookie") || "").match(new RegExp("(?:^|;\\s*)" + n + "=(\\w+)")) || [])[1];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-// AiFix 1.0 (it was AiRemover in the Lab). Free until the end of 20 May 2027, Athens time; from 21 May 2027 00:00 Athens
+// RoarAiLookFixer 1.8 (it was AiRemover in the Lab, then AiFix here; the address stays /products/aifix/). Free until the end of 20 May 2027, Athens time; from 21 May 2027 00:00 Athens
 // (2027-05-20T21:00Z) the price is €18 plus VAT where it applies, with no step by hand: every request reads the clock.
-// DOWNLOAD: the link of the 1.0 build for Mac, empty until it exists. BUY: the Paddle key for data-buy, empty until the price exists in Paddle.
+// DOWNLOAD: the link of the build for Mac, empty until it exists. BUY: the Paddle key for data-buy, empty until the price exists in Paddle.
 const AIFIX = { until: Date.UTC(2027, 4, 20, 21, 0, 0), price: 18, vat: 0.24, DOWNLOAD: "", BUY: "" };
 const aifixFree = (now = Date.now()) => now < AIFIX.until;
 function aifixView(now = Date.now()) {
   const free = aifixFree(now), gross = (AIFIX.price * (1 + AIFIX.vat)).toFixed(2);
   const act = free
-    ? (AIFIX.DOWNLOAD ? `<a class="pill g" href="${esc(AIFIX.DOWNLOAD)}">Download AiFix 1.0</a>` : `<span class="pill off">Download soon</span>`)
-    : (AIFIX.BUY ? `<button class="pill g" type="button" data-buy="${esc(AIFIX.BUY)}" data-app="aifix">Get AiFix</button>` : `<span class="pill off">Orders open soon</span>`);
+    ? (AIFIX.DOWNLOAD ? `<a class="pill g" href="${esc(AIFIX.DOWNLOAD)}">Download RoarAiLookFixer 1.8</a>` : `<span class="pill off">Download soon</span>`)
+    : (AIFIX.BUY ? `<button class="pill g" type="button" data-buy="${esc(AIFIX.BUY)}" data-app="aifix">Get RoarAiLookFixer</button>` : `<span class="pill off">Orders open soon</span>`);
   return { free, gross, act,
     price: free ? "Free" : "€" + AIFIX.price,
     small: free ? "limited offer, until 20 May 2027" : "once, plus VAT where it applies (€" + gross + " with Greek VAT 24%)",
@@ -73,28 +73,28 @@ function aifixView(now = Date.now()) {
 const AIFIX_ONE = "Real skin and film texture for AI video, in DaVinci Resolve.";
 function aifixPage(v) {
   return `<div class="pg"><div class="pp"><div class="ban"><img class="art" src="/img/p/p-airemover.webp?v=58" alt="" fetchpriority="high" decoding="async"></div>
-<header class="phd"><div><h1 class="w"><i>AI</i>FIX</h1><p>${AIFIX_ONE}</p><div class="ac">${v.act}<span class="pz">${v.price}<small>${v.small}</small></span></div></div></header>
-<dl class="facts"><div><dt>Price</dt><dd><b>${v.price}</b><span>${v.small}</span></dd></div><div><dt>Version</dt><dd><b>1.0</b><span>first release</span></dd></div><div><dt>Kind</dt><dd><b>OFX</b><span>Plugins</span></dd></div><div><dt>Works on</dt><dd><b><em>Mac</em></b><span>For DaVinci Resolve Studio on Mac</span></dd></div><div><dt>Made by</dt><dd><b>★</b><span>The Mad Lions</span></dd></div></dl>
+<header class="phd"><div><h1 class="w"><i>ROAR</i>AILOOKFIXER</h1><p>${AIFIX_ONE}</p><div class="ac">${v.act}<span class="pz">${v.price}<small>${v.small}</small></span></div></div></header>
+<dl class="facts"><div><dt>Price</dt><dd><b>${v.price}</b><span>${v.small}</span></dd></div><div><dt>Version</dt><dd><b>1.8</b><span>first release</span></dd></div><div><dt>Kind</dt><dd><b>OFX</b><span>Plugins</span></dd></div><div><dt>Works on</dt><dd><b><em>Mac</em></b><span>For DaVinci Resolve Studio on Mac</span></dd></div><div><dt>Made by</dt><dd><b>★</b><span>The Mad Lions</span></dd></div></dl>
 <section class="sh ab"><div class="hd"><h2>AI video that feels filmed.</h2></div><ul class="u"><li><b>Skin</b>Pores that follow the face and catch the light of the shot, natural redness, less of the waxy AI sheen.</li><li><b>Film</b>Grain inside the picture and a gentle film softness, so the shot stops looking rendered.</li><li><b>Safe</b>A skin mask you can see, and one Global Mix for the whole effect.</li></ul></section>
-<section class="sh how"><div class="hd"><h2>How it works</h2></div><ol class="hw n3"><li><b>Add it</b><span>Color page, Effects, OpenFX, AiFix. On a node after the balance, before the strong grade.</span></li><li><b>Pick a look</b><span>Natural Film, or Close-up Skin for a close face. Check the Skin Mask view.</span></li><li><b>Play the shot</b><span>Set Pores and Pore Size while the shot plays, with the viewer at 100%.</span></li></ol></section>
+<section class="sh how"><div class="hd"><h2>How it works</h2></div><ol class="hw n3"><li><b>Add it</b><span>Color page, Effects, RoarFx, RoarAiLookFixer. On a node after the balance, before the strong grade.</span></li><li><b>Pick a look</b><span>Natural Film, or Close-up Skin for a close face. Check the Skin Mask view.</span></li><li><b>Play the shot</b><span>Set Pores and Pore Size while the shot plays, with the viewer at 100%.</span></li></ol></section>
 <section class="sh" id="plans"><div class="hd"><h2>Get it</h2></div><article class="plan2"><div class="l"><p class="cost"><b>${v.price}</b><span>${v.small}</span></p>${v.act}<p class="fine">${v.free ? "From 21 May 2027: €" + AIFIX.price + " once, plus VAT where it applies." : "You pay here, through Paddle."}</p></div></article></section>
 </div></div>`;
 }
 function aifix(rw, p, now) {
   const v = aifixView(now), lab = 'a[href="https://themadlions.com/lab/#airemover"]';
-  const row = `<li class="row" data-p="aifix"><a class="go" href="/products/aifix/"><img class="ic " src="/img/p/p-airemover.webp?v=58" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="tx"><span class="w"><i>AI</i>FIX</span><small>${AIFIX_ONE}</small></span></a><span class="cp"><a class="cap" href="/products/aifix/#plans" aria-label="AiFix 1.0, ${v.price}, ${v.small}">${v.cap}</a><small>${v.capSmall}</small></span></li>`;
+  const row = `<li class="row" data-p="aifix"><a class="go" href="/products/aifix/"><img class="ic " src="/img/p/p-airemover.webp?v=58" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="tx"><span class="w"><i>ROAR</i>AILOOKFIXER</span><small>${AIFIX_ONE}</small></span></a><span class="cp"><a class="cap" href="/products/aifix/#plans" aria-label="RoarAiLookFixer 1.8, ${v.price}, ${v.small}">${v.cap}</a><small>${v.capSmall}</small></span></li>`;
   // two categories where it belongs without RoarFx Mask beside it: For AI, and Free for as long as it is free
   if (p === "/category/ai/" || (p === "/category/free/" && v.free)) rw.on('li.row[data-p="ref"]', { element(e) { e.after(row, { html: true }); } });
   rw.on(lab, { element(e) { e.remove(); } })
-    .on('.dd a[data-p="mask"], .ml a[data-p="mask"]', { element(e) { e.after(`<a href="/products/aifix/" data-p="aifix"><span class="w"><i>AI</i>FIX</span><small>${v.free ? "Free until 20 May" : "€" + AIFIX.price}</small></a>`, { html: true }); } })
-    .on('#plugins article.pc[data-p="mask"]', { element(e) { if (!p.startsWith("/products/")) e.after(`<article data-p="aifix" class="pc"><a class="sh" href="/products/aifix/" aria-label="AiFix"><img src="/img/p/p-airemover.webp?v=58" alt="" width="1280" height="640"></a><div class="bd"><h3 class="w"><i>AI</i>FIX</h3><p>${AIFIX_ONE}</p><span class="pr">${v.price}<small>${v.small}</small></span><a class="pill g" href="/products/aifix/">Get AiFix</a><small class="on">Version 1.0, for DaVinci Resolve Studio on Mac</small></div></article>`, { html: true }); } })
+    .on('.dd a[data-p="mask"], .ml a[data-p="mask"]', { element(e) { e.after(`<a href="/products/aifix/" data-p="aifix"><span class="w"><i>ROAR</i>AILOOKFIXER</span><small>${v.free ? "Free until 20 May" : "€" + AIFIX.price}</small></a>`, { html: true }); } })
+    .on('#plugins article.pc[data-p="mask"]', { element(e) { if (!p.startsWith("/products/")) e.after(`<article data-p="aifix" class="pc"><a class="sh" href="/products/aifix/" aria-label="RoarAiLookFixer"><img src="/img/p/p-airemover.webp?v=58" alt="" width="1280" height="640"></a><div class="bd"><h3 class="w"><i>ROAR</i>AILOOKFIXER</h3><p>${AIFIX_ONE}</p><span class="pr">${v.price}<small>${v.small}</small></span><a class="pill g" href="/products/aifix/">Get RoarAiLookFixer</a><small class="on">Version 1.8, for DaVinci Resolve Studio on Mac</small></div></article>`, { html: true }); } })
     .on('li.row[data-p="mask"]', { element(e) { e.after(row, { html: true }); } })
-    .on('a.ft2[data-p="mask"]', { element(e) { e.after(`<a class="ft2" data-p="aifix" href="/products/aifix/"><small>${v.free ? "Free, limited, until 20 May 2027" : "€" + AIFIX.price + " once"}</small><b class="w"><i>AI</i>FIX</b><span class="on2">${AIFIX_ONE}</span><span class="sc"><img class="art" src="/img/p/p-airemover.webp?v=58" alt="" loading="lazy" decoding="async"></span></a>`, { html: true }); } });
+    .on('a.ft2[data-p="mask"]', { element(e) { e.after(`<a class="ft2" data-p="aifix" href="/products/aifix/"><small>${v.free ? "Free, limited, until 20 May 2027" : "€" + AIFIX.price + " once"}</small><b class="w"><i>ROAR</i>AILOOKFIXER</b><span class="on2">${AIFIX_ONE}</span><span class="sc"><img class="art" src="/img/p/p-airemover.webp?v=58" alt="" loading="lazy" decoding="async"></span></a>`, { html: true }); } });
   if (p === "/products/aifix/") rw.on("main", { element(e) { e.setInnerContent(aifixPage(v), { html: true }); } })
-    .on("title", { element(e) { e.setInnerContent("AiFix 1.0: Real Skin and Film Texture for AI Video in DaVinci Resolve"); } })
+    .on("title", { element(e) { e.setInnerContent("RoarAiLookFixer 1.8: Real Skin and Film Texture for AI Video in DaVinci Resolve"); } })
     .on('link[rel="canonical"], meta[property="og:url"]', { element(e) { e.setAttribute(e.tagName === "link" ? "href" : "content", "https://roarstars.com/products/aifix/"); } })
-    .on('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]', { element(e) { e.setAttribute("content", "AiFix 1.0, an OpenFX plugin for DaVinci Resolve Studio on Mac: real skin and film texture for AI video. " + (v.free ? "Free until 20 May 2027." : "€" + AIFIX.price + " once, plus VAT.")); } })
-    .on('meta[property="og:title"], meta[name="twitter:title"]', { element(e) { e.setAttribute("content", "AiFix 1.0 for DaVinci Resolve"); } })
+    .on('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]', { element(e) { e.setAttribute("content", "RoarAiLookFixer 1.8, an OpenFX plugin for DaVinci Resolve Studio on Mac: real skin and film texture for AI video. " + (v.free ? "Free until 20 May 2027." : "€" + AIFIX.price + " once, plus VAT.")); } })
+    .on('meta[property="og:title"], meta[name="twitter:title"]', { element(e) { e.setAttribute("content", "RoarAiLookFixer 1.8 for DaVinci Resolve"); } })
     .on('script[type="application/ld+json"]', { element(e) { e.remove(); } });
   return rw;
 }

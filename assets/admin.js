@@ -82,7 +82,7 @@
     });
     data = d;
   };
-  const plugOf = (l) => ({ 'roarfx-editing': 'EditPanel', 'roarfx-zoom': 'RoarFx Zoom' })[l.product] || l.product;
+  const plugOf = (l) => ({ 'roarfx-editing': 'EditPanel', 'roarfx-zoom': 'RoarZoom' })[l.product] || l.product;
   const mailOf = (id) => (data.who[id] || {}).email || 'Χωρίς email', nameOf = (id) => (data.who[id] || {}).name || '';
   const SUB = { active: ['Ενεργή', 'good'], trialing: ['Δοκιμαστική', 'good'], past_due: ['Δεν πέρασε η κάρτα', 'bad'], paused: ['Σε παύση', 'gold'], canceled: ['Ακυρώθηκε', ''] }, LIC = { active: ['Ενεργή', 'good'], ended: ['Έληξε', ''], revoked: ['Ανακλήθηκε', 'bad'] };
   const tag = ([t, c] = ['', '']) => `<span class="tag ${c}">${esc(t)}</span>`;

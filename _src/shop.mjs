@@ -15,9 +15,9 @@ export const SHOP = {
   mask: { id: 'roarfx-mask', btn: 'Get RoarFx Mask', fine: 'You finish the order on themadlions.com, on a computer.',
     plans: [['Month', '€15', `a month, ${VAT}`, 'Cancel any time'], ['Year', '€150', `a year, ${VAT}`, '2 months free, you keep €30'], ['Lifetime', '€399', `once, ${VAT}`, 'One payment, no renewals']],
     has: ['Mask maker in your browser', 'Panel for DaVinci Resolve Studio, on Mac', 'One user, up to 2 Macs', 'Exports as PNG, SVG and cabinet map', 'Your masks kept in your Roar Account'] },
-  zoom: { id: 'roarfx-zoom', btn: 'Get RoarFx Zoom', fine: 'You pay here, through Paddle.',
+  zoom: { id: 'roarfx-zoom', btn: 'Get RoarZoom', fine: 'You pay here, through Paddle.',
     plans: [['One payment', '€29', `once, ${VAT}`, 'No subscription, no renewals', 'roarfx-zoom-lifetime']],
-    has: ['Plugin for DaVinci Resolve Studio', 'Made for the Mac', 'One user, up to 2 Macs', 'Thirteen cameras of the past', 'Hunt, shake and motion blur'] },
+    has: ['Plugin for DaVinci Resolve Studio', 'Made for the Mac', 'One user, up to 2 Macs', '22 zoom styles and 17 curves', 'Updates itself'] },
   lens: { id: 'roarfx-lens', price: ['€29', `one payment, ${VAT}`] },
 }
 export function shop(P, V) {

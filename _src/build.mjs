@@ -10,8 +10,8 @@ import { GUIDES } from './guides.mjs'
 import { shop } from './shop.mjs'
 import { store } from './store.mjs'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 65 // raise it when anything in assets/ changes
-const DAY = '2026-12-29' // the day the words last changed: sitemap, guides, structured data. Change it with them.
+const V = 66 // raise it when anything in assets/ changes
+const DAY = '2026-12-31' // the day the words last changed: sitemap, guides, structured data. Change it with them.
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { if (/="undefined"/.test(s)) throw new Error(`${p}: a link without its address`); mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
 
@@ -44,10 +44,10 @@ const PRODUCTS = {
     u: [['Every side, one sheet', 'Front, side, back, face and expressions, in nine layouts.'], ['A photo editor inside', 'Light, colour, curves and retouch that keeps the skin.'], ['Your characters in order', 'Folders, search and Recently deleted.']] },
   social: { slug: 'roardino', pre: 'ROAR', name: 'DINO', one: 'The social place for film, theatre and dance.', where: 'In the browser, on a phone or a computer', price: 'Free', per: 'no payment', act: ['Join Roardino', 'https://roardino.com/'], cat: 'SocialNetworkingApplication',
     u: [['Your work, on one page', 'Photos, videos and what you do, with a way to reach you.'], ['Find people, and be found', 'Search by craft, city and the details a casting needs.'], ['Feed, stories and chat', 'Post your work, follow the people you like, talk to them there.']] },
-  zoom: { slug: 'roarfx-zoom', pre: 'ROARFX ', name: 'ZOOM', one: 'The zoom of an old camera, on any shot.', where: 'For DaVinci Resolve Studio on Mac', price: '€29', per: 'one payment, no subscription',
-    act: ['Get RoarFx Zoom'], cat: 'MultimediaApplication', app: 'roarfx-zoom', buy: [['lifetime', 'Get RoarFx Zoom', '29']],
+  zoom: { slug: 'roarfx-zoom', pre: 'ROAR', name: 'ZOOM', one: 'Zooms with character, on any shot.', where: 'For DaVinci Resolve Studio on Mac', price: '€29', per: 'one payment, no subscription',
+    act: ['Get RoarZoom'], cat: 'MultimediaApplication', app: 'roarfx-zoom', buy: [['lifetime', 'Get RoarZoom', '29']],
     say: 'VAT is added at checkout where it applies. 14 days refund, no questions asked.',
-    u: [['Thirteen cameras of the past', 'From a 70s crash zoom to a news push.'], ['Drawn on the picture', 'Drag the start and end frames in the viewer.'], ['Real motion', 'Hunt, shake and motion blur that follow the zoom.']] },
+    u: [['Twenty-two styles', 'Ten classics, from a 70s crash zoom to a news push, and twelve of our own.'], ['Drawn on the picture', 'Drag the start and end frames in the viewer.'], ['Always up to date', 'New versions install themselves.']] },
   lens: { slug: 'roarfx-lens', pre: 'ROARFX ', name: 'LENS', one: 'Old lenses and film looks, on any shot.', where: 'For DaVinci Resolve Studio on Mac', price: '€29', per: 'one payment, no subscription', act: null, say: 'Not on sale yet. VAT is added at checkout where it applies.', cat: 'MultimediaApplication',
     u: [['Fourteen lenses', 'Soviet swirl, 70s glow, gold anamorphic and more.'], ['Eleven film looks', 'Cinema print, night negative, 16mm, black and white.'], ['Twelve recipes', 'Lens, look, grain and glow together, in one pick.']] },
 }

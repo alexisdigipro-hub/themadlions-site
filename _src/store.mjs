@@ -16,7 +16,7 @@ export const CATS = [
 // The categories (Alex, 29 Dec 2026: "maybe it should have categories too, like in the App Store"): what a thing is for, across the
 // shelves, so one product may stand in two. ks: products, bs: apps in beta. Goods that are not apps get a line of their own here,
 // the day there are any. A product with no category, or a category with fewer than two things in it, stops the build.
-// AiFix is put in by the Worker (_src/worker.js), also in video, ai and free.
+// RoarAiLookFixer is put in by the Worker (_src/worker.js), also in video, ai and free.
 const TOPICS = [
   { slug: 'video', name: 'Video', say: 'Cut it, grade it, play it.', ks: ['edit', 'zoom', 'lens', 'mask', 'play'], bs: ['loop', '3d'], ic: 'video', art: 'edit' },
   { slug: 'photo', name: 'Photo', say: 'Show pictures, pick them, put them in order.', ks: ['pro', 'ref'], bs: ['photos', 'morph'], ic: 'photo', art: 'photos' },
