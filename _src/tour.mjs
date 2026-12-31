@@ -37,12 +37,12 @@ export const TOUR = {
     steps: [
       ['Tell it what you shot', 'Put RoarFilm on the clip and choose your picture in Input. Rec.709 is there, and so is the log of most cameras. If the shot is log and the job ends in Rec.709, choose that in Output.', 'The shot as it came, nothing changed yet'],
       ['See nine looks at once', 'Set Show to Template Sheet. Nine looks come up on your own picture, not on somebody else’s sample. Go back to Result when you have chosen.', 'Nine looks, on your own shot'],
-      ['Pick one', 'Choose it in Template, or press Next and watch them pass. A look only moves the sliders below it, so you can see everything it did and change it.', 'Golden Hour, in one pick'],
-      ['Try another film', 'In Film, press Next. Everything else stays as it is and only the film changes. Film Stock Sheet shows nine films side by side.', 'Nine films, the same frame'],
+      ['Pick one', 'Choose it in Template, or press NEXT and watch them pass. A look only moves the sliders below it, so you can see everything it did and change it.', 'Golden Hour, in one pick'],
+      ['Try another film', 'In Film, press NEXT. Everything else stays as it is and only the film changes. Film Stock Sheet shows nine films side by side.', 'Nine films, the same frame'],
       ['Look at the light', 'Exposure Map paints every stop of light in its own color, so you see what is about to burn. Highlight Stops and Shadow Stops bring it back before it reaches the film.', 'Every stop of light in its own color'],
       ['Add the grain', 'Choose the film size, from Super 8 to 65 mm, and the grain follows it. Then move Amount until you feel it more than you see it.', 'The same corner, close up, with grain'],
       ['Hold it back', 'Strength of Everything works like opacity. Color Strength and Texture Strength do the same for one half of the look.', 'Half of the look, half of the original'],
-      ['Keep it for the next scene', 'Save keeps your look for every project. Export LUT writes its color part as a .cube file, for the monitor on set or another program.', 'The same look, on another scene'],
+      ['Keep it for the next scene', 'SAVE keeps your look for every project. LUT writes its color part as a .cube file, for the monitor on set or another program.', 'The same look, on another scene'],
     ],
     swap: ['RoarFilm', [
       ['The color of film', 'Curves, a print LUT and a few nodes', 'Pick a film stock and a print'],
@@ -50,7 +50,7 @@ export const TOUR = {
       ['Halation', 'Another effect on another node', 'It is part of the look'],
       ['Super 8', 'Grain, a mask, weave and dust one by one', 'Pick Super 8 Summer'],
       ['Compare looks', 'A still for each version', 'Nine at a time on your picture'],
-      ['The same look next week', 'Look for the old project', 'Press Load']]],
+      ['The same look next week', 'Look for the old project', 'Press LOAD']]],
     fine: 'Every picture of a look was made by RoarFilm itself. The controls beside them are drawn after the plugin’s own, larger, so that they read on a phone. The names of the films are our own and describe the kind of film. RoarFilm is not made, sponsored or approved by any film maker.',
   },
   mask: {

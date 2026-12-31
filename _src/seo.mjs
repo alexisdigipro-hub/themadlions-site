@@ -126,7 +126,7 @@ export const SEO = {
       ['How close is it to real film?', 'The tone curves come from published data sheets of real films. Where a data sheet says less, the missing part comes from a related film. Halation, bloom, weave and dust are our own models. It is made from data, not from scans of each film.'],
       ['Which cameras does it work with?', 'It reads 29 kinds of picture, among them Rec.709, DaVinci Wide Gamut, ARRI LogC3 and LogC4, Sony S-Log2 and S-Log3, RED Log3G10, Blackmagic Gen 5, Canon Log, V-Log, N-Log, F-Log, D-Log, Apple Log and ACES. You choose what you shot in Input and what you want back in Output.'],
       ['Can I make a Super 8 or 16mm look with it?', 'Yes. Super 8 Summer, Super 8 Negative, Super 16 Music Video and Super 16 Night are ready looks. Film size, gate, weave, dust and grain are also there one by one.'],
-      ['Can I take the look out as a LUT?', 'Yes. Export LUT writes the color part as a .cube file. Grain, halation and the rest of the texture cannot be in a LUT, so they stay in the plugin.'],
+      ['Can I take the look out as a LUT?', 'Yes. The LUT button writes the color part as a .cube file. Grain, halation and the rest of the texture cannot be in a LUT, so they stay in the plugin.'],
       ['Does it work with the free version of DaVinci Resolve, or on Windows?', 'RoarFilm is made for DaVinci Resolve Studio on a Mac, and that is where we test it. There is no Windows version today.'],
       ['How much does it cost?', '€35 a month, €350 a year or €800 once for a lifetime licence, plus VAT where it applies. One user, up to 2 Macs, with a 14-day refund.'],
       ['What if I am offline on a shoot?', 'The licence is checked once a day and keeps working for 7 days without internet.'],

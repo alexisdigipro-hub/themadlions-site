@@ -252,7 +252,7 @@
 
 **Can I make a Super 8 or 16mm look with it?** Yes. Super 8 Summer, Super 8 Negative, Super 16 Music Video and Super 16 Night are ready looks. Film size, gate, weave, dust and grain are also there one by one.
 
-**Can I take the look out as a LUT?** Yes. Export LUT writes the color part as a .cube file. Grain, halation and the rest of the texture cannot be in a LUT, so they stay in the plugin.
+**Can I take the look out as a LUT?** Yes. The LUT button writes the color part as a .cube file. Grain, halation and the rest of the texture cannot be in a LUT, so they stay in the plugin.
 
 **Does it work with the free version of DaVinci Resolve, or on Windows?** RoarFilm is made for DaVinci Resolve Studio on a Mac, and that is where we test it. There is no Windows version today.
 
