@@ -1,6 +1,6 @@
 {
-  "version": "1.4",
-  "url": "https://roarstars.com/updates/roarfilm/RoarFilm-1.4.zip",
-  "sha256": "860c5fd8617e695958f767a007cf0afda029105ad1601de2a87defb020640f2c",
-  "notes": "Word buttons, a tidier panel, new controls for halation, bloom, grain, print and lens, and a licence."
+  "version": "1.4.1",
+  "url": "https://roarstars.com/updates/roarfilm/RoarFilm-1.4.1.zip",
+  "sha256": "207c6cdd237ab4e03bc643f786e1b550d70b02cfd41ff4f7c1fc943290ce00f6",
+  "notes": "Previous on the left, Next on the right."
 }

@@ -107,10 +107,10 @@
     addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); ask();
     $('.lk').hidden = false;
     lk.forEach((b) => b.addEventListener('click', async () => {
-      const n = ++pick, m = new Image(); m.src = b.dataset.src;
+      const n = ++pick, m = new Image(); m.sizes = lit.sizes; m.srcset = b.dataset.set || ''; m.src = b.dataset.src;
       lk.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
       try { await m.decode(); } catch (e) { /* the browser shows it when it can */ }
-      if (n === pick) { lit.src = m.src; t0 = 0; ask(); }
+      if (n === pick) { lit.srcset = m.srcset; lit.src = m.src; t0 = 0; ask(); }
     }));
   }
 
