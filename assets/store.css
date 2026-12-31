@@ -4,7 +4,7 @@ html.st { --card:#1b1b1b; --card2:#262522; --sep:var(--cffffff1f,#ffffff1f); --r
 .st body { text-align:left; font-weight:400; font-size:17px; }
 :where(.st) p { font-weight:400; }
 .st .fam { position:absolute; } .st .fam ~ main { padding-top:22px; }
-.st main { max-width:1240px; margin:auto; padding-inline:clamp(20px,3.4vw,48px); }
+.st main { max-width:1696px; margin:auto; padding-inline:clamp(20px,3.4vw,48px); }
 .st main section { max-width:none; margin:0; padding:0; } .st :focus-visible { outline-offset:2px; }
 .st .w { letter-spacing:.01em; } .st .w i { font-weight:300; }
 .st h1,.st h2 { text-wrap:balance; }
@@ -75,7 +75,7 @@ main .sf { max-width:640px; } main .sf input { height:48px; font-size:18px; bord
 .gl2 { display:flex; align-items:center; gap:14px; min-height:70px; font-size:17px; } .gl2 .ic { width:46px; height:46px; } .st [hidden] { display:none !important; } .none { margin-top:20px; font-size:18px; color:var(--muted); } .none a,.lo a,.inf a,.mo a { color:var(--gold); }
 
 /* a product */
-.pp { max-width:1000px; margin:auto; } .ban { position:relative; height:clamp(210px,28vw,340px); border-radius:var(--r); overflow:hidden; } .ban::after { content:''; position:absolute; inset:0; background:linear-gradient(#0000 40%,var(--c0f0f0fd9,#0f0f0fd9)); }
+.pp { max-width:1400px; margin:auto; } .ban { position:relative; height:clamp(210px,28vw,440px); border-radius:var(--r); overflow:hidden; } .ban::after { content:''; position:absolute; inset:0; background:linear-gradient(#0000 40%,var(--c0f0f0fd9,#0f0f0fd9)); }
 .phd { position:relative; display:flex; align-items:flex-end; gap:24px; margin:-54px 0 0; padding:0 26px; } .ic.xl { width:148px; height:148px; box-shadow:0 0 0 1px var(--cffffff33,#ffffff33),0 18px 44px var(--c000a,#000a); } .phd > div { flex:1; padding-top:70px; } .phd h1 { font-size:clamp(27px,3.4vw,40px); } .phd p { margin-top:6px; font-size:18px; line-height:1.3; color:var(--muted); }
 .ac { display:flex; align-items:center; gap:14px; margin-top:16px; } .st .pill { height:44px; padding:0 24px; font-size:17px; font-weight:600; } .st .pill.off { height:auto; min-height:44px; background:var(--cffffff1c,#ffffff1c); color:var(--muted); font-weight:500; } .pz { display:grid; font-size:19px; font-weight:600; line-height:1.1; } .pz small { font-size:14px; font-weight:400; color:var(--muted); } .shr { margin-left:auto; display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:none; color:var(--gold); cursor:pointer; } .shr:hover { background:var(--cffffff14,#ffffff14); }
 .st .appstore-row { justify-content:flex-start; margin:20px 26px 0; }
@@ -172,3 +172,9 @@ main .sf { max-width:640px; } main .sf input { height:48px; font-size:18px; bord
 /* the beta, low and small */
 .bt { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px 20px; } .bt a { display:flex; align-items:center; gap:10px; min-height:48px; } .bt .ic { width:32px; height:32px; border-radius:8px; } .bt .w { font-size:15px; } .bt a:hover .w { color:var(--gold); } @media (max-width:700px) { .bt { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:340px) { .bt { column-gap:10px; } .bt a { gap:7px; } .bt .ic { width:28px; height:28px; } .bt .w { font-size:13px; } }
+/* 40% wider (Alex, 31 Dec 2026): the content is 1600 px where the screen has them (it was 1144), a product 1400 (it was 1000). Lines of
+   text keep a length that reads well, and the slider never grows taller than the window */
+.st .famfoot > div { max-width:1600px; }
+.plain .text { max-width:1200px; margin-inline:auto; } .st .plain:has(.guide) > * { max-width:1200px; margin-inline:auto; } .plain:has(.gls) .text { max-width:none; } .plain .tile p,.plain .tile ul,.plain .tile ol { max-width:56em; }
+@media (min-width:1001px) { .sl { height:auto; min-height:560px; } .sw { padding:16px 0 10px; } .su { width:min(100%,860px,(100vh - 420px) * 1.6); min-width:min(100%,520px); } .lb { left:clamp(-215px,-15vw + 30px,-140px); } }
+@media (min-width:1500px) { .tiles { grid-template-columns:repeat(4,minmax(0,1fr)); } .rows.cols { grid-template-columns:repeat(3,minmax(0,1fr)); } .gh { height:240px; } .lt h1 { font-size:68px; } .lt p { font-size:21px; } .lt { padding:0 0 44px 44px; } .sx .w { font-size:40px; } .sx .o { font-size:21px; } }
