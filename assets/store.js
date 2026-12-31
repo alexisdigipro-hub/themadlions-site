@@ -10,8 +10,9 @@
   if (sr) {
     const n = sr.children.length, dt = $('.dt'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches; let i = 0, hold = false, moved = 0, timer;
     dt.innerHTML = '<i></i>'.repeat(n);
-    const mark = () => { const k = Math.round(sr.scrollLeft / sr.clientWidth); if (k === i && dt.children[i].className) return; dt.children[i].className = ''; i = k; dt.children[i].className = 'on'; };
+    const mark = () => { const k = Math.min(n - 1, Math.max(0, Math.round(sr.scrollLeft / (sr.clientWidth || 1)))); if (k === i && dt.children[i].className) return; dt.children[i].className = ''; i = k; dt.children[i].className = 'on'; };
     const step = (d) => { const k = (i + d + n) % n; sr.scrollTo({ left: k * sr.clientWidth, behavior: calm || Math.abs(k - i) > 1 ? 'auto' : 'smooth' }); };
+    const seen = () => { const r = sr.getBoundingClientRect(); return r.top > -80 && r.top + r.height * .6 < innerHeight; };
     const stop = () => { clearInterval(timer); };
     sr.addEventListener('scroll', mark, { passive: true });
     ['touchstart', 'wheel', 'pointerdown', 'keydown'].forEach((e) => sr.addEventListener(e, stop, { passive: true }));
@@ -21,7 +22,7 @@
     sr.addEventListener('keydown', (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); step(d); } });
     addEventListener('scroll', () => { moved = Date.now(); }, { passive: true });
     addEventListener('resize', () => { sr.scrollLeft = i * sr.clientWidth; });
-    if (!calm) timer = setInterval(() => { if (!hold && !document.hidden && scrollY < 300 && Date.now() - moved > 1500) step(1); }, 5000);
+    if (!calm) timer = setInterval(() => { if (!hold && !document.hidden && seen() && Date.now() - moved > 1500) step(1); }, 5000);
     mark();
   }
 

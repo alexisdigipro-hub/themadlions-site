@@ -92,12 +92,12 @@ ${gs.length ? guideShelf(gs) : ''}` }
   for (const k of all) if (stand.filter((x) => x === k).length !== 1) throw new Error(`store.mjs: ${k} must stand once on the first page (FIRST)`)
   const group = (f) => { const t = TOPICS.find((x) => x.slug === f.t)
     return `<article class="card cg"><a class="gh" href="/category/${t.slug}/"><img class="art" src="/img/p/p-${P[t.art]?.img || t.art}.webp?v=${V}" alt="" loading="lazy" decoding="async"><span class="tt"><h2>${t.name}</h2><small>${t.say}</small></span></a>${rows(f.ks)}</article>` }
-  // the slider on top (Alex, 31 Dec 2026): the finished products, each with its own screen (img/s/u-<key>.webp, 1200x750), over the
-  // lion, which is the background and not a slide. store.js moves it.
-  const slide = (p, i) => `<li class="sd" data-p="${p.k}"><a class="sx" href="${p.href}"><img class="su" src="/img/s/u-${p.k}.webp?v=${V}" alt="" width="1200" height="750"${i ? ' loading="lazy"' : ''} decoding="async">${wm(p)}<span class="o" data-one="${p.k}">${p.one}</span></a>${row(p.k).match(/<span class="cp">.*(?=<\/li>)/s)[0]}</li>`
+  // the slider on top (Alex, 31 Dec 2026): the finished products, each with its own screen (img/s/u-<key>.webp, 1200x750). The lion
+  // stands alone above it, with nothing over it (Alex, the same evening). store.js moves the slider.
+  const slide = (p, i) => `<li class="sd" data-p="${p.k}"><a class="sx" href="${p.href}"><img class="su" src="/img/s/u-${p.k}.webp?v=${V}"${['mail', 'pro'].includes(p.k) ? '' : ` srcset="/img/s/u-${p.k}.webp?v=${V} 1200w, /img/p/u-${p.k}.webp?v=${V} 1600w" sizes="(max-width:1000px) 92vw, 960px"`} alt="" width="1200" height="750"${i ? ' loading="lazy"' : ''} decoding="async">${wm(p)}<span class="o" data-one="${p.k}">${p.one}</span></a>${row(p.k).match(/<span class="cp">.*(?=<\/li>)/s)[0]}</li>`
   const arrow = (n, t, d) => `<button type="button" data-n="${n}" aria-label="${t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`
-  const today = () => `<section class="sl"><img class="lb" src="/img/p/h-lion2-s.webp" alt="" width="1600" height="895" fetchpriority="high"><div class="lt"><h1 class="w">${STAR}<span><i>ROAR</i>STARS</span></h1><p>${WHAT}</p></div>
-<div class="sw" role="group" aria-roledescription="carousel" aria-label="The products, one by one"><ul class="sr" tabindex="0">${stand.map((k) => P[k]).filter((p) => p.act).map(slide).join('\n')}</ul><div class="sn">${arrow(-1, 'The one before', 'M14.500 5.500L8 12l6.500 6.500')}<span class="dt" aria-hidden="true"></span>${arrow(1, 'The next one', 'M9.500 5.500L16 12l-6.500 6.500')}</div></div></section>
+  const today = () => `<section class="sl"><img class="lb" src="/img/p/h-lion2-s.webp" alt="" width="1600" height="895" fetchpriority="high"><div class="lt"><h1 class="w">${STAR}<span><i>ROAR</i>STARS</span></h1><p>${WHAT}</p></div></section>
+<section class="sw" aria-roledescription="carousel" aria-label="The products, one by one"><ul class="sr" tabindex="0">${stand.map((k) => P[k]).filter((p) => p.act).map(slide).join('\n')}</ul><div class="sn">${arrow(-1, 'The one before', 'M14.500 5.500L8 12l6.500 6.500')}<span class="dt" aria-hidden="true"></span>${arrow(1, 'The next one', 'M9.500 5.500L16 12l-6.500 6.500')}</div></section>
 ${chips(0, 1)}
 <div class="today">${FIRST.map((c) => `<div class="col">${c.map(group).join('\n')}</div>`).join('\n')}</div>
 ${guideShelf(GUIDES.slice(0, 8))}
