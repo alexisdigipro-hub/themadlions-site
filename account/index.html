@@ -841,19 +841,22 @@ footer a { color:var(--dim); }
 
   // ---------- an app asks to sign in (roar-connect, 3 Nov 2026) ----------
   const FN = URL + '/functions/v1/'
-  const CONNECT = new URLSearchParams(location.search).get('connect')
+  const CONNECT = new URLSearchParams(location.search).get('connect'), CONNECT_AS = new URLSearchParams(location.search).get('as')
   async function connectCall(body, s) {
     const r = await fetch(FN + 'roar-connect', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + s.access_token }, body: JSON.stringify(body) })
     const j = await r.json().catch(() => ({}))
     if (!r.ok || j.error) throw new Error(j.error || 'HTTP ' + r.status)
     return j
   }
+  // RoarSheet asks with the id it shares with roardino.com (31 Dec 2026): the address says which of the two it is
+  const nameOf = (j) => j.app === 'roardino' && CONNECT_AS === 'roarsheet' ? 'RoarSheet' : j.name
   async function showConnect(s) {
     const t = T()
     show($('home'), false); show($('connect'), true); say('cnErr'); say('cnNote')
     $('cnCode').textContent = CONNECT; show($('cnCodeRow'), true)
     try {
       const j = await connectCall({ do: 'look', code: CONNECT }, s)
+      j.name = nameOf(j)
       state.cnName = j.name
       $('cnTitle').textContent = t.cnTitle(j.name); $('cnSub').textContent = t.cnSub(j.name, s.user.email)
       show($('cnAllow'), true); show($('cnDeny'), true)
@@ -863,7 +866,7 @@ footer a { color:var(--dim); }
   $('cnAllow').onclick = async () => {
     const t = T(), { data } = await sb.auth.getSession(); say('cnErr')
     $('cnAllow').disabled = true
-    try { const j = await connectCall({ do: 'allow', code: CONNECT }, data.session); say('cnNote', t.cnDone(j.name)); show($('cnCodeRow'), false); show($('cnAllow'), false); show($('cnDeny'), false) }
+    try { await connectCall({ do: 'allow', code: CONNECT }, data.session); say('cnNote', t.cnDone(state.cnName)); show($('cnCodeRow'), false); show($('cnAllow'), false); show($('cnDeny'), false) }
     catch (x) { say('cnErr', /expired|used/i.test(x.message) ? t.cnGone : x.message) }
     finally { $('cnAllow').disabled = false }
   }

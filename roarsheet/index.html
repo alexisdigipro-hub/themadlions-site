@@ -1408,6 +1408,7 @@ async function roarAccountSignIn(say){
   try {
     say(T('Σύνδεση…'));
     const start = await call({ do: 'start', app: 'roardino' });
+    start.url += '&as=roarsheet'; // the id is shared with roardino.com, so the account page is told which name to show
     let allowed = false;
     if (acct) { try { await call({ do: 'allow', code: start.code }, acct.access_token); allowed = true; } catch (e) {} }
     if (!allowed) {
