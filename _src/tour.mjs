@@ -52,6 +52,7 @@ export const TOUR = {
       ['Compare looks', 'A still for each version', 'Nine at a time on your picture'],
       ['The same look next week', 'Look for the old project', 'Load Preset']]],
     fine: 'Every picture of a look was made by RoarFilm itself. The controls beside them are drawn after the plugin’s own, larger, so that they read on a phone. The names of the films are our own and describe the kind of film. RoarFilm is not made, sponsored or approved by any film maker.',
+  },
   mask: {
     panel: 'RoarFx Mask in the browser with the mask of a stage: a centre screen and two boxes on each side',
     ba: [['The screen', 'Drag the line. One video stretched over the whole wall, then one in each box.', 'A stage with one video across the whole LED wall, then with a video of its own in each box'],
