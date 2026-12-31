@@ -11,7 +11,7 @@ import { shop } from './shop.mjs'
 import { store } from './store.mjs'
 import { TOUR, tourHtml } from './tour.mjs'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 93 // raise it when anything in assets/ changes
+const V = 94 // raise it when anything in assets/ changes
 const DAY = '2026-12-31' // the day the words last changed: sitemap, guides, structured data. Change it with them.
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { if (/="undefined"/.test(s)) throw new Error(`${p}: a link without its address`); mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }

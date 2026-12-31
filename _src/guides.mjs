@@ -209,4 +209,29 @@ export const GUIDES = [
       ['With RoarSheet', p(`${SHEET} is a form in the browser, free with a Roar Account. You fill in the day once, weather and sunset come by themselves, and the crew gets a link that opens on any phone without an account. When the call changes, you press send again and the same link shows the new hour. It works in English and Greek.`)],
     ],
     q: [['Who makes the call sheet?', 'On larger shoots the second assistant director, checked by the first assistant director and production. On a small one, the producer or the director.'], ['Do small shoots need one?', 'Yes, if more than three people have to be in the same place. It can be half a page: hour, address, plan, phone.'], ['What is the general call?', 'The hour most of the crew has to be there. Anyone who comes earlier or later has their own call next to their name or department.'], ['What is the difference between a call sheet and a shooting schedule?', 'The schedule plans the whole shoot, day by day. The call sheet is one day of it, with hours, people and addresses.']] },
+
+  { slug: 'film-emulation-plugins-davinci-resolve', on: '2026-12-31', k: ['film'], t: 'Film Emulation Plugins for DaVinci Resolve Compared', h: 'Film emulation plugins for DaVinci Resolve, compared',
+    d: 'Dehancer, Filmbox, FilmConvert Nitrate, EMUL8, Film Look Creator and RoarFilm side by side: official prices, systems, trials, and who each one is for.',
+    a: `If you have DaVinci Resolve Studio, start with Film Look Creator, because you already own it. FilmConvert Nitrate has the lowest price to buy once. Dehancer and Filmbox run in many programs, on Windows too. ${FILM} is for people who work in Resolve Studio on a Mac and want film stock, print, grain, halation and small film formats in one effect.`,
+    s: [
+      ['Prices, side by side', table(['Plugin', 'Subscription', 'Pay once', 'Runs on', 'Free trial'], [
+        ['RoarFilm', '€35 a month or €350 a year', '€800', 'Mac, Resolve Studio', 'No, 14-day refund'],
+        ['Dehancer, Video & Photo', '$29 a month, billed $348 a year', '$1,099, Pro for Resolve', 'Resolve and other programs', 'Yes, download and try'],
+        ['Filmbox Pro', '$129 for 3 months or $349 a year', '$999', 'Mac, Windows, Linux, Resolve and others', '14 days'],
+        ['Filmbox Looks', '$29 for 3 months or $69 a year', '$199', 'Mac, Windows, Linux, Resolve and others', '14 days'],
+        ['FilmConvert Nitrate', 'None listed', '$119 on offer, $149 list, for Resolve', 'Mac and Windows', 'Yes'],
+        ['EMUL8 V4', 'None', 'From €149', 'Resolve and Final Cut Pro', 'No download trial'],
+        ['Film Look Creator', 'None', 'Part of Resolve Studio', 'Wherever Resolve Studio runs', 'Not needed']]) + p('Prices from the makers’ own pages: <a href="https://www.dehancer.com/pricing">Dehancer</a>, <a href="https://videovillage.com/filmbox/buy.html">Filmbox</a>, <a href="https://www.filmconvert.com/purchase">FilmConvert</a>. EMUL8 from <a href="https://www.newsshooter.com/2026/12/19/emul8-v4-film-emulation-plugin-for-davinci-resolve-final-cut-pro/">Newsshooter</a>, 19 December 2026. All checked on 31 December 2026, before tax. Prices change, so look there before you decide. We make RoarFilm.')],
+      ['What each one is best at', table(['Plugin', 'Choose it when'], [
+        ['Film Look Creator', 'You want a film feel today, with nothing to buy or install'],
+        ['FilmConvert Nitrate', 'You want one payment and a simple start. Halation is a separate add-on, $49'],
+        ['EMUL8 V4', 'You want one payment, separate modules, or you also cut in Final Cut Pro'],
+        ['Filmbox', 'You need many stocks, 98 in Pro, or several programs and systems in one facility'],
+        ['Dehancer', 'You work in photo and video, in many programs, with one subscription'],
+        ['RoarFilm', 'You finish in Resolve Studio on a Mac and want the whole chain, from negative to dust, in one effect']])],
+      ['What you get in RoarFilm', p(`Thirty ready looks, 56 film stocks and five prints, with grain, halation, bloom, weave, dust and film gate in the same effect. Template Sheet shows nine looks at once on your own shot. It reads the log of most cameras, writes the color part as a LUT, and one licence covers two Macs. See <a href="/products/roarfilm/">every control, with before and after</a>.`)],
+      ['When RoarFilm is not for you', ul('You work on Windows or Linux. There is no version for them.', 'You cut in Premiere Pro, Final Cut Pro or After Effects. RoarFilm is made only for Resolve.', 'You need the names of real film stocks in the menu. Ours are our own and describe the kind of film.', 'You want the lowest price. FilmConvert, EMUL8 and Filmbox Looks cost less.')],
+      ['How to test any of them', ol('Take three of your own shots: a face in daylight, a night with lamps, and a bright sky.', 'Correct them first, the same way for every plugin.', 'Set all of them to the same kind of film, for example a daylight negative with a print.', 'Look at the skin, then the highlights, then the darkest corner.', 'Render ten seconds and time it on your own machine.')],
+    ],
+    q: [['Is a film emulation plugin better than a LUT?', 'It does more. A LUT changes colour and contrast. A plugin also adds grain, halation, bloom and movement, which depend on the picture around each pixel or on time.'], ['Which film emulation is free?', 'Film Look Creator costs nothing extra if you own DaVinci Resolve Studio. The free version of Resolve does not have it.'], ['Is there a Dehancer alternative for Mac?', 'Yes. Filmbox, FilmConvert Nitrate, EMUL8 and RoarFilm all run in DaVinci Resolve on a Mac. RoarFilm needs the Studio version.'], ['Which one is the most accurate?', 'There is no independent measurement we could cite, so we do not claim it. Test them on your own shots.']] },
 ]

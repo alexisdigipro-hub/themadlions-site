@@ -119,6 +119,7 @@
 - [How to add film grain in DaVinci Resolve](https://roarstars.com/guides/film-grain-davinci-resolve/): Add film grain in DaVinci Resolve Studio or in the free version, choose the size for 8mm, 16mm or 35mm, and stop YouTube from turning it into mush.
 - [How to make a crash zoom in DaVinci Resolve](https://roarstars.com/guides/crash-zoom-davinci-resolve/): Make a 70s crash zoom in DaVinci Resolve from a still shot: keyframes, easing, motion blur, shake and how far you can go before the picture gets soft.
 - [How to make a call sheet](https://roarstars.com/guides/how-to-make-a-call-sheet/): What goes on a call sheet, in what order, when to send it, and what to do when the hour changes at night. With a checklist and a free tool.
+- [Film emulation plugins for DaVinci Resolve, compared](https://roarstars.com/guides/film-emulation-plugins-davinci-resolve/): Dehancer, Filmbox, FilmConvert Nitrate, EMUL8, Film Look Creator and RoarFilm side by side: official prices, systems, trials, and who each one is for.
 
 ## Other pages
 - [Prices](https://roarstars.com/pricing/) and as plain text: https://roarstars.com/pricing.txt

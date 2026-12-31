@@ -119,7 +119,7 @@ export const SEO = {
   film: { title: 'RoarFilm: Film Look Plugin for DaVinci Resolve', desc: 'A film emulation plugin for DaVinci Resolve Studio on Mac: 30 looks, 56 film stocks, prints, grain, halation, Super 8 and 16mm. From €35 a month.',
     what: 'A film look plugin for DaVinci Resolve.', os: 'macOS',
     about: 'RoarFilm is an OpenFX plugin for DaVinci Resolve Studio on Mac that makes digital video look like it was shot on film. It follows the same road as the real thing: light, a camera film, a print, then halation, bloom, grain, projector and dust. You start from one of 30 ready looks or from zero, and every part has its own controls.',
-    guides: ['film-look-davinci-resolve', 'halation-davinci-resolve', 'super-8-look-davinci-resolve', '16mm-look-davinci-resolve', 'film-grain-davinci-resolve'],
+    guides: ['film-look-davinci-resolve', 'halation-davinci-resolve', 'super-8-look-davinci-resolve', '16mm-look-davinci-resolve', 'film-grain-davinci-resolve', 'film-emulation-plugins-davinci-resolve'],
     faq: [
       ['What does RoarFilm do?', 'It gives digital footage the look of film inside DaVinci Resolve Studio. It models a camera film and a print, and adds grain, halation, bloom, lens softness, gate weave, dust and scratches, each with its own switch and sliders.'],
       ['Which film stocks does it have?', '56: color negative, slide and black and white, for cinema and for photography. The names say what each one is, such as Cinema 500 Tungsten, Modern or Slide 64, Heritage: the kind, the speed, the light it was made for and its character. One approximation of our own is marked in the menu. There are also five print stocks, a digital scan and a flat film scan for your own grade.'],
