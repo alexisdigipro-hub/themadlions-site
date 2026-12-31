@@ -57,7 +57,7 @@ const IC = {
   any: svg('<rect x="2.500" y="4" width="15" height="11" rx="2"/><path d="M7 19h6M10 15v4"/><rect x="15.500" y="9" width="6" height="11" rx="1.500"/>'),
 }
 
-export function store({ PRODUCTS: P, BETA, V, page, STAR, URL_, MENU, bar, WHAT }) {
+export function store({ PRODUCTS: P, BETA, V, page, STAR, URL_, MENU, bar }) {
   const all = Object.keys(P)
   // a product nobody has put on a shelf still has a place
   const lost = all.filter((k) => !CATS.some((c) => c.ks.includes(k)))
@@ -96,7 +96,7 @@ ${gs.length ? guideShelf(gs) : ''}` }
   // slider; then the finished products in depth, each with its own screen (img/s/u-<key>.webp, 1200x750). --d is how many places a
   // product stands from the middle; store.js moves it and builds the row of icons.
   const slide = (p, i) => `<li class="sd" data-p="${p.k}" style="--d:${i}"><a class="sx" href="${p.href}"><img class="su" src="/img/s/u-${p.k}.webp?v=${V}"${['mail', 'pro'].includes(p.k) ? '' : ` srcset="/img/s/u-${p.k}.webp?v=${V} 1200w, /img/p/u-${p.k}.webp?v=${V} 1600w" sizes="(max-width:1000px) 92vw, 960px"`} alt="" width="1200" height="750"${i ? ' loading="lazy"' : ''} decoding="async">${wm(p)}<span class="o" data-one="${p.k}">${p.one}</span></a>${row(p.k).match(/<span class="cp">.*(?=<\/li>)/s)[0].replace('</a></span>', '</a><small>free</small></span>')}</li>`
-  const today = () => `<section class="sl"><img class="lb" src="/img/p/lion-cut.webp?v=${V}" srcset="/img/p/lion-cut-s.webp?v=${V} 900w, /img/p/lion-cut.webp?v=${V} 1800w" sizes="(max-width:700px) 540px, 1200px" alt="" width="1800" height="1119" fetchpriority="high"><div class="lt"><h1 class="w">${STAR}<span><i>ROAR</i>STARS</span></h1><p>${WHAT}</p></div></section>
+  const today = () => `<section class="sl"><img class="lb" src="/img/p/lion-cut.webp?v=${V}" srcset="/img/p/lion-cut-s.webp?v=${V} 900w, /img/p/lion-cut.webp?v=${V} 1800w" sizes="(max-width:700px) 540px, 1200px" alt="" width="1800" height="1119" fetchpriority="high"><div class="lt"><h1 class="w">${STAR}<span><i>ROAR</i>STARS</span></h1><p>Shop the stars. Some shine for free.</p></div></section>
 <section class="sw" aria-roledescription="carousel" aria-label="The products, one by one"><ul class="sr" tabindex="0">${(() => { const on = stand.map((k) => P[k]).filter((p) => p.act); return on.map((p, i) => slide(p, i > on.length / 2 ? i - on.length : i)).join('\n') })()}</ul><div class="dk"></div></section>
 ${chips(0, 1)}
 <div class="today">${FIRST.map((c) => `<div class="col">${c.map(group).join('\n')}</div>`).join('\n')}</div>

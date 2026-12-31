@@ -10,7 +10,7 @@ import { GUIDES } from './guides.mjs'
 import { shop } from './shop.mjs'
 import { store } from './store.mjs'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 81 // raise it when anything in assets/ changes
+const V = 82 // raise it when anything in assets/ changes
 const DAY = '2026-12-31' // the day the words last changed: sitemap, guides, structured data. Change it with them.
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { if (/="undefined"/.test(s)) throw new Error(`${p}: a link without its address`); mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
@@ -142,7 +142,7 @@ ${fam ? AHEAD + '\n' : ''}</body>
 if (!only) out(file, make())
 if (fam) out('themes/store/' + file, make(STORE.view(path, body)))
 }
-const STORE = store({ PRODUCTS, BETA, V, page, STAR, URL_, MENU, bar, WHAT })
+const STORE = store({ PRODUCTS, BETA, V, page, STAR, URL_, MENU, bar })
 // what only the theme `store` has; in `classic` the address leads to its place on the first page
 for (const [path, [t, d, b, old]] of Object.entries(STORE.extra)) {
   doc(path, t, d, b, { noindex: 1, only: 1 })
