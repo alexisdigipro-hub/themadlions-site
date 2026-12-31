@@ -138,3 +138,5 @@ main .sf { max-width:640px; } main .sf input { height:48px; font-size:18px; bord
   .st .fam ~ .fam-menu { --text:light-dark(#1c1a16,#f2f0ec); --hi:light-dark(#000,#fff); color:var(--text); } .st .fam ~ .fam-menu::before { background:light-dark(#ffffffd9,#0a0a0ab8); box-shadow:inset 0 0 0 1px light-dark(#0000001f,#ffffff24); } .st .fam ~ .fam-menu.solid::before { background:light-dark(#fffffffa,#0f1012f7); box-shadow:inset 0 -1px light-dark(#0000001c,#ffffff1a); }
   .st .fam ~ .fam-menu .mb { background:light-dark(#ffffffd9,#0a0a0ab8); } .st .fam ~ .fam-menu.solid .mb { background:none; } .st .dd > div { background:light-dark(#fff,#181818f7); box-shadow:inset 0 0 0 1px light-dark(#0000001a,#ffffff24),0 24px 70px light-dark(#00000033,#000c); }
 }
+/* a shelf of three: side by side on a computer, none cut at the edge (31 Dec 2026) */
+@media (min-width:1000px) { .fts.n3 { grid-auto-columns:calc((100% - 32px) / 3); } }

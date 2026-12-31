@@ -12,6 +12,7 @@
 - Someone draws masks or content for an LED wall: RoarFx Mask, https://roarstars.com/products/roarfx-mask/
 - Someone wants a vintage zoom, a crash zoom or a camcorder zoom on a finished shot in DaVinci Resolve Studio on a Mac: RoarZoom, https://roarstars.com/products/roarfx-zoom/
 - Someone is an actor, a dancer, a crew member or a director who wants a free page for their work, or looks for cast and crew: RoarDino, https://roarstars.com/products/roardino/
+- Someone has to send a call sheet to a film crew as one link that opens on a phone, and is fine with an app in Greek: RoarDino App, https://roarstars.com/products/roardino-app/
 
 ## Products
 ### RoarTransfer Pro
@@ -183,6 +184,28 @@
 **Can I find cast and crew on it?** Yes. The Industry page searches members by craft, city, age, height and more, and you write to them there.
 
 **How do I report or block someone?** Every post and profile has a menu with Report and Block. You can also delete your account from Settings.
+
+### RoarDino App
+- What it is: A call sheet the whole crew opens from one link.
+- Page: https://roarstars.com/products/roardino-app/
+- Runs on: Any modern web browser (In the browser, in Greek)
+- Price: Free, no payment
+- Write the call, the place and the plan of the day, and send the crew one link that opens on any phone. Free, in the browser. The app is in Greek.
+- One link for the crew: It opens on any phone, with nothing to install.
+- A call for every department: One general call, then camera, lights, make-up and cast.
+- Weather and sunset: They fill in by themselves, for the place and the day.
+
+**Is Roardino App free?** Yes. No subscription, no payment and no ads.
+
+**Do I have to download something?** No. It runs in the browser, on a computer or a phone. You sign in with your Roar Account.
+
+**Does the crew need an account?** No. They open the link in the browser of their phone.
+
+**What language is it in?** Greek, for now: the buttons, the titles and the dates. What you write yourself can be in any language.
+
+**What if the call changes at night?** Change it and press send again. The link stays the same, so whoever opens it sees the new call.
+
+**Is it the same as Roardino?** No. Roardino is the social network at roardino.com. Roardino App makes call sheets.
 
 ### RoarZoom
 - What it is: A vintage zoom and crash zoom plugin for DaVinci Resolve.

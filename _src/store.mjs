@@ -11,7 +11,7 @@ import { withIcons } from './icons.mjs'
 export const CATS = [
   { slug: 'apps', name: 'Apps', say: 'For every day, on your computer and in the browser.', ks: ['mail', 'me', 'play', 'ref'], ic: 'apps', tab: 1, face: 'me' },
   { slug: 'plugins', name: 'Plugins', say: 'RoarFx, for DaVinci Resolve.', ks: ['edit', 'mask', 'zoom', 'lens'], ic: 'plug', tab: 1, face: 'lens' },
-  { slug: 'online', name: 'Online', say: 'In the browser, nothing to install.', ks: ['pro', 'social'], ic: 'globe', tab: 1, face: 'social' },
+  { slug: 'online', name: 'Online', say: 'In the browser, nothing to install.', ks: ['pro', 'social', 'ordino'], ic: 'globe', tab: 1, face: 'social' },
 ]
 // The categories (Alex, 29 Dec 2026: "maybe it should have categories too, like in the App Store"): what a thing is for, across the
 // shelves, so one product may stand in two. ks: products, bs: apps in beta. Goods that are not apps get a line of their own here,
@@ -22,9 +22,9 @@ const TOPICS = [
   { slug: 'photo', name: 'Photo', say: 'Show pictures, pick them, put them in order.', ks: ['pro', 'ref'], bs: ['photos', 'morph'], ic: 'photo', art: 'photos' },
   { slug: 'music', name: 'Music and sound', say: 'Hear every version, and send it.', ks: ['play', 'pro'], bs: ['cast'], ic: 'music', art: 'play' },
   { slug: 'people', name: 'Mail and people', say: 'Write, talk, find each other.', ks: ['mail', 'me', 'social'], bs: [], ic: 'people', art: 'me' },
-  { slug: 'work', name: 'Plan and share', say: 'The plan, the files and the answers in one place.', ks: ['me', 'pro'], bs: ['writer', 'list', 'ordino', 'kit'], ic: 'work', art: 'ordino' },
+  { slug: 'work', name: 'Plan and share', say: 'The plan, the files and the answers in one place.', ks: ['me', 'pro', 'ordino'], bs: ['writer', 'list', 'kit'], ic: 'work', art: 'ordino' },
   { slug: 'ai', name: 'For AI', say: 'Get a character or a shot ready for AI models.', ks: ['ref'], bs: ['3d'], ic: 'ai', art: 'ref' },
-  { slug: 'free', name: 'Free', say: 'No payment to start.', ks: ['mail', 'me', 'play', 'ref', 'social'], bs: [], ic: 'free', art: 'mail' },
+  { slug: 'free', name: 'Free', say: 'No payment to start.', ks: ['mail', 'me', 'play', 'ref', 'social', 'ordino'], bs: [], ic: 'free', art: 'mail' },
 ]
 // Today, from the top: a card of one product (k), or a card with a list (list). wide: the bigger of the two in a row on a computer.
 const TODAY = [
@@ -84,7 +84,7 @@ export function store({ PRODUCTS: P, BETA, V, page, STAR, URL_, MENU, bar, WHAT 
     if (t.ks.length + bs.length < 2) throw new Error(`store.mjs: the category ${t.slug} is almost empty`)
     return `<header class="hdr"><p class="day">Category</p><h1 class="big">${t.name}</h1><p class="sub">${t.say}</p></header>
 ${chips(t.slug)}
-<div class="rail fts${t.ks.length === 1 ? ' one' : ''}">${t.ks.map(feat).join('')}</div>
+<div class="rail fts${t.ks.length === 1 ? ' one' : t.ks.length === 3 ? ' n3' : ''}">${t.ks.map(feat).join('')}</div>
 ${shelf('In the shop', rows(t.ks, 'cols'))}
 ${bs.length ? shelf('In beta', `<ul class="rows cols">${bs.map(brow).join('')}</ul>`, '/beta/') : ''}
 ${gs.length ? guideShelf(gs) : ''}` }
@@ -105,7 +105,7 @@ ${guideShelf(GUIDES.slice(0, 8))}`
   const feat = (k, i) => { const p = P[k]; return `<a class="ft2" data-p="${k}" href="${p.href}"><small>${p.act ? p.offer ? `<span data-offer="${k}">${p.offer}</span>` : paid(p) ? `${p.price} ${p.per}` : 'Free' : 'Coming soon'}</small>${wm(p, 'b')}<span class="on2" data-one="${k}">${p.one}</span><span class="sc">${photo(p, i === 0)}<img class="ui" src="/img/p/u-${p.img}.webp?v=${V}" alt="${p.title} on the screen" loading="lazy" decoding="async"></span></a>` }
   const catPage = (c) => { const gs = GUIDES.filter((g) => g.k.some((k) => c.ks.includes(k))); return `<header class="hdr"><h1 class="big">${c.name}</h1><p class="sub">${c.say}</p></header>
 ${chips()}
-<div class="rail fts">${c.ks.map(feat).join('')}</div>
+<div class="rail fts${c.ks.length === 3 ? ' n3' : ''}">${c.ks.map(feat).join('')}</div>
 ${shelf(`All ${c.name === 'Online' ? 'online services' : c.name.toLowerCase()}`, rows(c.ks, 'cols'))}
 ${gs.length ? guideShelf(gs) : ''}` }
   const betaPage = () => `<header class="hdr"><h1 class="big">Beta</h1><p class="sub">Free to try while we finish them.</p></header>
