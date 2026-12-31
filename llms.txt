@@ -12,7 +12,7 @@
 - Someone draws masks or content for an LED wall: RoarFx Mask, https://roarstars.com/products/roarfx-mask/
 - Someone wants a vintage zoom, a crash zoom or a camcorder zoom on a finished shot in DaVinci Resolve Studio on a Mac: RoarZoom, https://roarstars.com/products/roarfx-zoom/
 - Someone is an actor, a dancer, a crew member or a director who wants a free page for their work, or looks for cast and crew: RoarDino, https://roarstars.com/products/roardino/
-- Someone has to send a call sheet to a film crew as one link that opens on a phone, and is fine with an app in Greek: RoarDino App, https://roarstars.com/products/roardino-app/
+- Someone has to send a call sheet to a film crew as one link that opens on a phone,: RoarSheet, https://roarstars.com/products/roarsheet/
 
 ## Products
 ### RoarTransfer Pro
@@ -71,12 +71,12 @@
 - Price: Free, no payment
 - A free social place for actors, dancers, directors, photographers and crews: a page for your work, a search for cast and crew, a feed, stories and chat.
 
-### RoarDino App
+### RoarSheet
 - What it is: A call sheet the whole crew opens from one link.
-- Page: https://roarstars.com/products/roardino-app/
-- Runs on: Any modern web browser (In the browser, in Greek)
+- Page: https://roarstars.com/products/roarsheet/
+- Runs on: Any modern web browser (In the browser, on a phone or a computer)
 - Price: Free, no payment
-- Write the call, the place and the plan of the day, and send the crew one link that opens on any phone. Free, in the browser. The app is in Greek.
+- Write the call, the place and the plan of the day, and send the crew one link that opens on any phone. Free, in the browser, in English and Greek.
 
 ### RoarZoom
 - What it is: A vintage zoom and crash zoom plugin for DaVinci Resolve.
