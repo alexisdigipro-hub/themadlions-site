@@ -38,7 +38,7 @@ async function resend(id: string) {
   if (l.status !== 'active') return json({ error: 'not_active' }, 409)
   if (!l.email) return json({ error: 'no_email' }, 409)
   const dl = `${URL_}/functions/v1/store-license?action=download&key=${encodeURIComponent(l.license_key)}`
-  const name = ({ 'roarfx-editing': 'EditPanel', 'roarfx-zoom': 'RoarZoom', 'roarfx-grid': 'RoarGrid' } as Record<string, string>)[l.product] || 'RoarStars'
+  const name = ({ 'roarfx-editing': 'EditPanel', 'roarfx-zoom': 'RoarZoom', 'roarfx-grid': 'RoarGrid', 'roarfilm': 'RoarFilm' } as Record<string, string>)[l.product] || 'RoarStars'
   const line = `Here is your ${name} licence key again. It is the same key, and it works on up to 2 Macs.`
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST', headers: { Authorization: `Bearer ${Deno.env.get('RESEND_API_KEY')}`, 'Content-Type': 'application/json' },
