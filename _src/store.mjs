@@ -6,7 +6,7 @@ import { SEO } from './seo.mjs'
 import { GUIDES } from './guides.mjs'
 import { SHOP } from './shop.mjs'
 import { HOW } from './how.mjs'
-import { TOUR } from './tour.mjs'
+import { TOUR, tourHtml } from './tour.mjs'
 import { withIcons } from './icons.mjs'
 
 export const CATS = [
@@ -127,11 +127,6 @@ ${BETA.map(([g]) => shelf(g, `<ul class="rows cols">${beta.filter((b) => b.g ===
   // a small tour of the app in pictures: a row on a computer, one after the other under the thumb on a phone
   const how = (p) => { const s = HOW[p.k]; if (!s) throw new Error(`how.mjs: no steps for ${p.k}`)
     return `<section class="sh how" id="how"><div class="hd"><h2>How it works</h2></div><ol class="hw n${s.length}">${s.map(([h, t], i) => `<li><img src="/img/how/${p.k}-${i + 1}.webp?v=${V}" alt="${p.title}: ${h}" width="800" height="450" loading="lazy" decoding="async"><b>${h}</b><span>${t}</span></li>`).join('')}</ol></section>` }
-  // the long tour: before and after, one job step by step, by hand and with the app
-  const tour = (p, t) => { const nb = (x) => x.replaceAll('B-roll', '<span class="nb">B-roll</span>'), im = (n, alt, w = 1000, h = 625) => `<img src="/img/t/${p.k}-${n}.webp?v=${V}" alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async">`
-    return `<section class="sh" id="before-after"><div class="hd mid"><h2>Before and after</h2></div><div class="bas">${t.ba.map(([h, say, alt], i) => `<figure class="ba"><div class="bx">${im(`ba${i + 1}a`, alt, 1200, 750)}${im(`ba${i + 1}b`, '', 1200, 750)}<span>Before</span><span>After</span><i></i><input type="range" min="0" max="100" value="50" aria-label="${h}: how much of the before you see"></div><figcaption><b>${h}</b>${say}</figcaption></figure>`).join('')}</div></section>
-<section class="sh" id="how"><div class="hd mid"><h2>${t.job[0]}</h2></div><p class="tl">${nb(t.job[1])}</p><ol class="ts">${t.steps.map(([h, say, got], i) => `<li><div class="th"><h3>${h}</h3><p>${nb(say)}</p></div><figure>${im(`${i + 1}a`, `${p.title}: the button for “${h}”`)}<figcaption>You press</figcaption></figure><figure>${im(`${i + 1}b`, got)}<figcaption>${got}</figcaption></figure></li>`).join('')}</ol></section>
-<section class="sh"><div class="hd mid"><h2>By hand, or with ${t.swap[0]}</h2></div><table class="swp"><thead><tr><th>By hand</th><th></th><th>With ${t.swap[0]}</th></tr></thead><tbody>${t.swap[1].map(([w, a, b]) => `<tr><td>${a}</td><th scope="row">${w}</th><td>${b}</td></tr>`).join('')}</tbody></table>${t.fine ? `<p class="tf">${nb(t.fine)}</p>` : ''}</section>` }
   const product = (p, classic) => {
     const x = SEO[p.k], c = catOf(p.k), tr = TOUR[p.k], own = p.k === 'pro' || p.k === 'edit' || p.k === 'mask' || p.k === 'zoom' || p.k === 'lens' || p.k === 'me' ? page('product-' + p.k) : '', gs = x.guides.map((g) => GUIDES.find((y) => y.slug === g))
     const badge = classic.match(/<div class="appstore-row".*?<\/div>/s)?.[0] || '', legal = classic.match(/href="([^"]+)">Privacy and terms</)?.[1]
@@ -142,8 +137,8 @@ ${BETA.map(([g]) => shelf(g, `<ul class="rows cols">${beta.filter((b) => b.g ===
 <div class="pp"><div class="ban">${photo(p, 1)}</div>
 <header class="phd">${icon(p.k, 'xl').replace(' loading="lazy"', '')}<div>${wm(p, 'h1')}<p data-one="${p.k}">${p.one}</p><div class="ac">${main}<span class="pz">${p.price}<small>${p.per.replace(/^(a month|one payment).*/, '$1')}</small></span><button class="shr" type="button" aria-label="Share ${p.title}" data-t="${p.title}">${IC.share}</button></div></div></header>${badge}
 <dl class="facts">${facts.map(([a, b, d]) => `<div><dt>${a}</dt><dd><b>${b}</b><span>${d}</span></dd></div>`).join('')}</dl>
-<section class="sh pv"><div class="hd"><h2>Preview</h2></div><img src="/img/${tr ? `t/${p.k}-panel` : `p/u-${p.img}`}.webp?v=${V}" alt="${tr ? tr.panel : `${p.title} on the screen`}" width="1600" height="${p.img === 'mail' ? 782 : 1000}"></section>
-${tr ? tour(p, tr) : how(p)}
+<section class="sh pv"><div class="hd"><h2>Preview</h2></div><img src="/img/${tr ? `t/${p.k}-panel` : `p/u-${p.img}`}.webp?v=${V}" alt="${tr ? tr.panel : `${p.title} on the screen`}" width="1600" height="${p.img === 'mail' && !tr ? 782 : 1000}"></section>
+${tr ? tourHtml(p, tr, V) : how(p)}
 <section class="sh ab"><div class="hd"><h2>${x.what}</h2></div>${x.about ? `<p class="lo">${x.about}</p>` : ''}<ul class="u">${p.u.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('')}</ul>${p.more ? `<p class="mo"><a href="${p.more}">Everything it does</a></p>` : ''}</section>
 ${p.get ? `<section class="sh" id="get"><div class="hd"><h2>Download</h2></div><ul class="dl">${p.get.map(([a, h]) => `<li>${a}<a class="cap" data-act="${p.k}" href="${h}" aria-label="Download for ${a}">Get</a></li>`).join('')}</ul></section>` : ''}
 ${pl}${!pl && !p.act && p.say ? `<p class="say2">${p.say}</p>` : ''}

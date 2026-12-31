@@ -9,8 +9,9 @@ import { SEO } from './seo.mjs'
 import { GUIDES } from './guides.mjs'
 import { shop } from './shop.mjs'
 import { store } from './store.mjs'
+import { TOUR, tourHtml } from './tour.mjs'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 82 // raise it when anything in assets/ changes
+const V = 83 // raise it when anything in assets/ changes
 const DAY = '2026-12-31' // the day the words last changed: sitemap, guides, structured data. Change it with them.
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { if (/="undefined"/.test(s)) throw new Error(`${p}: a link without its address`); mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
@@ -275,4 +276,7 @@ Allow: /
 Sitemap: ${URL_}/sitemap.xml
 # For language models: ${URL_}/llms.txt (everything: /llms-full.txt, prices: /pricing.txt)
 `)
+// RoarAiLookFixer's page is made by the Worker: its tour goes there as one string
+{ const w = join(SRC, 'worker.js'), t = TOUR.aifix, a = readFileSync(w, 'utf8'), b = a.replace(/const AIFIX_TOUR = .*?; \/\/ tour:end/s, () => `const AIFIX_TOUR = ${JSON.stringify(`<section class="sh pv"><div class="hd"><h2>Preview</h2></div><img src="/img/t/aifix-panel.webp?v=${V}" alt="${t.panel}" width="1600" height="1000"></section>\n` + tourHtml({ k: 'aifix', title: 'RoarAiLookFixer' }, t, V))}; // tour:end`)
+  if (a !== b) writeFileSync(w, b) }
 console.log('built', all.length + 2, 'pages')
