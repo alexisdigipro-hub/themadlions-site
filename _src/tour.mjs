@@ -51,6 +51,6 @@ export const TOUR = {
       ['Super 8', 'Grain, a mask, weave and dust one by one', 'Pick Super 8 Summer'],
       ['Compare looks', 'A still for each version', 'Nine at a time on your picture'],
       ['The same look next week', 'Look for the old project', 'Load Preset']]],
-    fine: 'Every picture of a look was made by RoarFilm itself. The controls beside them are drawn after the plugin’s own, larger, so that they read on a phone. Kodak, Fujifilm, Ilford and the names of their films are trademarks of their owners. RoarFilm is not made, sponsored or approved by them; the names only say which film a setting is modelled on.',
+    fine: 'Every picture of a look was made by RoarFilm itself. The controls beside them are drawn after the plugin’s own, larger, so that they read on a phone. The names of the films are our own and describe the kind of film. RoarFilm is not made, sponsored or approved by any film maker.',
   },
 }

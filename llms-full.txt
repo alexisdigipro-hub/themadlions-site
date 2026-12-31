@@ -244,9 +244,9 @@
 
 **What does RoarFilm do?** It gives digital footage the look of film inside DaVinci Resolve Studio. It models a camera film and a print, and adds grain, halation, bloom, lens softness, gate weave, dust and scratches, each with its own switch and sliders.
 
-**Which film stocks does it have?** 56: color negative, slide and black and white films by Kodak, Fujifilm and Ilford, for cinema and for photography, and one approximation of our own that is marked in the menu. There are also five print stocks, a digital scan and a flat film scan for your own grade.
+**Which film stocks does it have?** 56: color negative, slide and black and white, for cinema and for photography. The names say what each one is, such as Cinema 500 Tungsten, Modern or Slide 64, Heritage: the kind, the speed, the light it was made for and its character. One approximation of our own is marked in the menu. There are also five print stocks, a digital scan and a flat film scan for your own grade.
 
-**How close is it to real film?** The tone curves come from the public data sheets of the makers. Where a data sheet says less, the missing part comes from a related film. Halation, bloom, weave and dust are our own models. It is made from data, not from scans of each film.
+**How close is it to real film?** The tone curves come from published data sheets of real films. Where a data sheet says less, the missing part comes from a related film. Halation, bloom, weave and dust are our own models. It is made from data, not from scans of each film.
 
 **Which cameras does it work with?** It reads 29 kinds of picture, among them Rec.709, DaVinci Wide Gamut, ARRI LogC3 and LogC4, Sony S-Log2 and S-Log3, RED Log3G10, Blackmagic Gen 5, Canon Log, V-Log, N-Log, F-Log, D-Log, Apple Log and ACES. You choose what you shot in Input and what you want back in Output.
 
