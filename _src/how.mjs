@@ -40,7 +40,7 @@ export const HOW = {
   film: [['Tell it what you shot', 'Rec.709, log or RAW, from 29 choices.'],
     ['Pick a look', 'Thirty of them, on your own picture.'],
     ['Make it yours', 'Film, print, grain and halation, each with its own control.']],
-  lens: [['Pick a recipe', 'An old lens, a film look, grain and glow, together.'],
-    ['Place the sharp area', 'Drag it on the face, or wherever the eye should go.'],
-    ['Finish the look', 'Grain, halation and the frame, each with its own control.']],
+  lens: [['Pick a lens', 'Spherical or anamorphic. Its real values fill every setting.'],
+    ['Point at the focus', 'It reads the depth of the shot itself: the face stays sharp, the rest falls away.'],
+    ['Change any of it', 'Bokeh, softness and geometry, one setting at a time.']],
 }

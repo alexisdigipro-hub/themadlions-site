@@ -1,4 +1,4 @@
-# RoarStars prices, as of 31 December 2026
+# RoarStars prices, as of 1 January 2027
 Prices in euro. VAT or sales tax is added at checkout, except RoarMe Pro, where VAT is included. 14-day refund.
 
 ## RoarTransfer Pro
@@ -74,7 +74,7 @@ Prices in euro. VAT or sales tax is added at checkout, except RoarMe Pro, where 
 - Page: https://roarstars.com/products/roarfilm/
 
 ## RoarFx Lens
-- Status: coming soon, not on sale yet
-- Price: €29, one payment, no subscription
+- Status: available
+- Price: Free
 - Runs on: macOS (For DaVinci Resolve Studio on Mac)
 - Page: https://roarstars.com/products/roarfx-lens/

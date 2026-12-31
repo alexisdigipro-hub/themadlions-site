@@ -131,12 +131,12 @@ export const SEO = {
       ['How much does it cost?', '€35 a month, €350 a year or €800 once for a lifetime licence, plus VAT where it applies. One user, up to 2 Macs, with a 14-day refund.'],
       ['What if I am offline on a shoot?', 'The licence is checked once a day and keeps working for 7 days without internet.'],
     ] },
-  lens: { title: 'RoarFx Lens: Vintage Lens and Film Look for Resolve', desc: 'An OpenFX plugin for DaVinci Resolve Studio on Mac: 14 vintage lenses, anamorphic flares, halation, 16mm grain and 11 film looks. Coming soon, €29.',
-    what: 'A film look and vintage lens plugin for DaVinci Resolve.', os: 'macOS', guides: [],
+  lens: { title: 'RoarFx Lens: Free Lens and Bokeh Plugin for Resolve', desc: 'A free OpenFX plugin for DaVinci Resolve Studio on Mac: 14 spherical and anamorphic lenses, 21 cameras, real bokeh with Auto Depth in one node. Free until 1 July 2027.',
+    what: 'A free lens and bokeh plugin for DaVinci Resolve.', os: 'macOS', guides: [],
     faq: [
-      ['What does RoarFx Lens do?', 'It gives a digital shot the look of an old lens and of film in DaVinci Resolve Studio: bokeh and swirl, anamorphic flares, halation, grain, glow and print looks, each with its own sliders.'],
-      ['Does it have halation and film grain?', 'Yes. Moving grain, the red glow around bright lights and three diffusion filters.'],
-      ['Does it have a 16mm look?', 'Yes. 16mm is one of its eleven film looks, and Indie 16mm is one of its twelve ready recipes.'],
-      ['When can I buy it?', 'It is coming soon, for €29 in one payment.'],
+      ['What does RoarFx Lens do?', 'It gives a shot the character of a real lens in DaVinci Resolve Studio: its bokeh, its softness, its distortion and vignette. Pick a lens and change any of its settings. No film looks and no grain: only the lens.'],
+      ['Is anamorphic bokeh different?', 'Yes. The 2x anamorphic lenses give tall oval bokeh, the spherical ones round or bladed discs, each with its own rim, cat eye and swirl.'],
+      ['Does it need a depth map?', 'No. Auto Depth reads the depth of the shot inside the plugin, in one node. Point at what should stay sharp. You can still connect a Depth Map of your own.'],
+      ['Is it free?', 'Yes, until 1 July 2027, with no key and no mark on your picture. If you get it by then, it stays free for you after that too.'],
     ] },
 }

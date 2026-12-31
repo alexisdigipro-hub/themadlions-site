@@ -11,8 +11,8 @@ import { shop } from './shop.mjs'
 import { store } from './store.mjs'
 import { TOUR, tourHtml } from './tour.mjs'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 100 // raise it when anything in assets/ changes
-const DAY = '2026-12-31' // the day the words last changed: sitemap, guides, structured data. Change it with them.
+const V = 101 // raise it when anything in assets/ changes
+const DAY = '2027-01-01' // the day the words last changed: sitemap, guides, structured data. Change it with them.
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { if (/="undefined"/.test(s)) throw new Error(`${p}: a link without its address`); mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
 
@@ -58,8 +58,10 @@ const PRODUCTS = {
     buy: [['month', '€35 a month', '35', 'MONTH'], ['year', '€350 a year', '350', 'YEAR'], ['lifetime', '€800 lifetime', '800']],
     say: 'VAT is added at checkout where it applies. 14 days refund, no questions asked.',
     u: [['Thirty looks to start from', 'Cinema, eras, small film, photo, slide, black and white.'], ['Built like real film', 'A negative, a print, and what light does between them.'], ['Every part on its own', 'Grain, halation, bloom, projector and dust, each in its place.']] },
-  lens: { slug: 'roarfx-lens', pre: 'ROARFX ', name: 'LENS', one: 'Old lenses and film looks, on any shot.', where: 'For DaVinci Resolve Studio on Mac', price: '€29', per: 'one payment, no subscription', act: null, say: 'Not on sale yet. VAT is added at checkout where it applies.', cat: 'MultimediaApplication',
-    u: [['Fourteen lenses', 'Soviet swirl, 70s glow, gold anamorphic and more.'], ['Eleven film looks', 'Cinema print, night negative, 16mm, black and white.'], ['Twelve recipes', 'Lens, look, grain and glow together, in one pick.']] },
+  // free (Alex, 1 Jan 2027): no key, no mark, free for six months; whoever gets it by 1 July 2027 keeps it free
+  lens: { slug: 'roarfx-lens', pre: 'ROARFX ', name: 'LENS', one: 'Real lenses and their bokeh, on any shot.', where: 'For DaVinci Resolve Studio on Mac', price: 'Free', per: 'until 1 July 2027, then yours to keep', act: ['Download', '/products/roarfx-lens/#get'], cat: 'MultimediaApplication',
+    get: [['Mac, Apple silicon or Intel', 'https://roarstars.com/updates/roarlens/RoarLens-1.9.pkg']],
+    u: [['Fourteen lenses', 'Spherical and 2x anamorphic, each with its own bokeh.'], ['Every setting yours', 'The lens fills its values, then you change any of them.'], ['Auto Depth, in one node', 'Point at the face, the rest falls out of focus.']] },
 }
 // What stands in each group, on the first page and in the menu.
 const APPS = ['mail', 'me', 'play', 'ref'], ONLINE = ['pro', 'social', 'ordino'], PLUGINS = ['film', 'zoom', 'lens', 'edit', 'mask']

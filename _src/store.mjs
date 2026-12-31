@@ -40,11 +40,11 @@ const FIRST = [
 // what a product does for you, on the first page only
 const WHY = {
   film: 'Pick a film. Your shot takes its colour and its grain.',
-  edit: 'Sync, cut and match your colours, one press each.', mask: 'Your video in the shape of every LED screen.', zoom: 'Zooms that feel shot by hand, on any clip.',
+  edit: 'Sync, cut and match your colours, one press each.', mask: 'Your video in the shape of every LED screen.', zoom: 'Zooms that feel shot by hand, on any clip.', lens: 'Real lenses and their bokeh, free until July.',
   pro: 'Send the big files. Get the notes on the exact frame.', social: 'Show your work and find your next crew.', ordino: 'Where, when and with whom, in one link.',
   mail: 'All your mail in one calm, private place.', me: 'Chats, calls and whole projects together.', play: 'Drop in a video or a song, and it plays.', ref: 'One character, every angle, ready for AI.',
 }
-const SLIDES = ['edit', 'film', 'mask', 'zoom', 'ref', 'mail', 'me', 'social', 'pro', 'ordino', 'play']
+const SLIDES = ['edit', 'film', 'mask', 'zoom', 'lens', 'ref', 'mail', 'me', 'social', 'pro', 'ordino', 'play']
 // The band of RoarFilm, before and after over the whole width (Alex, 31 Dec 2026). It goes on with the day RoarFilm goes on sale: true.
 const FILM = true
 const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`
