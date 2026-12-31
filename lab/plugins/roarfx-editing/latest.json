@@ -1,6 +1,6 @@
 {
-  "version": "1.14",
-  "url": "https://themadlions.com/lab/plugins/roarfx-editing/RoarFxEditing-1.14.zip",
-  "sha256": "f608637043024dabf8822dec04a9761cdbf53d0e9fb2f1a0550315cea413845c",
-  "notes": "Undo: several steps back in a row now open the right timeline."
+  "version": "1.15",
+  "url": "https://themadlions.com/lab/plugins/roarfx-editing/RoarFxEditing-1.15.zip",
+  "sha256": "93f1d8b0192b8e4570c16cfc94e094b1f654d566929e4b19b2e926648373041c",
+  "notes": "New: Compare cuts, Repeated shots, Fix flash frames. New names: Line up clips, Flatten to V1. The color match buttons are gone. Slow motion clips land in the right place."
 }
