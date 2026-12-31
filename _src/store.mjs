@@ -26,16 +26,13 @@ const TOPICS = [
   { slug: 'ai', name: 'For AI', say: 'Get a character or a shot ready for AI models.', ks: ['ref'], bs: ['3d'], ic: 'ai', art: 'ref' },
   { slug: 'free', name: 'Free', say: 'No payment to start.', ks: ['mail', 'me', 'play', 'ref', 'social', 'ordino'], bs: [], ic: 'free', art: 'mail' },
 ]
-// The first page (Alex, 31 Dec 2026: "I get a little lost"): a card for each category, and in them everything there is, once.
-// t: the category, ks: products, bs: apps in beta. The category's own page may show a thing that stands in two.
-// RoarAiLookFixer comes from the Worker, after RoarRef. Anything missing here, or here twice, stops the build.
+// The first page (Alex, 31 Dec 2026: "I get a little lost", then "focus on the products, the beta low and small"): two columns of
+// cards, one for a category, and in them every product once. The pictures of the shorter column grow, so both end on one line; on a
+// phone the cards stand one under the other in this order. RoarAiLookFixer comes from the Worker, after RoarRef. A product missing
+// here, or here twice, stops the build. The slider has the same order, without what is not out yet.
 const FIRST = [
-  { t: 'video', ks: ['edit', 'mask', 'zoom', 'lens'], bs: ['loop'] },
-  { t: 'work', ks: ['ordino'], bs: ['writer', 'list', 'kit'] },
-  { t: 'people', ks: ['mail', 'me', 'social'], bs: [] },
-  { t: 'photo', ks: ['pro'], bs: ['photos', 'morph'] },
-  { t: 'ai', ks: ['ref'], bs: ['3d'] },
-  { t: 'music', ks: ['play'], bs: ['cast'] },
+  [{ t: 'video', ks: ['edit', 'mask', 'zoom', 'lens'] }, { t: 'ai', ks: ['ref'] }],
+  [{ t: 'people', ks: ['mail', 'me', 'social'] }, { t: 'work', ks: ['pro', 'ordino'] }, { t: 'music', ks: ['play'] }],
 ]
 const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`
 const IC = {
@@ -73,7 +70,7 @@ export function store({ PRODUCTS: P, BETA, V, page, STAR, URL_, MENU, bar, WHAT 
   // the capsule of a list: what it costs, or Get; it opens the product, where the plans are
   const cap = (p) => !p.act ? '<span class="cap off">Soon</span>' : `<a class="cap" data-act="${p.k}" href="${paid(p) ? p.href + '#plans' : p.act[1]}" aria-label="${paid(p) ? `${p.title}, ${p.price} ${p.per}` : `${p.act[0]}: ${p.title}`}">${paid(p) ? p.price : 'Get'}</a>`
   const row = (k) => { const p = P[k]; return `<li class="row" data-p="${k}"><a class="go" href="${p.href}">${icon(k)}<span class="tx">${wm(p)}<small data-one="${k}">${p.one}</small></span></a><span class="cp">${cap(p)}${paid(p) && p.act ? `<small>${/^a month/.test(p.per) ? 'a month' : 'once'}</small>` : ''}</span></li>` }
-  const brow = (b, mark) => `<li class="row"><a class="go" href="${b.href}">${icon(b.k)}<span class="tx">${wm(b)}<small>${b.one}</small></span></a><span class="cp"><a class="cap" href="${b.href}" aria-label="See ${(b.pre + b.name).toLowerCase()}, in beta">See</a>${mark ? '<small>beta</small>' : ''}</span></li>`
+  const brow = (b) => `<li class="row"><a class="go" href="${b.href}">${icon(b.k)}<span class="tx">${wm(b)}<small>${b.one}</small></span></a><span class="cp"><a class="cap" href="${b.href}" aria-label="See ${(b.pre + b.name).toLowerCase()}, in beta">See</a></span></li>`
   const rows = (ks, cls = '') => `<ul class="rows ${cls}">${ks.map(row).join('')}</ul>`
   const photo = (p, first) => `<img class="art" src="/img/p/p-${p.img}.webp?v=${V}" alt=""${first ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`
   const shelf = (h, body, href, id) => `<section class="sh"${id ? ` id="${id}"` : ''}><div class="hd"><h2>${h}</h2>${href ? `<a href="${href}">See all</a>` : ''}</div>${body}</section>`
@@ -91,21 +88,20 @@ ${bs.length ? shelf('In beta', `<ul class="rows cols">${bs.map((b) => brow(b)).j
 ${gs.length ? guideShelf(gs) : ''}` }
 
   // the first page
-  const stand = FIRST.flatMap((f) => [...f.ks, ...f.bs]), there = [...all, ...beta.map((b) => b.k)]
-  for (const k of there) if (stand.filter((x) => x === k).length !== 1) throw new Error(`store.mjs: ${k} must stand once on the first page (FIRST)`)
-  const group = (f, i) => { const t = TOPICS.find((x) => x.slug === f.t)
-    return `<article class="card cg"><a class="gh" href="/category/${t.slug}/"><img class="art" src="/img/p/p-${P[t.art]?.img || t.art}.webp?v=${V}" alt=""${i ? ' loading="lazy"' : ''} decoding="async"><span class="tt"><h2>${t.name}</h2><small>${t.say}</small></span></a><ul class="rows">${f.ks.map(row).join('')}${f.bs.map((k) => brow(beta.find((b) => b.k === k), 1)).join('')}</ul></article>` }
-  // the slider on top (Alex, 31 Dec 2026: "a slider, where you see each app better"): the lion, then every app with its own screen
-  // over its photograph (img/s: u-<key> 1200x750, b-<key> 1144x600), in the order of FIRST. store.js moves it.
-  const slide = (x, href, one, right) => `<li class="sd" data-p="${x.k}"><img class="art" src="/img/s/b-${x.k}.webp?v=${V}" alt="" width="1144" height="600" loading="lazy" decoding="async"><a class="sx" href="${href}"><img class="su" src="/img/s/u-${x.k}.webp?v=${V}" alt="" width="1200" height="750" loading="lazy" decoding="async">${wm(x)}${one}</a>${right}</li>`
-  const right = (li) => li.match(/<span class="cp">.*(?=<\/li>)/s)[0]
-  const slides = () => FIRST.flatMap((f) => [...f.ks.map((k) => slide(P[k], P[k].href, `<span class="o" data-one="${k}">${P[k].one}</span>`, right(row(k)))), ...f.bs.map((k) => { const b = beta.find((x) => x.k === k); return slide(b, b.href, `<span class="o">${b.one}</span>`, right(brow(b, 1))) })])
+  const stand = FIRST.flat().flatMap((f) => f.ks)
+  for (const k of all) if (stand.filter((x) => x === k).length !== 1) throw new Error(`store.mjs: ${k} must stand once on the first page (FIRST)`)
+  const group = (f) => { const t = TOPICS.find((x) => x.slug === f.t)
+    return `<article class="card cg"><a class="gh" href="/category/${t.slug}/"><img class="art" src="/img/p/p-${P[t.art]?.img || t.art}.webp?v=${V}" alt="" loading="lazy" decoding="async"><span class="tt"><h2>${t.name}</h2><small>${t.say}</small></span></a>${rows(f.ks)}</article>` }
+  // the slider on top (Alex, 31 Dec 2026): the finished products, each with its own screen (img/s/u-<key>.webp, 1200x750), over the
+  // lion, which is the background and not a slide. store.js moves it.
+  const slide = (p, i) => `<li class="sd" data-p="${p.k}"><a class="sx" href="${p.href}"><img class="su" src="/img/s/u-${p.k}.webp?v=${V}" alt="" width="1200" height="750"${i ? ' loading="lazy"' : ''} decoding="async">${wm(p)}<span class="o" data-one="${p.k}">${p.one}</span></a>${row(p.k).match(/<span class="cp">.*(?=<\/li>)/s)[0]}</li>`
   const arrow = (n, t, d) => `<button type="button" data-n="${n}" aria-label="${t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`
-  const today = () => `<section class="sl" aria-roledescription="carousel" aria-label="RoarStars, app by app"><ul class="sr" tabindex="0"><li class="sd lion"><img src="/img/p/h-lion2-s.webp" alt="A lion in profile, black and white, under a crown of melting gold" width="1600" height="895" fetchpriority="high"><div class="tt"><h1 class="w">${STAR}<span><i>ROAR</i>STARS</span></h1><p>${WHAT}</p></div></li>
-${slides().join('\n')}</ul><div class="sn">${arrow(-1, 'The one before', 'M14.500 5.500L8 12l6.500 6.500')}<span class="dt" aria-hidden="true"></span>${arrow(1, 'The next one', 'M9.500 5.500L16 12l-6.500 6.500')}</div></section>
+  const today = () => `<section class="sl"><img class="lb" src="/img/p/h-lion2-s.webp" alt="" width="1600" height="895" fetchpriority="high"><div class="lt"><h1 class="w">${STAR}<span><i>ROAR</i>STARS</span></h1><p>${WHAT}</p></div>
+<div class="sw" role="group" aria-roledescription="carousel" aria-label="The products, one by one"><ul class="sr" tabindex="0">${stand.map((k) => P[k]).filter((p) => p.act).map(slide).join('\n')}</ul><div class="sn">${arrow(-1, 'The one before', 'M14.500 5.500L8 12l6.500 6.500')}<span class="dt" aria-hidden="true"></span>${arrow(1, 'The next one', 'M9.500 5.500L16 12l-6.500 6.500')}</div></div></section>
 ${chips(0, 1)}
-<div class="today">${FIRST.map(group).join('\n')}</div>
-${guideShelf(GUIDES.slice(0, 8))}`
+<div class="today">${FIRST.map((c) => `<div class="col">${c.map(group).join('\n')}</div>`).join('\n')}</div>
+${guideShelf(GUIDES.slice(0, 8))}
+${shelf('Still in beta', `<div class="bt">${beta.map((b) => `<a href="${b.href}">${icon(b.k)}${wm(b)}</a>`).join('')}</div>`, '/beta/')}`
 
   // a shelf's own page
   const feat = (k, i) => { const p = P[k]; return `<a class="ft2" data-p="${k}" href="${p.href}"><small>${p.act ? p.offer ? `<span data-offer="${k}">${p.offer}</span>` : paid(p) ? `${p.price} ${p.per}` : 'Free' : 'Coming soon'}</small>${wm(p, 'b')}<span class="on2" data-one="${k}">${p.one}</span><span class="sc">${photo(p, i === 0)}<img class="ui" src="/img/p/u-${p.img}.webp?v=${V}" alt="${p.title} on the screen" loading="lazy" decoding="async"></span></a>` }

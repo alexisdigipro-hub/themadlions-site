@@ -15,7 +15,7 @@
     const stop = () => { clearInterval(timer); };
     sr.addEventListener('scroll', mark, { passive: true });
     ['touchstart', 'wheel', 'pointerdown', 'keydown'].forEach((e) => sr.addEventListener(e, stop, { passive: true }));
-    const box = $('.sl'); box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold = true; }); box.addEventListener('pointerleave', () => { hold = false; });
+    const box = $('.sw'); box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold = true; }); box.addEventListener('pointerleave', () => { hold = false; });
     box.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) stop(); });
     $('.sn').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { stop(); step(+b.dataset.n); } });
     sr.addEventListener('keydown', (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); step(d); } });
