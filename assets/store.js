@@ -38,6 +38,9 @@
     q.addEventListener('input', run); q.form.addEventListener('submit', (e) => { e.preventDefault(); run(); q.blur(); });
   }
 
+  // before and after: the line follows the finger, the mouse or the arrow keys
+  $$('.bx input').forEach((r) => { const f = () => r.parentNode.style.setProperty('--p', r.value + '%'); r.addEventListener('input', f); f(); });
+
   const sh = $('.shr');
   if (sh) sh.addEventListener('click', async () => {
     const url = location.origin + location.pathname;
