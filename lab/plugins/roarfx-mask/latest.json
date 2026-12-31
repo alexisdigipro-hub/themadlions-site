@@ -1,6 +1,6 @@
 {
-  "version": "2.1",
-  "url": "https://themadlions.com/lab/plugins/roarfx-mask/RoarFxMask-2.1.zip",
-  "sha256": "48b4a011ce8665433ba422a3219fc0f088b0bd789ad8eb8ee2b4ac92437d41a3",
-  "notes": "Works in Resolve 21 now: your video goes in its box, fills very wide boxes, Fit shows the whole video, and Undo goes back several steps."
+  "version": "2.2",
+  "url": "https://themadlions.com/lab/plugins/roarfx-mask/RoarFxMask-2.2.zip",
+  "sha256": "ae04f10aaf030d1896d11d18506a9910e1e1aa15ad781c9671ee6beedcf77bf6",
+  "notes": "One window with two tabs. Draw your mask and put the videos in its boxes, without the browser."
 }
