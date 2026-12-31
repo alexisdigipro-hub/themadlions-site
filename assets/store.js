@@ -83,8 +83,31 @@
     try { if (navigator.share) await navigator.share({ title: sh.dataset.t, url }); else { await navigator.clipboard.writeText(url); const z = $('.pz small'), t = z.textContent; z.textContent = 'Link copied'; setTimeout(() => { z.textContent = t; }, 1800); } } catch (e) { /* closed without sharing */ }
   });
 
-  const mini = $('.mini2'), head = $('.phd .ac');
+  const mini = $('.mini2'), head = $('.phd .ac,.bm .ac');
   if (mini && head && window.IntersectionObserver) new IntersectionObserver(([e]) => { const on = !e.isIntersecting && e.boundingClientRect.top < 0; mini.classList.toggle('in', on); mini.inert = !on; mini.setAttribute('aria-hidden', String(!on)); }).observe(head);
+
+  // RoarFilm: the projector. The light opens once, then grows with the scroll. Without a script it stays half open (store.css)
+  const bm = $('.bm');
+  if (bm) {
+    const st = $('.bs'), lit = $('.lit'), lk = $$('.lk button'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    let t0 = 0, on = 0, pick = 0;
+    const draw = (now) => {
+      on = 0; t0 = t0 || now;
+      const w = st.clientWidth, h = st.clientHeight, ih = Math.max(h, w * 1084 / 1920), i = calm ? 1 : Math.min(1, (now - t0) / 1800);
+      const s = Math.min(1, Math.max(0, (st.getBoundingClientRect().top - bm.getBoundingClientRect().top) / Math.max(1, bm.offsetHeight - h)));
+      st.style.setProperty('--y', 50 - 18.5 * ih / h + '%'); st.style.setProperty('--r', (1 - (1 - i) ** 3) * 34 + s * 110 + '%');
+      if (i < 1) ask();
+    };
+    const ask = () => { if (!on) on = requestAnimationFrame(draw); };
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); ask();
+    $('.lk').hidden = false;
+    lk.forEach((b) => b.addEventListener('click', async () => {
+      const n = ++pick, m = new Image(); m.src = b.dataset.src;
+      lk.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      try { await m.decode(); } catch (e) { /* the browser shows it when it can */ }
+      if (n === pick) { lit.src = m.src; t0 = 0; ask(); }
+    }));
+  }
 
   // on a phone the features open at their first group, not all at once
   const tab = $$('.own .tabs button')[1]; if (tab && innerWidth <= 700) tab.click();

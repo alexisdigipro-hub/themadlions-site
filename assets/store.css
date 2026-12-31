@@ -191,3 +191,13 @@ main .sf { max-width:640px; } main .sf input { height:48px; font-size:18px; bord
 @media (min-width:1500px) { .tiles { grid-template-columns:repeat(4,minmax(0,1fr)); } .rows.cols { grid-template-columns:repeat(3,minmax(0,1fr)); } .gh { height:240px; } .lt p { font-size:21px; } }
 /* the feature groups of a product page: not the picture heads of the first page's cards, which share the class */
 .st .grp .gh { display:block; height:auto; overflow:visible; color:inherit; color-scheme:inherit; } .st .grp .gh::after { content:none; }
+/* RoarFilm opens in a cinema: black and white, and the projector's light (.lit, a circle that store.js opens) brings the look. Always dark */
+.st main:has(.bm) { max-width:none; overflow-x:clip; } .st main:has(.bm) > .pg { max-width:none; }
+.st main .bm { --up:93px; --bar:50px; height:165vh; height:165svh; max-width:none; margin:calc(-1 * var(--up)) calc(50% - 50vw) 0; color:#f2f0ec; text-align:center; }
+.bs { position:sticky; top:var(--bar); height:calc(100vh - var(--bar)); height:calc(100svh - var(--bar)); min-height:520px; overflow:hidden; background:#000; } .bs::after { content:''; position:absolute; inset:0; background:linear-gradient(#0008,#0000 18%,#0000 42%,#000d 86%); }
+.bs > img { position:absolute; top:-10%; left:0; width:100%; height:100%; object-fit:cover; } .lit { clip-path:circle(var(--r,45%) at 50% var(--y,31.5%)); }
+.bw { position:absolute; z-index:2; inset:auto 20px 44px; } .bw .w { display:block; font-size:clamp(46px,7.2vw,118px); line-height:.95; color:#fff; } .st main .bw p { margin:10px 0 0; font-size:clamp(18px,1.6vw,23px); color:#f2f0ec; }
+.bw .ac { justify-content:center; margin-top:18px; } .bw .pz { text-align:left; } .bw .pz small { color:#d8d5cd; } .bw .shr { margin-left:0; color:#e1ae58; } .bw .shr:hover { background:#ffffff1f; }
+.lk { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:20px; } .lk[hidden] { display:none; } .lk button { min-height:44px; padding:0 18px; border:1px solid #ffffff45; border-radius:99px; background:#0007; color:#f2f0ec; font:inherit; font-size:16px; cursor:pointer; } .lk button:hover { background:#ffffff1f; } .lk [aria-pressed=true] { border-color:#e1ae58; color:#e1ae58; }
+@media (max-width:700px) { .st main .bm { --up:80px; --bar:50px; height:150vh; height:150svh; } .bw { inset:auto 14px calc(88px + env(safe-area-inset-bottom)); } .bw .w { font-size:min(14vw,60px); } .bw .ac { margin-left:0; } .bw .pz { flex:none; } .lk { display:grid; grid-template-columns:1fr 1fr; margin-top:16px; } .lk button { padding:0 8px; } .st .bm + .pp { margin-top:0; } }
+@media (prefers-reduced-motion:reduce) { .st main .bm { height:auto; } .bs { position:relative; top:0; } }
