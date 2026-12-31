@@ -10,7 +10,7 @@ import { GUIDES } from './guides.mjs'
 import { shop } from './shop.mjs'
 import { store } from './store.mjs'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 74 // raise it when anything in assets/ changes
+const V = 75 // raise it when anything in assets/ changes
 const DAY = '2026-12-31' // the day the words last changed: sitemap, guides, structured data. Change it with them.
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { if (/="undefined"/.test(s)) throw new Error(`${p}: a link without its address`); mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
@@ -71,12 +71,13 @@ const link = (href, word, cls = '', mark = '') => `<a class="pill ${cls}" href="
 const act = (p) => p.act ? link(p.act[1] || p.href, p.act[0], 'g', ` data-act="${p.k}"`) : '<span class="pill off">Coming soon</span>'
 const card = (p, top) => `<article data-p="${p.k}" class="pc${top ? ' big' : ''}${top && p.k === 'edit' ? ' top' : ''}">${top ? `<span class="of" data-offer="${p.k}">${p.offer}</span>` : ''}<a class="sh" href="${p.href}" aria-label="${p.title}"><img src="/img/p/p-${p.img}.webp?v=${V}" alt="" width="1280" height="640"><img src="/img/p/u-${p.img}.webp?v=${V}" alt="${p.title} on the screen" width="1600" height="1000"></a><div class="bd">${wm(p, 'h3')}<p data-one="${p.k}">${p.one}</p><span class="pr">${p.price}<small>${p.per}</small></span>${act(p)}<small class="on">${p.where}</small></div></article>`
 
-// The menu: three each side of the mark, made from PRODUCTS and BETA, so a new product shows in it by itself.
+// The menu: three each side of the mark, made from PRODUCTS, so a new product shows in it by itself.
 const sm = (href, pre, name, say, k) => `<a href="${href}"${k ? ` data-p="${k}"` : ''}><span class="w"><i>${pre}</i>${name}</span>${say ? `<small>${say}</small>` : ''}</a>`
 const inMenu = (ks) => ks.map((k) => PRODUCTS[k]).map((p) => sm(p.href, p.pre, p.name, p.act ? p.price + (['pro', 'edit', 'mask'].includes(p.k) ? ' a month' : '') : p.price + ', coming soon', p.k))
 const MENU = [
   ['/#apps', 'Apps', inMenu(APPS)], ['/#service', 'Online', inMenu(ONLINE)], ['/#plugins', 'RoarFx', inMenu(PLUGINS)],
-  ['/#beta', 'Beta', BETA.flatMap(([, xs]) => xs.map(([, n, , h, pre = 'ROAR']) => sm(h, pre, n)))], ['/pricing/', 'Pricing'], ['/support/', 'Support'],
+  // the beta stand on the first page and on their own page, nowhere else (Alex, 31 Dec 2026)
+  ['/pricing/', 'Pricing'], ['/support/', 'Support'],
 ]
 const nl = ([h, t, xs]) => `<div class="mi"><a href="${h}">${t}</a>${xs ? `<div class="dd${xs.length > 4 ? ' two' : ''}"><div>${xs.join('')}</div></div>` : ''}</div>`
 const LOGO = `<a class="logo" href="/" aria-label="RoarStars home">${STAR}<span class="w"><i>ROAR</i>STARS</span></a>`

@@ -14,17 +14,17 @@ export const CATS = [
   { slug: 'online', name: 'Online', say: 'In the browser, nothing to install.', ks: ['pro', 'social', 'ordino'], ic: 'globe', tab: 1, face: 'social' },
 ]
 // The categories (Alex, 29 Dec 2026: "maybe it should have categories too, like in the App Store"): what a thing is for, across the
-// shelves, so one product may stand in two. ks: products, bs: apps in beta. Goods that are not apps get a line of their own here,
+// shelves, so one product may stand in two. ks: products; no beta here (Alex, 31 Dec 2026). Goods that are not apps get a line of their own here,
 // the day there are any. A product with no category, or a category with fewer than two things in it, stops the build.
 // RoarAiLookFixer is put in by the Worker (_src/worker.js), also in video, ai and free.
 const TOPICS = [
-  { slug: 'video', name: 'Video', say: 'Cut it, grade it, play it.', ks: ['edit', 'zoom', 'lens', 'mask', 'play'], bs: ['loop', '3d'], ic: 'video', art: 'edit' },
-  { slug: 'photo', name: 'Photo', say: 'Show pictures, pick them, put them in order.', ks: ['pro', 'ref'], bs: ['photos', 'morph'], ic: 'photo', art: 'photos' },
-  { slug: 'music', name: 'Music and sound', say: 'Hear every version, and send it.', ks: ['play', 'pro'], bs: ['cast'], ic: 'music', art: 'play' },
-  { slug: 'people', name: 'Mail and people', say: 'Write, talk, find each other.', ks: ['mail', 'me', 'social'], bs: [], ic: 'people', art: 'me' },
-  { slug: 'work', name: 'Plan and share', say: 'The plan, the files and the answers in one place.', ks: ['me', 'pro', 'ordino'], bs: ['writer', 'list', 'kit'], ic: 'work', art: 'ordino' },
-  { slug: 'ai', name: 'For AI', say: 'Get a character or a shot ready for AI models.', ks: ['ref'], bs: ['3d'], ic: 'ai', art: 'ref' },
-  { slug: 'free', name: 'Free', say: 'No payment to start.', ks: ['mail', 'me', 'play', 'ref', 'social', 'ordino'], bs: [], ic: 'free', art: 'mail' },
+  { slug: 'video', name: 'Video', say: 'Cut it, grade it, play it.', ks: ['edit', 'zoom', 'lens', 'mask', 'play'], ic: 'video', art: 'edit' },
+  { slug: 'photo', name: 'Photo', say: 'Show pictures, pick them, put them in order.', ks: ['pro', 'ref'], ic: 'photo', art: 'photos' },
+  { slug: 'music', name: 'Music and sound', say: 'Hear every version, and send it.', ks: ['play', 'pro'], ic: 'music', art: 'play' },
+  { slug: 'people', name: 'Mail and people', say: 'Write, talk, find each other.', ks: ['mail', 'me', 'social'], ic: 'people', art: 'me' },
+  { slug: 'work', name: 'Plan and share', say: 'The plan, the files and the answers in one place.', ks: ['me', 'pro', 'ordino'], ic: 'work', art: 'ordino' },
+  { slug: 'ai', name: 'For AI', say: 'Get a character or a shot ready for AI models.', ks: ['ref'], ic: 'ai', art: 'ref' },
+  { slug: 'free', name: 'Free', say: 'No payment to start.', ks: ['mail', 'me', 'play', 'ref', 'social', 'ordino'], ic: 'free', art: 'mail' },
 ]
 // The first page (Alex, 31 Dec 2026: "I get a little lost", then "focus on the products, the beta low and small"): two columns of
 // cards, one for a category, and in them every product once. The pictures of the shorter column grow, so both end on one line; on a
@@ -78,13 +78,12 @@ export function store({ PRODUCTS: P, BETA, V, page, STAR, URL_, MENU, bar, WHAT 
 
   // the categories in one line, on Today, on the shelves and on their own pages
   const chips = (now, home) => `<nav class="chips${home ? ' mid' : ''}" aria-label="Categories">${TOPICS.map((t) => `<a href="/category/${t.slug}/"${t.slug === now ? ' class="on" aria-current="page"' : ''}>${IC[t.ic]}${t.name}</a>`).join('')}</nav>`
-  const topicPage = (t) => { const gs = GUIDES.filter((g) => t.ks.includes(g.k[0])).slice(0, 8), bs = t.bs.map((k) => { const b = beta.find((x) => x.k === k); if (!b) throw new Error(`store.mjs: ${k} of ${t.slug} is not in beta`); return b })
-    if (t.ks.length + bs.length < 2) throw new Error(`store.mjs: the category ${t.slug} is almost empty`)
+  const topicPage = (t) => { const gs = GUIDES.filter((g) => t.ks.includes(g.k[0])).slice(0, 8)
+    if (t.ks.length + (t.slug === 'ai') < 2) throw new Error(`store.mjs: the category ${t.slug} is almost empty`)
     return `<header class="hdr"><p class="day">Category</p><h1 class="big">${t.name}</h1><p class="sub">${t.say}</p></header>
 ${chips(t.slug)}
 <div class="rail fts${t.ks.length === 1 ? ' one' : t.ks.length === 3 ? ' n3' : ''}">${t.ks.map(feat).join('')}</div>
 ${shelf('In the shop', rows(t.ks, 'cols'))}
-${bs.length ? shelf('In beta', `<ul class="rows cols">${bs.map((b) => brow(b)).join('')}</ul>`, '/beta/') : ''}
 ${gs.length ? guideShelf(gs) : ''}` }
 
   // the first page
@@ -116,8 +115,8 @@ ${BETA.map(([g]) => shelf(g, `<ul class="rows cols">${beta.filter((b) => b.g ===
   const words = (...x) => x.join(' ').toLowerCase().replace(/<[^>]+>/g, '').replace(/"/g, '')
   const searchPage = () => `<header class="hdr"><h1 class="big">Search</h1></header>
 <form class="sf" action="/search/" role="search">${IC.search}<input type="search" name="q" placeholder="Apps, plugins and more" aria-label="Search the store" autocomplete="off" enterkeyhint="search"></form>
-<div class="br"><h2>Categories</h2><div class="tiles">${TOPICS.map((t) => `<a href="/category/${t.slug}/"><img src="/img/p/p-${P[t.art]?.img || t.art}.webp?v=${V}" alt="" loading="lazy" decoding="async"><b>${t.name}</b></a>`).join('')}</div><h2>Shelves</h2><div class="tiles">${[...cats.map((c) => [`/${c.slug}/`, c.name, P[c.face]?.img || c.ks[0]]), ['/beta/', 'Beta', 'cast'], ['/guides/', 'Guides', 'writer'], ['/pricing/', 'Prices', 'kit']].map(([h, n, i]) => `<a href="${h}"><img src="/img/p/p-${i}.webp?v=${V}" alt="" loading="lazy"><b>${n}</b></a>`).join('')}</div></div>
-<div class="res"><h2>Everything</h2><ul class="rows cols">${all.map((k) => row(k).replace('<li ', `<li data-s="${words(P[k].title, P[k].one, P[k].where, catOf(k).name, ...TOPICS.filter((t) => t.ks.includes(k)).map((t) => t.name), SEO[k].desc, paid(P[k]) ? '' : 'free')}" `)).join('')}${beta.map((b) => brow(b).replace('<li ', `<li data-s="${words(b.pre + b.name, b.one, b.g, ...TOPICS.filter((t) => t.bs.includes(b.k)).map((t) => t.name), 'beta')}" `)).join('')}</ul>
+<div class="br"><h2>Categories</h2><div class="tiles">${TOPICS.map((t) => `<a href="/category/${t.slug}/"><img src="/img/p/p-${P[t.art]?.img || t.art}.webp?v=${V}" alt="" loading="lazy" decoding="async"><b>${t.name}</b></a>`).join('')}</div><h2>Shelves</h2><div class="tiles">${[...cats.map((c) => [`/${c.slug}/`, c.name, P[c.face]?.img || c.ks[0]]), ['/guides/', 'Guides', 'writer'], ['/pricing/', 'Prices', 'kit']].map(([h, n, i]) => `<a href="${h}"><img src="/img/p/p-${i}.webp?v=${V}" alt="" loading="lazy"><b>${n}</b></a>`).join('')}</div></div>
+<div class="res"><h2>Everything</h2><ul class="rows cols">${all.map((k) => row(k).replace('<li ', `<li data-s="${words(P[k].title, P[k].one, P[k].where, catOf(k).name, ...TOPICS.filter((t) => t.ks.includes(k)).map((t) => t.name), SEO[k].desc, paid(P[k]) ? '' : 'free')}" `)).join('')}</ul>
 <div class="gr2">${GUIDES.map((g) => `<a class="gl2" hidden data-s="${words(g.h, g.d)}" href="/guides/${g.slug}/">${icon(g.k[0])}<span>${g.h}</span></a>`).join('')}</div><p class="none" hidden aria-live="polite">Nothing matches. Try a shorter word, or <a href="/support/">ask us</a>.</p></div>`
 
   // a product
