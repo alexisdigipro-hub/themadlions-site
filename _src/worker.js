@@ -84,11 +84,12 @@ function aifix(rw, p, now) {
   const v = aifixView(now), lab = 'a[href="https://themadlions.com/lab/#airemover"]';
   const row = `<li class="row" data-p="aifix"><a class="go" href="/products/aifix/"><img class="ic " src="/img/p/p-airemover.webp?v=58" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="tx"><span class="w"><i>ROAR</i>AILOOKFIXER</span><small>${AIFIX_ONE}</small></span></a><span class="cp"><a class="cap" href="/products/aifix/#plans" aria-label="RoarAiLookFixer 1.8, ${v.price}, ${v.small}">${v.cap}</a><small>${v.capSmall}</small></span></li>`;
   // two categories where it belongs without RoarFx Mask beside it: For AI, and Free for as long as it is free
-  if (p === "/category/ai/" || (p === "/category/free/" && v.free)) rw.on('li.row[data-p="ref"]', { element(e) { e.after(row, { html: true }); } });
+  // and the first page, where it stands under For AI
+  if (p === "/" || p === "/category/ai/" || (p === "/category/free/" && v.free)) rw.on('li.row[data-p="ref"]', { element(e) { e.after(row, { html: true }); } });
   rw.on(lab, { element(e) { e.remove(); } })
     .on('.dd a[data-p="mask"], .ml a[data-p="mask"]', { element(e) { e.after(`<a href="/products/aifix/" data-p="aifix"><span class="w"><i>ROAR</i>AILOOKFIXER</span><small>${v.free ? "Free until 20 May" : "€" + AIFIX.price}</small></a>`, { html: true }); } })
     .on('#plugins article.pc[data-p="mask"]', { element(e) { if (!p.startsWith("/products/")) e.after(`<article data-p="aifix" class="pc"><a class="sh" href="/products/aifix/" aria-label="RoarAiLookFixer"><img src="/img/p/p-airemover.webp?v=58" alt="" width="1280" height="640"></a><div class="bd"><h3 class="w"><i>ROAR</i>AILOOKFIXER</h3><p>${AIFIX_ONE}</p><span class="pr">${v.price}<small>${v.small}</small></span><a class="pill g" href="/products/aifix/">Get RoarAiLookFixer</a><small class="on">Version 1.8, for DaVinci Resolve Studio on Mac</small></div></article>`, { html: true }); } })
-    .on('li.row[data-p="mask"]', { element(e) { e.after(row, { html: true }); } })
+    .on('li.row[data-p="mask"]', { element(e) { if (p !== "/") e.after(row, { html: true }); } })
     .on('a.ft2[data-p="mask"]', { element(e) { e.after(`<a class="ft2" data-p="aifix" href="/products/aifix/"><small>${v.free ? "Free, limited, until 20 May 2027" : "€" + AIFIX.price + " once"}</small><b class="w"><i>ROAR</i>AILOOKFIXER</b><span class="on2">${AIFIX_ONE}</span><span class="sc"><img class="art" src="/img/p/p-airemover.webp?v=58" alt="" loading="lazy" decoding="async"></span></a>`, { html: true }); } });
   if (p === "/products/aifix/") rw.on("main", { element(e) { e.setInnerContent(aifixPage(v), { html: true }); } })
     .on("title", { element(e) { e.setInnerContent("RoarAiLookFixer 1.8: Real Skin and Film Texture for AI Video in DaVinci Resolve"); } })

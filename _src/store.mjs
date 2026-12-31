@@ -26,15 +26,16 @@ const TOPICS = [
   { slug: 'ai', name: 'For AI', say: 'Get a character or a shot ready for AI models.', ks: ['ref'], bs: ['3d'], ic: 'ai', art: 'ref' },
   { slug: 'free', name: 'Free', say: 'No payment to start.', ks: ['mail', 'me', 'play', 'ref', 'social', 'ordino'], bs: [], ic: 'free', art: 'mail' },
 ]
-// Today, from the top: a card of one product (k), or a card with a list (list). wide: the bigger of the two in a row on a computer.
-const TODAY = [
-  { k: 'edit' },
-  { list: ['mail', 'me', 'play', 'ref'], h: 'Free apps for every day', say: 'No payment', href: '/apps/' },
-  { k: 'pro', wide: 1 },
-  { k: 'mask', wide: 1 },
-  { list: ['zoom', 'lens'], h: 'Old cameras, old lenses', say: 'RoarFx for DaVinci Resolve', href: '/plugins/', art: 'zoom' },
-  { k: 'social' },
-  { k: 'me', wide: 1 },
+// The first page (Alex, 31 Dec 2026: "I get a little lost"): a card for each category, and in them everything there is, once.
+// t: the category, ks: products, bs: apps in beta. The category's own page may show a thing that stands in two.
+// RoarAiLookFixer comes from the Worker, after RoarRef. Anything missing here, or here twice, stops the build.
+const FIRST = [
+  { t: 'video', ks: ['edit', 'mask', 'zoom', 'lens'], bs: ['loop'] },
+  { t: 'work', ks: ['ordino'], bs: ['writer', 'list', 'kit'] },
+  { t: 'people', ks: ['mail', 'me', 'social'], bs: [] },
+  { t: 'photo', ks: ['pro'], bs: ['photos', 'morph'] },
+  { t: 'ai', ks: ['ref'], bs: ['3d'] },
+  { t: 'music', ks: ['play'], bs: ['cast'] },
 ]
 const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`
 const IC = {
@@ -72,7 +73,7 @@ export function store({ PRODUCTS: P, BETA, V, page, STAR, URL_, MENU, bar, WHAT 
   // the capsule of a list: what it costs, or Get; it opens the product, where the plans are
   const cap = (p) => !p.act ? '<span class="cap off">Soon</span>' : `<a class="cap" data-act="${p.k}" href="${paid(p) ? p.href + '#plans' : p.act[1]}" aria-label="${paid(p) ? `${p.title}, ${p.price} ${p.per}` : `${p.act[0]}: ${p.title}`}">${paid(p) ? p.price : 'Get'}</a>`
   const row = (k) => { const p = P[k]; return `<li class="row" data-p="${k}"><a class="go" href="${p.href}">${icon(k)}<span class="tx">${wm(p)}<small data-one="${k}">${p.one}</small></span></a><span class="cp">${cap(p)}${paid(p) && p.act ? `<small>${/^a month/.test(p.per) ? 'a month' : 'once'}</small>` : ''}</span></li>` }
-  const brow = (b) => `<li class="row"><a class="go" href="${b.href}">${icon(b.k)}<span class="tx">${wm(b)}<small>${b.one}</small></span></a><span class="cp"><a class="cap" href="${b.href}" aria-label="See ${(b.pre + b.name).toLowerCase()}">See</a></span></li>`
+  const brow = (b, mark) => `<li class="row"><a class="go" href="${b.href}">${icon(b.k)}<span class="tx">${wm(b)}<small>${b.one}</small></span></a><span class="cp"><a class="cap" href="${b.href}" aria-label="See ${(b.pre + b.name).toLowerCase()}, in beta">See</a>${mark ? '<small>beta</small>' : ''}</span></li>`
   const rows = (ks, cls = '') => `<ul class="rows ${cls}">${ks.map(row).join('')}</ul>`
   const photo = (p, first) => `<img class="art" src="/img/p/p-${p.img}.webp?v=${V}" alt=""${first ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`
   const shelf = (h, body, href, id) => `<section class="sh"${id ? ` id="${id}"` : ''}><div class="hd"><h2>${h}</h2>${href ? `<a href="${href}">See all</a>` : ''}</div>${body}</section>`
@@ -86,19 +87,17 @@ export function store({ PRODUCTS: P, BETA, V, page, STAR, URL_, MENU, bar, WHAT 
 ${chips(t.slug)}
 <div class="rail fts${t.ks.length === 1 ? ' one' : t.ks.length === 3 ? ' n3' : ''}">${t.ks.map(feat).join('')}</div>
 ${shelf('In the shop', rows(t.ks, 'cols'))}
-${bs.length ? shelf('In beta', `<ul class="rows cols">${bs.map(brow).join('')}</ul>`, '/beta/') : ''}
+${bs.length ? shelf('In beta', `<ul class="rows cols">${bs.map((b) => brow(b)).join('')}</ul>`, '/beta/') : ''}
 ${gs.length ? guideShelf(gs) : ''}` }
 
-  // Today
-  const story = (t, i) => {
-    if (t.list) return `<article class="card lst${t.wide ? ' wide' : ''}"><a class="lh" href="${t.href}"><small>${t.say}</small><h2>${t.h}</h2></a>${rows(t.list)}${t.art ? `<a class="la" href="${P[t.art].href}" data-p="${t.art}" aria-label="${P[t.art].title}">${photo(P[t.art])}</a>` : ''}</article>`
-    const p = P[t.k]
-    return `<article class="card st${t.wide ? ' wide' : ''}" data-p="${t.k}"><a class="ov" href="${p.href}">${photo(p, i === 0)}<span class="tt"><small>${catOf(t.k).name}</small><h2 data-one="${t.k}">${p.one}</h2></span></a>${rows([t.k], 'ft1')}</article>`
-  }
-  const today = () => `${chips(0, 1)}
-<div class="today"><article class="card lion wide"><img src="/img/p/h-lion2-s.webp" alt="A lion in profile, black and white, under a crown of melting gold" width="1600" height="895" fetchpriority="high"><div class="tt"><h1 class="w">${STAR}<span><i>ROAR</i>STARS</span></h1><p>${WHAT}</p></div></article>
-${TODAY.map(story).join('\n')}</div>
-${shelf('In beta', `<ul class="rows cols">${beta.slice(0, 6).map(brow).join('')}</ul>`, '/beta/')}
+  // the first page
+  const stand = FIRST.flatMap((f) => [...f.ks, ...f.bs]), there = [...all, ...beta.map((b) => b.k)]
+  for (const k of there) if (stand.filter((x) => x === k).length !== 1) throw new Error(`store.mjs: ${k} must stand once on the first page (FIRST)`)
+  const group = (f, i) => { const t = TOPICS.find((x) => x.slug === f.t)
+    return `<article class="card cg"><a class="gh" href="/category/${t.slug}/"><img class="art" src="/img/p/p-${P[t.art]?.img || t.art}.webp?v=${V}" alt=""${i ? ' loading="lazy"' : ''} decoding="async"><span class="tt"><h2>${t.name}</h2><small>${t.say}</small></span></a><ul class="rows">${f.ks.map(row).join('')}${f.bs.map((k) => brow(beta.find((b) => b.k === k), 1)).join('')}</ul></article>` }
+  const today = () => `<article class="card lion"><img src="/img/p/h-lion2-s.webp" alt="A lion in profile, black and white, under a crown of melting gold" width="1600" height="895" fetchpriority="high"><div class="tt"><h1 class="w">${STAR}<span><i>ROAR</i>STARS</span></h1><p>${WHAT}</p></div></article>
+${chips(0, 1)}
+<div class="today">${FIRST.map(group).join('\n')}</div>
 ${guideShelf(GUIDES.slice(0, 8))}`
 
   // a shelf's own page
@@ -109,7 +108,7 @@ ${chips()}
 ${shelf(`All ${c.name === 'Online' ? 'online services' : c.name.toLowerCase()}`, rows(c.ks, 'cols'))}
 ${gs.length ? guideShelf(gs) : ''}` }
   const betaPage = () => `<header class="hdr"><h1 class="big">Beta</h1><p class="sub">Free to try while we finish them.</p></header>
-${BETA.map(([g]) => shelf(g, `<ul class="rows cols">${beta.filter((b) => b.g === g).map(brow).join('')}</ul>`)).join('')}`
+${BETA.map(([g]) => shelf(g, `<ul class="rows cols">${beta.filter((b) => b.g === g).map((b) => brow(b)).join('')}</ul>`)).join('')}`
   // Search: the list is on the page, store.js only hides what does not match
   const words = (...x) => x.join(' ').toLowerCase().replace(/<[^>]+>/g, '').replace(/"/g, '')
   const searchPage = () => `<header class="hdr"><h1 class="big">Search</h1></header>
