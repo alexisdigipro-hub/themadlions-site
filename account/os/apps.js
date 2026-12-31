@@ -25,7 +25,7 @@ const link = (u, l) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noo
 const pick = v => `<select name="p" id="fp" aria-label="Project"><option value="">Χωρίς project</option>${DB.projects.map(p => `<option value="${p.id}" ${p.id === v ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>`
 const none = t => `<p class="mut">${t}</p>`
 const ACC = '../', SITE = '../../'
-const itemUrl = i => web(i.url) || { roarwriter: 'https://alexisdigipro-hub.github.io/roarwriter/', roarlist: SITE + 'roarlist/', roardino: SITE + 'roardino/' }[i.app] || ''
+const itemUrl = i => web(i.url) || { roarwriter: 'https://alexisdigipro-hub.github.io/roarwriter/', roarlist: SITE + 'roarlist/', roardino: SITE + 'roarsheet/' }[i.app] || ''
 const KIND = { roarwriter: 'Σενάριο', roarlist: 'Shot list', roardino: 'Ordino', link: 'Σύνδεσμος' }
 
 const APPS = {
@@ -34,7 +34,7 @@ const APPS = {
   roarwriter: { n: 'RoarWriter', w: 1180, h: 720, frame: ONE.WRITER + '/roarwriter/?suite=1' },
   roarlist: { n: 'RoarList', w: 1180, h: 720, frame: SITE + 'roarlist/', before: ONE.open },
   roartransfer: { n: 'RoarTransfer', u: 'https://roartransfer.com/#roar-in' },
-  roardino: { n: 'Roardino App', w: 1080, h: 700, frame: SITE + 'roardino/?embed=1&suite=1' },
+  roardino: { n: 'RoarSheet', w: 1080, h: 700, frame: SITE + 'roarsheet/?embed=1&suite=1' },
   'roardino-social': { n: 'Roardino', u: 'https://roardino.com/#roar-in' },
   roarref: { n: 'RoarRef', w: 1180, h: 720, frame: SITE + 'roarref/' },
   roarmask: { n: 'RoarFx Mask', w: 1080, h: 700, frame: SITE + 'lab/roarmask/' },

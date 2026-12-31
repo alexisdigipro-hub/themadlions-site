@@ -2710,7 +2710,7 @@ $('hmReset').onclick = () => setHome(FIRST_HOME, 'The order of 27 December, ever
 
 /* Look > Lab order (Alex, 25 Oct): the Lab page's betas dragged into order, kept in site_settings.lab_order. The finished
    ones stand in RoarStars' frame and do not follow it. One the saved order does not know comes first, as on the Lab */
-const LAB_APPS = [['roarwriter', 'RoarWriter'], ['roarlist', 'RoarList'], ['roardino', 'Roardino App'], ['roar3d', 'Roar3D'], ['roarloop', 'RoarLoop'], ['roarverter', 'RoarMorph'], ['roartwin', 'RoarKit'], ['roarphotos', 'RoarPhotos'], ['roarcast', 'RoarCast']]
+const LAB_APPS = [['roarwriter', 'RoarWriter'], ['roarlist', 'RoarList'], ['roardino', 'RoarSheet'], ['roar3d', 'Roar3D'], ['roarloop', 'RoarLoop'], ['roarverter', 'RoarMorph'], ['roartwin', 'RoarKit'], ['roarphotos', 'RoarPhotos'], ['roarcast', 'RoarCast']]
 let labOrder = []
 const labList = () => { const known = LAB_APPS.map((x) => x[0]); return [...known.filter((id) => !labOrder.includes(id)), ...labOrder.filter((id) => known.includes(id))] }
 function renderLab() {
@@ -3235,9 +3235,9 @@ const verLine = (x) => x.failed ? 'GitHub did not answer, press Refresh' : x.lat
 // every page themadlions.com has, by name; a page whose visits are not counted says so
 const PAGES = [
   ['Home', '/'], ['Home, in Greek', '/el/'], ['AiBSENT Studios', '/aibsent/'], ['The Lab', '/lab/'],
-  ['RoarMe (old address, to roarme.app)', '/roarme/'], ['Lab · Roardino App', '/lab/roardino/'], ['Lab · RoarMail', '/lab/roarmail/'], ['Lab · RoarList', '/lab/roarlist/'], ['Lab · RoarWriter', '/lab/roarwriter/'],
+  ['RoarMe (old address, to roarme.app)', '/roarme/'], ['Lab · RoarSheet', '/lab/roarsheet/'], ['Lab · RoarMail', '/lab/roarmail/'], ['Lab · RoarList', '/lab/roarlist/'], ['Lab · RoarWriter', '/lab/roarwriter/'],
   ['Lab · RoarKit', '/lab/roarkit/'], ['Lab · RoarMorph', '/lab/roarmorph/'], ['Lab · RoarPlay', '/lab/roarplay/'], ['Lab · RoarRef', '/lab/roarref/'], ['Lab · RoarFx Mask', '/lab/roarmask/'], ['Lab · RoarCast', '/lab/roarcast/'],
-  ['Roardino, at roardino.com', '/social/'], ['Roardino App, the ordino maker', '/roardino/'], ['RoarRef, the app', '/lab/roarref/app/'], ['RoarList, the app', '/roarlist/', 'off'], ['Roar Account', '/account/'], ['Policies and terms', '/legal/', 'off'],
+  ['Roardino, at roardino.com', '/social/'], ['RoarSheet, the ordino maker', '/roarsheet/'], ['RoarRef, the app', '/lab/roarref/app/'], ['RoarList, the app', '/roarlist/', 'off'], ['Roar Account', '/account/'], ['Policies and terms', '/legal/', 'off'],
 ]
 function normPath(p) {
   if (p && p[0] === '@' && !p.includes('/')) p += '/'
@@ -3608,7 +3608,7 @@ const PRODUCTS = [
   { id: 'roardino', dom: 'roardino.com', name: 'Roardino', icon: 'roardino-social.png', g: 'Online', line: 'The social network of film people. Its admin is inside your profile', site: 'roardino', path: '/social/', open: 'https://roardino.com/', on: ['cf', 'roardb'] },
   { id: 'roartransfer', path: '@roartransfer.com/', dom: 'roartransfer.com', name: 'RoarTransfer', icon: 'roartransfer.png', g: 'Online', line: 'Send files, review and deliver. Free and Pro', site: 'roartransfer', open: 'https://roartransfer.com/', admin: 'https://roartransfer.com/#admin', sale: /RoarTransfer/i, on: ['cf', 'roardb', 'paddle'] },
   { id: 'roarref', name: 'RoarRef', icon: '../roarref/icon.png', g: 'Online', line: 'References and character sheets', site: 'roarref', path: '/lab/roarref/app/', open: 'https://themadlions.com/lab/roarref/app/', on: ['cf', 'roardb'] },
-  { id: 'roardinoapp', name: 'Roardino App', icon: 'roardino.png', g: 'Online', line: 'The call sheet in one link', site: 'roardinoapp', path: '/roardino/', open: 'https://themadlions.com/roardino/', on: ['pages', 'roardb'] },
+  { id: 'roardinoapp', name: 'RoarSheet', icon: 'roardino.png', g: 'Online', line: 'The call sheet in one link', site: 'roardinoapp', path: '/roarsheet/', was: '/roardino/', open: 'https://themadlions.com/roarsheet/', on: ['pages', 'roardb'] },
   { id: 'roar3d', name: 'Roar3D', icon: 'roar3d.png', g: 'Online', line: 'Camera previz for AI video', open: 'https://hub.themadlions.com/previz/', on: ['cf', 'hubdb'] },
   { id: 'roarcast', name: 'RoarCast', icon: '../roarcast/icon.png', g: 'Online', line: 'Jingle player and show planner', site: 'roarcast', path: '/lab/roarcast/', open: 'https://themadlions.com/lab/roarcast/', on: ['pages'] },
   { id: 'roarloop', name: 'RoarLoop', icon: '../roarloop/icon.png', g: 'Online', line: 'A picture in, a seamless loop out', site: 'roarloop', path: '/lab/roarloop/', open: 'https://themadlions.com/lab/roarloop/', on: ['pages'] },
@@ -3631,7 +3631,7 @@ const PRODUCTS = [
 const ON = { pages: ['GitHub Pages', 'github'], releases: ['GitHub releases', 'github'], cf: ['Cloudflare', 'cloudflare'], hubdb: ['Supabase · Hub', 'supabase'], roardb: ['Supabase · Roar', 'supabase'], qubidb: ['Supabase · qubi', 'supabase'], paddle: ['Paddle'], resend: ['Resend'], livekit: ['LiveKit'], anthropic: ['Anthropic', 'anthropic'], own: ['Its own server and database'] }
 const pIcon = (p) => `<span class="pi">${p.icon ? `<img src="../lab/icons/${p.icon}" alt="">` : esc(p.lg)}</span>`
 const siteSay = (s) => !s ? ['o', 'Not checked'] : s.ok ? ['ok', `Opens, ${(s.ms / 1000).toFixed(1)} sec`] : ['b', s.status ? `Answers with error ${s.status}` : 'Does not open']
-const inPath = (p, e) => p.path === '/' ? siteOf(e.path) === 'themadlions.com' : p.path === '/lab/' ? normPath(e.path) === '/lab/' : normPath(e.path).startsWith(p.path)
+const inPath = (p, e) => p.path === '/' ? siteOf(e.path) === 'themadlions.com' : p.path === '/lab/' ? normPath(e.path) === '/lab/' : normPath(e.path).startsWith(p.path) || (!!p.was && normPath(e.path).startsWith(p.was)) // was: the address before a new name, its visits count too
 const G = ['All', 'Sites', 'Online', 'Apps', 'Plugins']
 let pdG = 'All', pdOpen = null, pdBack = false
 addEventListener('popstate', () => { pdBack = false; if (pdOpen) { pdOpen = null; if (tabNow === 'products') loadProducts() } })

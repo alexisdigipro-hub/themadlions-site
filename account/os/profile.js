@@ -82,7 +82,7 @@ const PROFILE = (() => {
   }
 
   // ---- the window ----
-  const IN = [['roarme', 'RoarMe'], ['roarmail', 'RoarMail'], ['roartransfer', 'RoarTransfer Studio'], ['roarwriter', 'RoarWriter'], ['roarlist', 'RoarList'], ['roardino', 'Roardino App']]
+  const IN = [['roarme', 'RoarMe'], ['roarmail', 'RoarMail'], ['roartransfer', 'RoarTransfer Studio'], ['roarwriter', 'RoarWriter'], ['roarlist', 'RoarList'], ['roardino', 'RoarSheet']]
   const f = (k, label, at = '') => `<label>${label}<input data-prf="${k}" id="prf-${k}" value="${esc(now[k])}" ${at}></label>`
   const opt = (v, n, s) => `<option value="${v}" ${String(v) === String(s) ? 'selected' : ''}>${n}</option>`
   const draw = () => !was || was.id !== DB.user?.id ? `<div class="pg">${none('Το προφίλ δεν φορτώθηκε. Ανανέωσε τη σελίδα.')}</div>` : `<div class="pg prf"><div class="card">${me('big')}<h2>${esc(DB.user.name)}</h2>${none(esc(DB.user.email))}

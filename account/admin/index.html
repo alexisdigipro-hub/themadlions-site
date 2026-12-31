@@ -177,8 +177,8 @@ html.embed main { max-width:none; padding:4px 4px 30px; }
   }
   function render() {
     const T = data.totals
-    $('lead').textContent = `${T.accounts} Roar Accounts: RoarMe, RoarTransfer, RoarWriter, RoarList, Roardino and RoarMail share one sign-in.`
-    const k = [['Accounts', T.accounts], ['New, 7 days', T.new7], ['New, 30 days', T.new30], ['Active, 7 days', T.active7], ['RoarMe', T.roarme], ['RoarMail', T.roarmail], ['RoarWriter', T.roarwriter], ['RoarList', T.roarlist], ['Roardino', T.roardino], ['RoarTransfer', T.roartransfer], ['AI today', T.aiToday]]
+    $('lead').textContent = `${T.accounts} Roar Accounts: RoarMe, RoarTransfer, RoarWriter, RoarList, RoarSheet, Roardino and RoarMail share one sign-in.`
+    const k = [['Accounts', T.accounts], ['New, 7 days', T.new7], ['New, 30 days', T.new30], ['Active, 7 days', T.active7], ['RoarMe', T.roarme], ['RoarMail', T.roarmail], ['RoarWriter', T.roarwriter], ['RoarList', T.roarlist], ['RoarSheet', T.roardino], ['RoarTransfer', T.roartransfer], ['AI today', T.aiToday]]
     $('kpis').innerHTML = k.map(([l, v]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('')
     const days = Object.entries(data.signups), max = Math.max(1, ...days.map(([, n]) => n))
     $('bars').innerHTML = days.map(([d, n]) => `<i title="${d}: ${n}" style="height:${Math.max(2, n / max * 100)}%"></i>`).join('')
@@ -193,7 +193,7 @@ html.embed main { max-width:none; padding:4px 4px 30px; }
     $('list').innerHTML = rows.map((a) => {
       const x = a.apps
       const tags = [x.roarme && tag(1, 'RoarMe' + (x.roarmeChats ? ' · ' + x.roarmeChats + ' chats' : '')), x.roarmail && tag(1, 'RoarMail · ' + x.roarmail + ' computer' + (x.roarmail > 1 ? 's' : '')),
-        x.roarwriter && tag(1, 'RoarWriter · ' + x.roarwriter), x.roarlist && tag(1, 'RoarList · ' + x.roarlist), x.roardino && tag(1, 'Roardino · ' + x.roardino),
+        x.roarwriter && tag(1, 'RoarWriter · ' + x.roarwriter), x.roarlist && tag(1, 'RoarList · ' + x.roarlist), x.roardino && tag(1, 'RoarSheet · ' + x.roardino),
         x.roartransfer && tag(1, 'RoarTransfer · ' + x.roartransfer), x.tasks && tag(1, x.tasks + ' tasks'), x.ai && tag(1, 'AI · ' + x.ai)].filter(Boolean).join('')
       return `<div class="acc"><div><b>${esc(a.name || a.email)}</b><span>${esc(a.email)}${a.username ? ' · @' + esc(a.username) : ''}${a.confirmed ? '' : ' · not confirmed'}</span></div>
         <div class="tags">${tags || '<span class="tag">no app yet</span>'}</div>

@@ -88,7 +88,7 @@ const LIVE = {
   endSession: async sid => ok(await sb.rpc('roar_end_session', { sid }))
 }
 // One sign-in: the apps that open in a window take it from here (Alex, 30 Dec 2026).
-// RoarWriter and Roardino App are handed the short-lived access token, never the refresh token, as RoarSet does.
+// RoarWriter and RoarSheet are handed the short-lived access token, never the refresh token, as RoarSet does.
 // RoarList keeps a session of its own (its key, its refresh token), made through roar-connect with nothing to press.
 const ONE = {
   WRITER: 'https://alexisdigipro-hub.github.io',

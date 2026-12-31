@@ -27,7 +27,7 @@
     ['roartransfer', 'RoarTransfer', 'https://roartransfer.com/about/', 'Big files, one link', 'Μεγάλα αρχεία, ένα link'],
     ['roarmail', 'RoarMail', 'lab/roarmail/', 'Every mailbox, one inbox', 'Όλα τα mail, ένα inbox'],
     ['roarref', 'RoarRef', 'lab/roarref/', 'Character sheets for AI', 'Φύλλα χαρακτήρων για AI'],
-    ['roardino', 'Roardino', 'lab/roardino/', 'The call sheet, in one link', 'Το ορντίνο, σε ένα link'],
+    ['roarsheet', 'RoarSheet', 'lab/roarsheet/', 'The call sheet, in one link', 'Το ορντίνο, σε ένα link'],
     ['roarlist', 'RoarList', 'lab/roarlist/', 'The shot list', 'Η λίστα πλάνων'],
     ['roarwriter', 'RoarWriter', 'lab/roarwriter/', 'Screenwriting', 'Γράψιμο σεναρίου'],
     ['roarkit', 'RoarKit', 'lab/roarkit/', 'Eighteen tools', 'Δεκαοκτώ εργαλεία'],
