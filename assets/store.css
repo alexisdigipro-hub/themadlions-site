@@ -220,3 +220,5 @@ main .sf { max-width:640px; } main .sf input { height:48px; font-size:18px; bord
   .gds > :first-child:nth-last-child(4),.gds > :first-child:nth-last-child(4) ~ *,.fts > :first-child:nth-last-child(4),.fts > :first-child:nth-last-child(4) ~ * { grid-column:span 3; }
   .fts { row-gap:34px; } .fts > :only-child { width:min(100%,900px); justify-self:center; }
 }
+/* "You might also like": six at most, so that every row is full (the Worker adds RoarAiLookFixer) */
+.six .row:nth-child(n+7) { display:none; }

@@ -174,7 +174,7 @@ ${own ? `<div class="own">${withIcons(p.k, own)}</div>` : ''}
 ${shelf('Questions', `<div class="qa">${x.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`)}
 ${shelf('Information', `<dl class="inf">${[['Seller', 'MAD LIONS LTD'], ['Kind', `<a href="/${c.slug}/">${c.name}</a>`], ['Category', TOPICS.filter((t) => t.ks.includes(p.k)).map((t) => `<a href="/category/${t.slug}/">${t.name}</a>`).join(', ')], ['Works on', x.os], ["Price", p.price + (/^a month/.test(p.per) ? " " : ", ") + p.per], ...(paid(p) ? [['Refunds', '<a href="/refunds/">14 days, no questions asked</a>']] : []), ['Support', '<a href="/support/">support@roarstars.com</a>'], ...(legal ? [['Legal', `<a href="${legal}">Privacy and terms</a>`]] : [])].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`)}
 ${gs.length ? guideShelf(gs) : ''}
-${shelf('You might also like', rows(more, 'cols'))}</div>` }
+${shelf('You might also like', rows(more, 'cols six'))}</div>` }
 
   // the frame: the menu both themes share (Alex, 29 Dec 2026: "leave the menu as it is and add to it what is needed"), with Today,
   // Guides and Search added and its groups opening this theme's own pages; tabs under the thumb on a phone
