@@ -11,7 +11,7 @@ import { withIcons } from './icons.mjs'
 
 export const CATS = [
   { slug: 'apps', name: 'Apps', say: 'For every day, on your computer and in the browser.', ks: ['mail', 'me', 'play', 'ref'], ic: 'apps', tab: 1, face: 'me' },
-  { slug: 'plugins', name: 'Plugins', say: 'RoarFx, for DaVinci Resolve.', ks: ['edit', 'film', 'mask', 'zoom', 'lens'], ic: 'plug', tab: 1, face: 'lens' },
+  { slug: 'plugins', name: 'Plugins', say: 'For DaVinci Resolve Studio on a Mac, made by people who edit in it.', ks: ['edit', 'film', 'mask', 'zoom', 'lens'], ic: 'plug', tab: 1, face: 'lens' },
   { slug: 'online', name: 'Online', say: 'In the browser, nothing to install.', ks: ['pro', 'social', 'ordino'], ic: 'globe', tab: 1, face: 'social' },
 ]
 // The categories (Alex, 29 Dec 2026: "maybe it should have categories too, like in the App Store"): what a thing is for, across the
@@ -196,6 +196,6 @@ ${shelf('You might also like', rows(more, 'cols'))}</div>` }
     return { frame: frame(path), body: `<div class="${cls}">${b}</div>` }
   }
   // pages only this theme has: path → title, description, body
-  const extra = Object.fromEntries([...TOPICS.map((t) => [`/category/${t.slug}/`, [`${t.name} · RoarStars`, t.say, topicPage(t), '/']]), ...cats.map((c) => [`/${c.slug}/`, [`${c.name} · RoarStars`, c.say, catPage(c), '/#' + ({ online: 'service' }[c.slug] || c.slug)]]), ['/beta/', ['Beta · RoarStars', 'Free to try while we finish them.', betaPage(), '/#beta']], ['/search/', ['Search · RoarStars', 'Find an app, a plugin or a guide.', searchPage(), '/']]])
+  const extra = Object.fromEntries([...TOPICS.map((t) => [`/category/${t.slug}/`, [`${t.name} · RoarStars`, t.say, topicPage(t), '/']]), ...cats.map((c) => [`/${c.slug}/`, [c.slug === 'plugins' ? 'DaVinci Resolve Plugins for Mac: Film Look, Zoom, Sync' : `${c.name} · RoarStars`, c.slug === 'plugins' ? 'Plugins for DaVinci Resolve Studio on Mac, made by a film production house: film look, crash zooms, multicam sync, beat cuts and LED wall masks.' : c.say, catPage(c), '/#' + ({ online: 'service' }[c.slug] || c.slug)]]), ['/beta/', ['Beta · RoarStars', 'Free to try while we finish them.', betaPage(), '/#beta']], ['/search/', ['Search · RoarStars', 'Find an app, a plugin or a guide.', searchPage(), '/']]])
   return { view, extra }
 }

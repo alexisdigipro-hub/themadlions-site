@@ -115,6 +115,10 @@
 - [How to make a character reference sheet for AI](https://roarstars.com/guides/ai-character-reference-sheet/): What to put on a character sheet for AI image and video, which angles matter, the size and background to use, and the mistakes that change the face.
 - [One inbox for Gmail, Outlook and iCloud](https://roarstars.com/guides/unified-inbox-mac-windows/): How to read Gmail, Outlook, iCloud and work mail in one unified inbox on Mac or Windows, with app passwords explained and tracking pixels blocked.
 - [How to make an LED wall pixel map and mask](https://roarstars.com/guides/led-wall-pixel-map/): Work out the pixel size of an LED wall from its cabinets and pitch, draw a mask that fits it, and send video content that lands on the right pixels.
+- [How to get a 16mm film look in DaVinci Resolve](https://roarstars.com/guides/16mm-look-davinci-resolve/): Make digital footage look like 16mm film in DaVinci Resolve: frame shape, softness, grain, colour and halation, in the right order, with starting points.
+- [How to add film grain in DaVinci Resolve](https://roarstars.com/guides/film-grain-davinci-resolve/): Add film grain in DaVinci Resolve Studio or in the free version, choose the size for 8mm, 16mm or 35mm, and stop YouTube from turning it into mush.
+- [How to make a crash zoom in DaVinci Resolve](https://roarstars.com/guides/crash-zoom-davinci-resolve/): Make a 70s crash zoom in DaVinci Resolve from a still shot: keyframes, easing, motion blur, shake and how far you can go before the picture gets soft.
+- [How to make a call sheet](https://roarstars.com/guides/how-to-make-a-call-sheet/): What goes on a call sheet, in what order, when to send it, and what to do when the hour changes at night. With a checklist and a free tool.
 
 ## Other pages
 - [Prices](https://roarstars.com/pricing/) and as plain text: https://roarstars.com/pricing.txt
