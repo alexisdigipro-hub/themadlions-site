@@ -4,6 +4,27 @@
   // the category that is open stands in sight, also when the line of them is longer than the phone
   const on = $('.chips .on'); if (on) on.parentNode.scrollLeft = on.offsetLeft - (on.parentNode.clientWidth - on.offsetWidth) / 2;
 
+  // the slider: a finger, the arrows, the keyboard; by itself every 5 seconds, until somebody touches it, and only while it is in
+  // sight and the page stands still
+  const sr = $('.sr');
+  if (sr) {
+    const n = sr.children.length, dt = $('.dt'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches; let i = 0, hold = false, moved = 0, timer;
+    dt.innerHTML = '<i></i>'.repeat(n);
+    const mark = () => { const k = Math.round(sr.scrollLeft / sr.clientWidth); if (k === i && dt.children[i].className) return; dt.children[i].className = ''; i = k; dt.children[i].className = 'on'; };
+    const step = (d) => { const k = (i + d + n) % n; sr.scrollTo({ left: k * sr.clientWidth, behavior: calm || Math.abs(k - i) > 1 ? 'auto' : 'smooth' }); };
+    const stop = () => { clearInterval(timer); };
+    sr.addEventListener('scroll', mark, { passive: true });
+    ['touchstart', 'wheel', 'pointerdown', 'keydown'].forEach((e) => sr.addEventListener(e, stop, { passive: true }));
+    const box = $('.sl'); box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold = true; }); box.addEventListener('pointerleave', () => { hold = false; });
+    box.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) stop(); });
+    $('.sn').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { stop(); step(+b.dataset.n); } });
+    sr.addEventListener('keydown', (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); step(d); } });
+    addEventListener('scroll', () => { moved = Date.now(); }, { passive: true });
+    addEventListener('resize', () => { sr.scrollLeft = i * sr.clientWidth; });
+    if (!calm) timer = setInterval(() => { if (!hold && !document.hidden && scrollY < 300 && Date.now() - moved > 1500) step(1); }, 5000);
+    mark();
+  }
+
   const q = $('main .sf input'), res = $('.res');
   if (q && res) {
     const items = $$('[data-s]', res), h = $('h2', res), br = $('.br'), none = $('.none');

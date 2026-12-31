@@ -95,7 +95,14 @@ ${gs.length ? guideShelf(gs) : ''}` }
   for (const k of there) if (stand.filter((x) => x === k).length !== 1) throw new Error(`store.mjs: ${k} must stand once on the first page (FIRST)`)
   const group = (f, i) => { const t = TOPICS.find((x) => x.slug === f.t)
     return `<article class="card cg"><a class="gh" href="/category/${t.slug}/"><img class="art" src="/img/p/p-${P[t.art]?.img || t.art}.webp?v=${V}" alt=""${i ? ' loading="lazy"' : ''} decoding="async"><span class="tt"><h2>${t.name}</h2><small>${t.say}</small></span></a><ul class="rows">${f.ks.map(row).join('')}${f.bs.map((k) => brow(beta.find((b) => b.k === k), 1)).join('')}</ul></article>` }
-  const today = () => `<article class="card lion"><img src="/img/p/h-lion2-s.webp" alt="A lion in profile, black and white, under a crown of melting gold" width="1600" height="895" fetchpriority="high"><div class="tt"><h1 class="w">${STAR}<span><i>ROAR</i>STARS</span></h1><p>${WHAT}</p></div></article>
+  // the slider on top (Alex, 31 Dec 2026: "a slider, where you see each app better"): the lion, then every app with its own screen
+  // over its photograph (img/s: u-<key> 1200x750, b-<key> 1144x600), in the order of FIRST. store.js moves it.
+  const slide = (x, href, one, right) => `<li class="sd" data-p="${x.k}"><img class="art" src="/img/s/b-${x.k}.webp?v=${V}" alt="" width="1144" height="600" loading="lazy" decoding="async"><a class="sx" href="${href}"><img class="su" src="/img/s/u-${x.k}.webp?v=${V}" alt="" width="1200" height="750" loading="lazy" decoding="async">${wm(x)}${one}</a>${right}</li>`
+  const right = (li) => li.match(/<span class="cp">.*(?=<\/li>)/s)[0]
+  const slides = () => FIRST.flatMap((f) => [...f.ks.map((k) => slide(P[k], P[k].href, `<span class="o" data-one="${k}">${P[k].one}</span>`, right(row(k)))), ...f.bs.map((k) => { const b = beta.find((x) => x.k === k); return slide(b, b.href, `<span class="o">${b.one}</span>`, right(brow(b, 1))) })])
+  const arrow = (n, t, d) => `<button type="button" data-n="${n}" aria-label="${t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`
+  const today = () => `<section class="sl" aria-roledescription="carousel" aria-label="RoarStars, app by app"><ul class="sr" tabindex="0"><li class="sd lion"><img src="/img/p/h-lion2-s.webp" alt="A lion in profile, black and white, under a crown of melting gold" width="1600" height="895" fetchpriority="high"><div class="tt"><h1 class="w">${STAR}<span><i>ROAR</i>STARS</span></h1><p>${WHAT}</p></div></li>
+${slides().join('\n')}</ul><div class="sn">${arrow(-1, 'The one before', 'M14.500 5.500L8 12l6.500 6.500')}<span class="dt" aria-hidden="true"></span>${arrow(1, 'The next one', 'M9.500 5.500L16 12l-6.500 6.500')}</div></section>
 ${chips(0, 1)}
 <div class="today">${FIRST.map(group).join('\n')}</div>
 ${guideShelf(GUIDES.slice(0, 8))}`
