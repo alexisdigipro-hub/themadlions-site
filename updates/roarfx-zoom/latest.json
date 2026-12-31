@@ -1,6 +1,6 @@
 {
-  "version": "1.7.1",
-  "url": "https://roarstars.com/updates/roarfx-zoom/RoarFxZoom-1.7.1.zip",
-  "sha256": "09d3edc80e89657d5fd3863ab4459ca39b7d7434cc0a2c27c40d25f56a4bcac5",
-  "notes": "RoarZoom updates itself. Frames of equal size now pan from START to END."
+  "version": "1.7.2",
+  "url": "https://roarstars.com/updates/roarfx-zoom/RoarFxZoom-1.7.2.zip",
+  "sha256": "d47092fc0adbc730036b91088b6627b434c9b6b0e381bb969fcfaf8fdf4f87a7",
+  "notes": "New icon in the Effects list."
 }
