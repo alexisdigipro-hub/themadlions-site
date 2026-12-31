@@ -11,7 +11,7 @@ import { shop } from './shop.mjs'
 import { store } from './store.mjs'
 import { TOUR, tourHtml } from './tour.mjs'
 const SRC = dirname(fileURLToPath(import.meta.url)), ROOT = join(SRC, '..'), URL_ = 'https://roarstars.com'
-const V = 97 // raise it when anything in assets/ changes
+const V = 98 // raise it when anything in assets/ changes
 const DAY = '2026-12-31' // the day the words last changed: sitemap, guides, structured data. Change it with them.
 const page = (n) => readFileSync(join(SRC, 'pages', n + '.html'), 'utf8')
 const out = (p, s) => { if (/="undefined"/.test(s)) throw new Error(`${p}: a link without its address`); mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s) }
@@ -54,7 +54,7 @@ const PRODUCTS = {
     u: [['Twenty-two styles', 'Ten classics, from a 70s crash zoom to a news push, and twelve of our own.'], ['Drawn on the picture', 'Drag the start and end frames in the viewer.'], ['Always up to date', 'New versions install themselves.']] },
   // out of beta and on sale (Alex, 31 Dec 2026): these are the amounts on the site, plus VAT; Paddle's fee is inside them
   film: { slug: 'roarfilm', pre: 'ROAR', name: 'FILM', one: 'Your digital footage, on film.', where: 'For DaVinci Resolve Studio on Mac', price: '€35', per: 'a month, €350 a year or €800 lifetime', offer: 'Month, year or lifetime',
-    act: ['Choose a plan'], cat: 'MultimediaApplication', app: 'roarfilm',
+    act: ['Choose a plan'], cat: 'MultimediaApplication', app: 'roarfilm', trial: '/updates/roarfilm/RoarFilm-1.4.2.pkg',
     buy: [['month', '€35 a month', '35', 'MONTH'], ['year', '€350 a year', '350', 'YEAR'], ['lifetime', '€800 lifetime', '800']],
     say: 'VAT is added at checkout where it applies. 14 days refund, no questions asked.',
     u: [['Thirty looks to start from', 'Cinema, eras, small film, photo, slide, black and white.'], ['Built like real film', 'A negative, a print, and what light does between them.'], ['Every part on its own', 'Grain, halation, bloom, projector and dust, each in its place.']] },
@@ -274,7 +274,7 @@ out('llms.txt', llms(false)); out('llms-full.txt', llms(true))
 out('pricing.txt', `# RoarStars prices, as of ${nice}
 Prices in euro. VAT or sales tax is added at checkout, except RoarMe Pro, where VAT is included. 14-day refund.
 
-${Object.values(PRODUCTS).map((p) => `## ${p.title}\n- Status: ${p.act ? 'available' : 'coming soon, not on sale yet'}\n- Price: ${p.price === 'Free' && p.k !== 'ref' ? p.price : cost(p)}${p.k === 'me' ? '\n- RoarMe Pro: €4.99 a month or €39.99 a year, VAT included: files up to 2 GB, 50 GB of space, 10 accounts on a device' : ''}${p.k === 'pro' ? '\n- Includes: 500 GB of cloud, transfers up to 200 GB, the whole Studio' : ''}${['edit', 'mask', 'zoom', 'film'].includes(p.k) ? '\n- One user, up to 2 Macs' : ''}\n- Runs on: ${SEO[p.k].os} (${p.where})\n- Page: ${URL_}${p.href}\n`).join('\n')}`)
+${Object.values(PRODUCTS).map((p) => `## ${p.title}\n- Status: ${p.act ? 'available' : 'coming soon, not on sale yet'}\n- Price: ${p.price === 'Free' && p.k !== 'ref' ? p.price : cost(p)}${p.k === 'me' ? '\n- RoarMe Pro: €4.99 a month or €39.99 a year, VAT included: files up to 2 GB, 50 GB of space, 10 accounts on a device' : ''}${p.k === 'pro' ? '\n- Includes: 500 GB of cloud, transfers up to 200 GB, the whole Studio' : ''}${['edit', 'mask', 'zoom', 'film'].includes(p.k) ? '\n- One user, up to 2 Macs' : ''}${p.trial ? `\n- Free trial: yes, with a watermark on the picture and no time limit, ${URL_}${p.href}#try . Export LUT needs a licence` : ''}\n- Runs on: ${SEO[p.k].os} (${p.where})\n- Page: ${URL_}${p.href}\n`).join('\n')}`)
 out('robots.txt', `# Search engines and AI assistants are welcome: they may read, quote and cite this site.
 User-agent: *
 Allow: /

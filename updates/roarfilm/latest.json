@@ -1,6 +1,6 @@
 {
-  "version": "1.4.1",
-  "url": "https://roarstars.com/updates/roarfilm/RoarFilm-1.4.1.zip",
-  "sha256": "207c6cdd237ab4e03bc643f786e1b550d70b02cfd41ff4f7c1fc943290ce00f6",
-  "notes": "Previous on the left, Next on the right."
+  "version": "1.4.2",
+  "url": "https://roarstars.com/updates/roarfilm/RoarFilm-1.4.2.zip",
+  "sha256": "31151c674bbfca36c9fae724c9fdd3210e3d8c2d34f0f4db3bd06adb59f8d1cb",
+  "notes": "Color Head sliders follow their labels. Neutral film names inside."
 }
