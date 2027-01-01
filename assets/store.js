@@ -48,12 +48,14 @@
     // a press on a product at the side brings it to the middle; on the one in the middle it opens its page
     sr.addEventListener('click', (e) => { const s = e.target.closest('.sd'); if (slid) { e.preventDefault(); return; } if (s && !s.classList.contains('on')) { e.preventDefault(); go(S.indexOf(s)); } }, true);
     // Two fingers on a trackpad: one swipe, one product, at once. The Mac goes on sending events for a second or more after the fingers
-    // have left; those are let go, so they never hold the spring back. A swipe that starts in the meantime is known by its push.
-    let acc = 0, last = 0, done = 0, avg = 0, way = 0;
+    // have left; those are let go. A new swipe is known by this: the push had died down to almost nothing, and now it grows again.
+    // A pause alone says nothing soon after a move: a busy Safari hands the events over late and in one piece.
+    let acc = 0, last = 0, done = 0, peak = 0, low = 0, fell = 0, back = 0, way = 0;
     sr.addEventListener('wheel', (e) => { const u = e.deltaMode ? 20 : 1, dx = e.deltaX * u, a = Math.abs(dx), t = e.timeStamp; if (a <= Math.abs(e.deltaY * u)) return; if (e.cancelable) e.preventDefault(); stop(); if (down) return;
-      if (t - last > 160) { acc = 0; done = 0; avg = a; } const push = a > 14 && a > avg * 2; avg += (a - avg) * .2; last = t;
-      if (done) { if (!(Math.sign(dx) !== way && a > 3) && !(push && t - done > 220)) return; acc = 0; done = 0; }
-      acc += dx; if (Math.abs(acc) < 16) return; way = Math.sign(acc); done = t; step(way); }, { passive: false });
+      const gap = t - last, r = a / Math.max(1, gap / 17); last = t; if (gap > 200 && (!done || t - done > 900)) { acc = 0; done = 0; }
+      if (done) { if (gap > 200 && a < 7) { fell = 3; low = a; } peak = Math.max(peak, r); if (a < peak * .4) { fell++; low = Math.min(low, a); } back = Math.sign(dx) === way ? 0 : back + a;
+        if (!(back > 30 || (t - done > 300 && fell > 2 && low <= 8 && r >= Math.max(14, low * 3.5)))) return; acc = 0; done = 0; }
+      acc += dx; if (Math.abs(acc) < 16) return; way = Math.sign(acc); done = t; peak = r; low = 1e9; fell = back = 0; step(way); }, { passive: false });
     sr.addEventListener('keydown', (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); stop(); step(d); } });
     const box = $('.sw'); box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold = true; }); box.addEventListener('pointerleave', () => { hold = false; }); box.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) stop(); });
     addEventListener('scroll', () => { moved = Date.now(); }, { passive: true }); addEventListener('resize', () => { lens.style.transform = `translateX(${B[cur].offsetLeft}px)`; });
