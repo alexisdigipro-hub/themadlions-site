@@ -12,7 +12,7 @@ import { withIcons } from './icons.mjs'
 
 export const CATS = [
   { slug: 'apps', name: 'Apps', say: 'For every day, on your computer and in the browser.', ks: ['mail', 'me', 'play', 'ref'], ic: 'apps', tab: 1, face: 'me' },
-  { slug: 'plugins', name: 'Plugins', say: 'For DaVinci Resolve Studio on a Mac, made by people who edit in it.', ks: ['edit', 'film', 'mask', 'zoom', 'lens'], ic: 'plug', tab: 1, face: 'lens' },
+  { slug: 'plugins', name: 'Plugins', say: 'For DaVinci Resolve Studio on a Mac, made by people who edit in it.', ks: ['edit', 'film', 'mask', 'zoom', 'shake', 'lens'], ic: 'plug', tab: 1, face: 'lens' },
   { slug: 'online', name: 'Online', say: 'In the browser, nothing to install.', ks: ['pro', 'social', 'ordino'], ic: 'globe', tab: 1, face: 'social' },
 ]
 // The categories (Alex, 29 Dec 2026: "maybe it should have categories too, like in the App Store"): what a thing is for, across the
@@ -20,31 +20,31 @@ export const CATS = [
 // the day there are any. A product with no category, or a category with fewer than two things in it, stops the build.
 // RoarAiLookFixer is put in by the Worker (_src/worker.js), also in video, ai and free.
 const TOPICS = [
-  { slug: 'video', name: 'Video', say: 'Cut it, grade it, play it.', ks: ['edit', 'film', 'zoom', 'lens', 'mask', 'play'], ic: 'video', art: 'edit' },
+  { slug: 'video', name: 'Video', say: 'Cut it, grade it, play it.', ks: ['edit', 'film', 'zoom', 'shake', 'lens', 'mask', 'play'], ic: 'video', art: 'edit' },
   { slug: 'photo', name: 'Photo', say: 'Show pictures, pick them, put them in order.', ks: ['pro', 'ref'], ic: 'photo', art: 'photos' },
   { slug: 'music', name: 'Music and sound', say: 'Hear every version, and send it.', ks: ['play', 'pro'], ic: 'music', art: 'play' },
   { slug: 'people', name: 'Mail and people', say: 'Write, talk, find each other.', ks: ['mail', 'me', 'social'], ic: 'people', art: 'me' },
   { slug: 'work', name: 'Plan and share', say: 'The plan, the files and the answers in one place.', ks: ['me', 'pro', 'ordino'], ic: 'work', art: 'ordino' },
   { slug: 'ai', name: 'For AI', say: 'Get a character or a shot ready for AI models.', ks: ['ref'], ic: 'ai', art: 'ref' },
-  { slug: 'free', name: 'Free', say: 'No payment to start.', ks: ['mail', 'me', 'play', 'ref', 'social', 'ordino'], ic: 'free', art: 'mail' },
+  { slug: 'free', name: 'Free', say: 'No payment to start.', ks: ['mail', 'me', 'play', 'ref', 'social', 'ordino', 'shake'], ic: 'free', art: 'mail' },
 ]
 // The first page (Alex, 31 Dec 2026: no row of category buttons; "more open and more commercial"): under the slider the same three
 // shelves as in the menu, every product a large photograph, what it does for you, its price and a button. The paid ones get the most
 // room: `wide` takes the whole width, `n` is how many stand in a row. A product missing here, or here twice, stops the build; what is
 // not out yet is only named under its shelf. RoarAiLookFixer comes from the Worker, after RoarZoom, and in the slider after RoarRef.
 const FIRST = [
-  { c: 'plugins', h: 'For DaVinci Resolve', say: 'Press a button, get your evening back.', n: 2, wide: 'film', ks: ['film', 'edit', 'mask', 'zoom', 'lens'] },
+  { c: 'plugins', h: 'For DaVinci Resolve', say: 'Press a button, get your evening back.', n: 2, wide: 'film', ks: ['film', 'edit', 'mask', 'zoom', 'shake', 'lens'] },
   { c: 'online', h: 'Online', say: 'Open it in the browser. Nothing to install.', n: 2, wide: 'pro', ks: ['pro', 'social', 'ordino'] },
   { c: 'apps', h: 'Apps', say: 'Good every day, and free to start.', n: 4, ks: ['mail', 'me', 'play', 'ref'] },
 ]
 // what a product does for you, on the first page only
 const WHY = {
   film: 'Pick a film. Your shot takes its colour and its grain.',
-  edit: 'Sync, cut and match your colours, one press each.', mask: 'Your video in the shape of every LED screen.', zoom: 'Zooms that feel shot by hand, on any clip.', lens: 'Real lenses and their bokeh, free until July.',
+  edit: 'Sync, cut and match your colours, one press each.', mask: 'Your video in the shape of every LED screen.', zoom: 'Zooms that feel shot by hand, on any clip.', shake: 'Your tripod shot, on somebody’s shoulder.', lens: 'Real lenses and their bokeh, free until July.',
   pro: 'Send the big files. Get the notes on the exact frame.', social: 'Show your work and find your next crew.', ordino: 'Where, when and with whom, in one link.',
   mail: 'All your mail in one calm, private place.', me: 'Chats, calls and whole projects together.', play: 'Drop in a video or a song, and it plays.', ref: 'One character, every angle, ready for AI.',
 }
-const SLIDES = ['edit', 'film', 'mask', 'zoom', 'lens', 'ref', 'mail', 'me', 'social', 'pro', 'ordino', 'play']
+const SLIDES = ['edit', 'film', 'mask', 'zoom', 'shake', 'lens', 'ref', 'mail', 'me', 'social', 'pro', 'ordino', 'play']
 // The band of RoarFilm, before and after over the whole width (Alex, 31 Dec 2026). It goes on with the day RoarFilm goes on sale: true.
 const FILM = true
 const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`
@@ -155,7 +155,9 @@ ${BETA.map(([g]) => shelf(g, `<ul class="rows cols">${beta.filter((b) => b.g ===
   const beam = (p, inside) => `<section class="bm"><div class="bs"><img src="/img/t/film-b27.webp?v=${V}"${big('t/film-b27', WIDE)} alt="A man alone in an old cinema, in black and white" width="1920" height="1084" fetchpriority="high"><img class="lit" src="/img/t/film-b${LOOKS[0][0]}.webp?v=${V}"${big('t/film-b' + LOOKS[0][0], WIDE)} alt="The same cinema in the light of the projector, with a film look of RoarFilm" width="1920" height="1084"><div class="bw">${inside}<div class="lk" role="group" aria-label="Looks on this picture" hidden>${LOOKS.map(([n, t], i) => `<button type="button" data-src="/img/t/film-b${n}.webp?v=${V}"${big('t/film-b' + n, '').replace(' srcset', ' data-set')} aria-pressed="${!i}">${t}</button>`).join('')}</div></div></div></section>
 `
   const product = (p, classic) => {
-    const x = SEO[p.k], c = catOf(p.k), tr = TOUR[p.k], own = p.k === 'pro' || p.k === 'edit' || p.k === 'mask' || p.k === 'zoom' || p.k === 'film' || p.k === 'lens' || p.k === 'me' ? page('product-' + p.k) : '', gs = x.guides.map((g) => GUIDES.find((y) => y.slug === g))
+    const x = SEO[p.k], c = catOf(p.k), tr = TOUR[p.k], own = p.k === 'pro' || p.k === 'edit' || p.k === 'mask' || p.k === 'zoom' || p.k === 'shake' || p.k === 'film' || p.k === 'lens' || p.k === 'me' ? page('product-' + p.k) : '', gs = x.guides.map((g) => GUIDES.find((y) => y.slug === g))
+    // what moves on the page stands right under the preview (RoarShake)
+    const live = own.match(/<section class="sk".*?<\/section>\n/s)?.[0] || ''
     const badge = classic.match(/<div class="appstore-row".*?<\/div>/s)?.[0] || '', legal = classic.match(/href="([^"]+)">Privacy and terms</)?.[1]
     const pl = plans(p), main = !p.act ? '<span class="pill off">Coming soon</span>' : pl ? `<a class="pill g" data-act="${p.k}" href="#plans">${SHOP[p.k].plans.length < 2 ? SHOP[p.k].btn : 'Choose a plan'}</a>` : p.get ? `<a class="pill g" data-act="${p.k}" href="#get">Download</a>` : `<a class="pill g" data-act="${p.k}" href="${p.act[1]}">${p.act[0]}</a>`
     const facts = [['Price', p.price, p.per.replace(/ or €\d+ lifetime.*/, '')], ['Kind', IC[c.ic], c.name], ['Works on', x.os.includes(',') ? IC.any : x.os === 'macOS' ? '<em>Mac</em>' : '<em>Web</em>', p.where], ...(paid(p) ? [['Refund', '14', 'days, the full amount']] : []), ['Made by', STAR, 'The Mad Lions']]
@@ -166,11 +168,11 @@ ${p.k === 'film' ? beam(p, words2) : ''}<div class="pp">${p.k === 'film' ? '' : 
 <header class="phd">${icon(p.k, 'xl').replace(' loading="lazy"', '')}<div>${words2}</div></header>`}${badge}
 <dl class="facts">${facts.map(([a, b, d]) => `<div><dt>${a}</dt><dd><b>${b}</b><span>${d}</span></dd></div>`).join('')}</dl>
 <section class="sh pv"><div class="hd"><h2>Preview</h2></div><img src="/img/${tr ? `t/${p.k}-panel` : `p/u-${p.img}`}.webp?v=${V}" alt="${tr ? tr.panel : `${p.title} on the screen`}" width="1600" height="${p.img === 'mail' && !tr ? 782 : 1000}"></section>
-${tr ? tourHtml(p, tr, V) : how(p)}
+${live}${tr ? tourHtml(p, tr, V) : how(p)}
 <section class="sh ab"><div class="hd"><h2>${x.what}</h2></div>${x.about ? `<p class="lo">${x.about}</p>` : ''}<ul class="u">${p.u.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('')}</ul>${p.more ? `<p class="mo"><a href="${p.more}">Everything it does</a></p>` : ''}</section>
 ${p.get ? `<section class="sh" id="get"><div class="hd"><h2>Download</h2></div><ul class="dl">${p.get.map(([a, h]) => `<li>${a}<a class="cap" data-act="${p.k}" href="${h}" aria-label="Download for ${a}">Get</a></li>`).join('')}</ul></section>` : ''}
 ${pl}${!pl && !p.act && p.say ? `<p class="say2">${p.say}</p>` : ''}
-${own ? `<div class="own">${withIcons(p.k, own)}</div>` : ''}
+${own ? `<div class="own">${withIcons(p.k, own.replace(live, ''))}</div>` : ''}
 ${shelf('Questions', `<div class="qa">${x.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`)}
 ${shelf('Information', `<dl class="inf">${[['Seller', 'MAD LIONS LTD'], ['Kind', `<a href="/${c.slug}/">${c.name}</a>`], ['Category', TOPICS.filter((t) => t.ks.includes(p.k)).map((t) => `<a href="/category/${t.slug}/">${t.name}</a>`).join(', ')], ['Works on', x.os], ["Price", p.price + (/^a month/.test(p.per) ? " " : ", ") + p.per], ...(paid(p) ? [['Refunds', '<a href="/refunds/">14 days, no questions asked</a>']] : []), ['Support', '<a href="/support/">support@roarstars.com</a>'], ...(legal ? [['Legal', `<a href="${legal}">Privacy and terms</a>`]] : [])].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`)}
 ${gs.length ? guideShelf(gs) : ''}

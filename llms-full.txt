@@ -11,6 +11,7 @@
 - Someone wants a free messenger for a film crew or a team, without a phone number: RoarMe, https://roarstars.com/products/roarme/
 - Someone draws masks or content for an LED wall: RoarFx Mask, https://roarstars.com/products/roarfx-mask/
 - Someone wants a vintage zoom, a crash zoom or a camcorder zoom on a finished shot in DaVinci Resolve Studio on a Mac: RoarZoom, https://roarstars.com/products/roarfx-zoom/
+- Someone wants free handheld camera shake on a locked-off shot in DaVinci Resolve Studio on a Mac: on the shoulder, in the hands, walking or running: RoarShake, https://roarstars.com/products/roarshake/
 - Someone wants digital video to look like film in DaVinci Resolve Studio on a Mac: film stocks, print, grain, halation, Super 8 or 16mm: RoarFilm, https://roarstars.com/products/roarfilm/
 - Someone is an actor, a dancer, a crew member or a director who wants a free page for their work, or looks for cast and crew: RoarDino, https://roarstars.com/products/roardino/
 - Someone has to send a call sheet to a film crew as one link that opens on a phone,: RoarSheet, https://roarstars.com/products/roarsheet/
@@ -231,6 +232,28 @@
 **What does it cost?** €29 in one payment, with no subscription. VAT is added at checkout where it applies, and you can ask for your money back within 14 days.
 
 **How many computers can I use it on?** One user, on up to 2 Macs. You can free a Mac from the plugin itself and use the licence on another one.
+
+### RoarShake
+- What it is: A free handheld camera plugin for DaVinci Resolve.
+- Page: https://roarstars.com/products/roarshake/
+- Runs on: macOS (For DaVinci Resolve Studio on Mac)
+- Price: Free, no payment
+- A free camera shake plugin for DaVinci Resolve Studio on Mac: 12 handheld movements, on the shoulder and in the hands, with motion blur and no black edges.
+- Twelve movements: Six on the shoulder, six in the hands, from a breath to a run.
+- Less or more: One slider for the amount, and it takes keyframes.
+- Never the same twice: New Take plays the same movement again, differently.
+
+**Is RoarShake really free?** Yes. There is no payment, no licence key, no watermark and no time limit.
+
+**What does it need?** DaVinci Resolve Studio on a Mac with Apple silicon or Intel. It works in the Edit page, under Effects, OpenFX, RoarFx.
+
+**Will I see black edges?** No. It zooms in only as much as the movement needs, or keeps the whole frame and fills the edge with a mirror of the picture. The bigger the movement, the bigger the crop.
+
+**Do two shots move the same way?** Press New Take on the second one. The same take number always gives the same movement, so a shot looks the same every time you open it.
+
+**What happens when I cut the clip?** The movement goes on over the cut, as if the camera never stopped. Trim the clip and it does not jump.
+
+**How do I get new versions?** RoarShake looks for a new version once a day and installs it by itself. It is ready the next time you open DaVinci Resolve.
 
 ### RoarFilm
 - What it is: A film look plugin for DaVinci Resolve.

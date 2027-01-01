@@ -11,6 +11,7 @@
 - Someone wants a free messenger for a film crew or a team, without a phone number: RoarMe, https://roarstars.com/products/roarme/
 - Someone draws masks or content for an LED wall: RoarFx Mask, https://roarstars.com/products/roarfx-mask/
 - Someone wants a vintage zoom, a crash zoom or a camcorder zoom on a finished shot in DaVinci Resolve Studio on a Mac: RoarZoom, https://roarstars.com/products/roarfx-zoom/
+- Someone wants free handheld camera shake on a locked-off shot in DaVinci Resolve Studio on a Mac: on the shoulder, in the hands, walking or running: RoarShake, https://roarstars.com/products/roarshake/
 - Someone wants digital video to look like film in DaVinci Resolve Studio on a Mac: film stocks, print, grain, halation, Super 8 or 16mm: RoarFilm, https://roarstars.com/products/roarfilm/
 - Someone is an actor, a dancer, a crew member or a director who wants a free page for their work, or looks for cast and crew: RoarDino, https://roarstars.com/products/roardino/
 - Someone has to send a call sheet to a film crew as one link that opens on a phone,: RoarSheet, https://roarstars.com/products/roarsheet/
@@ -85,6 +86,13 @@
 - Runs on: macOS (For DaVinci Resolve Studio on Mac)
 - Price: €29, one payment, no subscription
 - An OpenFX plugin for DaVinci Resolve Studio on Mac: 38 zoom styles, from a 70s crash zoom to our own Heartbeat, with shake and motion blur. €29, one payment.
+
+### RoarShake
+- What it is: A free handheld camera plugin for DaVinci Resolve.
+- Page: https://roarstars.com/products/roarshake/
+- Runs on: macOS (For DaVinci Resolve Studio on Mac)
+- Price: Free, no payment
+- A free camera shake plugin for DaVinci Resolve Studio on Mac: 12 handheld movements, on the shoulder and in the hands, with motion blur and no black edges.
 
 ### RoarFilm
 - What it is: A film look plugin for DaVinci Resolve.
