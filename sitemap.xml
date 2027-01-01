@@ -49,7 +49,7 @@
     <xhtml:link rel="alternate" hreflang="el" href="https://themadlions.com/el/ai-film-production/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themadlions.com/ai-film-production/"/></url>
   <url><loc>https://themadlions.com/aibsent/</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://themadlions.com/lab/</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://themadlions.com/lab/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://themadlions.com/roarref/</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://themadlions.com/roarsheet/</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://themadlions.com/lab/roarsheet/</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -79,6 +79,7 @@
   <url><loc>https://themadlions.com/legal/roarloop/</loc><lastmod>2026-12-31</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://themadlions.com/legal/roarcast/</loc><lastmod>2026-12-31</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://themadlions.com/legal/roar3d/</loc><lastmod>2026-12-31</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://themadlions.com/legal/roarmotion/</loc><lastmod>2027-01-01</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://themadlions.com/legal/roarphotos/</loc><lastmod>2026-12-31</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://themadlions.com/legal/site/</loc><lastmod>2026-12-31</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

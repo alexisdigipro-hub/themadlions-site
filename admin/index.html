@@ -2710,7 +2710,7 @@ $('hmReset').onclick = () => setHome(FIRST_HOME, 'The order of 27 December, ever
 
 /* Look > Lab order (Alex, 25 Oct): the Lab page's betas dragged into order, kept in site_settings.lab_order. The finished
    ones stand in RoarStars' frame and do not follow it. One the saved order does not know comes first, as on the Lab */
-const LAB_APPS = [['roarwriter', 'RoarWriter'], ['roarlist', 'RoarList'], ['roardino', 'RoarSheet'], ['roar3d', 'Roar3D'], ['roarloop', 'RoarLoop'], ['roarverter', 'RoarMorph'], ['roartwin', 'RoarKit'], ['roarphotos', 'RoarPhotos'], ['roarcast', 'RoarCast']]
+const LAB_APPS = [['roarmotion', 'RoarMotion'], ['roarwriter', 'RoarWriter'], ['roarlist', 'RoarList'], ['roardino', 'RoarSheet'], ['roar3d', 'Roar3D'], ['roarloop', 'RoarLoop'], ['roarverter', 'RoarMorph'], ['roartwin', 'RoarKit'], ['roarphotos', 'RoarPhotos'], ['roarcast', 'RoarCast']]
 let labOrder = []
 const labList = () => { const known = LAB_APPS.map((x) => x[0]); return [...known.filter((id) => !labOrder.includes(id)), ...labOrder.filter((id) => known.includes(id))] }
 function renderLab() {
