@@ -8,7 +8,7 @@
   // nearest one to the middle. By itself every 6 seconds, until somebody touches it, and only while it is in sight.
   const sr = $('.sr');
   if (sr) {
-    const S = [...sr.children], n = S.length, dk = $('.dk'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, mouse = matchMedia('(hover:hover) and (pointer:fine)').matches;
+    const S = [...sr.children], n = S.length, dk = $('.dk'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const mod = (x) => ((x % n) + n) % n, near = (i) => { const d = mod(i - pos + n / 2) - n / 2; return d; };
     let pos = 0, to = 0, v = 0, cur = -1, raf = 0, timer, hold = false, moved = 0;
     const lens = document.createElement('span'); lens.className = 'lens'; dk.append(lens);
@@ -20,7 +20,7 @@
     // Where a product stands when it is d places from the middle. Only transform and opacity change, so nothing is painted again on the way.
     const X = S.map((s) => { const g = document.createElement('i'); g.className = 'gl'; s.prepend(g); return [$('.su', s), $('.cx', s), g]; }), cl = (d, m) => Math.max(-m, Math.min(m, d));
     const at = (d) => { const a = Math.abs(d), k = 1 / (1 + .311 * a); return [{ transform: `translate3d(${(74 * d * k).toFixed(3)}%,0,0) scale(${k.toFixed(4)}) rotateY(${(-20 * cl(d, 1.4)).toFixed(3)}deg)`, opacity: cl(1.12 - .5 * a, 1) < 0 ? 0 : cl(1.12 - .5 * a, 1) }, { transform: `translate3d(${(90 * cl(d, 1)).toFixed(2)}px,0,0)`, opacity: Math.max(0, 1 - 2.2 * a) }, { opacity: .42 * Math.max(0, 1 - a) }]; };
-    const put = () => S.forEach((s, i) => { const d = near(i), a = Math.abs(d); at(a > 2.6 ? Math.sign(d) * 2.6 : d).forEach((o, j) => Object.assign(X[i][j].style, o)); });
+    const was = []; const put = () => S.forEach((s, i) => { const d = Math.max(-2.6, Math.min(2.6, near(i))); if (was[i] === d) return; was[i] = d; at(d).forEach((o, j) => Object.assign(X[i][j].style, o)); });
     const mark = () => { const k = mod(Math.round(pos)); if (k === cur) return; const first = cur < 0; cur = k;
       S.forEach((s, i) => { const on = i === k; s.classList.toggle('on', on); s.style.zIndex = 20 - Math.min(mod(i - k), mod(k - i)); if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true'); s.querySelectorAll('.cx a').forEach((x) => { x.tabIndex = on ? 0 : -1; }); });
       B.forEach((b, i) => { if (i === k) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
@@ -28,9 +28,9 @@
       if (dk.scrollWidth > dk.clientWidth) dk.scrollTo({ left: B[k].offsetLeft + B[k].offsetWidth / 2 - dk.clientWidth / 2, behavior: calm || first ? 'auto' : 'smooth' }); };
     // A move: the spring is worked out once, before it starts, and handed to the browser, which plays it apart from the page's own work.
     let P = null, A = [], T0 = 0;
-    const now = () => { if (!P) return; const f = (performance.now() - T0) / 1000 * 60, i = Math.floor(f); pos = i >= P.length - 1 ? P[P.length - 1] : P[i] + (P[i + 1] - P[i]) * (f - i); };
+    const now = () => { if (!P) return; const f = (performance.now() - T0) / 1000 * 60, i = Math.floor(f), end = i >= P.length - 1; pos = end ? P[P.length - 1] : P[i] + (P[i + 1] - P[i]) * (f - i); v = end ? 0 : (P[i + 1] - P[i]) * 60; };
     const halt = () => { if (!P) return; now(); A.forEach((x) => x.cancel()); A = []; P = null; cancelAnimationFrame(raf); raf = 0; v = 0; put(); };
-    const run = () => { const from = v; now(); A.forEach((x) => x.cancel()); A = []; cancelAnimationFrame(raf); raf = 0;
+    const run = () => { now(); const from = v; A.forEach((x) => x.cancel()); A = []; cancelAnimationFrame(raf); raf = 0;
       if (calm) { P = null; pos = to = mod(to); mark(); put(); return; }
       const q = [pos]; let p = pos, w = from; for (let i = 0; i < 90; i++) { for (let j = 0; j < 4; j++) { w += (-130 * (p - to) - 20 * w) / 240; p += w / 240; } q.push(p); if (Math.abs(p - to) < .002 && Math.abs(w) < .03) break; } q.push(to); v = 0;
       const ms = (q.length - 1) * 1000 / 60, seen = S.map((_, i) => q.map((x) => { pos = x; return near(i); })); pos = to; put(); P = q; T0 = performance.now();
@@ -41,18 +41,21 @@
     const W = () => $('.on .su', sr).offsetWidth * .56;
     let down = null, slid = false;
     sr.addEventListener('pointerdown', (e) => { if (e.button) return; stop(); down = { x: e.clientX, y: e.clientY, p: pos, id: e.pointerId, lx: e.clientX, lt: e.timeStamp, s: 0 }; slid = false; });
-    sr.addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - down.x; if (!slid) { if (Math.abs(dx) < 7) return; slid = true; sr.setPointerCapture(down.id); sr.classList.add('drag'); halt(); down.x = e.clientX; down.p = pos; return; }
-      const dt = Math.max(1, e.timeStamp - down.lt); down.s = .7 * down.s + .3 * (e.clientX - down.lx) / dt; down.lx = e.clientX; down.lt = e.timeStamp; pos = to = down.p - dx / W(); draw(); });
-    const up = (e) => { if (!down) return; const d = down; down = null; sr.classList.remove('drag'); if (!slid) return; const s = e.timeStamp - d.lt > 90 ? 0 : -d.s / W(); v = s * 1000; to = Math.round(pos + Math.max(-1.4, Math.min(1.4, s * 190))); if (to === Math.round(d.p) && Math.abs(pos - d.p) > .12) to += Math.sign(pos - d.p); run(); setTimeout(() => { slid = false; }, 0); };
+    sr.addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - down.x; if (!slid) { if (Math.abs(dx) < 7) return; slid = true; sr.setPointerCapture(down.id); sr.classList.add('drag'); halt(); down.x += Math.sign(dx) * 7; down.p = pos; }
+      const dt = Math.max(1, e.timeStamp - down.lt); down.s = .7 * down.s + .3 * (e.clientX - down.lx) / dt; down.lx = e.clientX; down.lt = e.timeStamp; pos = to = down.p - (e.clientX - down.x) / W(); draw(); });
+    const up = (e) => { if (!down) return; const d = down; down = null; sr.classList.remove('drag'); if (!slid) return; const s = e.timeStamp - d.lt > 90 ? 0 : -d.s / W(); v = s * 1000; to = Math.round(pos + Math.max(-.6, Math.min(.6, s * 190))); if (to === Math.round(d.p) && Math.abs(pos - d.p) > .12) to += Math.sign(pos - d.p); run(); setTimeout(() => { slid = false; }, 0); };
     sr.addEventListener('pointerup', up); sr.addEventListener('pointercancel', up); sr.addEventListener('dragstart', (e) => e.preventDefault());
     // a press on a product at the side brings it to the middle; on the one in the middle it opens its page
     sr.addEventListener('click', (e) => { const s = e.target.closest('.sd'); if (slid) { e.preventDefault(); return; } if (s && !s.classList.contains('on')) { e.preventDefault(); go(S.indexOf(s)); } }, true);
-    let wt; sr.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); stop(); halt(); pos = to = pos + e.deltaX / W() * .7; draw(); clearTimeout(wt); wt = setTimeout(() => { to = Math.round(pos); run(); }, 90); }, { passive: false });
+    // Two fingers on a trackpad: one swipe, one product, at once. The Mac goes on sending events for a second or more after the fingers
+    // have left; those are let go, so they never hold the spring back. A swipe that starts in the meantime is known by its push.
+    let acc = 0, last = 0, done = 0, avg = 0, way = 0;
+    sr.addEventListener('wheel', (e) => { const u = e.deltaMode ? 20 : 1, dx = e.deltaX * u, a = Math.abs(dx), t = e.timeStamp; if (a <= Math.abs(e.deltaY * u)) return; if (e.cancelable) e.preventDefault(); stop(); if (down) return;
+      if (t - last > 160) { acc = 0; done = 0; avg = a; } const push = a > 14 && a > avg * 2; avg += (a - avg) * .2; last = t;
+      if (done) { if (!(Math.sign(dx) !== way && a > 3) && !(push && t - done > 220)) return; acc = 0; done = 0; }
+      acc += dx; if (Math.abs(acc) < 16) return; way = Math.sign(acc); done = t; step(way); }, { passive: false });
     sr.addEventListener('keydown', (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); stop(); step(d); } });
     const box = $('.sw'); box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold = true; }); box.addEventListener('pointerleave', () => { hold = false; }); box.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) stop(); });
-    // the one in the middle leans a little toward the mouse
-    if (mouse && !calm) { let lean = 0; sr.addEventListener('pointermove', (e) => { if (down || P || lean || e.target !== $('.on .su', sr)) return; lean = requestAnimationFrame(() => { lean = 0; if (down || P) return; const im = X[cur][0], r = sr.getBoundingClientRect(), h = im.offsetHeight; im.style.transition = 'transform .25s ease-out'; im.style.transform = `translate3d(0%,0,0) scale(1) rotateY(${(((e.clientX - r.left) / r.width - .5) * 10).toFixed(2)}deg) rotateX(${(-((e.clientY - r.top) / h - .5) * 5).toFixed(2)}deg)`; }); }, { passive: true });
-      const flat = () => { if (P) return; const im = X[cur][0]; im.style.transform = at(0)[0].transform; }; sr.addEventListener('pointerleave', flat); sr.addEventListener('pointerdown', () => { X.forEach((x) => { x[0].style.transition = ''; }); }, true); }
     addEventListener('scroll', () => { moved = Date.now(); }, { passive: true }); addEventListener('resize', () => { lens.style.transform = `translateX(${B[cur].offsetLeft}px)`; });
     // every product is unpacked and given its place on the graphics card once, at rest, one after the other: never in the middle of a move
     mark(); put(); S.forEach((s) => { $('.su', s).draggable = false; });
