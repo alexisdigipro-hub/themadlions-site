@@ -4,65 +4,58 @@
   // the category that is open stands in sight, also when the line of them is longer than the phone
   const on = $('.chips .on'); if (on) on.parentNode.scrollLeft = on.offsetLeft - (on.parentNode.clientWidth - on.offsetWidth) / 2;
 
-  // the products in depth: a finger, the mouse, two fingers on a trackpad, the keyboard or a press on an icon; a spring brings the
-  // nearest one to the middle. By itself every 6 seconds, until somebody touches it, and only while it is in sight.
+  // The products in depth. The row is a real scrolled line, moved by the browser itself (in Safari on the Mac this loses one frame
+  // a move, moving every product by itself lost up to six). The depth is tied to the scroll in store.css. Here: the endless round, the icons,
+  // the mouse, the keyboard, and a step by itself every 6 seconds until somebody touches it, only while it is in sight.
   const sr = $('.sr');
   if (sr) {
-    const S = [...sr.children], n = S.length, dk = $('.dk'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const mod = (x) => ((x % n) + n) % n, near = (i) => { const d = mod(i - pos + n / 2) - n / 2; return d; };
-    let pos = 0, to = 0, v = 0, cur = -1, raf = 0, timer, hold = false, moved = 0;
+    const S = [...sr.children], n = S.length, dk = $('.dk'), box = $('.sw'), half = n - 1 >> 1, mid = n * Math.round(200 / n), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mod = (x) => ((x % n) + n) % n;
+    let p = 1, W = 1, cur = null, to = 0, timer, hold = false, moved = 0, busy = 0;
     const lens = document.createElement('span'); lens.className = 'lens'; dk.append(lens);
     const B = S.map((s, i) => { const b = document.createElement('button'), k = s.dataset.p, im = new Image(42, 42); b.type = 'button'; b.setAttribute('aria-label', $('.w', s).textContent); b.title = $('.w', s).textContent; im.src = `/img/i/${k === 'aifix' ? 'airemover' : k}.webp`; im.alt = ''; b.append(im); b.onclick = () => { stop(); go(i); }; dk.append(b); return b; });
+    const G = S.map(() => { const g = document.createElement('i'); g.className = 'gl'; box.prepend(g); return g; });
     // the light behind a product: the strongest colour of its own picture
     const tint = (s) => { const im = $('.su', s); if (s.dataset.t || !im.naturalWidth) return; s.dataset.t = 1; const c = document.createElement('canvas'); c.width = 24; c.height = 15; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, 24, 15); const p = x.getImageData(0, 0, 24, 15).data; let r = 0, g = 0, b = 0, w = 0;
       for (let i = 0; i < p.length; i += 4) { const m = Math.max(p[i], p[i + 1], p[i + 2]), k = (m - Math.min(p[i], p[i + 1], p[i + 2])) ** 2; r += p[i] * k; g += p[i + 1] * k; b += p[i + 2] * k; w += k; }
-      if (w < 9e3) return; const m = 215 / Math.max(r, g, b); s.style.setProperty('--c', `rgb(${[r, g, b].map((q) => Math.round(q * m)).join()})`); };
-    // Where a product stands when it is d places from the middle. Only transform and opacity change, so nothing is painted again on the way.
-    const X = S.map((s) => { const g = document.createElement('i'); g.className = 'gl'; s.prepend(g); return [$('.su', s), $('.cx', s), g]; }), cl = (d, m) => Math.max(-m, Math.min(m, d));
-    const at = (d) => { const a = Math.abs(d), k = 1 / (1 + .311 * a); return [{ transform: `translate3d(${(74 * d * k).toFixed(3)}%,0,0) scale(${k.toFixed(4)}) rotateY(${(-20 * cl(d, 1.4)).toFixed(3)}deg)`, opacity: cl(1.12 - .5 * a, 1) < 0 ? 0 : cl(1.12 - .5 * a, 1) }, { transform: `translate3d(${(90 * cl(d, 1)).toFixed(2)}px,0,0)`, opacity: Math.max(0, 1 - 2.2 * a) }, { opacity: .42 * Math.max(0, 1 - a) }]; };
-    const was = []; const put = () => S.forEach((s, i) => { const d = Math.max(-2.6, Math.min(2.6, near(i))); if (was[i] === d) return; was[i] = d; at(d).forEach((o, j) => Object.assign(X[i][j].style, o)); });
-    const mark = () => { const k = mod(Math.round(pos)); if (k === cur) return; const first = cur < 0; cur = k;
-      S.forEach((s, i) => { const on = i === k; s.classList.toggle('on', on); s.style.zIndex = 20 - Math.min(mod(i - k), mod(k - i)); if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true'); s.querySelectorAll('.cx a').forEach((x) => { x.tabIndex = on ? 0 : -1; }); });
-      B.forEach((b, i) => { if (i === k) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-      lens.style.transform = `translateX(${B[k].offsetLeft}px)`; if (!calm && !first && lens.animate) lens.animate([{ scale: '1 1' }, { scale: '1.22 .84', offset: .35 }, { scale: '.95 1.06', offset: .7 }, { scale: '1 1' }], { duration: 560, easing: 'ease-out' });
-      if (dk.scrollWidth > dk.clientWidth) dk.scrollTo({ left: B[k].offsetLeft + B[k].offsetWidth / 2 - dk.clientWidth / 2, behavior: calm || first ? 'auto' : 'smooth' }); };
-    // A move: the spring is worked out once, before it starts, and handed to the browser, which plays it apart from the page's own work.
-    let P = null, A = [], T0 = 0;
-    const now = () => { if (!P) return; const f = (performance.now() - T0) / 1000 * 60, i = Math.floor(f), end = i >= P.length - 1; pos = end ? P[P.length - 1] : P[i] + (P[i + 1] - P[i]) * (f - i); v = end ? 0 : (P[i + 1] - P[i]) * 60; };
-    const halt = () => { if (!P) return; now(); A.forEach((x) => x.cancel()); A = []; P = null; cancelAnimationFrame(raf); raf = 0; v = 0; put(); };
-    const run = () => { now(); const from = v; A.forEach((x) => x.cancel()); A = []; cancelAnimationFrame(raf); raf = 0;
-      if (calm) { P = null; pos = to = mod(to); mark(); put(); return; }
-      const q = [pos]; let p = pos, w = from; for (let i = 0; i < 90; i++) { for (let j = 0; j < 4; j++) { w += (-130 * (p - to) - 20 * w) / 240; p += w / 240; } q.push(p); if (Math.abs(p - to) < .002 && Math.abs(w) < .03) break; } q.push(to); v = 0;
-      const ms = (q.length - 1) * 1000 / 60, seen = S.map((_, i) => q.map((x) => { pos = x; return near(i); })); pos = to; put(); P = q; T0 = performance.now();
-      seen.forEach((ds, i) => { if (ds.every((d) => Math.abs(d) > 2.4)) return; const fr = ds.map((d) => at(Math.abs(d) > 2.6 ? Math.sign(d) * 2.6 : d)); for (let j = 0; j < 3; j++) { if (j && ds.every((d) => Math.abs(d) > 1)) continue; A.push(X[i][j].animate(fr.map((x) => x[j]), { duration: ms })); } });
-      pos = q[0]; const look = () => { now(); mark(); if (performance.now() - T0 < ms) { raf = requestAnimationFrame(look); return; } raf = 0; P = null; A = []; pos = to = mod(to); put(); }; look(); };
-    const go = (i) => { now(); to = Math.round(pos + near(i)); run(); }, step = (d) => { to = Math.round(to) + d; run(); }, stop = () => clearInterval(timer);
-    let ask = 0; const draw = () => { if (!ask) ask = requestAnimationFrame(() => { ask = 0; mark(); put(); }); };
-    const W = () => $('.on .su', sr).offsetWidth * .56;
+      if (w < 9e3) return; const m = 215 / Math.max(r, g, b); G[S.indexOf(s)].style.setProperty('--c', `rgb(${[r, g, b].map((q) => Math.round(q * m)).join()})`); };
+    // the line is 400 places long and starts in its middle; a product that is out of sight on one side is set down on the other
+    const left = (k) => (k + .5) * p - W / 2, place = () => (sr.scrollLeft + W / 2) / p - .5, I = [];
+    let L = [], dw = 0, bw = 0, wide = false; const size = () => { W = sr.clientWidth; p = S[0].getBoundingClientRect().width; L = B.map((b) => b.offsetLeft); bw = B[0].offsetWidth; dw = dk.clientWidth; wide = dk.scrollWidth > dw; };
+    const mark = () => { const k = Math.round(place()); if (k === cur) return; const first = cur === null, old = first ? -1 : mod(cur), m = mod(k); cur = k;
+      S.forEach((s, i) => { const d = mod(i - m + half) - half, z = 20 - Math.abs(d); if (I[i] !== k + d) { I[i] = k + d; s.style.setProperty('--i', k + d); } if (s.style.zIndex !== String(z)) s.style.zIndex = z;
+        if (!first && i !== m && i !== old) return; const on = i === m; s.classList.toggle('on', on); G[i].classList.toggle('on', on); if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true'); s.querySelectorAll('.cx a').forEach((x) => { x.tabIndex = on ? 0 : -1; }); });
+      if (!first) B[old].removeAttribute('aria-current'); B[m].setAttribute('aria-current', 'true'); lens.style.transform = `translateX(${L[m]}px)`;
+      if (wide) dk.scrollTo({ left: L[m] + bw / 2 - dw / 2, behavior: calm || first ? 'auto' : 'smooth' }); };
+    const spot = (k) => { const r = S[mod(k)].getBoundingClientRect(); return I[mod(k)] === k ? sr.scrollLeft + r.left + r.width / 2 - sr.getBoundingClientRect().left - W / 2 : left(k); };
+    const jump = (k) => { to = k; busy = performance.now(); sr.scrollTo({ left: spot(k), behavior: calm ? 'instant' : 'smooth' }); };
+    const at = () => performance.now() - busy < 700 ? to : Math.round(place());
+    const go = (i) => { const c = at(); jump(c + mod(i - mod(c) + half) - half); }, step = (d) => jump(at() + d), stop = () => clearInterval(timer);
+    let ask = 0; sr.addEventListener('scroll', () => { if (!ask) ask = requestAnimationFrame(() => { ask = 0; mark(); }); }, { passive: true });
+    // a finger or the mouse takes hold of the line and lets go of it: to the next one, or to the place it was pulled to
     let down = null, slid = false;
-    sr.addEventListener('pointerdown', (e) => { if (e.button) return; stop(); down = { x: e.clientX, y: e.clientY, p: pos, id: e.pointerId, lx: e.clientX, lt: e.timeStamp, s: 0 }; slid = false; });
-    sr.addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - down.x; if (!slid) { if (Math.abs(dx) < 7) return; slid = true; sr.setPointerCapture(down.id); sr.classList.add('drag'); halt(); down.x += Math.sign(dx) * 7; down.p = pos; }
-      const dt = Math.max(1, e.timeStamp - down.lt); down.s = .7 * down.s + .3 * (e.clientX - down.lx) / dt; down.lx = e.clientX; down.lt = e.timeStamp; pos = to = down.p - (e.clientX - down.x) / W(); draw(); });
-    const up = (e) => { if (!down) return; const d = down; down = null; sr.classList.remove('drag'); if (!slid) return; const s = e.timeStamp - d.lt > 90 ? 0 : -d.s / W(); v = s * 1000; to = Math.round(pos + Math.max(-.6, Math.min(.6, s * 190))); if (to === Math.round(d.p) && Math.abs(pos - d.p) > .12) to += Math.sign(pos - d.p); run(); setTimeout(() => { slid = false; }, 0); };
+    sr.addEventListener('pointerdown', (e) => { stop(); if (e.button || down) return; down = { x: e.clientX, k: cur, id: e.pointerId, lx: e.clientX, lt: e.timeStamp, s: 0 }; slid = false; });
+    sr.addEventListener('pointermove', (e) => { const d = down; if (!d || e.pointerId !== d.id) return; const dx = e.clientX - d.x; if (!slid) { if (Math.abs(dx) < 7) return; slid = true; busy = 0; d.l = sr.scrollLeft; d.o = Math.sign(dx) * 7; sr.setPointerCapture(d.id); sr.classList.add('drag'); }
+      d.s = .7 * d.s + .3 * (e.clientX - d.lx) / Math.max(1, e.timeStamp - d.lt); d.lx = e.clientX; d.lt = e.timeStamp; sr.scrollTo({ left: d.l - dx + d.o, behavior: 'instant' }); });
+    const up = (e) => { const d = down; if (!d || e.pointerId !== d.id) return; down = null; if (!slid) return; sr.classList.remove('drag'); const q = place(), s = e.timeStamp - d.lt > 90 ? 0 : -d.s / p * 190, far = Math.abs(q - d.k), most = e.pointerType === 'mouse' ? Math.max(1, Math.round(far)) : 1; let k = Math.round(q + Math.max(-.6, Math.min(.6, s))); if (k === d.k && far > .12) k += Math.sign(q - d.k); jump(Math.max(d.k - most, Math.min(d.k + most, k))); setTimeout(() => { slid = false; }, 0); };
     sr.addEventListener('pointerup', up); sr.addEventListener('pointercancel', up); sr.addEventListener('dragstart', (e) => e.preventDefault());
-    // a press on a product at the side brings it to the middle; on the one in the middle it opens its page
-    sr.addEventListener('click', (e) => { const s = e.target.closest('.sd'); if (slid) { e.preventDefault(); return; } if (s && !s.classList.contains('on')) { e.preventDefault(); go(S.indexOf(s)); } }, true);
-    // Two fingers on a trackpad: one swipe, one product, at once. The Mac goes on sending events for a second or more after the fingers
-    // have left; those are let go. A new swipe is known by this: the push had died down to almost nothing, and now it grows again.
-    // A pause alone says nothing soon after a move: a busy Safari hands the events over late and in one piece.
+    // two fingers on a trackpad: one swipe is one product, however long the Mac lets it coast
     let acc = 0, last = 0, done = 0, peak = 0, low = 0, fell = 0, back = 0, way = 0;
     sr.addEventListener('wheel', (e) => { const u = e.deltaMode ? 20 : 1, dx = e.deltaX * u, a = Math.abs(dx), t = e.timeStamp; if (a <= Math.abs(e.deltaY * u)) return; if (e.cancelable) e.preventDefault(); stop(); if (down) return;
       const gap = t - last, r = a / Math.max(1, gap / 17); last = t; if (gap > 200 && (!done || t - done > 900)) { acc = 0; done = 0; }
       if (done) { if (gap > 200 && a < 7) { fell = 3; low = a; } peak = Math.max(peak, r); if (a < peak * .4) { fell++; low = Math.min(low, a); } back = Math.sign(dx) === way ? 0 : back + a;
         if (!(back > 30 || (t - done > 300 && fell > 2 && low <= 8 && r >= Math.max(14, low * 3.5)))) return; acc = 0; done = 0; }
       acc += dx; if (Math.abs(acc) < 16) return; way = Math.sign(acc); done = t; peak = r; low = 1e9; fell = back = 0; step(way); }, { passive: false });
+    // a press on a product at the side brings it to the middle; on the one in the middle it opens its page
+    sr.addEventListener('click', (e) => { const s = e.target.closest('.sd'); if (slid) { e.preventDefault(); return; } if (s && !s.classList.contains('on')) { e.preventDefault(); go(S.indexOf(s)); } }, true);
     sr.addEventListener('keydown', (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); stop(); step(d); } });
-    const box = $('.sw'); box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold = true; }); box.addEventListener('pointerleave', () => { hold = false; }); box.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) stop(); });
-    addEventListener('scroll', () => { moved = Date.now(); }, { passive: true }); addEventListener('resize', () => { lens.style.transform = `translateX(${B[cur].offsetLeft}px)`; });
-    // every product is unpacked and given its place on the graphics card once, at rest, one after the other: never in the middle of a move
-    mark(); put(); S.forEach((s) => { $('.su', s).draggable = false; });
-    (async () => { for (const d of [0, 1, -1, 2, -2, ...S.keys()]) { const s = S[mod(d)]; if (s.classList.contains('near')) continue; const im = $('.su', s); im.loading = 'eager'; try { await im.decode(); } catch {} tint(s); while (P || down) await new Promise((r) => setTimeout(r, 120)); s.classList.add('near'); await new Promise((r) => setTimeout(r, 60)); } })();
-     new IntersectionObserver(([x]) => { box.dataset.seen = x.isIntersecting ? 1 : ''; }, { threshold: .55 }).observe(sr);
+    box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold = true; }); box.addEventListener('pointerleave', () => { hold = false; }); box.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) stop(); });
+    addEventListener('scroll', () => { moved = Date.now(); }, { passive: true });
+    sr.classList.add('js'); S.forEach((s, i) => s.style.setProperty('--i', mid + mod(i + half) - half)); size(); sr.scrollLeft = left(mid); mark(); to = cur; sr.scrollLeft = spot(cur);
+    let w0 = innerWidth; addEventListener('resize', () => { if (innerWidth === w0 && W === sr.clientWidth) return; w0 = innerWidth; const k = cur; size(); sr.scrollLeft = spot(k); lens.style.transform = `translateX(${L[mod(k)]}px)`; });
+    // every product is unpacked once, at rest, one after the other
+    (async () => { for (const d of [0, 1, -1, 2, -2, ...S.keys()]) { const s = S[mod(d)]; if (s.classList.contains('near')) continue; const im = $('.su', s); im.draggable = false; im.loading = 'eager'; try { await im.decode(); } catch {} tint(s); s.classList.add('near'); await new Promise((r) => setTimeout(r, 60)); } })();
+    new IntersectionObserver(([x]) => { box.dataset.seen = x.isIntersecting ? 1 : ''; }, { threshold: .55 }).observe(sr);
     if (!calm) timer = setInterval(() => { if (!hold && !down && !document.hidden && box.dataset.seen && Date.now() - moved > 1500) step(1); }, 6000);
   }
 
