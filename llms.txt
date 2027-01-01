@@ -84,7 +84,7 @@
 - Page: https://roarstars.com/products/roarfx-zoom/
 - Runs on: macOS (For DaVinci Resolve Studio on Mac)
 - Price: €29, one payment, no subscription
-- An OpenFX plugin for DaVinci Resolve Studio on Mac: 22 zoom styles, from a 70s crash zoom to our own Heartbeat, with shake and motion blur. €29, one payment.
+- An OpenFX plugin for DaVinci Resolve Studio on Mac: 38 zoom styles, from a 70s crash zoom to our own Heartbeat, with shake and motion blur. €29, one payment.
 
 ### RoarFilm
 - What it is: A film look plugin for DaVinci Resolve.

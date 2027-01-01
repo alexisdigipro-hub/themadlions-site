@@ -213,14 +213,14 @@
 - Page: https://roarstars.com/products/roarfx-zoom/
 - Runs on: macOS (For DaVinci Resolve Studio on Mac)
 - Price: €29, one payment, no subscription
-- An OpenFX plugin for DaVinci Resolve Studio on Mac: 22 zoom styles, from a 70s crash zoom to our own Heartbeat, with shake and motion blur. €29, one payment.
-- Twenty-two styles: Ten classics, from a 70s crash zoom to a news push, and twelve of our own.
+- An OpenFX plugin for DaVinci Resolve Studio on Mac: 38 zoom styles, from a 70s crash zoom to our own Heartbeat, with shake and motion blur. €29, one payment.
+- Thirty-eight styles: Ten classics, sixteen from real cameras and the cinema, and twelve of our own.
 - Drawn on the picture: Drag the start and end frames in the viewer.
 - Always up to date: New versions install themselves.
 
-**What does RoarZoom do?** It adds a zoom with character to a finished shot in DaVinci Resolve Studio: 10 classic ones, like a 70s crash zoom, and 12 of our own, with the shake, the lens drift and the motion blur that go with them.
+**What does RoarZoom do?** It adds a zoom with character to a finished shot in DaVinci Resolve Studio: 10 classic ones, like a 70s crash zoom, 16 from real cameras and the cinema, and 12 of our own, with the shake, the lens drift and the motion blur that go with them.
 
-**How is it different from Dynamic Zoom?** Dynamic Zoom moves smoothly between two frames. RoarZoom also draws two frames in the viewer, and adds 22 styles, 17 zoom curves, a search before it lands, shake, chromatic aberration and blur that follow the zoom.
+**How is it different from Dynamic Zoom?** Dynamic Zoom moves smoothly between two frames. RoarZoom also draws two frames in the viewer, and adds 38 styles, 22 zoom curves, a search before it lands, shake, chromatic aberration and blur that follow the zoom.
 
 **Can I make a crash zoom with it?** Yes. 70s Crash is a ready style, along with Snap with Bounce and Zoom Punch. Swap Start / End turns it from a zoom in into a zoom out.
 

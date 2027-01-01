@@ -17,7 +17,7 @@ export const SHOP = {
     has: ['Mask maker in your browser', 'Panel for DaVinci Resolve Studio, on Mac', 'One user, up to 2 Macs', 'Exports as PNG, SVG and cabinet map', 'Your masks kept in your Roar Account'] },
   zoom: { id: 'roarfx-zoom', btn: 'Get RoarZoom', fine: 'You pay here, through Paddle.',
     plans: [['One payment', '€29', `once, ${VAT}`, 'No subscription, no renewals', 'roarfx-zoom-lifetime']],
-    has: ['Plugin for DaVinci Resolve Studio', 'Made for the Mac', 'One user, up to 2 Macs', '22 zoom styles and 17 curves', 'Updates itself'] },
+    has: ['Plugin for DaVinci Resolve Studio', 'Made for the Mac', 'One user, up to 2 Macs', '38 zoom styles and 22 curves', 'Updates itself'] },
   film: { id: 'roarfilm', btn: 'Get RoarFilm', fine: 'You pay here, through Paddle.',
     plans: [['Month', '€35', `a month, ${VAT}`, 'Cancel any time', 'roarfilm-month'], ['Year', '€350', `a year, ${VAT}`, '2 months free, you keep €70', 'roarfilm-year'], ['Lifetime', '€800', `once, ${VAT}`, 'One payment, no renewals', 'roarfilm-lifetime']],
     has: ['Plugin for DaVinci Resolve Studio', 'Made for the Mac', 'One user, up to 2 Macs', '30 looks and 56 film stocks', 'Grain, halation, bloom and dust'] },

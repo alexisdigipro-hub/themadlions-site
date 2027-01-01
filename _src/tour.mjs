@@ -85,9 +85,9 @@ export const TOUR = {
       ['Corkscrew', 'A plain zoom against a RoarZoom style, at the same moment.', 'A lion on a red armchair, first level, then turned by the Corkscrew zoom']],
     job: ['One shot, start to finish', 'A woman stops in the middle of a street. The shot was filmed on a tripod, and it needs a hit when she turns. All of it happens in one effect on one clip.'],
     steps: [
-      ['Pick a style', 'Drop RoarZoom on the clip and open the list. Twenty-two styles, ten classics and twelve of our own, and each one sets everything below it.', 'Six of the twenty-two'],
+      ['Pick a style', 'Drop RoarZoom on the clip and open the list. Thirty-eight styles: ten classics, sixteen from real cameras and the cinema, and twelve of our own. Each one sets everything below it.', 'Six of the thirty-eight'],
       ['Say where it starts and where it lands', 'Two frames sit on the picture, green for the start, red for the end. Drag them, or type the numbers.', 'From the whole street to her face', 'You drag'],
-      ['Choose how it moves', 'Seventeen curves. One goes straight there, one beats like a heart, one pretends to stop and comes back.', 'The path of four of them'],
+      ['Choose how it moves', 'Twenty-two curves. One goes straight there, one beats like a heart, one pretends to stop and comes back.', 'The path of four of them'],
       ['Add the hand', 'A real zoom is never perfectly still. Shake, jitter, rotation and wander, each on its own slider.', 'The same push, calm and with an earthquake', 'You set'],
       ['Add the lens', 'Motion blur follows the speed of the zoom. Softness, colour fringes and vignette come with it, down to the look of a 90s camcorder.', 'The same face, clean and as an old handycam', 'You set'],
       ['Play it', 'The zoom fits the length of the clip. Trim the clip and it still lands on the last frame, unless you set the time yourself.', 'The finished shot, 70s Crash', 'You have'],

@@ -51,7 +51,7 @@ const PRODUCTS = {
   zoom: { slug: 'roarfx-zoom', pre: 'ROAR', name: 'ZOOM', one: 'Zooms with character, on any shot.', where: 'For DaVinci Resolve Studio on Mac', price: '€29', per: 'one payment, no subscription',
     act: ['Get RoarZoom'], cat: 'MultimediaApplication', app: 'roarfx-zoom', buy: [['lifetime', 'Get RoarZoom', '29']],
     say: 'VAT is added at checkout where it applies. 14 days refund, no questions asked.',
-    u: [['Twenty-two styles', 'Ten classics, from a 70s crash zoom to a news push, and twelve of our own.'], ['Drawn on the picture', 'Drag the start and end frames in the viewer.'], ['Always up to date', 'New versions install themselves.']] },
+    u: [['Thirty-eight styles', 'Ten classics, sixteen from real cameras and the cinema, and twelve of our own.'], ['Drawn on the picture', 'Drag the start and end frames in the viewer.'], ['Always up to date', 'New versions install themselves.']] },
   // out of beta and on sale (Alex, 31 Dec 2026): these are the amounts on the site, plus VAT; Paddle's fee is inside them
   film: { slug: 'roarfilm', pre: 'ROAR', name: 'FILM', one: 'Your digital footage, on film.', where: 'For DaVinci Resolve Studio on Mac', price: '€35', per: 'a month, €350 a year or €800 lifetime', offer: 'Month, year or lifetime',
     act: ['Choose a plan'], cat: 'MultimediaApplication', app: 'roarfilm',

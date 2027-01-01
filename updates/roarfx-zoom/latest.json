@@ -1,6 +1,6 @@
 {
-  "version": "1.7.2",
-  "url": "https://roarstars.com/updates/roarfx-zoom/RoarFxZoom-1.7.2.zip",
-  "sha256": "d47092fc0adbc730036b91088b6627b434c9b6b0e381bb969fcfaf8fdf4f87a7",
-  "notes": "New icon in the Effects list."
+  "version": "1.8",
+  "url": "https://roarstars.com/updates/roarfx-zoom/RoarFxZoom-1.8.zip",
+  "sha256": "6bf242c248596b08d936e8c81b32c13aca85a13e4c9e8f957161b8705c6b1609",
+  "notes": "16 new zooms. Camera: Super 8 Power Zoom, Super 8 Hand Ring, CCTV Dome, MiniDV Pressure Lever, ENG Servo Rocker, ENG Quick Zoom Check, PTZ Robot, Phone Pinch. Cinema: Period Drama Slow Pull, Kung Fu Snap In, Kung Fu In and Out, Kung Fu Zoom Back, 70s Wandering Creep, Sports Long Lens, Lever Throw with Knock, DSLR Kit Twist. New controls: Stop Knock, Lens Switch Jump, Darker at Tele, Late Focus, Play Backwards."
 }
